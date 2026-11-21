@@ -24,7 +24,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 void CG_LoadingString(const char* s, float value) {
 	Q_strncpyz(cg.infoScreenText, va("Loading... %s", s), sizeof(cg.infoScreenText));
-	if(value != -1) cg.infoScreenValue = value;
+	if(value != -1.0f) cg.infoScreenValue = value;
 	trap_UpdateScreen();
 }
 
@@ -57,6 +57,9 @@ void CG_DrawInformation(void) {
 	vec4_t color_whiteblack = {0.90f, 0.90f, 0.90f, 1.00f};
 	vec4_t color_grey = {0.30f, 0.30f, 0.30f, 1.00f};
 	vec4_t color_lightgrey = {0.50f, 0.50f, 0.50f, 1.00f};
+	const char* progress = trap_Cvar_VariableString("renderer.light.generation.progress");
+
+	if(progress && progress[0] != '\0') Q_strncpyz(cg.infoScreenText, progress, sizeof(cg.infoScreenText));
 
 	info = CG_ConfigString(CS_SERVERINFO);
 

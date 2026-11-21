@@ -184,10 +184,16 @@ cvar_t* r_entityBSPLightScale;
 cvar_t* r_entityBSPLightAmbScale;
 cvar_t* r_entityBspLights;
 cvar_t* r_entitySun;
+cvar_t* r_entitySunGrid;
+cvar_t* r_entitySunGridSize;
+cvar_t* r_entityGridCoeff;
+cvar_t* r_entitySunGridSunScale;
+cvar_t* r_entitySunGridSkyScale;
+cvar_t* r_entityGridPasses;
+cvar_t* r_entitySunGridMaxCells;
 cvar_t* r_entityDlights;
 cvar_t* r_entityProjectors;
-cvar_t* r_entityExtraLight;
-cvar_t* r_entityExtraLightScale;
+cvar_t* r_entityLightByAABB;
 cvar_t* r_entityFrameCount;
 
 cvar_t* r_debugSort;
@@ -904,8 +910,8 @@ void R_Register(void) {
 	r_sunLightColorR = ri.Cvar_Get("r_sunLightColorR", "0.0", CVAR_ARCHIVE);
 	r_sunLightColorG = ri.Cvar_Get("r_sunLightColorG", "0.0", CVAR_ARCHIVE);
 	r_sunLightColorB = ri.Cvar_Get("r_sunLightColorB", "0.0", CVAR_ARCHIVE);
-	r_sunAngleX = ri.Cvar_Get("r_sunAngleX", "-1", CVAR_ARCHIVE);
-	r_sunAngleY = ri.Cvar_Get("r_sunAngleY", "-1", CVAR_ARCHIVE);
+	r_sunAngleX = ri.Cvar_Get("r_sunAngleX", "-1", CVAR_ARCHIVE | CVAR_LATCH);
+	r_sunAngleY = ri.Cvar_Get("r_sunAngleY", "-1", CVAR_ARCHIVE | CVAR_LATCH);
 	r_sunLightScale = ri.Cvar_Get("r_sunLightScale", "0.50", CVAR_ARCHIVE);
 	r_sunAmbientScale = ri.Cvar_Get("r_sunAmbientScale", "0.32", CVAR_ARCHIVE);
 
@@ -1010,7 +1016,7 @@ void R_Register(void) {
 
 	r_entityLightNum = ri.Cvar_Get("r_entityLightNum", "4", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityLightNum, 0, MAX_ENTITY_LIGHTS, true);
-	ri.Cvar_SetDescription(r_entityLightNum, "Maximum number of nearest BSP light entities affecting one entity");
+	ri.Cvar_SetDescription(r_entityLightNum, "Maximum number of nearest BSP map lights considered per entity; with r_entityLightByAABB selection uses model bounds");
 
 	r_entityLightDistance = ri.Cvar_Get("r_entityLightDistance", "1.0", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityLightDistance, 0.0f, 64.0f, false);
@@ -1064,6 +1070,39 @@ void R_Register(void) {
 	ri.Cvar_CheckRange(r_entitySun, 0, 1, true);
 	ri.Cvar_SetDescription(r_entitySun, "Enable sunlight in runtime entity lighting");
 
+	{
+		cvar_t* progress = ri.Cvar_Get("renderer.light.generation.progress", "Idle", 0);
+		ri.Cvar_SetDescription(progress, "Current renderer light-generation stage and progress percentage");
+	}
+
+	r_entitySunGrid = ri.Cvar_Get("r_entitySunGrid", "1", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entitySunGrid, 0, 1, true);
+	ri.Cvar_SetDescription(r_entitySunGrid, "Use precomputed BSP visibility grid for runtime entity sunlight; disabled means unoccluded sunlight");
+
+	r_entitySunGridSize = ri.Cvar_Get("r_entitySunGridSize", "128", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entitySunGridSize, 16, 1024, true);
+	ri.Cvar_SetDescription(r_entitySunGridSize, "World-space cell size in units for the entity sunlight visibility grid");
+
+	r_entityGridCoeff = ri.Cvar_Get("r_entityGridCoeff", "0.5", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entityGridCoeff, 0.0f, 1.0f, false);
+	ri.Cvar_SetDescription(r_entityGridCoeff, "Per-neighbour light propagation attenuation; neighbour receives floor(L * coeff)");
+
+	r_entitySunGridSunScale = ri.Cvar_Get("r_entitySunGridSunScale", "0.75", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entitySunGridSunScale, 0.0f, 1.0f, false);
+	ri.Cvar_SetDescription(r_entitySunGridSunScale, "Direct sunlight contribution to each entity sun-grid cell (0..1)");
+
+	r_entitySunGridSkyScale = ri.Cvar_Get("r_entitySunGridSkyScale", "0.25", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entitySunGridSkyScale, 0.0f, 1.0f, false);
+	ri.Cvar_SetDescription(r_entitySunGridSkyScale, "Open-sky contribution from a vertical upward visibility trace (0..1)");
+
+	r_entityGridPasses = ri.Cvar_Get("r_entityGridPasses", "8", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entityGridPasses, 0, 32, true);
+	ri.Cvar_SetDescription(r_entityGridPasses, "Maximum number of sunlight propagation steps between visible neighbouring cells");
+
+	r_entitySunGridMaxCells = ri.Cvar_Get("r_entitySunGridMaxCells", "1048576", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entitySunGridMaxCells, 1024, 4194304, true);
+	ri.Cvar_SetDescription(r_entitySunGridMaxCells, "Safety limit for the number of cells in the entity sunlight grid; increase cell size or raise this only for large maps");
+
 	r_entityDlights = ri.Cvar_Get("r_entityDlights", "1", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityDlights, 0, 1, true);
 	ri.Cvar_SetDescription(r_entityDlights, "Enable point dynamic-light tint in runtime entity lightmap; native shader lighting and 3D shadows remain enabled");
@@ -1072,13 +1111,9 @@ void R_Register(void) {
 	ri.Cvar_CheckRange(r_entityProjectors, 0, 1, true);
 	ri.Cvar_SetDescription(r_entityProjectors, "Enable projector tint in runtime entity lightmap; native projector shaders, cookies and 3D shadows remain enabled");
 
-	r_entityExtraLight = ri.Cvar_Get("r_entityExtraLight", "1.0", CVAR_ARCHIVE);
-	ri.Cvar_CheckRange(r_entityExtraLight, 0.0f, 16.0f, false);
-	ri.Cvar_SetDescription(r_entityExtraLight, "Distance multiplier for the extra ambient bounce approximation (0 disables it)");
-
-	r_entityExtraLightScale = ri.Cvar_Get("r_entityExtraLightScale", "0.25", CVAR_ARCHIVE);
-	ri.Cvar_CheckRange(r_entityExtraLightScale, 0.0f, 16.0f, false);
-	ri.Cvar_SetDescription(r_entityExtraLightScale, "Intensity multiplier for the extra ambient bounce approximation");
+	r_entityLightByAABB = ri.Cvar_Get("r_entityLightByAABB", "1", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_entityLightByAABB, 0, 1, true);
+	ri.Cvar_SetDescription(r_entityLightByAABB, "Select BSP point lights by intersection with the entity world AABB; enabled lights are evaluated per fragment so large models can be lit in separate areas");
 
 	r_entityFrameCount = ri.Cvar_Get("r_entityFrameCount", "32", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityFrameCount, 0, 1024, true);
@@ -1223,6 +1258,7 @@ void RE_Shutdown(bool destroyWindow) {
 	ri.Printf(PRINT_ALL, "RE_Shutdown( %i )\n", destroyWindow);
 
 	R_SoundZonesShutdown();
+	R_FreeEntitySunGrid(tr.world);
 
 	ri.Cmd_RemoveCommand("imagelist");
 	ri.Cmd_RemoveCommand("shaderlist");

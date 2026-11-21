@@ -21,21 +21,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 // tr_light.c
 //
-// Единый рантайм-путь освещения динамических энтити/моделей: солнце
-// (tr.sunLight / tr.sunDirection) + light-энтити карты (classname "light")
-// + dlight-ы. Запечённый lightgrid полностью удалён.
+// Единый рантайм-путь освещения динамических энтити/моделей: запечённая
+// сетка видимости солнца + light-энтити карты (classname "light") + dlight-ы.
+// Запечённый LightGrid полностью удалён.
 
 #include "tr_local.h"
 
 #define DLIGHT_AT_RADIUS 16
 // at the edge of a dlight's influence, this amount of light will be added
 
-#define SUN_TRACE_DISTANCE 65536.0f
-// дальность луча от точки к солнцу (вдоль tr.sunDirection)
+#define SUN_GRID_TRACE_DISTANCE 65536.0f
+#define SUN_GRID_TRACE_START_OFFSET 2.0f
 
-#define SUN_TRACE_START_OFFSET 2.0f
-// старт солнечного луча на столько единиц выше точки вдоль sunDirection,
-// чтобы луч не начался внутри пола/поверхности, на которой стоит энтити
+#define SUN_GRID_NEG_X (1 << 0)
+#define SUN_GRID_POS_X (1 << 1)
+#define SUN_GRID_NEG_Y (1 << 2)
+#define SUN_GRID_POS_Y (1 << 3)
+#define SUN_GRID_NEG_Z (1 << 4)
+#define SUN_GRID_POS_Z (1 << 5)
 
 static void R_ComputeRuntimeEntityLight(trRefEntity_t* ent, entityLightState_t* state);
 
@@ -203,39 +206,430 @@ static bool R_LightTraceBlocked(const vec3_t start, const vec3_t end) {
 
 /*
 =================
-R_SunTraceBlocked
+Entity sunlight grid
 
-Луч от точки к солнцу вдоль tr.sunDirection. Небо (SURF_SKY) солнцу не
-помеха: луч попадает в первый solid на своём пути, и если это sky-браш, то
-между точкой и небом обычной геометрии нет, а за скайбоксом её и не бывает —
-значит солнце достаёт до точки. Стены/крыши возвращают true.
+The grid stores one byte per cell: 0 means fully shadowed, 255 means fully
+sunlit. Direct visibility is baked once per cell. Afterwards, sunlight is
+propagated through cached clear links between the six axis neighbours.
 =================
 */
-static bool R_SunTraceBlocked(const vec3_t point) {
+static bool R_SunGridTraceClear(const vec3_t start, const vec3_t end) {
 	trace_t trace;
-	vec3_t start, end;
 
-	VectorMA(point, SUN_TRACE_START_OFFSET, tr.sunDirection, start);
-	VectorMA(point, SUN_TRACE_DISTANCE, tr.sunDirection, end);
+	if(!R_TraceWorld(start, end, &trace)) return true;
+	if(trace.startsolid || trace.allsolid) return false;
+	if(trace.fraction >= 1.0f) return true;
+	/* Sky surfaces/volumes are not blockers for entity sunlight. */
+	return (trace.surfaceFlags & SURF_SKY) != 0;
+}
 
-	if(!R_TraceWorld(start, end, &trace)) return false;
-	if(trace.fraction >= 1.0f) return false;         // до конца луча геометрии нет
-	if(trace.surfaceFlags & SURF_SKY) return false;  // небо не перекрывает солнце
+/*
+=================
+R_SunGridUpdateScreen
+
+The renderer cannot call SCR_UpdateScreen directly: it lives in the client
+module. The optional refimport callback is wired by the client and must only
+refresh the loading UI (never re-enter active scene rendering).
+=================
+*/
+static void R_SunGridUpdateScreen(void) {
+	if(ri.UpdateScreen) ri.UpdateScreen();
+}
+
+/* Update the loading UI cvar at 5%% intervals without flooding the console. */
+static void R_SunGridSetProgress(int pass, int completedCells, int totalCells, int* lastPercent) {
+	int percent;
+	char progress[96];
+
+	if(totalCells <= 0 || !lastPercent) return;
+	percent = (int)(((double)completedCells * 100.0) / (double)totalCells);
+	percent = Com_Clamp(0, 100, percent);
+	percent = (percent / 5) * 5;
+	if(percent <= *lastPercent) return;
+
+	*lastPercent = percent;
+	Com_sprintf(progress, sizeof(progress), "Build light cache [pass %d]: %d%%...", pass, percent);
+	ri.Cvar_Set("renderer.light.generation.progress", progress);
+	R_SunGridUpdateScreen();
+}
+
+static void R_SunGridSetProgressText(const char* text) {
+	ri.Cvar_Set("renderer.light.generation.progress", text);
+	R_SunGridUpdateScreen();
+}
+
+static bool R_SunGridWorldBounds(world_t* world, vec3_t bounds[2]) {
+	int i, j;
+	int numWorldSurfaces;
+	bool haveBounds = false;
+
+	if(!world || !world->surfaces || world->numWorldSurfaces <= 0) return false;
+	numWorldSurfaces = MIN(world->numWorldSurfaces, world->numsurfaces);
+
+	for(i = 0; i < numWorldSurfaces; i++) {
+		msurface_t* surface = &world->surfaces[i];
+		srfBspSurface_t* bsp;
+
+		/* The VOLUME_SKY group (including the 3D skybox copy) never defines the grid AABB. */
+		if(surface->volumeFlags & VOLUME_SKY) continue;
+		if(!surface->data) continue;
+		if(*surface->data != SF_FACE && *surface->data != SF_GRID && *surface->data != SF_TRIANGLES) continue;
+
+		bsp = (srfBspSurface_t*)surface->data;
+		if(!bsp->verts || bsp->numVerts <= 0) continue;
+
+		for(j = 0; j < bsp->numVerts; j++) {
+			if(!haveBounds) {
+				VectorCopy(bsp->verts[j].xyz, bounds[0]);
+				VectorCopy(bsp->verts[j].xyz, bounds[1]);
+				haveBounds = true;
+			} else {
+				AddPointToBounds(bsp->verts[j].xyz, bounds[0], bounds[1]);
+			}
+		}
+	}
+
+	return haveBounds;
+}
+
+static void R_SunGridCellCenter(const vec3_t gridMins, float cellSize, int x, int y, int z, vec3_t point) {
+	point[0] = gridMins[0] + ((float)x + 0.5f) * cellSize;
+	point[1] = gridMins[1] + ((float)y + 0.5f) * cellSize;
+	point[2] = gridMins[2] + ((float)z + 0.5f) * cellSize;
+}
+
+static int R_SunGridIndex(const world_t* world, int x, int y, int z) { return (z * world->entitySunGridDims[1] + y) * world->entitySunGridDims[0] + x; }
+
+static void R_SunGridSetLink(byte* links, int indexA, int indexB, const vec3_t pointA, const vec3_t pointB, byte bitA, byte bitB) {
+	if(!R_SunGridTraceClear(pointA, pointB)) return;
+	links[indexA] |= bitA;
+	links[indexB] |= bitB;
+}
+
+static bool R_PropagateEntitySunGrid(world_t* world, float coeff, int passes) {
+	byte* scratch;
+	byte* current;
+	byte* next;
+	int totalCells;
+	int x, y, z, pass;
+	bool anyChanged;
+
+	if(!world || !world->entitySunGrid || !world->entitySunGridDirect || !world->entitySunGridLinks) return false;
+
+	totalCells = world->entitySunGridDims[0] * world->entitySunGridDims[1] * world->entitySunGridDims[2];
+	if(totalCells <= 0) return false;
+
+	current = world->entitySunGrid;
+	scratch = (byte*)ri.Malloc(totalCells);
+	if(!scratch) {
+		ri.Printf(PRINT_WARNING, "WARNING: unable to allocate temporary entity sunlight propagation buffer\n");
+		Com_Memcpy(world->entitySunGrid, world->entitySunGridDirect, totalCells);
+		return false;
+	}
+	next = scratch;
+	Com_Memcpy(current, world->entitySunGridDirect, totalCells);
+
+	coeff = Com_Clamp(0.0f, 1.0f, coeff);
+	passes = Com_Clamp(0, 32, passes);
+
+	for(pass = 0; pass < passes && coeff > 0.0f; pass++) {
+		anyChanged = false;
+		Com_Memcpy(next, current, totalCells);
+
+		for(z = 0; z < world->entitySunGridDims[2]; z++) {
+			for(y = 0; y < world->entitySunGridDims[1]; y++) {
+				for(x = 0; x < world->entitySunGridDims[0]; x++) {
+					int index = R_SunGridIndex(world, x, y, z);
+					int propagated = (int)((float)current[index] * coeff);
+					byte links;
+					int neighbour;
+
+					/* Stop once the attenuated value falls below one. */
+					if(propagated < 1) continue;
+					links = world->entitySunGridLinks[index];
+
+					if((links & SUN_GRID_NEG_X) && x > 0) {
+						neighbour = index - 1;
+						if(propagated > next[neighbour]) {
+							next[neighbour] = (byte)propagated;
+							anyChanged = true;
+						}
+					}
+					if((links & SUN_GRID_POS_X) && x + 1 < world->entitySunGridDims[0]) {
+						neighbour = index + 1;
+						if(propagated > next[neighbour]) {
+							next[neighbour] = (byte)propagated;
+							anyChanged = true;
+						}
+					}
+					if((links & SUN_GRID_NEG_Y) && y > 0) {
+						neighbour = index - world->entitySunGridDims[0];
+						if(propagated > next[neighbour]) {
+							next[neighbour] = (byte)propagated;
+							anyChanged = true;
+						}
+					}
+					if((links & SUN_GRID_POS_Y) && y + 1 < world->entitySunGridDims[1]) {
+						neighbour = index + world->entitySunGridDims[0];
+						if(propagated > next[neighbour]) {
+							next[neighbour] = (byte)propagated;
+							anyChanged = true;
+						}
+					}
+					if((links & SUN_GRID_NEG_Z) && z > 0) {
+						neighbour = index - world->entitySunGridDims[0] * world->entitySunGridDims[1];
+						if(propagated > next[neighbour]) {
+							next[neighbour] = (byte)propagated;
+							anyChanged = true;
+						}
+					}
+					if((links & SUN_GRID_POS_Z) && z + 1 < world->entitySunGridDims[2]) {
+						neighbour = index + world->entitySunGridDims[0] * world->entitySunGridDims[1];
+						if(propagated > next[neighbour]) {
+							next[neighbour] = (byte)propagated;
+							anyChanged = true;
+						}
+					}
+				}
+			}
+		}
+
+		{
+			byte* swap = current;
+			current = next;
+			next = swap;
+		}
+		if(!anyChanged) break;
+	}
+
+	if(current != world->entitySunGrid) Com_Memcpy(world->entitySunGrid, current, totalCells);
+	ri.Free(scratch);
 	return true;
+}
+
+void R_FreeEntitySunGrid(world_t* world) {
+	if(!world) return;
+	if(world->entitySunGrid) ri.Free(world->entitySunGrid);
+	if(world->entitySunGridDirect) ri.Free(world->entitySunGridDirect);
+	if(world->entitySunGridLinks) ri.Free(world->entitySunGridLinks);
+	world->entitySunGrid = NULL;
+	world->entitySunGridDirect = NULL;
+	world->entitySunGridLinks = NULL;
+	world->entitySunGridDims[0] = world->entitySunGridDims[1] = world->entitySunGridDims[2] = 0;
+	VectorClear(world->entitySunGridMins);
+	world->entitySunGridCellSize = 0.0f;
+	world->entitySunGridValid = false;
+}
+
+void R_BuildEntitySunGrid(world_t* world) {
+	vec3_t worldBounds[2];
+	vec3_t gridMins;
+	vec3_t start, end, point, neighbourPoint;
+	vec3_t upDirection = {0.0f, 0.0f, 1.0f};
+	byte* direct = NULL;
+	byte* values = NULL;
+	byte* links = NULL;
+	float cellSize, coeff;
+	float sunScale, skyScale;
+	int passes, maxCells;
+	int dims[3];
+	int totalCells;
+	int axis;
+	int x, y, z;
+	int completedCells;
+	int lastProgress;
+
+	if(!world) return;
+	if(!r_entitySunGrid || !r_entitySunGrid->integer) return;
+
+	cellSize = r_entitySunGridSize ? (float)r_entitySunGridSize->integer : 128.0f;
+	cellSize = Com_Clamp(16.0f, 1024.0f, cellSize);
+	coeff = r_entityGridCoeff ? r_entityGridCoeff->value : 0.5f;
+	sunScale = r_entitySunGridSunScale ? r_entitySunGridSunScale->value : 0.75f;
+	skyScale = r_entitySunGridSkyScale ? r_entitySunGridSkyScale->value : 0.25f;
+	sunScale = Com_Clamp(0.0f, 1.0f, sunScale);
+	skyScale = Com_Clamp(0.0f, 1.0f, skyScale);
+	passes = r_entityGridPasses ? r_entityGridPasses->integer : 8;
+	maxCells = r_entitySunGridMaxCells ? r_entitySunGridMaxCells->integer : 1048576;
+	maxCells = Com_Clamp(1024, 4194304, maxCells);
+
+	if(!R_SunGridWorldBounds(world, worldBounds)) {
+		R_FreeEntitySunGrid(world);
+		ri.Printf(PRINT_WARNING, "WARNING: entity sunlight grid: no non-VOLUME_SKY world geometry found; using unoccluded sunlight\n");
+		return;
+	}
+
+	/* Pad one cell around the geometry AABB so entity origins above floors and near walls are covered. */
+	for(axis = 0; axis < 3; axis++) {
+		float extent;
+		gridMins[axis] = worldBounds[0][axis] - cellSize;
+		extent = (worldBounds[1][axis] - worldBounds[0][axis]) + 2.0f * cellSize;
+		dims[axis] = (int)ceil(extent / cellSize);
+		if(dims[axis] < 1) dims[axis] = 1;
+	}
+
+	/* Overflow-safe cell count validation. */
+	if(dims[0] > maxCells || dims[1] > maxCells || dims[2] > maxCells || dims[0] > maxCells / dims[1] || dims[0] * dims[1] > maxCells / dims[2]) {
+		R_FreeEntitySunGrid(world);
+		ri.Printf(PRINT_WARNING, "WARNING: entity sunlight grid too large (%d x %d x %d cells, limit %d); increase r_entitySunGridSize or raise r_entitySunGridMaxCells\n", dims[0], dims[1], dims[2], maxCells);
+		return;
+	}
+	totalCells = dims[0] * dims[1] * dims[2];
+	if(totalCells <= 0) return;
+
+	direct = (byte*)ri.Malloc(totalCells);
+	values = (byte*)ri.Malloc(totalCells);
+	links = (byte*)ri.Malloc(totalCells);
+	if(!direct || !values || !links) {
+		if(direct) ri.Free(direct);
+		if(values) ri.Free(values);
+		if(links) ri.Free(links);
+		R_FreeEntitySunGrid(world);
+		ri.Printf(PRINT_WARNING, "WARNING: unable to allocate entity sunlight grid (%d cells); using unoccluded sunlight\n", totalCells);
+		return;
+	}
+
+	Com_Memset(links, 0, totalCells);
+
+	/*
+	 * Pass 1: combine two independent visibility contributions per cell.
+	 * Direct sun contributes sunScale; a strictly vertical (+Z) open-sky
+	 * trace contributes skyScale. The weighted result is stored in one byte
+	 * and then used as the seed for neighbour propagation.
+	 */
+	R_SunGridSetProgressText("Build light cache [pass 1]: 0%...");
+	completedCells = 0;
+	lastProgress = 0;
+	for(z = 0; z < dims[2]; z++) {
+		for(y = 0; y < dims[1]; y++) {
+			for(x = 0; x < dims[0]; x++) {
+				int index = (z * dims[1] + y) * dims[0] + x;
+				float contribution = 0.0f;
+				R_SunGridCellCenter(gridMins, cellSize, x, y, z, point);
+
+				/* Sun-facing trace: follows the configured sun direction. */
+				if(sunScale > 0.0f) {
+					VectorMA(point, SUN_GRID_TRACE_START_OFFSET, tr.sunDirection, start);
+					VectorMA(point, SUN_GRID_TRACE_DISTANCE, tr.sunDirection, end);
+					if(R_SunGridTraceClear(start, end)) contribution += sunScale;
+				}
+
+				/* Roof test: a separate trace strictly upward, independent of sun angle. */
+				if(skyScale > 0.0f) {
+					VectorMA(point, SUN_GRID_TRACE_START_OFFSET, upDirection, start);
+					VectorMA(point, SUN_GRID_TRACE_DISTANCE, upDirection, end);
+					if(R_SunGridTraceClear(start, end)) contribution += skyScale;
+				}
+
+				direct[index] = (byte)Com_Clamp(0, 255, (int)(contribution * 255.0f + 0.5f));
+				completedCells++;
+				R_SunGridSetProgress(1, completedCells, totalCells, &lastProgress);
+			}
+		}
+	}
+
+	/* Pass 2: cache line-of-sight links to each positive axis neighbour (reverse link is symmetric). */
+	R_SunGridSetProgressText("Build light cache [pass 2]: 0%...");
+	completedCells = 0;
+	lastProgress = 0;
+	for(z = 0; z < dims[2]; z++) {
+		for(y = 0; y < dims[1]; y++) {
+			for(x = 0; x < dims[0]; x++) {
+				int index = (z * dims[1] + y) * dims[0] + x;
+				R_SunGridCellCenter(gridMins, cellSize, x, y, z, point);
+
+				if(x + 1 < dims[0]) {
+					int n = index + 1;
+					R_SunGridCellCenter(gridMins, cellSize, x + 1, y, z, neighbourPoint);
+					R_SunGridSetLink(links, index, n, point, neighbourPoint, SUN_GRID_POS_X, SUN_GRID_NEG_X);
+				}
+				if(y + 1 < dims[1]) {
+					int n = index + dims[0];
+					R_SunGridCellCenter(gridMins, cellSize, x, y + 1, z, neighbourPoint);
+					R_SunGridSetLink(links, index, n, point, neighbourPoint, SUN_GRID_POS_Y, SUN_GRID_NEG_Y);
+				}
+				if(z + 1 < dims[2]) {
+					int n = index + dims[0] * dims[1];
+					R_SunGridCellCenter(gridMins, cellSize, x, y, z + 1, neighbourPoint);
+					R_SunGridSetLink(links, index, n, point, neighbourPoint, SUN_GRID_POS_Z, SUN_GRID_NEG_Z);
+				}
+				completedCells++;
+				R_SunGridSetProgress(2, completedCells, totalCells, &lastProgress);
+			}
+		}
+	}
+
+	/* Swap in the new grid only after direct visibility and neighbour links have been generated. */
+	R_FreeEntitySunGrid(world);
+	world->entitySunGridDirect = direct;
+	world->entitySunGrid = values;
+	world->entitySunGridLinks = links;
+	world->entitySunGridDims[0] = dims[0];
+	world->entitySunGridDims[1] = dims[1];
+	world->entitySunGridDims[2] = dims[2];
+	world->entitySunGridCellSize = cellSize;
+	VectorCopy(gridMins, world->entitySunGridMins);
+
+	if(!R_PropagateEntitySunGrid(world, coeff, passes)) Com_Memcpy(world->entitySunGrid, world->entitySunGridDirect, totalCells);
+	world->entitySunGridValid = true;
+	R_SunGridSetProgressText("");
+
+	ri.Printf(PRINT_ALL, "...entity sunlight grid: %d x %d x %d (%d cells), cell %g, sun %.2f, open-sky %.2f, coeff %g, passes %d\n", dims[0], dims[1], dims[2], totalCells, cellSize, sunScale, skyScale, coeff, passes);
+}
+
+static byte R_SunGridValue(const world_t* world, int x, int y, int z) {
+	int index;
+	if(x < 0 || y < 0 || z < 0 || x >= world->entitySunGridDims[0] || y >= world->entitySunGridDims[1] || z >= world->entitySunGridDims[2]) {
+		return 255;  // positions beyond the grid are fully sunlit by definition
+	}
+	index = (z * world->entitySunGridDims[1] + y) * world->entitySunGridDims[0] + x;
+	return world->entitySunGrid[index];
+}
+
+static float R_SampleEntitySunGrid(const world_t* world, const vec3_t point) {
+	float coordinate[3], fraction[3];
+	int base[3];
+	float value = 0.0f;
+	int dx, dy, dz;
+
+	if(!r_entitySunGrid || !r_entitySunGrid->integer || !world || !world->entitySunGridValid || !world->entitySunGrid) return 1.0f;
+
+	/* Outside the padded grid the contract is explicitly full sunlight. */
+	for(dx = 0; dx < 3; dx++) {
+		float maxCoord = world->entitySunGridMins[dx] + world->entitySunGridDims[dx] * world->entitySunGridCellSize;
+		if(point[dx] < world->entitySunGridMins[dx] || point[dx] > maxCoord) return 1.0f;
+		coordinate[dx] = (point[dx] - world->entitySunGridMins[dx]) / world->entitySunGridCellSize - 0.5f;
+		base[dx] = (int)floor(coordinate[dx]);
+		fraction[dx] = coordinate[dx] - (float)base[dx];
+	}
+
+	for(dz = 0; dz <= 1; dz++) {
+		for(dy = 0; dy <= 1; dy++) {
+			for(dx = 0; dx <= 1; dx++) {
+				float wx = dx ? fraction[0] : (1.0f - fraction[0]);
+				float wy = dy ? fraction[1] : (1.0f - fraction[1]);
+				float wz = dz ? fraction[2] : (1.0f - fraction[2]);
+				value += (float)R_SunGridValue(world, base[0] + dx, base[1] + dy, base[2] + dz) * wx * wy * wz;
+			}
+		}
+	}
+
+	return Com_Clamp(0.0f, 1.0f, value * (1.0f / 255.0f));
 }
 
 /*
 =================
 R_RuntimeLightForPoint
 
-Единый расчёт освещения в точке: солнце + light-энтити карты + dlight-ы
-(+ проход имитации подсвета r_entityExtraLight).
+Единый расчёт освещения энтити: солнце + light-энтити карты + dlight-ы.
+BSP map lights can optionally be selected using the full model AABB.
 Возвращает сумму вкладов в ambientLight / directedLight (шкала 0-255) и
 направление доминирующего источника lightDir (нормализован, world space).
 world — таблица light-энтити (tr.world или загружаемая карта при расчёте
-вершинных направлений), traceLights — включена ли трассировка; с ней лучи
-проводятся к солнцу (tr.sunDirection), к отобранным light-энтити и к
-dlight-ам с включёнными тенями (dl->shadows).
+вершинных направлений), traceLights — включена ли трассировка к локальным
+light-энтити и dlight-ам с включёнными тенями (dl->shadows). Солнечная
+видимость берётся только из предрассчитанной entitySunGrid; per-entity
+трассировки к солнцу нет.
 Типы источников отключаются кварами: r_entityBspLights, r_entitySun,
 r_entityDlights, r_entityProjectors.
 =================
@@ -253,14 +647,140 @@ static float R_LinearLightFalloff(float dist, float radius) {
 }
 
 /*
+ * Build the entity's world-space AABB from its local model bounds. MD3 bounds
+ * include both interpolation frames, brush models use their inline-model
+ * bounds, and IQM uses its model-wide bounds. Transforming all eight corners
+ * also handles rotated and non-uniformly scaled entities.
+ */
+static bool R_EntityWorldBounds(const trRefEntity_t* ent, vec3_t worldBounds[2]) {
+	model_t* model;
+	vec3_t localMins, localMaxs;
+	int bits, axis;
+
+	if(!ent || ent->e.reType != RT_MODEL || !ent->e.hModel) return false;
+	model = R_GetModelByHandle(ent->e.hModel);
+	if(!model) return false;
+
+	switch(model->type) {
+		case MOD_BRUSH:
+			if(!model->bmodel) return false;
+			VectorCopy(model->bmodel->bounds[0], localMins);
+			VectorCopy(model->bmodel->bounds[1], localMaxs);
+			break;
+
+		case MOD_MESH: {
+			mdvModel_t* mdv = model->mdv[0];
+			int frame, oldFrame;
+			if(!mdv || !mdv->frames || mdv->numFrames <= 0) return false;
+			frame = ent->e.frame % mdv->numFrames;
+			oldFrame = ent->e.oldframe % mdv->numFrames;
+			if(frame < 0) frame = 0;
+			if(oldFrame < 0) oldFrame = 0;
+			for(axis = 0; axis < 3; axis++) {
+				localMins[axis] = MIN(mdv->frames[frame].bounds[0][axis], mdv->frames[oldFrame].bounds[0][axis]);
+				localMaxs[axis] = MAX(mdv->frames[frame].bounds[1][axis], mdv->frames[oldFrame].bounds[1][axis]);
+			}
+			break;
+		}
+
+		case MOD_IQM: R_ModelBounds(ent->e.hModel, localMins, localMaxs); break;
+
+		default: return false;
+	}
+
+	ClearBounds(worldBounds[0], worldBounds[1]);
+	for(bits = 0; bits < 8; bits++) {
+		vec3_t localPoint, worldPoint;
+		for(axis = 0; axis < 3; axis++) {
+			localPoint[axis] = (bits & (1 << axis)) ? localMaxs[axis] : localMins[axis];
+		}
+		worldPoint[0] = ent->e.origin[0] + localPoint[0] * ent->e.axis[0][0] + localPoint[1] * ent->e.axis[1][0] + localPoint[2] * ent->e.axis[2][0];
+		worldPoint[1] = ent->e.origin[1] + localPoint[0] * ent->e.axis[0][1] + localPoint[1] * ent->e.axis[1][1] + localPoint[2] * ent->e.axis[2][1];
+		worldPoint[2] = ent->e.origin[2] + localPoint[0] * ent->e.axis[0][2] + localPoint[1] * ent->e.axis[1][2] + localPoint[2] * ent->e.axis[2][2];
+		AddPointToBounds(worldPoint, worldBounds[0], worldBounds[1]);
+	}
+
+	return true;
+}
+
+/* Squared distance from a point to an AABB, optionally returning its closest point. */
+static float R_DistanceSquaredToBounds(const vec3_t point, const vec3_t bounds[2], vec3_t closestPoint) {
+	float distSq = 0.0f;
+	int axis;
+
+	for(axis = 0; axis < 3; axis++) {
+		float closest = Com_Clamp(bounds[0][axis], bounds[1][axis], point[axis]);
+		float delta = point[axis] - closest;
+		closestPoint[axis] = closest;
+		distSq += delta * delta;
+	}
+	return distSq;
+}
+
+/*
+ * Approximate how much of an entity AABB is within a BSP light's radius.
+ * A 3x3x3 sample grid prevents a light near one end of a long model from
+ * tinting the whole entity as strongly as a light surrounding the whole box.
+ */
+static float R_AABBAverageLightFalloff(const vec3_t lightOrigin, const vec3_t bounds[2], float radius) {
+	float sum = 0.0f;
+	int x, y, z;
+
+	if(radius <= 0.0f) return 0.0f;
+	for(z = 0; z < 3; z++) {
+		for(y = 0; y < 3; y++) {
+			for(x = 0; x < 3; x++) {
+				vec3_t sample, delta;
+				float dist;
+				sample[0] = bounds[0][0] + (bounds[1][0] - bounds[0][0]) * (0.5f * x);
+				sample[1] = bounds[0][1] + (bounds[1][1] - bounds[0][1]) * (0.5f * y);
+				sample[2] = bounds[0][2] + (bounds[1][2] - bounds[0][2]) * (0.5f * z);
+				VectorSubtract(lightOrigin, sample, delta);
+				dist = VectorLength(delta);
+				sum += R_LinearLightFalloff(dist, radius);
+			}
+		}
+	}
+	return sum / 27.0f;
+}
+
+/*
+ * If the nearest point on a large AABB is occluded, try its centre and eight
+ * corners. A source remains eligible if any sampled part of the model has a
+ * clear BSP path to it.
+ */
+static bool R_EntityAABBLightVisible(const vec3_t lightOrigin, const vec3_t bounds[2], const vec3_t closestPoint, float radius) {
+	vec3_t delta, sample;
+	float radiusSq = radius * radius;
+	int bits, axis;
+
+	if(!R_LightTraceBlocked(closestPoint, lightOrigin)) return true;
+
+	/* Centre sample. */
+	for(axis = 0; axis < 3; axis++) sample[axis] = (bounds[0][axis] + bounds[1][axis]) * 0.5f;
+	VectorSubtract(lightOrigin, sample, delta);
+	if(VectorLengthSquared(delta) < radiusSq && !R_LightTraceBlocked(sample, lightOrigin)) return true;
+
+	/* Corner samples catch long/rotated entities straddling a wall edge. */
+	for(bits = 0; bits < 8; bits++) {
+		for(axis = 0; axis < 3; axis++) sample[axis] = (bits & (1 << axis)) ? bounds[1][axis] : bounds[0][axis];
+		VectorSubtract(lightOrigin, sample, delta);
+		if(VectorLengthSquared(delta) < radiusSq && !R_LightTraceBlocked(sample, lightOrigin)) return true;
+	}
+
+	return false;
+}
+
+/*
  * selectedBspLights != NULL selects the entity path: BSP point lights are
  * cached individually and later rendered in separate per-pixel passes.
  * A NULL pointer preserves the aggregate behavior of the public point-light
  * query helpers (R_LightForPoint / R_LightDirForPoint).
+ * When entityBounds is non-NULL and r_entityLightByAABB is enabled, BSP
+ * sources are selected by distance to the world-space model AABB. They are
+ * later evaluated per fragment by ForwardEntityBspLights.
  */
-static void R_RuntimeLightForPoint(world_t* world, const vec3_t point,
-	vec3_t ambientLight, vec3_t directedLight, vec3_t lightDir, bool traceLights,
-	int* selectedBspLights, int* numSelectedBspLights) {
+static void R_RuntimeLightForPoint(world_t* world, const vec3_t point, vec3_t ambientLight, vec3_t directedLight, vec3_t lightDir, bool traceLights, const vec3_t entityBounds[2], int* selectedBspLights, int* numSelectedBspLights) {
 	vec3_t direction;
 	vec3_t delta;
 	vec3_t sunDirected;
@@ -277,23 +797,20 @@ static void R_RuntimeLightForPoint(world_t* world, const vec3_t point,
 	VectorClear(directedLight);
 	VectorClear(direction);
 
-	/* Sun is genuinely directional, so direct and ambient scales are independent. */
+	/* Sun visibility is sampled from the precomputed 0..255 grid; no per-entity sun trace. */
 	if(r_entitySun->integer != 0) {
-		bool sunVisible = true;
-		float sunScale = r_entityLightScale->value * r_entitySunScale->value;
-		float sunAmbientScale = r_entityLightAmbScale->value * r_entitySunAmbScale->value;
+		float sunVisibility = R_SampleEntitySunGrid(world, point);
+		float sunScale = r_entityLightScale->value * r_entitySunScale->value * sunVisibility;
+		float sunAmbientScale = r_entityLightAmbScale->value * r_entitySunAmbScale->value * sunVisibility;
 
-		if(traceLights && R_SunTraceBlocked(point)) sunVisible = false;
-		if(sunVisible) {
-			VectorScale(tr.sunLight, sunScale, sunDirected);
-			sunDirectedLength = VectorLength(sunDirected);
-			if(sunDirectedLength > 0.0f) {
-				VectorAdd(directedLight, sunDirected, directedLight);
-				VectorMA(direction, sunDirectedLength, tr.sunDirection, direction);
-			}
-			if(sunAmbientScale != 0.0f) {
-				VectorMA(ambientLight, sunAmbientScale, tr.sunLight, ambientLight);
-			}
+		VectorScale(tr.sunLight, sunScale, sunDirected);
+		sunDirectedLength = VectorLength(sunDirected);
+		if(sunDirectedLength > 0.0f) {
+			VectorAdd(directedLight, sunDirected, directedLight);
+			VectorMA(direction, sunDirectedLength, tr.sunDirection, direction);
+		}
+		if(sunAmbientScale != 0.0f) {
+			VectorMA(ambientLight, sunAmbientScale, tr.sunLight, ambientLight);
 		}
 	}
 
@@ -304,18 +821,24 @@ static void R_RuntimeLightForPoint(world_t* world, const vec3_t point,
 	 * query helpers still receive an aggregate.
 	 */
 	numBestMax = Com_Clamp(0, MAX_ENTITY_LIGHTS, r_entityLightNum->integer);
-	if(r_entityBspLights->integer != 0 && world && world->numLightEnts &&
-		world->lightEnts && numBestMax > 0) {
+	if(r_entityBspLights->integer != 0 && world && world->numLightEnts && world->lightEnts && numBestMax > 0) {
 		for(l = 0; l < world->numLightEnts; l++) {
 			lightEnt_t* le = &world->lightEnts[l];
 			float radius = R_BSPLightRadius(le);
 			float distSq;
+			vec3_t closestPoint;
 			int j;
 
 			if(radius <= 0.0f) continue;
 
-			VectorSubtract(le->origin, point, delta);
-			distSq = VectorLengthSquared(delta);
+			if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
+				/* Include a source when its influence sphere intersects the model AABB. */
+				distSq = R_DistanceSquaredToBounds(le->origin, entityBounds, closestPoint);
+			} else {
+				VectorCopy(point, closestPoint);
+				VectorSubtract(le->origin, point, delta);
+				distSq = VectorLengthSquared(delta);
+			}
 			if(distSq >= radius * radius) continue;
 
 			if(numBest == 0) {
@@ -343,14 +866,26 @@ static void R_RuntimeLightForPoint(world_t* world, const vec3_t point,
 			float photons = le->brightness;
 			float ambientScale = r_entityLightAmbScale->value * r_entityBSPLightAmbScale->value;
 			float directScale = r_entityLightScale->value * r_entityBSPLightScale->value;
-			float falloff;
+			float falloff = R_LinearLightFalloff(dist, radius);
+			vec3_t closestPoint;
 
-			if(radius <= 0.0f || dist >= radius) continue;
-			falloff = R_LinearLightFalloff(dist, radius);
-			if(falloff <= 0.0f) continue;
-			if(traceLights && R_LightTraceBlocked(point, le->origin)) continue;
+			if(radius <= 0.0f || falloff <= 0.0f) continue;
+
+			if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
+				R_DistanceSquaredToBounds(le->origin, entityBounds, closestPoint);
+			} else {
+				VectorCopy(point, closestPoint);
+			}
+			if(traceLights) {
+				if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
+					if(!R_EntityAABBLightVisible(le->origin, entityBounds, closestPoint, radius)) continue;
+				} else if(R_LightTraceBlocked(closestPoint, le->origin)) {
+					continue;
+				}
+			}
 
 			if(selectedBspLights) {
+				/* The per-fragment shader applies this source only where the model is in range. */
 				if(numSelectedBspLights && *numSelectedBspLights < MAX_ENTITY_LIGHTS) {
 					selectedBspLights[*numSelectedBspLights] = best[i];
 					(*numSelectedBspLights)++;
@@ -372,7 +907,11 @@ static void R_RuntimeLightForPoint(world_t* world, const vec3_t point,
 
 			if(ambientScale != 0.0f) {
 				vec3_t ambientContribution;
-				VectorScale(le->color, photons * falloff * ambientScale, ambientContribution);
+				float ambientFalloff = falloff;
+				if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
+					ambientFalloff = R_AABBAverageLightFalloff(le->origin, entityBounds, radius);
+				}
+				VectorScale(le->color, photons * ambientFalloff * ambientScale, ambientContribution);
 				VectorAdd(ambientLight, ambientContribution, ambientLight);
 			}
 		}
@@ -421,11 +960,9 @@ static void R_RuntimeLightForPoint(world_t* world, const vec3_t point,
 
 		if(dl->shadows && traceLights && R_LightTraceBlocked(point, dl->origin)) continue;
 
-		ambientScale = r_entityLightAmbScale->value * lightScale *
-			(dl->type == DLIGHT_PROJECTOR ? r_entityProjectorAmbScale->value : r_entityDlightAmbScale->value);
+		ambientScale = r_entityLightAmbScale->value * lightScale * (dl->type == DLIGHT_PROJECTOR ? r_entityProjectorAmbScale->value : r_entityDlightAmbScale->value);
 		if(ambientScale != 0.0f) {
-			VectorScale(dl->color,
-				dl->intensity * 255.0f * falloff * ambientScale, contribution);
+			VectorScale(dl->color, dl->intensity * 255.0f * falloff * ambientScale, contribution);
 			VectorAdd(ambientLight, contribution, ambientLight);
 		}
 
@@ -441,59 +978,6 @@ static void R_RuntimeLightForPoint(world_t* world, const vec3_t point,
 					VectorScale(delta, 1.0f / dist, delta);
 					VectorMA(direction, weight, delta, direction);
 				}
-			}
-		}
-	}
-
-	/*
-	 * Extra light is a cheap ambient bounce approximation. It never creates
-	 * another fake dominant direction; distance and intensity stay independent.
-	 */
-	if(r_entityExtraLight->value > 0.0f && r_entityExtraLightScale->value != 0.0f) {
-		float extraDistance = r_entityExtraLight->value;
-		float extraScale = r_entityExtraLightScale->value;
-		float distSq, dist, radius, falloff, contributionValue;
-		vec3_t contribution;
-
-		if(r_entityBspLights->integer != 0 && world && world->lightEnts) {
-			for(l = 0; l < world->numLightEnts; l++) {
-				lightEnt_t* le = &world->lightEnts[l];
-				radius = R_BSPLightRadius(le) * extraDistance;
-				if(radius <= 0.0f) continue;
-
-				VectorSubtract(le->origin, point, delta);
-				distSq = VectorLengthSquared(delta);
-				if(distSq >= radius * radius) continue;
-				dist = sqrtf(distSq);
-				falloff = R_LinearLightFalloff(dist, radius);
-				if(falloff <= 0.0f) continue;
-
-				contributionValue = le->brightness * falloff *
-					extraScale * r_entityLightAmbScale->value * r_entityBSPLightAmbScale->value;
-				VectorScale(le->color, contributionValue, contribution);
-				VectorAdd(ambientLight, contribution, ambientLight);
-			}
-		}
-
-		if(r_entityDlights->integer != 0) {
-			for(l = 0; l < tr.refdef.num_dlights && l < MAX_DLIGHTS; l++) {
-				dlight_t* dl = &tr.refdef.dlights[l];
-
-				if(dl->type != DLIGHT_POINT || dl->radius <= 0.0f) continue;
-				radius = dl->radius * extraDistance;
-				VectorSubtract(dl->origin, point, delta);
-				distSq = VectorLengthSquared(delta);
-				if(distSq >= radius * radius) continue;
-
-				dist = sqrtf(distSq);
-				falloff = R_LinearLightFalloff(dist, radius);
-				if(falloff <= 0.0f) continue;
-
-				contributionValue = (dl->intensity * 255.0f) * falloff *
-					extraScale * r_entityLightAmbScale->value * r_entityDlightAmbScale->value *
-					r_entityDlightScale->value;
-				VectorScale(dl->color, contributionValue, contribution);
-				VectorAdd(ambientLight, contribution, ambientLight);
 			}
 		}
 	}
@@ -532,27 +1016,7 @@ instead of waiting for the round-robin refresh budget.
 =================
 */
 static bool R_EntityLightingCvarsChanged(void) {
-	cvar_t* lightCvars[] = {
-		r_entityLightTrace,
-		r_entityLightNum,
-		r_entityLightDistance,
-		r_entityLightScale,
-		r_entityLightAmbScale,
-		r_entityDlightScale,
-		r_entityDlightAmbScale,
-		r_entityProjectorScale,
-		r_entityProjectorAmbScale,
-		r_entitySunScale,
-		r_entitySunAmbScale,
-		r_entityBSPLightScale,
-		r_entityBSPLightAmbScale,
-		r_entityBspLights,
-		r_entitySun,
-		r_entityDlights,
-		r_entityProjectors,
-		r_entityExtraLight,
-		r_entityExtraLightScale
-	};
+	cvar_t* lightCvars[] = {r_entityLightTrace, r_entityLightNum, r_entityLightDistance, r_entityLightScale, r_entityLightAmbScale, r_entityDlightScale, r_entityDlightAmbScale, r_entityProjectorScale, r_entityProjectorAmbScale, r_entitySunScale, r_entitySunAmbScale, r_entityBSPLightScale, r_entityBSPLightAmbScale, r_entityBspLights, r_entitySun, r_entityDlights, r_entityProjectors, r_entityLightByAABB};
 	int i;
 	bool changed = false;
 
@@ -624,6 +1088,8 @@ R_ComputeRuntimeEntityLight
 */
 static void R_ComputeRuntimeEntityLight(trRefEntity_t* ent, entityLightState_t* state) {
 	vec3_t lightOrigin;
+	vec3_t entityBounds[2];
+	const vec3_t* boundsPtr = NULL;
 
 	if(ent->e.renderfx & RF_LIGHTING_ORIGIN) {
 		VectorCopy(ent->e.lightingOrigin, lightOrigin);
@@ -631,9 +1097,11 @@ static void R_ComputeRuntimeEntityLight(trRefEntity_t* ent, entityLightState_t* 
 		VectorCopy(ent->e.origin, lightOrigin);
 	}
 
-	R_RuntimeLightForPoint(tr.world, lightOrigin, state->ambientLight, state->directedLight,
-		state->lightDir, (r_entityLightTrace->integer != 0),
-		state->bspLightIndices, &state->numBspLights);
+	if(r_entityLightByAABB && r_entityLightByAABB->integer && R_EntityWorldBounds(ent, entityBounds)) {
+		boundsPtr = entityBounds;
+	}
+
+	R_RuntimeLightForPoint(tr.world, lightOrigin, state->ambientLight, state->directedLight, state->lightDir, (r_entityLightTrace->integer != 0), boundsPtr, state->bspLightIndices, &state->numBspLights);
 
 	state->frame = tr.frameCount;
 }
@@ -707,8 +1175,7 @@ static void R_ApplyEntityLighting(trRefEntity_t* ent, const entityLightState_t* 
 	VectorCopy(state->lightDir, ent->lightDir);
 	ent->numBspLights = state->numBspLights;
 	if(ent->numBspLights > 0) {
-		memcpy(ent->bspLightIndices, state->bspLightIndices,
-			ent->numBspLights * sizeof(ent->bspLightIndices[0]));
+		memcpy(ent->bspLightIndices, state->bspLightIndices, ent->numBspLights * sizeof(ent->bspLightIndices[0]));
 	}
 
 	R_FinishEntityLighting(ent);
@@ -765,8 +1232,7 @@ int R_LightForPoint(vec3_t point, vec3_t ambientLight, vec3_t directedLight, vec
 	if(!tr.world) return false;
 	if(!tr.world->numLightEnts && VectorLengthSquared(tr.sunLight) <= 0.0f) return false;
 
-	R_RuntimeLightForPoint(tr.world, point, ambientLight, directedLight, lightDir,
-		(r_entityLightTrace->integer != 0), NULL, NULL);
+	R_RuntimeLightForPoint(tr.world, point, ambientLight, directedLight, lightDir, (r_entityLightTrace->integer != 0), NULL, NULL, NULL);
 
 	return true;
 }
@@ -778,7 +1244,7 @@ int R_LightDirForPoint(vec3_t point, vec3_t lightDir, vec3_t normal, world_t* wo
 
 	// вершинные направления мира считаются на загрузке: трассировка до
 	// light-энтити здесь слишком дорога, направление берётся без трассировки
-	R_RuntimeLightForPoint(world, point, ambientLight, directedLight, lightDir, false, NULL, NULL);
+	R_RuntimeLightForPoint(world, point, ambientLight, directedLight, lightDir, false, NULL, NULL, NULL);
 
 	// направление, смотрящее сквозь поверхность, заменяется её нормалью
 	if(DotProduct(lightDir, normal) <= 0.2f) VectorCopy(normal, lightDir);

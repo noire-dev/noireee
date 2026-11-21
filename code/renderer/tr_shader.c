@@ -1324,7 +1324,7 @@ infoParm_t	infoParms[] = {
 	{"nodraw",		0,	SURF_NODRAW,		0 },	// don't generate a drawsurface (or a lightmap)
 	{"pointlight",	0,	SURF_POINTLIGHT, 	0 },	// sample lighting at vertexes
 	{"nolightmap",	0,	SURF_NOLIGHTMAP,	0 },	// don't generate a lightmap
-	{"nodlight",	0,	SURF_NODLIGHT, 		0 },	// don't ever add dynamic lights
+	{"nophysics",	0,	SURF_NOPHYSICS, 	0 },	// don't add to Bullet Physics
 	{"dust",		0,	SURF_DUST, 			0 },	// leave a dust trail when walking on this surface
 
 	{"cubemap",			0,	SURF_CUBEMAP,			0 },

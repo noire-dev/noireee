@@ -2996,6 +2996,12 @@ void* CL_RefMalloc(int size) { return Z_TagMalloc(size, TAG_RENDERER); }
 
 int CL_ScaledMilliseconds(void) { return Sys_Milliseconds() * com_timescale->value; }
 
+static void CL_RendererUpdateLoadingScreen(void) {
+	if(clc.state == CA_LOADING) {
+		SCR_UpdateScreen();
+	}
+}
+
 /*
 ============
 CL_InitRef
@@ -3088,6 +3094,7 @@ void CL_InitRef(void) {
 
 	ri.CM_InlineModel = CM_InlineModel;
 	ri.CM_BoxTrace = CM_BoxTrace;
+	ri.UpdateScreen = CL_RendererUpdateLoadingScreen;
 
 	ret = GetRefAPI(REF_API_VERSION, &ri);
 

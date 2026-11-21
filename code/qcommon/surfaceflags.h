@@ -71,7 +71,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define SURF_NONSOLID       0x00004000 // don't collide against curves with this set
 #define SURF_LIGHTFILTER    0x00008000 // act as a light filter during q3map -light
 #define SURF_ALPHASHADOW    0x00010000 // do per-pixel light shadow casting in q3map
-#define SURF_NODLIGHT       0x00020000 // unused
+//#define SURF_NODLIGHT       0x00020000 // unused, replaced by SURF_PHYSICS
+#define SURF_NOPHYSICS      0x00020000 // don't add to Bullet Physics
 #define SURF_DUST           0x00040000 // maybe will be use for dust with materials
 
 // pbr flags

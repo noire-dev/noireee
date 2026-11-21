@@ -2543,7 +2543,7 @@ void R_LoadMapEntitySystems(void) {
 				continue;
 			}
 
-			if(!Q_stricmp(classname, "light")) {
+			if(!Q_stricmp(classname, "light") || !Q_stricmp(classname, "lightJunior")) {
 				// Runtime light entities. Keep Q3Map2's photon value and color
 				// normalization: `_light` takes precedence over `light`, `scale`
 				// multiplies the photons, and `_color` takes precedence over `color`.
@@ -3493,6 +3493,7 @@ void RE_LoadWorldMap(const char* name) {
 		void* v;
 	} buffer;
 	byte* startMarker;
+	char cfgName[MAX_QEXTENDEDPATH];
 
 	if(tr.worldMapLoaded) {
 		ri.Error(ERR_DROP, "ERROR: attempted to redundantly load world map");
@@ -3526,6 +3527,8 @@ void RE_LoadWorldMap(const char* name) {
 	// clear tr.world so if the level fails to load, the next
 	// try will not look at the partially loaded version
 	tr.world = NULL;
+	COM_StripExtension(name, cfgName, sizeof(cfgName));
+	ri.Cmd_ExecuteText(EXEC_INSERT, va("exec mapbase.cfg; exec %s.cfg;", cfgName));
 
 	Com_Memset(&s_worldData, 0, sizeof(s_worldData));
 	Q_strncpyz(s_worldData.name, name, sizeof(s_worldData.name));
@@ -3567,7 +3570,13 @@ void RE_LoadWorldMap(const char* name) {
 	R_AssignVolumeFlagsToWorldSurfaces();
 	R_LoadSoundZones(&s_worldData);  // func_soundscape
 
-	// determine vertex light directions
+	// Collision traces used to bake the entity sunlight grid need an active world.
+	// Apply q3map_sun plus runtime angle overrides before generating the grid.
+	tr.world = &s_worldData;
+	R_UpdateSkySun();
+	R_BuildEntitySunGrid(&s_worldData);
+
+	// determine vertex light directions (the sunlight grid is now available)
 	R_CalcVertexLightDirs();
 
 	// load cubemaps

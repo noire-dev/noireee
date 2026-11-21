@@ -1354,7 +1354,7 @@ void BT_LoadBSPToWorld(const clipMap_t* cm) {
 
 			bool allNonSolid = true;
 			for(int s = 0; s < brush->numsides; s++) {
-				if(!(brush->sides[s].surfaceFlags & (SURF_NONSOLID | SURF_NODRAW))) {
+				if(!(brush->sides[s].surfaceFlags & (SURF_NONSOLID | SURF_NOPHYSICS))) {
 					allNonSolid = false;
 					break;
 				}
@@ -1454,7 +1454,7 @@ void BT_LoadBSPToWorld(const clipMap_t* cm) {
 
 			// Проверяем contents патча
 			if(!(patch->contents & (CONTENTS_SOLID))) continue;
-			if(patch->surfaceFlags & (SURF_NONSOLID | SURF_NODRAW)) continue;
+			if(patch->surfaceFlags & (SURF_NONSOLID | SURF_NOPHYSICS)) continue;
 
 			patchCollide_t* pc = patch->pc;
 

@@ -1024,7 +1024,7 @@ void RE_RenderScene(const refdef_t* fd) {
 			Mat4Copy(tr.lastCascadeSunMvp, tr.refdef.sunShadowMvp[3]);
 		}
 	}
-	if(r_cubeReflections->integer && tr.cubemap) {
+	if(!(fd->rdflags & RDF_NOWORLDMODEL) && r_cubeReflections->integer && tr.cubemap) {
 		static int current_side = 0;
 		if(r_cubeReflections->integer == 1) {
 			int gX, gY, gZ;

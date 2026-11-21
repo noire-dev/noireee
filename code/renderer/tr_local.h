@@ -182,10 +182,16 @@ extern cvar_t* r_entityBSPLightScale;
 extern cvar_t* r_entityBSPLightAmbScale;
 extern cvar_t* r_entityBspLights;
 extern cvar_t* r_entitySun;
+extern cvar_t* r_entitySunGrid;
+extern cvar_t* r_entitySunGridSize;
+extern cvar_t* r_entityGridCoeff;
+extern cvar_t* r_entitySunGridSunScale;
+extern cvar_t* r_entitySunGridSkyScale;
+extern cvar_t* r_entityGridPasses;
+extern cvar_t* r_entitySunGridMaxCells;
 extern cvar_t* r_entityDlights;
 extern cvar_t* r_entityProjectors;
-extern cvar_t* r_entityExtraLight;
-extern cvar_t* r_entityExtraLightScale;
+extern cvar_t* r_entityLightByAABB;
 extern cvar_t* r_entityFrameCount;
 
 // per-entity per-joint scale override requested from cgame
@@ -1529,6 +1535,15 @@ typedef struct {
 	int numLightEnts;
 	lightEnt_t* lightEnts;
 
+	// Precomputed entity sunlight visibility grid (one byte per cell).
+	byte* entitySunGrid;
+	byte* entitySunGridDirect;
+	byte* entitySunGridLinks; // cached clear 6-neighbour BSP connections
+	int entitySunGridDims[3];
+	vec3_t entitySunGridMins;  // padded world AABB minimum / grid origin
+	float entitySunGridCellSize;
+	bool entitySunGridValid;
+
 	int numClusters;
 	int clusterBytes;
 	const byte* vis;  // may be passed in by CM_LoadMap to save space
@@ -2483,6 +2498,8 @@ void R_DlightBmodel(bmodel_t* bmodel);
 void R_SetupEntityLighting(const trRefdef_t* refdef, trRefEntity_t* ent);
 void R_UpdateEntityLighting(void);  // round-robin budget per RE_RenderScene
 void R_ResetEntityLighting(void);   // invalidate the cache on R_Init / map load
+void R_BuildEntitySunGrid(world_t* world);
+void R_FreeEntitySunGrid(world_t* world);
 float R_BSPLightRadius(const lightEnt_t* light);
 void R_TransformDlights(int count, dlight_t* dl, orientationr_t* or);
 dlightMask_t R_DlightEntityMask(const vec3_t bounds[2]);

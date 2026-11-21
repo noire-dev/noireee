@@ -24,7 +24,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 #include "tr_types.h"
 
-#define REF_API_VERSION 8
+#define REF_API_VERSION 9
 
 //
 // these are the functions exported by the refresh module
@@ -181,6 +181,11 @@ typedef struct {
 	void (*Sys_GLimpSafeInit)(void);
 	void (*Sys_GLimpInit)(void);
 	bool (*Sys_LowPhysicalMemory)(void);
+
+	// Update the client loading screen from long renderer-side map setup tasks.
+	// The client must only call SCR_UpdateScreen while it is in a loading state;
+	// calling it during active scene rendering would recursively enter the renderer.
+	void (*UpdateScreen)(void);
 } refimport_t;
 
 // this is the only function actually exported at the linker level
