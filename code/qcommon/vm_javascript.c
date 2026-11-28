@@ -479,7 +479,6 @@ static void API_Shell(int fieldID, int i1, int i2, int i3, int i4) {
 	API_FIELD(JSE_Int((int*)&shell.rendered))
 	API_FIELD(JSE_Int((int*)&shell.debug))
 	API_FIELD(JSE_Int((int*)&shell.onMap))
-	API_FIELD(JSE_Int(&shell.appCount))
 	API_FIELD(JSE_Int(&shell.focusedWindow))
 	API_FIELD(JSE_Int(&shell.activeWindow))
 	API_FIELD(bounds(i1, SHELL_MAX_WINDOWS, "API_Shell -> zOrder"); JSE_Int(&shell.zOrder[i1]))
@@ -525,6 +524,20 @@ static void API_Window(int windowID, int fieldID, int i1, int i2, int i3, int i4
 	API_FIELD(JSE_Int((int*)&shell.window[windowID].worldDisable))
 	API_FIELD(JSE_Float(&shell.window[windowID].worldCursorScale))
 	API_FIELD(JSE_Float(&shell.window[windowID].worldMoveDist))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> lists");
+		api_foundEntry = true;
+		if(vmargs.t[api_valueIndex] != JS_TYPE_NONE)
+			UI_ListSetCount(windowID, i1, vmargs.v[api_valueIndex].i);
+		vmresult.t = JS_TYPE_INT; vmresult.v.i = shell.window[windowID].lists[i1].count)
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_String(shell.window[windowID].lists[i1].entry[i2].name, MAX_JS_STRINGSIZE))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].type))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].fileType))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_String(shell.window[windowID].lists[i1].entry[i2].path, MAX_JS_STRINGSIZE))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_String(shell.window[windowID].lists[i1].entry[i2].iconPath, MAX_JS_STRINGSIZE))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_String(shell.window[windowID].lists[i1].entry[i2].extension, LIST_MAX_EXTENSION))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].previewType))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].previewHandle))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Bool(&shell.window[windowID].lists[i1].entry[i2].isHidden))
 }
 
 static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2, int i3, int i4) {
@@ -570,9 +583,6 @@ static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2
 	API_FIELD(JSE_String(shell.window[windowID].element[elementID].field, MAX_JS_STRINGSIZE))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].fieldPosition))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].listStyle))
-	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].listContent))
-	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].listType))
-	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].listSubtype))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].scroll))
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].itemW))
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].itemH))
@@ -701,20 +711,16 @@ void VMCall(int func_id) {
 			vmresult.t = JS_TYPE_INT;
 			break;
 		case VM_CREATELIST:
-			vmresult.v.i = UI_List(vmargs.v[0].i, vmargs.v[1].i, vmargs.v[2].f, vmargs.v[3].f, vmargs.v[4].f, vmargs.v[5].f, vmargs.v[6].f, vmargs.v[7].i, vmargs.v[8].i, vmargs.v[9].i, vmargs.v[10].i, vmargs.v[11].i);
+			vmresult.v.i = UI_List(vmargs.v[0].i, vmargs.v[1].i, vmargs.v[2].f, vmargs.v[3].f, vmargs.v[4].f, vmargs.v[5].f, vmargs.v[6].f, vmargs.v[7].i, vmargs.v[8].i, vmargs.v[9].i, vmargs.v[10].i);
 			vmresult.t = JS_TYPE_INT;
 			break;
-		case VM_CREATELISTFILES:
-			vmresult.v.i = UI_ListFiles(vmargs.v[0].i, vmargs.v[1].i, vmargs.v[2].f, vmargs.v[3].f, vmargs.v[4].f, vmargs.v[5].f, vmargs.v[6].f, vmargs.v[7].i, vmargs.v[8].i, vmargs.v[9].i, vmargs.v[10].i, vmargs.v[11].i);
+		case VM_LISTADDFILES:
+			vmresult.v.i = UI_ListAddFiles(vmargs.v[0].i, vmargs.v[1].i, vmargs.v[2].s, vmargs.v[3].s, vmargs.v[4].s, vmargs.v[5].i);
 			vmresult.t = JS_TYPE_INT;
 			break;
-		case VM_FILLLISTFILES: UI_FillListFiles(vmargs.v[0].i, vmargs.v[1].s, vmargs.v[2].s, vmargs.v[3].s, vmargs.v[4].i); break;
-		case VM_GETFILEFROMLIST:
-			StringCopy(vmresult.v.s, UI_GetFileFromList(&shell.window[vmargs.v[0].i], vmargs.v[1].i, vmargs.v[2].i), MAX_JS_STRINGSIZE);
-			vmresult.t = JS_TYPE_STRING;
-			break;
-		case VM_GETFILELISTCOUNT:
-			vmresult.v.i = UI_GetFileListCount(&shell.window[vmargs.v[0].i], vmargs.v[1].i);
+		case VM_LISTCLEAR:
+			UI_ListClear(vmargs.v[0].i, vmargs.v[1].i);
+			vmresult.v.i = 1;
 			vmresult.t = JS_TYPE_INT;
 			break;
 		case VM_SETMARGIN: UI_SetMargin(vmargs.v[0].i, vmargs.v[1].i, vmargs.v[2].f, vmargs.v[3].f, vmargs.v[4].f, vmargs.v[5].f); break;

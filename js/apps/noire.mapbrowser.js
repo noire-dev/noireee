@@ -21,9 +21,10 @@ function NoireMapBrowser_Init(appID) {
 }
 
 function NoireMapBrowser_UpdateTab(id) {
-    ctx[id].mapList = ui.listFiles(id, ctx[id].tabEndID, 10, 10, 128, 128, 0.65, 6, 4, LSTYLE.GRID, LCONTENT.SHADER, 0);
+    ctx[id].mapList = ui.list(id, ctx[id].tabEndID, 10, 10, 128, 128, 0.65, 6, 4, LSTYLE.GRID, 0);
     ui.setMargin(id, ctx[id].mapList, 15, 8, 15, 22);
-    ui.fillListFiles(id, "maps/", ".bsp", "levelshots/", 0);
+    ui.listClear(id, 0);
+    ui.listAddFiles(id, 0, "maps/", ".bsp", "levelshots/", LIST_PREVIEW.IMAGE);
 }
 
 function NoireMapBrowser_Key(key, id) {

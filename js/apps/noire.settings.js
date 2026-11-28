@@ -70,9 +70,10 @@ function NoireSettings_UpdateTab(id) {
         api.element(id, ctx[id].playerModelSelect, "optionsCount", 4);
         ui.spin(id, ctx[id].playerModelSelect, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Player model select", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "noire.settings.playerModelSelect", EMODE.INT);
         ctx[id].playerModelListBG = ui.button(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, 92 * 4, "", 0, color.windowItem, 0.00);
-        ctx[id].playerModelList = ui.list(id, ctx[id].tabEndID += 1, 236, y, 92, 92, 0.65, 6, 4, LSTYLE.GRID, LMODE.PLAYERMODELS, 0);
+        ctx[id].playerModelList = ui.list(id, ctx[id].tabEndID += 1, 236, y, 92, 92, 0.65, 6, 4, LSTYLE.GRID, 0);
         ui.setMargin(id, ctx[id].playerModelList, 6, 6, 6, 6);
         api.element(id, ctx[id].playerModelList, "colorText", color.empty);
+        NoireSettings_FillPlayerModels(id);
     }
 
     if (ctx[id].tabs[ctx[id].currentTab].name === "Controls-1") {
@@ -208,6 +209,43 @@ function NoireSettings_UpdateTab(id) {
     if (ctx[id].tabs[ctx[id].currentTab].name === "Appearance") {
         for (var i = 0; i < ctx[id].accentColors.length; i++) {
             api.element(id, ctx[id].accentColors[i].button, "baseCorner", 999999);
+        }
+    }
+}
+
+function NoireSettings_FillPlayerModels(id) {
+    ui.listClear(id, 0);
+    ui.listClear(id, 1);
+    ui.listClear(id, 2);
+    ui.listAddFiles(id, 1, "models/players/", "/", "", LIST_PREVIEW.NONE);
+
+    for (var i = 0; i < ui.listCount(id, 1); i++) {
+        var folderEntry = ui.listGet(id, 1, i, "type");
+        if (folderEntry !== LIST_ENTRY.DIRECTORY) continue;
+        var folderName = ui.listGet(id, 1, i, "name");
+        var folderPath = ui.listGet(id, 1, i, "path");
+
+        ui.listClear(id, 2);
+        ui.listAddFiles(id, 2, folderPath, "", "", LIST_PREVIEW.NONE);
+        for (var j = 0; j < ui.listCount(id, 2); j++) {
+            var skinName = ui.listGet(id, 2, j, "name");
+            if (skinName.substring(0, 5).toLowerCase() !== "icon_") continue;
+
+            var skinPath = ui.listGet(id, 2, j, "path");
+            var skinExtension = ui.listGet(id, 2, j, "extension");
+            var extensionIndex = skinPath.lastIndexOf(".");
+            var iconPath = extensionIndex >= 0 ? skinPath.substring(0, extensionIndex) : skinPath;
+            var modelName = folderName + "/" + skinName.substring(5);
+
+            ui.listAddItem(id, 0, {
+                name: modelName,
+                type: LIST_ENTRY.FILE,
+                fileType: LIST_FILETYPE.PLAYERMODEL,
+                path: skinPath,
+                iconPath: iconPath,
+                extension: skinExtension,
+                previewType: LIST_PREVIEW.IMAGE
+            });
         }
     }
 }

@@ -1,6 +1,7 @@
 // Copyright (C) 2023-2026 Noire's Mod (noire.dev) — GPLv2
 
 #include "../qcommon/vm_javascript.h"
+#include <math.h>
 
 shell_s shell;
 
@@ -64,77 +65,6 @@ void* UI_Alloc(int size) {
 
 void UI_InitMemory(void) { allocPoint = 0; }
 
-// Quake 3 Content Format
-#define MAX_PLAYERMODELS 4096
-static int ui_numPlayerModels = 0;
-static char ui_playerModelNames[MAX_PLAYERMODELS][MAX_QPATH];
-static char ui_playerModelIcons[MAX_PLAYERMODELS][MAX_QPATH];
-
-static char pm_dirlist[131072];
-static char pm_filelist[131072];
-
-static void UI_LoadPlayerModels(void) {
-	int numdirs, numfiles;
-	char skinname[512];
-	char *dirptr, *fileptr;
-	int i, j;
-	int dirlen, filelen;
-
-	ui_numPlayerModels = 0;
-
-	numdirs = trap_FS_GetFileList("models/players", "/", pm_dirlist, 131072);
-	dirptr = pm_dirlist;
-	for(i = 0; i < numdirs && ui_numPlayerModels < MAX_PLAYERMODELS; i++, dirptr += dirlen + 1) {
-		dirlen = strlen(dirptr);
-		if(dirlen && dirptr[dirlen - 1] == '/') dirptr[dirlen - 1] = '\0';
-		if(!strcmp(dirptr, ".") || !strcmp(dirptr, "..")) continue;
-
-		numfiles = trap_FS_GetFileList(va("models/players/%s", dirptr), "", pm_filelist, 131072);
-		fileptr = pm_filelist;
-		for(j = 0; j < numfiles && ui_numPlayerModels < MAX_PLAYERMODELS; j++, fileptr += filelen + 1) {
-			filelen = strlen(fileptr);
-			COM_StripExtension(fileptr, skinname, sizeof(skinname));
-			if(!Q_stricmpn(skinname, "icon_", 5)) {
-				Com_sprintf(ui_playerModelNames[ui_numPlayerModels], sizeof(ui_playerModelNames[ui_numPlayerModels]), "%s/%s", dirptr, skinname + 5);
-				Com_sprintf(ui_playerModelIcons[ui_numPlayerModels], sizeof(ui_playerModelIcons[ui_numPlayerModels]), "models/players/%s/%s", dirptr, skinname);
-				ui_numPlayerModels += 1;
-			}
-		}
-	}
-}
-
-static int UI_ListGetCount(int listType, int listSubtype) {
-	if(listType == LTYPE_APPS) return shell.appCount;
-	if(listType == LTYPE_PLAYERMODELS) return ui_numPlayerModels;
-	if(listType == LTYPE_GAMEITEMS) return jsd_itemCount - 1;
-	if(listType == LTYPE_TOOLS) return shell.toolCount;
-	return 0;
-}
-
-static char* UI_ListGetCallbackName(int listType, int listSubtype, int index) {
-	if(listType == LTYPE_APPS) return shell.app[index].name;
-	if(listType == LTYPE_PLAYERMODELS) return ui_playerModelNames[index];
-	if(listType == LTYPE_GAMEITEMS) return jsd_item[index + 1].pickup_name;
-	if(listType == LTYPE_TOOLS) return shell.tool[index].nameID;
-	return "";
-}
-
-static char* UI_ListGetName(int listType, int listSubtype, int index) {
-	if(listType == LTYPE_APPS) return shell.app[index].name;
-	if(listType == LTYPE_PLAYERMODELS) return ui_playerModelNames[index];
-	if(listType == LTYPE_GAMEITEMS) return jsd_item[index + 1].pickup_name;
-	if(listType == LTYPE_TOOLS) return shell.tool[index].name;
-	return "";
-}
-
-static char* UI_ListGetIcon(int listType, int listSubtype, int index) {
-	if(listType == LTYPE_APPS) return shell.app[index].icon;
-	if(listType == LTYPE_PLAYERMODELS) return ui_playerModelIcons[index];
-	if(listType == LTYPE_GAMEITEMS) return jsd_item[index + 1].icon;
-	if(listType == LTYPE_TOOLS) return "";
-	return "";
-}
-
 static void UI_Status(void) {  // Проверка статуса UI
 	char svinfo[MAX_INFO_STRING];
 	uiClientState_t cstate;
@@ -171,28 +101,6 @@ static void UI_ShellInit(void) {  // Инициализация Shell
 	for(i = 0; i < SHELL_MAX_WINDOWS; i++) shell.zOrder[i] = i;
 }
 
-static void UI_LoadApps(void) {  // Кэширует список приложений из JS
-	int i;
-
-	for(i = 0; i < SHELL_MAX_APPS; i++) {
-		shell.appCount = i;
-		if(JS_GetApp(i) == NONE) break;
-		StringCopy(shell.app[i].name, JS_GetAppName(i), MAX_JS_STRINGSIZE);
-		StringCopy(shell.app[i].icon, JS_GetAppIcon(i), MAX_JS_STRINGSIZE);
-	}
-}
-
-static void UI_LoadTools(void) {  // Кэширует список инструментов из JS
-	int i;
-
-	for(i = 0; i < SHELL_MAX_TOOLS; i++) {
-		shell.toolCount = i;
-		if(JS_GetTool(i) == NONE) break;
-		StringCopy(shell.tool[i].nameID, JS_GetToolNameID(i), MAX_JS_STRINGSIZE);
-		StringCopy(shell.tool[i].name, JS_GetToolName(i), MAX_JS_STRINGSIZE);
-	}
-}
-
 static void UI_HotReload(void) {  // Перезапуск JS контекста и повторная инициализация Shell
 	trap_SendConsoleCommand(EXEC_NOW, "js.restart \n");
 	UI_Shutdown();
@@ -209,9 +117,6 @@ int UI_Init(void) {  // Инициализация UI и загрузка сос
 	JS_SystemInit(VM_UI);
 	CL_UIInit();
 	UI_ShellInit();
-	UI_LoadApps();
-	UI_LoadTools();
-	// UI_LoadPlayerModels();
 
 	for(i = SHELL_MAX_WINDOWS - 1; i > 0; i--) {
 		if(shell.window[i].created) {
@@ -291,7 +196,7 @@ static void UI_AdjustToWindow(element_s* element) {  // Локальная по�
 	element->scale = element->baseScale * scale;
 	element->corner = element->baseCorner * scale;
 	element->margin = element->baseMargin * scale;
-	if(element->type == ETYPE_LIST || element->type == ETYPE_LISTFILES) {
+	if(element->type == ETYPE_LIST) {
 		element->w = (element->baseW * element->col) * scale;
 		element->h = (element->baseH * element->row) * scale;
 		element->itemW = element->baseW * scale;
@@ -362,6 +267,38 @@ static float UI_SliderValue(float min, float max, float x, float w) {  // Зна
 	return min + (local_x / w) * (max - min);
 }
 
+static int UI_ListVisibleCount(const uiList_s* list) {
+	int i, count = 0;
+	if(!list) return 0;
+	for(i = 0; i < list->count; i++) {
+		if(!list->entry[i].isHidden) count++;
+	}
+	return count;
+}
+
+static void UI_ListClampScroll(element_s* element, const uiList_s* list) {
+	int visibleCount, pageSize, columns, maxScroll;
+	if(!element || !list) return;
+	visibleCount = UI_ListVisibleCount(list);
+	columns = (int)fmax(1.0, (double)element->col);
+	pageSize = (int)fmax(1.0, (double)(element->col * element->row));
+	maxScroll = visibleCount > pageSize
+		? ((visibleCount - pageSize + columns - 1) / columns) * columns
+		: 0;
+	if(element->scroll < 0) element->scroll = 0;
+	if(element->scroll > maxScroll) element->scroll = maxScroll;
+}
+
+static void UI_ListClearHiddenSelection(element_s* element, const uiList_s* list) {
+	int selectedIndex;
+	if(!element || !list) return;
+	selectedIndex = (int)element->value;
+	if(selectedIndex >= 0 && selectedIndex < list->count && list->entry[selectedIndex].isHidden) {
+		element->value = 0;
+		element->field[0] = '\0';
+	}
+}
+
 static void UI_GeneralCallback(element_s* e) {  // Обработка активации элемента
 	switch(e->type) {
 		case ETYPE_CHECKBOX:
@@ -385,56 +322,27 @@ static void UI_GeneralCallback(element_s* e) {  // Обработка актив
 			break;
 		case ETYPE_FIELD: shell.window[shell.activeWindow].keyCapture = e->id; break;
 		case ETYPE_LIST: {
-			int i, j;
-			int currentItem = e->scroll;
-
-			for(i = 0; i < e->row; i++) {
-				for(j = 0; j < e->col; j++) {
-					if(currentItem >= UI_ListGetCount(e->listType, e->listSubtype)) break;
-					if(UI_CursorInRect(e->x + (e->itemW * j), e->y + (e->itemH * i), e->itemW, e->itemH)) {
-						e->value = currentItem;
-						StringCopy(e->field, UI_ListGetCallbackName(e->listType, e->listSubtype, currentItem), MAX_JS_STRINGSIZE);
-						break;
-					}
-					currentItem += 1;
-				}
-			}
-			break;
-		}
-		case ETYPE_LISTFILES: {
 			window_s* window = (window_s*)e->parentWindow;
-			int i, j, currentItem = 0;
-			char* file = window->fileList[e->listID].list;
-			char nameWithoutExt[MAX_JS_STRINGSIZE];
-			int filelen = 0;
+			uiList_s* list;
+			int rawIndex, visibleIndex = 0, pageIndex = 0;
+			bool selected = false;
 
-			for(i = 0; i < e->scroll; i++) {
-				if(i >= window->fileList[e->listID].count) break;
-				file += strlen(file) + 1;
-			}
-
-			for(i = 0; i < e->row; i++) {
-				for(j = 0; j < e->col; j++) {
-					if(currentItem >= window->fileList[e->listID].count) break;
-					filelen = strlen(file);
-					if(filelen && file[filelen - 1] == '/') file[filelen - 1] = ' ';
-					if(!strcmp(file, "") || !strcmp(file, ".") || !strcmp(file, "..")) {
-						currentItem++;
-						file += strlen(file) + 1;
-						j--;
-						continue;
-					}
-					COM_StripExtension(file, nameWithoutExt, MAX_JS_STRINGSIZE);
-					if(UI_CursorInRect(e->x + (e->itemW * j), e->y + (e->itemH * i), e->itemW, e->itemH)) {
-						e->value = currentItem;
-						if(strcmp(window->fileList[e->listID].ext, "/"))
-							StringCopy(e->field, nameWithoutExt, MAX_JS_STRINGSIZE);
-						else
-							StringCopy(e->field, file, MAX_JS_STRINGSIZE);
-						break;
-					}
-					currentItem += 1;
-					file += strlen(file) + 1;
+			if(e->listID < 0 || e->listID >= WINDOW_MAX_LISTS) break;
+			list = &window->lists[e->listID];
+			UI_ListClampScroll(e, list);
+			for(rawIndex = 0; rawIndex < list->count && !selected; rawIndex++) {
+				listEntry_s* entry = &list->entry[rawIndex];
+				int row, col;
+				if(entry->isHidden) continue;
+				if(visibleIndex++ < e->scroll) continue;
+				pageIndex = visibleIndex - e->scroll - 1;
+				if(pageIndex >= e->col * e->row) break;
+				row = pageIndex / e->col;
+				col = pageIndex % e->col;
+				if(UI_CursorInRect(e->x + (e->itemW * col), e->y + (e->itemH * row), e->itemW, e->itemH)) {
+					e->value = rawIndex;
+					StringCopy(e->field, entry->name, MAX_JS_STRINGSIZE);
+					selected = true;
 				}
 			}
 			break;
@@ -477,14 +385,17 @@ static void UI_KeyCallback(element_s* e, int key) {  // Обработка кл�
 	window_s* window = (window_s*)e->parentWindow;
 
 	switch(e->type) {
-		case ETYPE_LIST:
+		case ETYPE_LIST: {
+			uiList_s* list;
+			int visibleCount;
+			if(e->listID < 0 || e->listID >= WINDOW_MAX_LISTS) break;
+			list = &window->lists[e->listID];
+			visibleCount = UI_ListVisibleCount(list);
 			if(key == K_MWHEELUP && e->scroll - e->col >= 0) e->scroll -= e->col;
-			if(key == K_MWHEELDOWN && e->scroll + (e->col * e->row) < UI_ListGetCount(e->listType, e->listSubtype)) e->scroll += e->col;
+			if(key == K_MWHEELDOWN && e->scroll + (e->col * e->row) < visibleCount) e->scroll += e->col;
+			UI_ListClampScroll(e, list);
 			break;
-		case ETYPE_LISTFILES:
-			if(key == K_MWHEELUP && e->scroll - e->col >= 0) e->scroll -= e->col;
-			if(key == K_MWHEELDOWN && e->scroll + (e->col * e->row) < window->fileList[e->listID].count) e->scroll += e->col;
-			break;
+		}
 		default: break;
 	}
 }
@@ -877,70 +788,70 @@ static void UI_Field_Draw(element_s* e) {
 
 static void UI_List_Draw(element_s* e) {
 	window_s* window = (window_s*)e->parentWindow;
-	int i, j, totalItems, currentItem = e->scroll;
+	uiList_s* list;
+	int rawIndex, visibleIndex = 0, pageIndex;
 
-	totalItems = UI_ListGetCount(e->listType, e->listSubtype);
-	for(i = 0; i < e->row && currentItem < totalItems; i++) {
-		for(j = 0; j < e->col && currentItem < totalItems; j++) {
-			if(!strlen(UI_ListGetName(e->listType, e->listSubtype, currentItem))) return;
-			if(UI_CursorInRect(e->x + (e->itemW * j), e->y + (e->itemH * i), e->itemW, e->itemH) && shell.focusedWindow == window->id) drawRoundedRect(e->x + (e->itemW * j), e->y + (e->itemH * i), e->itemW, e->itemH, e->corner, cgui.colors[JSC_CONTEXTMENU], 0);
-			if(e->listStyle == LSTYLE_GRID) {
-				drawShader((e->x + e->margin4[0]) + (e->itemW * j), (e->y + e->margin4[1]) + (e->itemH * i), e->itemW - (e->margin4[2] + e->margin4[0]), e->itemH - (e->margin4[3] + e->margin4[1]), UI_ListGetIcon(e->listType, e->listSubtype, currentItem));
-				drawString((e->x + (e->itemW * 0.50)) + (e->itemW * j), e->y + (e->itemH * i) + (e->itemH * 0.85), UI_ListGetName(e->listType, e->listSubtype, currentItem), FONTSTYLE_CENTER | e->style, cgui.colors[e->colorText], e->scale, (e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
-			}
-			if(e->listStyle == LSTYLE_LIST) {
-				drawString((e->x + e->margin) + (e->itemW * j), e->y + (e->itemH - (FONT_SIZE * e->scale)) * 0.5 + (i * e->itemH), UI_ListGetName(e->listType, e->listSubtype, currentItem), FONTSTYLE_LEFT | e->style, cgui.colors[e->colorText], e->scale, (e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
-			}
-			currentItem++;
-		}
-	}
-}
+	if(e->listID < 0 || e->listID >= WINDOW_MAX_LISTS) return;
+	list = &window->lists[e->listID];
+	UI_ListClampScroll(e, list);
+	UI_ListClearHiddenSelection(e, list);
 
-static void UI_ListFiles_Draw(element_s* e) {
-	window_s* window = (window_s*)e->parentWindow;
-	int i, j, currentItem = 0;
-	char* file = window->fileList[e->listID].list;
-	char nameWithoutExt[MAX_JS_STRINGSIZE];
-	int filelen = 0;
+	for(rawIndex = 0; rawIndex < list->count; rawIndex++) {
+		listEntry_s* entry = &list->entry[rawIndex];
+		int row, col;
+		float itemX, itemY, iconX, iconY, iconW, iconH;
+		if(entry->isHidden) continue;
+		if(visibleIndex++ < e->scroll) continue;
+		pageIndex = visibleIndex - e->scroll - 1;
+		if(pageIndex >= e->col * e->row) break;
+		row = pageIndex / e->col;
+		col = pageIndex % e->col;
+		itemX = e->x + (e->itemW * col);
+		itemY = e->y + (e->itemH * row);
+		iconX = itemX + e->margin4[0];
+		iconY = itemY + e->margin4[1];
+		iconW = e->itemW - (e->margin4[2] + e->margin4[0]);
+		iconH = e->itemH - (e->margin4[3] + e->margin4[1]);
 
-	for(i = 0; i < e->scroll; i++) {
-		if(i >= window->fileList[e->listID].count) break;
-		file += strlen(file) + 1;
-	}
+		if(UI_CursorInRect(itemX, itemY, e->itemW, e->itemH) && shell.focusedWindow == window->id)
+			drawRoundedRect(itemX, itemY, e->itemW, e->itemH, e->corner, cgui.colors[JSC_CONTEXTMENU], 0);
 
-	for(i = 0; i < e->row; i++) {
-		for(j = 0; j < e->col; j++) {
-			if(currentItem >= window->fileList[e->listID].count) break;
-			filelen = strlen(file);
-			if(filelen && file[filelen - 1] == '/') file[filelen - 1] = ' ';
-			if(!strcmp(file, "") || !strcmp(file, ".") || !strcmp(file, "..")) {
-				currentItem++;
-				file += strlen(file) + 1;
-				j--;
-				continue;
+		if(e->listStyle == LSTYLE_GRID) {
+			if(entry->previewType == LIST_PREVIEW_MODEL && entry->previewHandle) {
+				char modelPath[MAX_JS_STRINGSIZE];
+				COM_StripExtension(entry->path, modelPath, sizeof(modelPath));
+				drawModelHandle(iconX, iconY, iconW, iconH, entry->previewHandle, modelPath, 100.0f);
+			} else if(entry->previewType == LIST_PREVIEW_IMAGE && entry->previewHandle) {
+				drawhShader(iconX, iconY, iconW, iconH, entry->previewHandle);
+			} else if(entry->type == LIST_ENTRY_DIRECTORY && entry->previewType != LIST_PREVIEW_NONE) {
+				drawShader(iconX, iconY, iconW, iconH, "menu/loading");
+			} else if(entry->iconPath[0]) {
+				drawShader(iconX, iconY, iconW, iconH, entry->iconPath);
 			}
-			COM_StripExtension(file, nameWithoutExt, MAX_JS_STRINGSIZE);
-			if(UI_CursorInRect(e->x + (e->itemW * j), e->y + (e->itemH * i), e->itemW, e->itemH) && shell.focusedWindow == window->id) drawRoundedRect(e->x + (e->itemW * j), e->y + (e->itemH * i), e->itemW, e->itemH, e->corner, cgui.colors[JSC_CONTEXTMENU], 0);
-			if(e->listStyle == LSTYLE_GRID) {
-				if(!strcmp(window->fileList[e->listID].ext, "/")) {
-					drawShaderInFolder((e->x + e->margin4[0]) + (e->itemW * j), (e->y + e->margin4[1]) + (e->itemH * i), e->itemW - (e->margin4[2] + e->margin4[0]), e->itemH - (e->margin4[3] + e->margin4[1]), va("%s%s", window->fileList[e->listID].drawDir, file));
-				} else {
-					if(e->listContent == LCONTENT_SHADER) drawShader((e->x + e->margin4[0]) + (e->itemW * j), (e->y + e->margin4[1]) + (e->itemH * i), e->itemW - (e->margin4[2] + e->margin4[0]), e->itemH - (e->margin4[3] + e->margin4[1]), va("%s%s", window->fileList[e->listID].drawDir, nameWithoutExt));
-					if(e->listContent == LCONTENT_MODEL) drawModel((e->x + e->margin4[0]) + (e->itemW * j), (e->y + e->margin4[1]) + (e->itemH * i), e->itemW - (e->margin4[2] + e->margin4[0]), e->itemH - (e->margin4[3] + e->margin4[1]), va("%s%s", window->fileList[e->listID].drawDir, nameWithoutExt), 100.0f);
-				}
-				if(strcmp(window->fileList[e->listID].ext, "/"))
-					drawString((e->x + (e->itemW * 0.50)) + (e->itemW * j), e->y + (e->itemH * i) + (e->itemH * 0.85), nameWithoutExt, FONTSTYLE_CENTER | e->style, cgui.colors[e->colorText], e->scale, (e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
-				else
-					drawString((e->x + (e->itemW * 0.50)) + (e->itemW * j), e->y + (e->itemH * i) + (e->itemH * 0.85), file, FONTSTYLE_CENTER | e->style, cgui.colors[e->colorText], e->scale, (e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
+			drawString(itemX + (e->itemW * 0.50f), itemY + (e->itemH * 0.85f), entry->name,
+				FONTSTYLE_CENTER | e->style, cgui.colors[e->colorText], e->scale,
+				(e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
+		} else if(e->listStyle == LSTYLE_LIST) {
+			float textX = itemX + e->margin;
+			drawString(textX, itemY + (e->itemH - (FONT_SIZE * e->scale)) * 0.5f,
+				entry->name, FONTSTYLE_LEFT | e->style, cgui.colors[e->colorText], e->scale,
+				((itemX + e->itemW - textX) / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
+		} else if(e->listStyle == LSTYLE_LIST_ICON) {
+			float textX = itemX + e->margin;
+			float iconSize = (float)fmin(e->itemH * 0.70f, 20.0f * e->scale);
+			float iconX = itemX + e->margin4[0];
+			float iconY = itemY + (e->itemH - iconSize) * 0.5f;
+
+			// Reserve a consistent icon column even when an entry has no icon.
+			if(entry->previewType == LIST_PREVIEW_IMAGE && entry->previewHandle) {
+				drawhShader(iconX, iconY, iconSize, iconSize, entry->previewHandle);
+			} else if(entry->iconPath[0]) {
+				drawShader(iconX, iconY, iconSize, iconSize, entry->iconPath);
 			}
-			if(e->listStyle == LSTYLE_LIST) {
-				if(strcmp(window->fileList[e->listID].ext, "/"))
-					drawString((e->x + e->margin) + (e->itemW * j), e->y + (e->itemH - (FONT_SIZE * e->scale)) * 0.5 + (i * e->itemH), nameWithoutExt, FONTSTYLE_LEFT | e->style, cgui.colors[e->colorText], e->scale, (e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
-				else
-					drawString((e->x + e->margin) + (e->itemW * j), e->y + (e->itemH - (FONT_SIZE * e->scale)) * 0.5 + (i * e->itemH), file, FONTSTYLE_LEFT | e->style, cgui.colors[e->colorText], e->scale, (e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
-			}
-			currentItem++;
-			file += strlen(file) + 1;
+			textX += iconSize + e->margin;
+			drawString(textX, itemY + (e->itemH - (FONT_SIZE * e->scale)) * 0.5f,
+				entry->name, FONTSTYLE_LEFT | e->style, cgui.colors[e->colorText], e->scale,
+				((itemX + e->itemW - textX) / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
 		}
 	}
 }
@@ -971,7 +882,7 @@ static void UI_ElementRender(int windowID, int elementID) {  // Отрисовк
 		case ETYPE_SPIN: UI_Spin_Draw(element); break;
 		case ETYPE_FIELD: UI_Field_Draw(element); break;
 		case ETYPE_LIST: UI_List_Draw(element); break;
-		case ETYPE_LISTFILES: UI_ListFiles_Draw(element); break;
+		
 		case ETYPE_WINDOWBUTTON: UI_WindowButton_Draw(element); break;
 	}
 	if(shell.debug) drawOutline(element->x, element->y, element->w, element->h, 2, cgui.colors[JSC_DEBUG1]);
@@ -1312,6 +1223,8 @@ int UI_Window(int windowID, char* nameID, char* name, char* icon, int style, flo
 		return id;
 	}
 
+	memset(shell.window[id].lists, 0, sizeof(shell.window[id].lists));
+	memset(shell.window[id].element, 0, sizeof(shell.window[id].element));
 	shell.window[id].created = true;
 	shell.window[id].minimized = false;
 	shell.window[id].pinned = false;
@@ -1448,51 +1361,235 @@ int UI_Field(int windowID, int elementID, float x, float y, float w, float h, ch
 	return id;
 }
 
-int UI_List(int windowID, int elementID, float x, float y, float w, float h, float scale, int col, int row, int listStyle, int listType, int listSubtype) {
-	int id = UI_GenericItem(windowID, elementID, ETYPE_LIST, x, y, w, h, "", 0, 0, scale);
-	shell.window[windowID].element[id].listStyle = listStyle;
-	shell.window[windowID].element[id].listType = listType;
-	shell.window[windowID].element[id].listSubtype = listSubtype;
-	shell.window[windowID].element[id].col = col;
-	shell.window[windowID].element[id].row = row;
-	return id;
+static bool UI_ValidList(int windowID, int listID) {
+	if(windowID < 0 || windowID >= SHELL_MAX_WINDOWS || !shell.window[windowID].created) {
+		trap_Print("#ff5UI list: invalid windowID\n");
+		return false;
+	}
+	if(listID < 0 || listID >= WINDOW_MAX_LISTS) {
+		trap_Print("#ff5UI list: invalid listID\n");
+		return false;
+	}
+	return true;
 }
 
-int UI_ListFiles(int windowID, int elementID, float x, float y, float w, float h, float scale, int col, int row, int listStyle, int listContent, int listID) {
-	int id = UI_GenericItem(windowID, elementID, ETYPE_LISTFILES, x, y, w, h, "", 0, 0, scale);
+static bool UI_IsImageExtension(const char* extension) {
+	return !Q_stricmp(extension, ".png") || !Q_stricmp(extension, ".jpg") ||
+		!Q_stricmp(extension, ".jpeg") || !Q_stricmp(extension, ".tga") ||
+		!Q_stricmp(extension, ".dds");
+}
+
+static int UI_ListFileType(const char* extension) {
+	if(UI_IsImageExtension(extension)) return LIST_FILETYPE_IMAGE;
+	if(!Q_stricmp(extension, ".md3") || !Q_stricmp(extension, ".mdc") ||
+		!Q_stricmp(extension, ".mdr") || !Q_stricmp(extension, ".glm") ||
+		!Q_stricmp(extension, ".iqm")) return LIST_FILETYPE_MODEL;
+	if(!Q_stricmp(extension, ".mp3") || !Q_stricmp(extension, ".wav") ||
+		!Q_stricmp(extension, ".ogg")) return LIST_FILETYPE_AUDIO;
+	if(!Q_stricmp(extension, ".bsp")) return LIST_FILETYPE_MAP;
+	if(!Q_stricmp(extension, ".cfg")) return LIST_FILETYPE_CONFIG;
+	if(!Q_stricmp(extension, ".js") || !Q_stricmp(extension, ".ns")) return LIST_FILETYPE_SCRIPT;
+	return LIST_FILETYPE_UNKNOWN;
+}
+
+static void UI_ListJoinPath(char* output, size_t outputSize, const char* directory, const char* name) {
+	size_t length;
+	Q_strncpyz(output, directory ? directory : "", outputSize);
+	length = strlen(output);
+	if(length && output[length - 1] != '/') Q_strcat(output, outputSize, "/");
+	Q_strcat(output, outputSize, name ? name : "");
+}
+
+static char listScanBuffer[131072];
+static char listPreviewBuffer[32768];
+
+static void UI_ListFindDirectoryPreview(listEntry_s* entry) {
+	char* file;
+	char* bufferEnd = listPreviewBuffer + sizeof(listPreviewBuffer);
+	int count, i;
+	int fileLength;
+	char previewPath[MAX_JS_STRINGSIZE];
+	char extension[LIST_MAX_EXTENSION] = "";
+
+	if(entry->type != LIST_ENTRY_DIRECTORY || entry->previewType != LIST_PREVIEW_IMAGE) return;
+	memset(listPreviewBuffer, 0, sizeof(listPreviewBuffer));
+	count = trap_FS_GetFileList(entry->path, "", listPreviewBuffer, sizeof(listPreviewBuffer));
+	listPreviewBuffer[sizeof(listPreviewBuffer) - 1] = '\0';
+	file = listPreviewBuffer;
+	for(i = 0; i < count && file < bufferEnd; i++) {
+		char* terminator = memchr(file, '\0', bufferEnd - file);
+		if(!terminator) break;
+		fileLength = terminator - file;
+		if(fileLength <= 0) break;
+		if(file[fileLength - 1] != '/') {
+			const char* dot = strrchr(file, '.');
+			if(dot && strlen(dot) < sizeof(extension)) {
+				Q_strncpyz(extension, dot, sizeof(extension));
+				if(UI_IsImageExtension(extension)) {
+					UI_ListJoinPath(previewPath, sizeof(previewPath), entry->path, file);
+					COM_StripExtension(previewPath, entry->iconPath, sizeof(entry->iconPath));
+					entry->previewHandle = trap_R_RegisterShaderNoMip(entry->iconPath);
+					return;
+				}
+			}
+		}
+		file = terminator + 1;
+	}
+}
+
+static void UI_ListPreparePreview(listEntry_s* entry) {
+	char previewPath[MAX_JS_STRINGSIZE];
+
+	if(entry->previewHandle) return;
+	if(entry->previewType == LIST_PREVIEW_MODEL && entry->type == LIST_ENTRY_FILE) {
+		COM_StripExtension(entry->path, previewPath, sizeof(previewPath));
+		entry->previewHandle = trap_R_RegisterModel(previewPath);
+	} else if(entry->previewType == LIST_PREVIEW_IMAGE) {
+		if(entry->iconPath[0]) {
+			Q_strncpyz(previewPath, entry->iconPath, sizeof(previewPath));
+			entry->previewHandle = trap_R_RegisterShaderNoMip(previewPath);
+		} else if(entry->type == LIST_ENTRY_DIRECTORY) {
+			UI_ListFindDirectoryPreview(entry);
+		} else {
+			COM_StripExtension(entry->path, previewPath, sizeof(previewPath));
+			entry->previewHandle = trap_R_RegisterShaderNoMip(previewPath);
+		}
+	}
+}
+
+static listEntry_s* UI_ListAppendEntry(uiList_s* list) {
+	listEntry_s* entry;
+	if(list->count < 0 || list->count >= LIST_MAX_ENTRIES) return NULL;
+	entry = &list->entry[list->count++];
+	memset(entry, 0, sizeof(*entry));
+	return entry;
+}
+
+int UI_List(int windowID, int elementID, float x, float y, float w, float h, float scale, int col, int row, int listStyle, int listID) {
+	int id;
+	if(!UI_ValidList(windowID, listID)) return NONE;
+	id = UI_GenericItem(windowID, elementID, ETYPE_LIST, x, y, w, h, "", 0, 0, scale);
+	if(id == NONE) return id;
 	shell.window[windowID].element[id].listStyle = listStyle;
-	shell.window[windowID].element[id].listContent = listContent;
-	shell.window[windowID].element[id].col = col;
-	shell.window[windowID].element[id].row = row;
+	shell.window[windowID].element[id].col = (int)fmax(1.0, (double)col);
+	shell.window[windowID].element[id].row = (int)fmax(1.0, (double)row);
 	shell.window[windowID].element[id].listID = listID;
 	return id;
 }
 
-void UI_FillListFiles(int windowID, char* folder, char* ext, char* drawDir, int listID) {  // Заполняет список файлов
-	memset(&shell.window[windowID].fileList[listID], 0, sizeof(shell.window[windowID].fileList[listID]));
-	shell.window[windowID].fileList[listID].count = trap_FS_GetFileList(folder, ext, shell.window[windowID].fileList[listID].list, FILELIST_MAX_LENGTH);
-	StringCopy(shell.window[windowID].fileList[listID].folder, folder, MAX_JS_STRINGSIZE);
-	StringCopy(shell.window[windowID].fileList[listID].ext, ext, MAX_JS_STRINGSIZE);
-	StringCopy(shell.window[windowID].fileList[listID].drawDir, drawDir, MAX_JS_STRINGSIZE);
-}
-
-char* UI_GetFileFromList(window_s* window, int listID, int index) {  // Возвращает имя файла из списка
-	int i;
-	char* file = window->fileList[listID].list;
-	static char getFileFromList_buffer[MAX_JS_STRINGSIZE];
-
-	for(i = 0; i < index; i++) {
-		if(i >= window->fileList[listID].count) return "";
-		file += strlen(file) + 1;
+void UI_ListSetCount(int windowID, int listID, int count) {
+	uiList_s* list;
+	int oldCount, newCount, i;
+	if(!UI_ValidList(windowID, listID)) return;
+	list = &shell.window[windowID].lists[listID];
+	oldCount = clamp(list->count, 0, LIST_MAX_ENTRIES);
+	newCount = clamp(count, 0, LIST_MAX_ENTRIES);
+	if(newCount > oldCount) {
+		for(i = oldCount; i < newCount; i++) UI_ListPreparePreview(&list->entry[i]);
+	} else if(newCount < oldCount) {
+		memset(&list->entry[newCount], 0, (oldCount - newCount) * sizeof(listEntry_s));
+		for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
+			element_s* element = &shell.window[windowID].element[i];
+			if(!element->created || element->type != ETYPE_LIST || element->listID != listID) continue;
+			if(newCount == 0 || element->scroll >= newCount) element->scroll = 0;
+			if(newCount == 0 || element->value >= newCount) {
+				element->value = 0;
+				element->field[0] = '\0';
+			}
+		}
 	}
-
-	memcpy(getFileFromList_buffer, file, strlen(file));
-	getFileFromList_buffer[strlen(file)] = '\0';
-	return getFileFromList_buffer;
+	list->count = newCount;
 }
 
-int UI_GetFileListCount(window_s* window, int listID) {  // Возвращает количество файлов в списке
-	return window->fileList[listID].count;
+void UI_ListClear(int windowID, int listID) {
+	int i;
+	uiList_s* list;
+	if(!UI_ValidList(windowID, listID)) return;
+	list = &shell.window[windowID].lists[listID];
+	memset(list->entry, 0, sizeof(list->entry));
+	list->count = 0;
+	for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
+		element_s* element = &shell.window[windowID].element[i];
+		if(element->created && element->type == ETYPE_LIST && element->listID == listID) {
+			element->scroll = 0;
+			element->value = 0;
+			element->field[0] = '\0';
+		}
+	}
+}
+
+int UI_ListAddFiles(int windowID, int listID, const char* folder, const char* extension, const char* iconDir, int previewType) {
+	uiList_s* list;
+	char* file;
+	char* bufferEnd = listScanBuffer + sizeof(listScanBuffer);
+	int fileCount, added = 0, i;
+
+	if(!UI_ValidList(windowID, listID) || !folder || !extension || !iconDir) return 0;
+	list = &shell.window[windowID].lists[listID];
+	memset(listScanBuffer, 0, sizeof(listScanBuffer));
+	fileCount = trap_FS_GetFileList(folder, extension, listScanBuffer, sizeof(listScanBuffer));
+	listScanBuffer[sizeof(listScanBuffer) - 1] = '\0';
+	file = listScanBuffer;
+
+	for(i = 0; i < fileCount && list->count < LIST_MAX_ENTRIES && file < bufferEnd; i++) {
+		listEntry_s* entry;
+		char* terminator = memchr(file, '\0', bufferEnd - file);
+		char rawName[MAX_JS_STRINGSIZE];
+		char fullPath[MAX_JS_STRINGSIZE];
+		char iconPath[MAX_JS_STRINGSIZE];
+		char fileExtension[LIST_MAX_EXTENSION] = "";
+		char* dot;
+		int fileLength;
+		int rawLength;
+		bool isDirectory;
+
+		if(!terminator) break;
+		fileLength = terminator - file;
+		if(fileLength <= 0) break;
+		if(fileLength >= sizeof(rawName)) {
+			file = terminator + 1;
+			continue;
+		}
+		Q_strncpyz(rawName, file, sizeof(rawName));
+		rawLength = strlen(rawName);
+		isDirectory = (file[fileLength - 1] == '/');
+		if(isDirectory && rawLength > 0) rawName[rawLength - 1] = '\0';
+		if(!rawName[0] || !strcmp(rawName, ".") || !strcmp(rawName, "..")) {
+			file = terminator + 1;
+			continue;
+		}
+
+		entry = UI_ListAppendEntry(list);
+		if(!entry) break;
+		entry->type = isDirectory ? LIST_ENTRY_DIRECTORY : LIST_ENTRY_FILE;
+		entry->fileType = isDirectory ? LIST_FILETYPE_DIRECTORY : LIST_FILETYPE_UNKNOWN;
+		entry->previewType = previewType;
+
+		if(isDirectory) {
+			Q_strncpyz(entry->name, rawName, sizeof(entry->name));
+		} else {
+			dot = strrchr(rawName, '.');
+			if(dot && strlen(dot) < sizeof(fileExtension)) Q_strncpyz(fileExtension, dot, sizeof(fileExtension));
+			COM_StripExtension(rawName, entry->name, sizeof(entry->name));
+			entry->fileType = UI_ListFileType(fileExtension);
+		}
+		Q_strncpyz(entry->extension, fileExtension, sizeof(entry->extension));
+		UI_ListJoinPath(fullPath, sizeof(fullPath), folder, rawName);
+		if(isDirectory && fullPath[strlen(fullPath) - 1] != '/') Q_strcat(fullPath, sizeof(fullPath), "/");
+		Q_strncpyz(entry->path, fullPath, sizeof(entry->path));
+
+		if(iconDir[0] && !isDirectory) {
+			UI_ListJoinPath(iconPath, sizeof(iconPath), iconDir, entry->name);
+			Q_strncpyz(entry->iconPath, iconPath, sizeof(entry->iconPath));
+		}
+		UI_ListPreparePreview(entry);
+		added++;
+		file = terminator + 1;
+	}
+	if(i < fileCount && list->count >= LIST_MAX_ENTRIES) {
+		trap_Print("#ff5UI list: entry limit reached (4096)\n");
+	}
+	return added;
 }
 
 void UI_SetMargin(int windowID, int elementID, float x, float y, float w, float h) {  // Устанавливает отступы

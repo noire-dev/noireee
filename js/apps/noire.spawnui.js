@@ -71,41 +71,59 @@ function NoireSpawn_UpdateTab(id) {
     ctx[id].elementHeight = 32;
     ctx[id].elementSpace = 5;
     ctx[id].elementFontScale = 0.80;
+    ui.listClear(id, 0);
+    ui.listClear(id, 1);
 
     if (ctx[id].tabs[ctx[id].currentTab].name === "Props") {
         if (ctx[id].currentFolder === "") {
-            ctx[id].spawnList = ui.listFiles(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, LCONTENT.MODEL, 0);
+            ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, 0);
             ui.setMargin(id, ctx[id].spawnList, 5, 5, 5, 5);
+            ui.listAddFiles(id, 0, "props/", ".md3", "props/", LIST_PREVIEW.MODEL);
         } else {
-            ctx[id].spawnList = ui.listFiles(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, LCONTENT.SHADER, 0);
+            ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, 0);
             ui.setMargin(id, ctx[id].spawnList, 26, 20, 26, 32);
-        }
-        ui.fillListFiles(id, "props/", ".md3", "props/", 0);
-        if (ctx[id].currentFolder === "") {
-            ui.fillListFiles(id, "props/", ".md3", "props/", 0);
-        } else {
-            ui.fillListFiles(id, "mtr/" + ctx[id].currentFolder + "/", ".png", "mtr/" + ctx[id].currentFolder + "/", 0);
+            ui.listAddFiles(id, 0, "mtr/" + ctx[id].currentFolder + "/", ".png", "mtr/" + ctx[id].currentFolder + "/", LIST_PREVIEW.IMAGE);
         }
     }
     if (ctx[id].tabs[ctx[id].currentTab].name === "Items") {
-        ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, LMODE.GAMEITEMS, 0);
+        ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, 0);
         ui.setMargin(id, ctx[id].spawnList, 26, 20, 26, 32);
+        var itemCount = api.item(qvm.ui, 0, "itemCount");
+        for (var itemID = 1; itemID < itemCount; itemID++) {
+            var itemName = api.item(qvm.ui, itemID, "pickup_name");
+            ui.listAddItem(id, 0, {
+                name: itemName,
+                type: LIST_ENTRY.FILE,
+                fileType: LIST_FILETYPE.GAMEITEM,
+                path: api.item(qvm.ui, itemID, "classname"),
+                iconPath: api.item(qvm.ui, itemID, "icon"),
+                previewType: LIST_PREVIEW.IMAGE
+            });
+        }
     }
     if (ctx[id].tabs[ctx[id].currentTab].name === "Spawnlists") {
-        ctx[id].spawnList = ui.listFiles(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, LCONTENT.SHADER, 0);
+        ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 128, 128, 0.65, 4, 4, LSTYLE.GRID, 0);
         ui.setMargin(id, ctx[id].spawnList, 26, 20, 26, 32);
         if (ctx[id].currentFolder === "") {
-            ui.fillListFiles(id, "js/spawnlists/", ".cfg", "js/spawnlists/icons/", 0);
+            ui.listAddFiles(id, 0, "js/spawnlists/", ".cfg", "js/spawnlists/icons/", LIST_PREVIEW.IMAGE);
         } else {
-            ui.fillListFiles(id, "js/spawnlists/" + ctx[id].currentFolder + "/", ".js", "js/spawnlists/" + ctx[id].currentFolder + "/icons/", 0);
+            ui.listAddFiles(id, 0, "js/spawnlists/" + ctx[id].currentFolder + "/", ".js", "js/spawnlists/" + ctx[id].currentFolder + "/icons/", LIST_PREVIEW.IMAGE);
         }
     }
     if (ctx[id].tabs[ctx[id].currentTab].name === "Tools") {
-        ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 512, 20, 0.65, 1, 25, LSTYLE.LIST, LMODE.TOOLS, 0);
+        ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 512, 20, 0.65, 1, 25, LSTYLE.LIST, 0);
+        for (var toolID = 0; toolID < tool.list.length; toolID++) {
+            ui.listAddItem(id, 0, {
+                name: tool.list[toolID].name,
+                type: LIST_ENTRY.FILE,
+                fileType: LIST_FILETYPE.TOOL,
+                path: ""
+            });
+        }
     }
     if (ctx[id].tabs[ctx[id].currentTab].name === "Music") {
-        ctx[id].spawnList = ui.listFiles(id, ctx[id].tabEndID, 234, 10, 512, 20, 0.65, 1, 25, LSTYLE.LIST, LCONTENT.NONE, 0);
-        ui.fillListFiles(id, "music/", ".mp3", "", 0);
+        ctx[id].spawnList = ui.list(id, ctx[id].tabEndID, 234, 10, 512, 20, 0.65, 1, 25, LSTYLE.LIST, 0);
+        ui.listAddFiles(id, 0, "music/", ".mp3", "", LIST_PREVIEW.NONE);
     }
 
     for (var i = ctx[id].tabStartID; i <= ctx[id].tabEndID; i++) {
@@ -141,8 +159,16 @@ function NoireSpawn_Call(id, eid, key) {
 
     if (ctx[id].tabs[ctx[id].currentTab].name === "Props" && eid == ctx[id].spawnList) {
         if (ctx[id].currentFolder === "") {
-            ui.fillListFiles(id, "mtr/" + api.element(id, ctx[id].spawnList, "field"), ".png", "", 1);
-            if (ui.getFileListCount(id, 1) > 0) {
+            var selectedIndex = api.element(id, ctx[id].spawnList, "value");
+            var selectedType = ui.listGet(id, 0, selectedIndex, "type");
+            if (selectedType == LIST_ENTRY.DIRECTORY) {
+                ctx[id].currentFolder = ui.listGet(id, 0, selectedIndex, "name");
+                NoireSpawn_UpdateTab(id);
+                return;
+            }
+            ui.listClear(id, 1);
+            ui.listAddFiles(id, 1, "mtr/" + api.element(id, ctx[id].spawnList, "field") + "/", ".png", "", LIST_PREVIEW.NONE);
+            if (ui.listCount(id, 1) > 0) {
                 ctx[id].currentFolder = api.element(id, ctx[id].spawnList, "field");
                 NoireSpawn_UpdateTab(id);
                 return;
@@ -160,11 +186,13 @@ function NoireSpawn_Call(id, eid, key) {
     }
 
     if (ctx[id].tabs[ctx[id].currentTab].name === "Spawnlists" && eid == ctx[id].spawnList) {
+        var selectedIndex = api.element(id, ctx[id].spawnList, "value");
         if (ctx[id].currentFolder === "") {
-            ctx[id].currentFolder = api.element(id, ctx[id].spawnList, "field");
+            // Root .cfg records act as virtual category names in the existing layout.
+            ctx[id].currentFolder = ui.listGet(id, 0, selectedIndex, "name");
             NoireSpawn_UpdateTab(id);
         } else {
-            qvm.cmd(qvm.ui, EXEC.APPEND, "set spawn_cmd js.open js/spawnlists/" + ctx[id].currentFolder + "/" + api.element(id, ctx[id].spawnList, "field") + ".js" + ";");
+            qvm.cmd(qvm.ui, EXEC.APPEND, "set spawn_cmd js.open " + ui.listGet(id, 0, selectedIndex, "path") + ";");
             qvm.cmd(qvm.ui, EXEC.APPEND, "vstr spawn_cmd");
         }
     }

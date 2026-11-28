@@ -8,6 +8,11 @@ cvar.register("noire.musicplayer.coverBGinAlbums", "0", CVAR.ARCHIVE);
 cvar.register("noire.musicplayer.notify", "1", CVAR.ARCHIVE);
 cvar.register("noire.musicplayer.artwork", "artwork", CVAR.ARCHIVE);
 
+function NoireMusic_GetTrackFileName(id, listID, index) {
+    var path = ui.listGet(id, listID, index, "path");
+    return path.substring(path.lastIndexOf("/") + 1);
+}
+
 function NoireMusic_Init(appID) {
     var id = ui.window(-1, app.list[appID].nameid, app.list[appID].name, app.list[appID].icon, 0, 512 + 20, 512 + 20 + 64, color.white, color.windowHeader, color.window);
     if (!ctx[id]) ctx[id] = {};
@@ -62,9 +67,10 @@ function NoireMusic_SwitchPage(id) {
                 if (cvar.int("noire.musicplayer.accentCoverBG")) ctx[id].bgCover = ui.picture(id, ctx[id].tabEndID, 0, 0, 512 + 20, 512 + 20, "music/" + ctx[id].currentPlayingFolder + "/" + cvar.string("noire.musicplayer.artwork"), 0, color.accent3);
                 else ctx[id].bgCover = ui.picture(id, ctx[id].tabEndID, 0, 0, 512 + 20, 512 + 20, "music/" + ctx[id].currentPlayingFolder + "/" + cvar.string("noire.musicplayer.artwork"), 0, color.transparent32);
             }
-            ctx[id].musicList = ui.listFiles(id, ctx[id].tabEndID += 1, 10, 10, 512 / cvar.int("noire.musicplayer.albumSize"), 512 / cvar.int("noire.musicplayer.albumSize"), 0.50, cvar.int("noire.musicplayer.albumSize"), cvar.int("noire.musicplayer.albumSize"), LSTYLE.GRID, LCONTENT.SHADER, 0);
+            ctx[id].musicList = ui.list(id, ctx[id].tabEndID += 1, 10, 10, 512 / cvar.int("noire.musicplayer.albumSize"), 512 / cvar.int("noire.musicplayer.albumSize"), 0.50, cvar.int("noire.musicplayer.albumSize"), cvar.int("noire.musicplayer.albumSize"), LSTYLE.GRID, 0);
             ui.setMargin(id, ctx[id].musicList, 15, 5, 15, 25);
-            ui.fillListFiles(id, "music/", "/", "music/", 0);
+            ui.listClear(id, 0);
+            ui.listAddFiles(id, 0, "music/", "/", "music/", LIST_PREVIEW.IMAGE);
             api.element(id, ctx[id].musicList, "scroll", ctx[id].albumFolderScroll);
             api.element(id, ctx[id].musicList, "style", UI.DROPSHADOW | UI.BOLD);
         } else {
@@ -80,8 +86,9 @@ function NoireMusic_SwitchPage(id) {
             ctx[id].addToPlaylist = ui.button(id, ctx[id].tabEndID += 1, 108, 108, 18, 18, "+", UI.CENTER, color.dark4, 1.00);
             api.element(id, ctx[id].addToPlaylist, "hoverStyle", UI.ACCENT);
             api.element(id, ctx[id].addToPlaylist, "baseCorner", 999999);
-            ctx[id].musicList = ui.listFiles(id, ctx[id].tabEndID += 1, 10, 10 + 128, 512, 20, 0.50, 1, 19, LSTYLE.LIST, LCONTENT.SHADER, 0);
-            ui.fillListFiles(id, "music/" + ctx[id].currentFolder, ".mp3", "", 0);
+            ctx[id].musicList = ui.list(id, ctx[id].tabEndID += 1, 10, 10 + 128, 512, 20, 0.50, 1, 19, LSTYLE.LIST, 0);
+            ui.listClear(id, 0);
+            ui.listAddFiles(id, 0, "music/" + ctx[id].currentFolder + "/", ".mp3", "", LIST_PREVIEW.NONE);
             api.element(id, ctx[id].musicList, "style", UI.DROPSHADOW | UI.BOLD);
         }
     }
@@ -151,14 +158,15 @@ function NoireMusic_Call(id, eid, key) {
             NoireMusic_SwitchBottom(id);
             if (cvar.int("noire.musicplayer.notify")) cg.notify(ctx[id].currentMusic, NOTIFY.CUSTOM, 0, "music/" + ctx[id].currentPlayingFolder + "/" + cvar.string("noire.musicplayer.artwork"));
             ctx[id].currentPlaylistLength = 0;
-            for (var i = 0; i < ui.getFileListCount(id, 0); i++) {
-                ctx[id].currentPlaylist[i] = ui.getFileFromList(id, 0, i);
+            var selectedTrackFile = NoireMusic_GetTrackFileName(id, 0, api.element(id, ctx[id].musicList, "value"));
+            for (var i = 0; i < ui.listCount(id, 0); i++) {
+                ctx[id].currentPlaylist[i] = NoireMusic_GetTrackFileName(id, 0, i);
                 ctx[id].currentPlaylistCover[i] = "music/" + ctx[id].currentFolder + "/" + cvar.string("noire.musicplayer.artwork");
                 ctx[id].currentPlaylistFolder[i] = ctx[id].currentFolder;
                 ctx[id].currentPlaylistLength += 1;
             }
             for (var i = 0; i < ctx[id].currentPlaylistLength; i++) {
-                if (ctx[id].currentPlaylist[i] === ctx[id].currentMusic) {
+                if (ctx[id].currentPlaylist[i] === selectedTrackFile && ctx[id].currentPlaylistFolder[i] === ctx[id].currentFolder) {
                     ctx[id].currentPlaylistPosition = i;
                     break;
                 }
@@ -171,14 +179,16 @@ function NoireMusic_Call(id, eid, key) {
         ctx[id].currentFolder = "";
         NoireMusic_SwitchPage(id);
         ctx[id].currentPlaylistLength = 0;
-        for (var i = 0; i < ui.getFileListCount(id, 0); i++) {
-            if (ui.getFileFromList(id, 0, i) === "" || ui.getFileFromList(id, 0, i) === "." || ui.getFileFromList(id, 0, i) === "..") continue;
-            ui.fillListFiles(id, "music/" + ui.getFileFromList(id, 0, i), ".mp3", "", 1);
+        for (var i = 0; i < ui.listCount(id, 0); i++) {
+            if (ui.listGet(id, 0, i, "type") !== LIST_ENTRY.DIRECTORY) continue;
+            var albumFolder = ui.listGet(id, 0, i, "name");
+            ui.listClear(id, 1);
+            ui.listAddFiles(id, 1, "music/" + albumFolder + "/", ".mp3", "", LIST_PREVIEW.NONE);
             var oldPlaylistLength = ctx[id].currentPlaylistLength;
-            for (var j = 0; j < ui.getFileListCount(id, 1); j++) {
-                ctx[id].currentPlaylist[j + oldPlaylistLength] = ui.getFileFromList(id, 1, j);
-                ctx[id].currentPlaylistCover[j + oldPlaylistLength] = "music/" + ui.getFileFromList(id, 0, i) + "/" + cvar.string("noire.musicplayer.artwork");
-                ctx[id].currentPlaylistFolder[j + oldPlaylistLength] = ui.getFileFromList(id, 0, i);
+            for (var j = 0; j < ui.listCount(id, 1); j++) {
+                ctx[id].currentPlaylist[j + oldPlaylistLength] = NoireMusic_GetTrackFileName(id, 1, j);
+                ctx[id].currentPlaylistCover[j + oldPlaylistLength] = "music/" + albumFolder + "/" + cvar.string("noire.musicplayer.artwork");
+                ctx[id].currentPlaylistFolder[j + oldPlaylistLength] = albumFolder;
                 ctx[id].currentPlaylistLength += 1;
             }
         }
@@ -200,20 +210,21 @@ function NoireMusic_Call(id, eid, key) {
         api.window(id, "name", "Music Player");
     }
     if (eid == ctx[id].addToPlaylist) {
-        var oldPlaylistLength = ctx[id].currentPlaylistLength;
         var duplicateFound = 0;
-        for (var i = 0; i < ui.getFileListCount(id, 0); i++) {
+        for (var i = 0; i < ui.listCount(id, 0); i++) {
+            var trackName = NoireMusic_GetTrackFileName(id, 0, i);
+            duplicateFound = 0;
             for (var j = 0; j < ctx[id].currentPlaylistLength; j++) {
-                if (ctx[id].currentPlaylist[j] === ui.getFileFromList(id, 0, i)) {
+                if (ctx[id].currentPlaylist[j] === trackName && ctx[id].currentPlaylistFolder[j] === ctx[id].currentFolder) {
                     duplicateFound = 1;
                     break;
                 }
                 duplicateFound = 0;
             }
             if (!duplicateFound) {
-                ctx[id].currentPlaylist[i + oldPlaylistLength] = ui.getFileFromList(id, 0, i);
-                ctx[id].currentPlaylistCover[i + oldPlaylistLength] = "music/" + ctx[id].currentFolder + "/" + cvar.string("noire.musicplayer.artwork");
-                ctx[id].currentPlaylistFolder[i + oldPlaylistLength] = ctx[id].currentFolder;
+                ctx[id].currentPlaylist[ctx[id].currentPlaylistLength] = trackName;
+                ctx[id].currentPlaylistCover[ctx[id].currentPlaylistLength] = "music/" + ctx[id].currentFolder + "/" + cvar.string("noire.musicplayer.artwork");
+                ctx[id].currentPlaylistFolder[ctx[id].currentPlaylistLength] = ctx[id].currentFolder;
                 ctx[id].currentPlaylistLength += 1;
             }
         }

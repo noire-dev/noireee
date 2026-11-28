@@ -346,9 +346,9 @@ void adjustFrom640(float* x, float* y, float* w, float* h, float* corner, float*
 void drawhShader(float x, float y, float w, float h, qhandle_t shaderID);
 void drawhShaderAdjusted(float x, float y, float w, float h, qhandle_t shaderID);
 void drawModel(float x, float y, float w, float h, const char* model, float scale);
+void drawModelHandle(float x, float y, float w, float h, qhandle_t modelHandle, const char* model, float scale);
 void drawModelAdjusted(float x, float y, float w, float h, const char* model, float scale);
 void drawShader(float x, float y, float w, float h, const char* file);
-void drawShaderInFolder(float x, float y, float w, float h, const char* dir);
 void drawShaderAdjusted(float x, float y, float w, float h, const char* file);
 void drawColoredShader(float x, float y, float w, float h, const char* file, float* color);
 void drawColoredShaderAdjusted(float x, float y, float w, float h, const char* file, float* color);

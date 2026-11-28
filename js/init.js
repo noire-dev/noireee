@@ -7,15 +7,9 @@ const js = {
     shellUpdate: jsCount += 1,
     shellBackgroundUpdate: jsCount += 1,
     shellShutdown: jsCount += 1,
-    getApp: jsCount += 1,
-    getAppName: jsCount += 1,
-    getAppIcon: jsCount += 1,
     launchApp: jsCount += 1,
     HUDInit: jsCount += 1,
     HUDDraw: jsCount += 1,
-    getTool: jsCount += 1,
-    getToolNameID: jsCount += 1,
-    getToolName: jsCount += 1,
     initTool: jsCount += 1,
     callTool: jsCount += 1,
     gameRunFrame: jsCount += 1,
@@ -78,10 +72,8 @@ const vm = {
     createSpin: vmCount += 1,
     createField: vmCount += 1,
     createList: vmCount += 1,
-    createListFiles: vmCount += 1,
-    fillListFiles: vmCount += 1,
-    getFileFromList: vmCount += 1,
-    getFileListCount: vmCount += 1,
+    listAddFiles: vmCount += 1,
+    listClear: vmCount += 1,
     setMargin: vmCount += 1,
 };
 
@@ -110,6 +102,8 @@ const CVAR = {
 
 const limits = {
     maxElements: 512,
+    maxListsPerWindow: 4,
+    maxListEntries: 4096,
     maxAddons: 4096,
 };
 

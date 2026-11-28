@@ -25,8 +25,7 @@
 #define ETYPE_SPIN 6
 #define ETYPE_FIELD 7
 #define ETYPE_LIST 8
-#define ETYPE_LISTFILES 9
-#define ETYPE_WINDOWBUTTON 10
+#define ETYPE_WINDOWBUTTON 9
 
 #define EMODE_NONE 0
 #define EMODE_INT 1
@@ -38,16 +37,31 @@
 #define LSTYLE_NONE 0
 #define LSTYLE_GRID 1
 #define LSTYLE_LIST 2
+#define LSTYLE_LIST_ICON 3
 
-#define LCONTENT_NONE 0
-#define LCONTENT_SHADER 1
-#define LCONTENT_MODEL 2
+#define LIST_ENTRY_DIRECTORY 0
+#define LIST_ENTRY_FILE 1
 
-#define LTYPE_NONE 0
-#define LTYPE_APPS 1
-#define LTYPE_PLAYERMODELS 2
-#define LTYPE_GAMEITEMS 3
-#define LTYPE_TOOLS 4
+#define LIST_FILETYPE_UNKNOWN 0
+#define LIST_FILETYPE_DIRECTORY 1
+#define LIST_FILETYPE_IMAGE 2
+#define LIST_FILETYPE_MODEL 3
+#define LIST_FILETYPE_AUDIO 4
+#define LIST_FILETYPE_MAP 5
+#define LIST_FILETYPE_CONFIG 6
+#define LIST_FILETYPE_SCRIPT 7
+#define LIST_FILETYPE_APPLICATION 8
+#define LIST_FILETYPE_PLAYERMODEL 9
+#define LIST_FILETYPE_GAMEITEM 10
+#define LIST_FILETYPE_TOOL 11
+
+#define LIST_PREVIEW_NONE 0
+#define LIST_PREVIEW_IMAGE 1
+#define LIST_PREVIEW_MODEL 2
+
+// Static per-window UI list storage: four lists, with no per-operation malloc/free.
+#define LIST_MAX_EXTENSION 16
+#define LIST_MAX_ENTRIES 4096
 
 #define ELEMENT_OPTIONLENGTH 64
 #define ELEMENT_OPTIONSCOUNT 64
@@ -81,9 +95,6 @@ typedef struct {
 	int fieldPosition;
 
 	int listStyle;
-	int listContent;
-	int listType;
-	int listSubtype;
 	int scroll;
 	float itemW, itemH;
 	int col, row;
@@ -93,17 +104,25 @@ typedef struct {
 	float baseMargin4[4], margin4[4];
 } element_s;
 
-#define FILELIST_MAX_LENGTH (1024 * 1024)
 typedef struct {
-	char list[FILELIST_MAX_LENGTH];
+	char name[MAX_JS_STRINGSIZE];
+	int type;
+	int fileType;
+	char path[MAX_JS_STRINGSIZE];
+	char iconPath[MAX_JS_STRINGSIZE];
+	char extension[LIST_MAX_EXTENSION];
+	int previewType;
+	int previewHandle;
+	bool isHidden;
+} listEntry_s;
+
+typedef struct {
 	int count;
-	char folder[MAX_JS_STRINGSIZE];
-	char ext[MAX_JS_STRINGSIZE];
-	char drawDir[MAX_JS_STRINGSIZE];
-} fileList_s;
+	listEntry_s entry[LIST_MAX_ENTRIES];
+} uiList_s;
 
 #define WINDOW_MAX_ELEMENTS 512
-#define WINDOW_MAX_LISTS 2
+#define WINDOW_MAX_LISTS 4
 typedef struct {
 	bool created;
 	bool minimized;
@@ -121,7 +140,7 @@ typedef struct {
 	int focusedElement;
 	int keyCapture;
 	element_s element[WINDOW_MAX_ELEMENTS];
-	fileList_s fileList[WINDOW_MAX_LISTS];
+	uiList_s lists[WINDOW_MAX_LISTS];
 	float worldX, worldY, worldZ;
 	float worldScale;
 	bool worldDisable;
@@ -130,24 +149,12 @@ typedef struct {
 } window_s;
 
 typedef struct {
-	char name[MAX_JS_STRINGSIZE];
-	char icon[MAX_JS_STRINGSIZE];
-} app_s;
-
-typedef struct {
-	char nameID[MAX_JS_STRINGSIZE];
-	char name[MAX_JS_STRINGSIZE];
-} tool_s;
-
-typedef struct {
 	bool saved;
 	char nameID[MAX_JS_STRINGSIZE];
 	float x, y;
 	float scaleFactor;
 } saveState_s;
 
-#define SHELL_MAX_APPS 4096
-#define SHELL_MAX_TOOLS 4096
 #define SHELL_MAX_WINDOWS 16
 typedef struct {
 	int cursorX, cursorY;
@@ -156,8 +163,6 @@ typedef struct {
 	bool rendered;
 	int debug;
 	bool onMap;
-	app_s app[SHELL_MAX_APPS];
-	int appCount;
 	int focusedWindow;
 	int activeWindow;
 	int zOrder[SHELL_MAX_WINDOWS];
@@ -168,8 +173,6 @@ typedef struct {
 	bool windowOutline;
 	bool windowColoredOutline;
 
-	tool_s tool[SHELL_MAX_TOOLS];
-	int toolCount;
 } shell_s;
 extern shell_s shell;
 
@@ -200,11 +203,10 @@ int UI_Slider(int windowID, int elementID, float x, float y, float w, float h, c
 int UI_Action(int windowID, int elementID, float x, float y, float w, float h, char* text, int style, int color, float scale, char* cvar);
 int UI_Spin(int windowID, int elementID, float x, float y, float w, float h, char* text, int style, int color, float scale, char* cvar, int mode);
 int UI_Field(int windowID, int elementID, float x, float y, float w, float h, char* text, int style, int color, float scale, char* cvar);
-int UI_List(int windowID, int elementID, float x, float y, float w, float h, float scale, int col, int row, int listStyle, int listType, int listSubtype);
-int UI_ListFiles(int windowID, int elementID, float x, float y, float w, float h, float scale, int col, int row, int listStyle, int listContent, int listID);
-void UI_FillListFiles(int windowID, char* folder, char* ext, char* drawDir, int listID);
-char* UI_GetFileFromList(window_s* window, int listID, int index);
-int UI_GetFileListCount(window_s* window, int listID);
+int UI_List(int windowID, int elementID, float x, float y, float w, float h, float scale, int col, int row, int listStyle, int listID);
+int UI_ListAddFiles(int windowID, int listID, const char* folder, const char* extension, const char* iconDir, int previewType);
+void UI_ListSetCount(int windowID, int listID, int count);
+void UI_ListClear(int windowID, int listID);
 void UI_SetMargin(int windowID, int elementID, float x, float y, float w, float h);
 
 // Вызовы движка

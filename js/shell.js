@@ -38,8 +38,19 @@ function Shell_Init() {
     api.element(shell.apps.window, shell.apps.text, "hoverStyle", 0);
     shell.apps.button = ui.button(shell.apps.window, -1, 320 - 80, 512 - 32, 160, 28, "Apps", UI.CENTER | UI.BOLD | UI.NO_TOP_LEFT | UI.NO_TOP_RIGHT, color.background, 0.75);
     shell.apps.buttonH = api.element(shell.apps.window, shell.apps.button, "baseH") * shell.scale;
-    shell.apps.appList = ui.list(shell.apps.window, -1, 32, 48 + 12, 96, 96, 0.70, 6, 4, LSTYLE.GRID, LMODE.APPS, 0);
+    shell.apps.appList = ui.list(shell.apps.window, -1, 32, 48 + 12, 96, 96, 0.70, 6, 4, LSTYLE.GRID, 0);
     ui.setMargin(shell.apps.window, shell.apps.appList, 16, 16, 16, 16);
+    ui.listClear(shell.apps.window, 0);
+    for (var appID = 0; appID < app.list.length; appID++) {
+        ui.listAddItem(shell.apps.window, 0, {
+            name: app.list[appID].name,
+            type: LIST_ENTRY.FILE,
+            fileType: LIST_FILETYPE.APPLICATION,
+            path: "",
+            iconPath: app.list[appID].icon,
+            previewType: LIST_PREVIEW.IMAGE
+        });
+    }
     shell.apps.animStatus = 0;
     shell.apps.anim = { y: 0 };
     shell.apps.anim.y = -1 - (shell.apps.h - shell.apps.buttonH);
@@ -143,8 +154,8 @@ function Shell_Callback(windowID, elementID, key) {
         }
         if (elementID == shell.apps.appList) {
             Shell_Callback(shell.apps.window, shell.apps.button, KEY.MOUSE1);
-            var selectedApp = api.element(shell.apps.window, shell.apps.appList, "value");
-            app.launch(selectedApp);
+            var selectedIndex = api.element(shell.apps.window, shell.apps.appList, "value");
+            app.launch(selectedIndex);
         }
     }
 }

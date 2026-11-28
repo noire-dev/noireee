@@ -53,30 +53,6 @@ void JS_ShellShutdown(int windowID) {
 	JS_Function(JS_SHELLSHUTDOWN);
 }
 
-int JS_GetApp(int id) {
-	JS_StackClean();
-	jsargs.t[0] = JS_TYPE_INT;
-	jsargs.v[0].i = id;
-	JS_Function(JS_GETAPP);
-	return jsresult.v.i;
-}
-
-const char* JS_GetAppName(int id) {
-	JS_StackClean();
-	jsargs.t[0] = JS_TYPE_INT;
-	jsargs.v[0].i = id;
-	JS_Function(JS_GETAPPNAME);
-	return jsresult.v.s;
-}
-
-const char* JS_GetAppIcon(int id) {
-	JS_StackClean();
-	jsargs.t[0] = JS_TYPE_INT;
-	jsargs.v[0].i = id;
-	JS_Function(JS_GETAPPICON);
-	return jsresult.v.s;
-}
-
 void JS_LaunchApp(char* nameID) {
 	JS_StackClean();
 	jsargs.t[0] = JS_TYPE_STRING;
@@ -92,30 +68,6 @@ void JS_HUDInit(void) {
 void JS_HUDDraw(void) {
 	JS_StackClean();
 	JS_Function(JS_HUDDRAW);
-}
-
-int JS_GetTool(int id) {
-	JS_StackClean();
-	jsargs.t[0] = JS_TYPE_INT;
-	jsargs.v[0].i = id;
-	JS_Function(JS_GETTOOL);
-	return jsresult.v.i;
-}
-
-const char* JS_GetToolNameID(int id) {
-	JS_StackClean();
-	jsargs.t[0] = JS_TYPE_INT;
-	jsargs.v[0].i = id;
-	JS_Function(JS_GETTOOLNAMEID);
-	return jsresult.v.s;
-}
-
-const char* JS_GetToolName(int id) {
-	JS_StackClean();
-	jsargs.t[0] = JS_TYPE_INT;
-	jsargs.v[0].i = id;
-	JS_Function(JS_GETTOOLNAME);
-	return jsresult.v.s;
 }
 
 void JS_ToolInit(int id) {

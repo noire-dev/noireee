@@ -69,36 +69,6 @@ void drawShader(float x, float y, float w, float h, const char* file) {
 	}
 }
 
-static char sh_list[131072];
-
-void drawShaderInFolder(float x, float y, float w, float h, const char* dir) {
-	qhandle_t shaderID = 0;
-	int numfiles;
-	char* fileptr;
-	int i;
-	int filelen;
-
-	numfiles = trap_FS_GetFileList(dir, "*", sh_list, 131072);
-	fileptr = sh_list;
-	for(i = 0; i < numfiles; i++, fileptr += filelen + 1) {
-		filelen = strlen(fileptr);
-		if(!strcmp(fileptr + filelen - 3, "png") || !strcmp(fileptr + filelen - 3, "jpg") || !strcmp(fileptr + filelen - 3, "tga")) {
-			shaderID = trap_R_RegisterShaderNoMip(va("%s/%s", dir, fileptr));
-			break;
-		}
-	}
-	if(shaderID) {
-		trap_R_DrawStretchPic(x, y, w, h, 0, 0, 1, 1, shaderID);
-	} else {
-		if(w > h)
-			trap_R_DrawStretchPic(x + ((w - h) * 0.5), y, h, h, 0, 0, 1, 1, trap_R_RegisterShaderNoMip("menu/loading"));
-		else if(w < h)
-			trap_R_DrawStretchPic(x, y + ((h - w) * 0.5), w, w, 0, 0, 1, 1, trap_R_RegisterShaderNoMip("menu/loading"));
-		else
-			trap_R_DrawStretchPic(x, y, w, h, 0, 0, 1, 1, trap_R_RegisterShaderNoMip("menu/loading"));
-	}
-}
-
 void drawShaderAdjusted(float x, float y, float w, float h, const char* file) {
 	adjustFrom640(&x, &y, &w, &h, NULL, NULL);
 	drawShader(x, y, w, h, file);
@@ -385,7 +355,7 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 
 float stringWidth(const char* str, float fontScale, int style, int maxChars) { return drawChars(0, 0, str, cgui.colors[0], fontScale, style, maxChars, true, -1); }
 
-void drawModel(float x, float y, float w, float h, const char* model, float scale) {
+void drawModelHandle(float x, float y, float w, float h, qhandle_t modelHandle, const char* model, float scale) {
 	refdef_t refdef;
 	refEntity_t ent;
 	vec3_t origin;
@@ -419,7 +389,7 @@ void drawModel(float x, float y, float w, float h, const char* model, float scal
 
 	AnglesToAxis(angles, ent.axis);
 	ent.nonNormalizedAxes = false;
-	ent.hModel = trap_R_RegisterModel(model);
+	ent.hModel = modelHandle;
 	ent.shaderRGBA[0] = 128;
 	ent.shaderRGBA[1] = 128;
 	ent.shaderRGBA[2] = 128;
@@ -432,6 +402,10 @@ void drawModel(float x, float y, float w, float h, const char* model, float scal
 
 	trap_R_AddRefEntityToScene(&ent);
 	trap_R_RenderScene(&refdef);
+}
+
+void drawModel(float x, float y, float w, float h, const char* model, float scale) {
+	drawModelHandle(x, y, w, h, trap_R_RegisterModel(model), model, scale);
 }
 
 void drawModelAdjusted(float x, float y, float w, float h, const char* model, float scale) {

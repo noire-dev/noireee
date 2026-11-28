@@ -31,15 +31,9 @@ typedef enum {
 	JS_SHELLUPDATE,
 	JS_SHELLBACKGROUNDUPDATE,
 	JS_SHELLSHUTDOWN,
-	JS_GETAPP,
-	JS_GETAPPNAME,
-	JS_GETAPPICON,
 	JS_LAUNCHAPP,
 	JS_HUDINIT,
 	JS_HUDDRAW,
-	JS_GETTOOL,
-	JS_GETTOOLNAMEID,
-	JS_GETTOOLNAME,
 	JS_TOOLINIT,
 	JS_TOOLCALL,
 	JS_GAMERUNFRAME,
@@ -101,10 +95,8 @@ typedef enum {
 	VM_CREATESPIN,
 	VM_CREATEFIELD,
 	VM_CREATELIST,
-	VM_CREATELISTFILES,
-	VM_FILLLISTFILES,
-	VM_GETFILEFROMLIST,
-	VM_GETFILELISTCOUNT,
+	VM_LISTADDFILES,
+	VM_LISTCLEAR,
 	VM_SETMARGIN,
 } vmcall_t;
 
@@ -139,15 +131,9 @@ void JS_ShellCallback(int windowID, int elementID, int key);
 void JS_ShellUpdate(int windowID);
 void JS_ShellBackgroundUpdate(int windowID);
 void JS_ShellShutdown(int windowID);
-int JS_GetApp(int id);
-const char* JS_GetAppName(int id);
-const char* JS_GetAppIcon(int id);
 void JS_LaunchApp(char* nameID);
 void JS_HUDInit(void);
 void JS_HUDDraw(void);
-int JS_GetTool(int id);
-const char* JS_GetToolNameID(int id);
-const char* JS_GetToolName(int id);
 void JS_ToolInit(int id);
 void JS_ToolCall(int id, int targetID, int playerID, char* arg1, char* arg2, char* arg3, char* arg4, char* arg5, char* arg6, char* arg7, char* arg8, char* arg9);
 void JS_GameRunFrame(int levelTime, int frameNum);

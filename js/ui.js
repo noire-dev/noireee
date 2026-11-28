@@ -127,21 +127,34 @@ const LSTYLE = {
     NONE: 0,
     GRID: 1,
     LIST: 2,
-}
+    LIST_ICON: 3,
+};
 
-const LCONTENT = {
+const LIST_ENTRY = {
+    DIRECTORY: 0,
+    FILE: 1,
+};
+
+const LIST_FILETYPE = {
+    UNKNOWN: 0,
+    DIRECTORY: 1,
+    IMAGE: 2,
+    MODEL: 3,
+    AUDIO: 4,
+    MAP: 5,
+    CONFIG: 6,
+    SCRIPT: 7,
+    APPLICATION: 8,
+    PLAYERMODEL: 9,
+    GAMEITEM: 10,
+    TOOL: 11,
+};
+
+const LIST_PREVIEW = {
     NONE: 0,
-    SHADER: 1,
+    IMAGE: 1,
     MODEL: 2,
-}
-
-const LMODE = {
-    NONE: 0,
-    APPS: 1,
-    PLAYERMODELS: 2,
-    GAMEITEMS: 3,
-    TOOLS: 4,
-}
+};
 
 ui.func = function (windowID, elementID, func) {
     if (!ui.funcs[windowID]) ui.funcs[windowID] = {};
@@ -225,24 +238,54 @@ ui.field = function (windowID, elementID, x, y, w, h, text, style, color, scale,
     return qvm.call(vm.createField, qvm.ui, windowID, elementID, x, y, w, h, translatedText, style, color, scale, cvarString);
 }
 
-ui.list = function (windowID, elementID, x, y, w, h, scale, col, row, listStyle, listType, listSubtype) {
-    return qvm.call(vm.createList, qvm.ui, windowID, elementID, x, y, w, h, scale, col, row, listStyle, listType, listSubtype);
+ui.list = function (windowID, elementID, x, y, w, h, scale, col, row, listStyle, listID) {
+    if (listID === undefined) listID = 0;
+    return qvm.call(vm.createList, qvm.ui, windowID, elementID, x, y, w, h, scale, col, row, listStyle, listID);
 }
 
-ui.listFiles = function (windowID, elementID, x, y, w, h, scale, col, row, listStyle, listContent, listID) {
-    return qvm.call(vm.createListFiles, qvm.ui, windowID, elementID, x, y, w, h, scale, col, row, listStyle, listContent, listID);
+ui.listAddFiles = function (windowID, listID, folder, extension, iconDir, previewType) {
+    return qvm.call(vm.listAddFiles, qvm.ui, windowID, listID, folder, extension, iconDir || "", previewType || LIST_PREVIEW.NONE);
 }
 
-ui.fillListFiles = function (windowID, folder, ext, drawDir, listID) {
-    return qvm.call(vm.fillListFiles, qvm.ui, windowID, folder, ext, drawDir, listID);
+ui.listClear = function (windowID, listID) {
+    return qvm.call(vm.listClear, qvm.ui, windowID, listID);
 }
 
-ui.getFileFromList = function (windowID, listID, index) {
-    return qvm.call(vm.getFileFromList, qvm.ui, windowID, listID, index);
+ui.listCount = function (windowID, listID) {
+    return api.window(windowID, "listCount", undefined, listID);
 }
 
-ui.getFileListCount = function (windowID, listID) {
-    return qvm.call(vm.getFileListCount, qvm.ui, windowID, listID);
+ui.listGet = function (windowID, listID, index, field) {
+    var fields = {
+        name: "listEntryName",
+        type: "listEntryType",
+        fileType: "listEntryFileType",
+        path: "listEntryPath",
+        iconPath: "listEntryIconPath",
+        extension: "listEntryExtension",
+        previewType: "listEntryPreviewType",
+        previewHandle: "listEntryPreviewHandle",
+        isHidden: "listEntryIsHidden",
+    };
+    if (fields[field] === undefined || index < 0 || index >= ui.listCount(windowID, listID)) return undefined;
+    return api.window(windowID, fields[field], undefined, listID, index);
+}
+
+ui.listAddItem = function (windowID, listID, item) {
+    var index = ui.listCount(windowID, listID);
+    if (!item || index < 0 || index >= limits.maxListEntries) return -1;
+
+    api.window(windowID, "listEntryName", item.name || "", listID, index);
+    api.window(windowID, "listEntryType", item.type === undefined ? LIST_ENTRY.FILE : item.type, listID, index);
+    api.window(windowID, "listEntryFileType", item.fileType === undefined ? LIST_FILETYPE.UNKNOWN : item.fileType, listID, index);
+    api.window(windowID, "listEntryPath", item.path || "", listID, index);
+    api.window(windowID, "listEntryIconPath", item.iconPath || "", listID, index);
+    api.window(windowID, "listEntryExtension", item.extension || "", listID, index);
+    api.window(windowID, "listEntryPreviewType", item.previewType === undefined ? LIST_PREVIEW.NONE : item.previewType, listID, index);
+    api.window(windowID, "listEntryPreviewHandle", item.previewHandle || 0, listID, index);
+    api.window(windowID, "listEntryIsHidden", item.isHidden === true, listID, index);
+    api.window(windowID, "listCount", index + 1, listID);
+    return index;
 }
 
 ui.setMargin = function (windowID, elementID, x, y, w, h) {
