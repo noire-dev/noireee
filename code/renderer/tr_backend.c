@@ -337,20 +337,54 @@ void RB_BeginDrawingView(void) {
 RB_RenderDrawSurfList
 ==================
 */
-void RB_RenderDrawSurfList(drawSurf_t* drawSurfs, int numDrawSurfs) {
+/*
+ * Replay a recorded world run: the index ranges are already in the VaoCache, so
+ * the whole run is drawn with one RB_EndSurface per segment and no per-surface work.
+ */
+static void RB_ReplayWorldRun(const worldRun_t* run, shader_t* shader, int fogNum, bool useCubemap, const vec3_t cubemapOrigin, float cubemapBound) {
+	int s;
+
+	for(s = 0; s < run->numSegs; s++) {
+		const worldRunSeg_t* seg = &run->segs[s];
+
+		RB_BeginSurface(shader, fogNum, useCubemap, cubemapOrigin, cubemapBound);
+		VaoCache_BindVao();
+
+		tess.firstIndex = seg->firstIndex;
+		tess.numIndexes = seg->numIndexes;
+		tess.numVertexes = seg->numVertexes;
+		tess.useCacheVao = true;
+		tess.useInternalVao = false;
+		tess.replayVao = true;
+
+		RB_EndSurface();
+	}
+
+	// restore a clean "begun" state: a following same-sort transient surface may still be appended
+	RB_BeginSurface(shader, fogNum, useCubemap, cubemapOrigin, cubemapBound);
+}
+
+void RB_RenderDrawSurfList(worldSurfaceCache_t* worldCache, drawSurf_t* worldDrawSurfs, int numWorldDrawSurfs, drawSurf_t* drawSurfs, int numDrawSurfs) {
 	shader_t *shader = NULL, *oldShader;
 	int fogNum, oldFogNum;
 	int entityNum, oldEntityNum;
 	int dlighted, oldDlighted;
-	bool useCubemap, oldCubemapIndex;
+	bool useCubemap, oldUseCubemap;
 	vec3_t cubemapOrigin;
 	float cubemapBound;
 	bool depthRange, oldDepthRange, isCrosshair, wasCrosshair;
 	int i;
+	int worldIndex = 0;
+	int transientIndex = 0;
+	int totalDrawSurfs = numWorldDrawSurfs + numDrawSurfs;
 	drawSurf_t* drawSurf;
 	uint64_t oldSort = ~(uint64_t)0;
 	double originalTime;
 	FBO_t* fbo = NULL;
+
+#ifdef PROFILER_ENABLED
+	double drawListStartUs = s_traceActive ? RB_MicrosNow() : 0.0;
+#endif
 
 	// save original time for entity shader offsets
 	originalTime = backEnd.refdef.floatTime;
@@ -365,12 +399,28 @@ void RB_RenderDrawSurfList(drawSurf_t* drawSurfs, int numDrawSurfs) {
 	oldDepthRange = false;
 	wasCrosshair = false;
 	oldDlighted = false;
-	oldCubemapIndex = false;
+	oldUseCubemap = false;
 
-	backEnd.pc.c_surfaces += numDrawSurfs;
+	backEnd.pc.c_surfaces += totalDrawSurfs;
 
-	for(i = 0, drawSurf = drawSurfs; i < numDrawSurfs; i++, drawSurf++) {
-		if(drawSurf->sort == oldSort && drawSurf->useCubemap == oldCubemapIndex) {
+	for(i = 0; i < totalDrawSurfs; i++) {
+		worldRun_t* run = NULL;
+
+		/* Merge two already-sorted arrays without copying either one. Equal
+		 * sort keys keep BSP first, matching the original append order. */
+		if(worldIndex < numWorldDrawSurfs && (transientIndex >= numDrawSurfs || worldDrawSurfs[worldIndex].sort <= drawSurfs[transientIndex].sort)) {
+			/* A run has one sort key, so it is never split by transient surfaces: they
+			 * either all sort before it or (equal key) come after the whole run. */
+			if(worldCache && worldCache->runAt && worldIndex < worldCache->runAtCapacity && worldCache->runAt[worldIndex]) {
+				run = &worldCache->runs[worldCache->runAt[worldIndex] - 1];
+			}
+			drawSurf = &worldDrawSurfs[worldIndex++];
+		} else {
+			drawSurf = &drawSurfs[transientIndex++];
+		}
+		backEnd.currentDlightBits = drawSurf->hasDlightBits ? &drawSurf->dlightBits : NULL;
+
+		if(drawSurf->sort == oldSort && drawSurf->useCubemap == oldUseCubemap) {
 			if(backEnd.depthFill && shader && (shader->sort != SS_OPAQUE && shader->sort != SS_PORTAL)) continue;
 
 			// fast path, same as previous sort
@@ -387,7 +437,7 @@ void RB_RenderDrawSurfList(drawSurf_t* drawSurfs, int numDrawSurfs) {
 		// change the tess parameters if needed
 		// a "entityMergable" shader is a shader that can have surfaces from separate
 		// entities merged into a single batch, like smoke and blood puff sprites
-		if(shader != NULL && (shader != oldShader || fogNum != oldFogNum || dlighted != oldDlighted || useCubemap != oldCubemapIndex || (entityNum != oldEntityNum && !shader->entityMergable))) {
+		if(shader != NULL && (shader != oldShader || fogNum != oldFogNum || dlighted != oldDlighted || useCubemap != oldUseCubemap || (entityNum != oldEntityNum && !shader->entityMergable))) {
 			if(oldShader != NULL) {
 				RB_EndSurface();
 			}
@@ -396,7 +446,14 @@ void RB_RenderDrawSurfList(drawSurf_t* drawSurfs, int numDrawSurfs) {
 			oldShader = shader;
 			oldFogNum = fogNum;
 			oldDlighted = dlighted;
-			oldCubemapIndex = useCubemap;
+			oldUseCubemap = useCubemap;
+		}
+
+		// A run's segments must contain only the run's own surfaces. If an entity-mergable
+		// batch is still queued, flush it now, while the previous entity's matrix is current.
+		if(run && shader != NULL && r_worldRunReplay->integer && tess.numIndexes) {
+			RB_EndSurface();
+			RB_BeginSurface(shader, fogNum, useCubemap, cubemapOrigin, cubemapBound);
 		}
 
 		if(backEnd.depthFill && shader && (shader->sort != SS_OPAQUE && shader->sort != SS_PORTAL)) continue;
@@ -461,6 +518,22 @@ void RB_RenderDrawSurfList(drawSurf_t* drawSurfs, int numDrawSurfs) {
 			oldEntityNum = entityNum;
 		}
 
+		if(run && shader != NULL && r_worldRunReplay->integer) {
+			if(R_WorldRunReplayable(run, tess.shader)) {
+				RB_ReplayWorldRun(run, shader, fogNum, useCubemap, cubemapOrigin, cubemapBound);
+				backEnd.pc.c_runReplays++;
+				backEnd.pc.c_runReplaySurfs += run->count;
+				worldIndex += run->count - 1;
+				i += run->count - 1;
+				continue;
+			}
+
+			// first draw (or VaoCache was recycled): draw normally and record where the batch lands
+			R_WorldRunBeginRecord(run, tess.shader);
+			tess.recordRun = run;
+			backEnd.pc.c_runRecords++;
+		}
+
 		// add the triangles for this surface
 		rb_surfaceTable[*drawSurf->surface](drawSurf->surface);
 	}
@@ -479,6 +552,14 @@ void RB_RenderDrawSurfList(drawSurf_t* drawSurfs, int numDrawSurfs) {
 	GL_SetModelviewMatrix(backEnd.viewParms.world.modelMatrix);
 
 	qglDepthRange(0, 1);
+	backEnd.currentDlightBits = NULL;
+
+#ifdef PROFILER_ENABLED
+	if(s_traceActive) {
+		s_traceDrawListUs += RB_MicrosNow() - drawListStartUs;
+		s_traceDrawListCalls++;
+	}
+#endif
 }
 
 /*
@@ -761,12 +842,12 @@ HARDWARE OCCLUSION QUERIES (func_occlusion)
 цвета/глубины, на каждый объект один запрос (небо -> группы -> вода).
 Кадр N+1 (начало кадра): результаты читаются и превращаются в битовую маску
 скрытых групп, флаг "небо не видно" и флаги скрытой воды. Фронтенд кадра N+1
-фильтрует по ним поверхности так же, как по volumeFlags.
+фильтрует по ним поверхности так же, как по occlusionMask.
 
 Правила, которые держат картинку без дыр:
   - объект, чей бокс вне фрустума или внутри которого камера, НЕ тестируется и считается видимым (неизвестно = рисуем);
   - объект скрывается только после OCC_KEEP_FRAMES+1 подряд кадров "не виден", а проявляется сразу по первому положительному результату;
-  - фильтр действует ТОЛЬКО на основной вид игрока (R_SetupVolumeRules): зеркала, отражения, кубмапы, тени и скайбокс смотрят из других камер, для них результат игрока неверен.
+  - фильтр действует ТОЛЬКО на основной вид игрока (R_SetupViewRules): зеркала, отражения, кубмапы, тени и скайбокс смотрят из других камер, для них результат игрока неверен.
 ==============================================================================
 */
 
@@ -1033,6 +1114,25 @@ const void* RB_DrawSurfs(const void* data) {
 
 	cmd = (const drawSurfsCommand_t*)data;
 
+#ifdef PROFILER_ENABLED
+	double viewStartUs = 0.0;
+	int snapSurfaces = 0, snapBatches = 0, snapShaders = 0, snapBinds = 0, snapReplays = 0, snapReplaySurfs = 0, snapRecords = 0, snapIndexes = 0;
+	int viewFlags = cmd->viewParms.flags;
+	const char* viewFbo = cmd->viewParms.targetFbo ? cmd->viewParms.targetFbo->name : "screen";
+	double snapDrawListUs = s_traceDrawListUs;
+	if(s_traceActive) {
+		viewStartUs = RB_MicrosNow();
+		snapSurfaces = backEnd.pc.c_surfaces;
+		snapBatches = backEnd.pc.c_surfBatches;
+		snapShaders = backEnd.pc.c_shaders;
+		snapBinds = backEnd.pc.c_glslShaderBinds;
+		snapReplays = backEnd.pc.c_runReplays;
+		snapReplaySurfs = backEnd.pc.c_runReplaySurfs;
+		snapRecords = backEnd.pc.c_runRecords;
+		snapIndexes = backEnd.pc.c_totalIndexes;
+	}
+#endif
+
 	backEnd.refdef = cmd->refdef;
 	backEnd.viewParms = cmd->viewParms;
 
@@ -1060,7 +1160,7 @@ const void* RB_DrawSurfs(const void* data) {
 			qglPolygonOffset(2.0f, 4.0f);
 		}
 
-		RB_RenderDrawSurfList(cmd->drawSurfs, cmd->numDrawSurfs);
+		RB_RenderDrawSurfList(cmd->worldCache, cmd->worldCache ? cmd->worldCache->drawSurfs : NULL, cmd->worldCache ? cmd->worldCache->numDrawSurfs : 0, cmd->drawSurfs, cmd->numDrawSurfs);
 
 		if(isShadowView) {
 			qglDisable(GL_POLYGON_OFFSET_FILL);
@@ -1167,17 +1267,17 @@ const void* RB_DrawSurfs(const void* data) {
 
 	if(isDlightShadowView) {
 		qglColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
-		RB_RenderDrawSurfList(cmd->drawSurfs, cmd->numDrawSurfs);
+		RB_RenderDrawSurfList(cmd->worldCache, cmd->worldCache ? cmd->worldCache->drawSurfs : NULL, cmd->worldCache ? cmd->worldCache->numDrawSurfs : 0, cmd->drawSurfs, cmd->numDrawSurfs);
 		qglColorMask(!backEnd.colorMask[0], !backEnd.colorMask[1], !backEnd.colorMask[2], !backEnd.colorMask[3]);
 	} else if(!isShadowView) {
-		RB_RenderDrawSurfList(cmd->drawSurfs, cmd->numDrawSurfs);
+		RB_RenderDrawSurfList(cmd->worldCache, cmd->worldCache ? cmd->worldCache->drawSurfs : NULL, cmd->worldCache ? cmd->worldCache->numDrawSurfs : 0, cmd->drawSurfs, cmd->numDrawSurfs);
 
 		// func_occlusion: мир основного вида уже в глубине — ставим запросы по AABB
 		if(backEnd.viewParms.flags & VPF_OCCLUSIONTEST) RB_OcclusionTest();
 	}
 
 	{
-		bool skyboxActive = tr.world && tr.world->hasSkybox && r_3dsky->integer && !tr.hideSky && !(backEnd.refdef.rdflags & RDF_NOWORLDMODEL) && !(backEnd.viewParms.flags & VPF_SKYSKIPPED);
+		bool skyboxActive = tr.world && tr.world->hasSkybox && r_3dsky->integer && !(backEnd.refdef.rdflags & RDF_NOWORLDMODEL) && !(backEnd.viewParms.flags & VPF_SKYSKIPPED);
 		bool occlusionPass = skyboxActive ? (backEnd.viewParms.flags & VPF_SKYDRAWN) != 0 : !(backEnd.viewParms.flags & VPF_SKYBOX3D);
 
 		if(glRefConfig.framebufferObject && r_sunRays->integer && occlusionPass) {
@@ -1222,6 +1322,18 @@ const void* RB_DrawSurfs(const void* data) {
 	// to 2D drawing and causing the loading screen to be culled.
 	backEnd.viewParms.isReflected = false;
 	backEnd.viewParms.flags = 0;
+
+#ifdef PROFILER_ENABLED
+	if(s_traceActive) {
+		char flagsStr[128];
+		double viewUs = RB_MicrosNow() - viewStartUs;
+		s_traceViewsUs += viewUs;
+		RB_TraceFlagsString(viewFlags, flagsStr, sizeof(flagsStr));
+		ri.Printf(PRINT_ALL, "[backend] view %d: %.2f ms (drawlist %.2f) | world %d + transient %d | surfs drawn %d, batches %d, shaders(draws) %d, glsl binds %d | replay runs %d (%d surfs), recorded runs %d | tris*passes %d | fbo=%s | %s\n", s_traceViewNum++, viewUs / 1000.0, (s_traceDrawListUs - snapDrawListUs) / 1000.0, cmd->worldCache ? cmd->worldCache->numDrawSurfs : 0, cmd->numDrawSurfs, backEnd.pc.c_surfaces - snapSurfaces, backEnd.pc.c_surfBatches - snapBatches, backEnd.pc.c_shaders - snapShaders, backEnd.pc.c_glslShaderBinds - snapBinds, backEnd.pc.c_runReplays - snapReplays, backEnd.pc.c_runReplaySurfs - snapReplaySurfs, backEnd.pc.c_runRecords - snapRecords, (backEnd.pc.c_totalIndexes - snapIndexes) / 3, viewFbo, flagsStr);
+	}
+#endif
+
+	R_ReleaseWorldSurfaceCache(cmd->worldCache);
 
 	return (const void*)(cmd + 1);
 }
@@ -1316,8 +1428,13 @@ RB_SwapBuffers
 
 =============
 */
+#ifdef PROFILER_ENABLED
+static int s_backEndFrameStart;
+#endif
+
 const void* RB_SwapBuffers(const void* data) {
 	const swapBuffersCommand_t* cmd;
+	PROFILER_TIMER(stageStart);
 
 	// finish any 2D drawing if needed
 	if(tess.numIndexes) {
@@ -1326,13 +1443,50 @@ const void* RB_SwapBuffers(const void* data) {
 
 	cmd = (const swapBuffersCommand_t*)data;
 
-	RB_PresentToScreen();
+#ifdef PROFILER_ENABLED
+	tr.perfStats.backEndSubmitMsec = ri.Milliseconds() - s_backEndFrameStart;
+#endif
 
+#ifdef PROFILER_ENABLED
+	if(s_traceActive) {
+		double totalUs = RB_MicrosNow() - s_traceFrameStartUs;
+		ri.Printf(PRINT_ALL, "[backend] frame submit %.2f ms = views %.2f (of which drawlists %.2f in %d calls) + everything else %.2f (2D/UI, postprocess, occlusion, gamma, readbacks)\n", totalUs / 1000.0, s_traceViewsUs / 1000.0, s_traceDrawListUs / 1000.0, s_traceDrawListCalls, (totalUs - s_traceViewsUs) / 1000.0);
+		ri.Printf(PRINT_ALL, "[backend] other commands: 2D stretchpic %.2f ms (%d cmds) | set color %.2f (%d) | clear depth %.2f (%d) | postprocess %.2f (%d) | gamma %.2f (%d) | draw buffer %.2f (%d)\n", s_traceCmdUs[RC_STRETCH_PIC] / 1000.0, s_traceCmdCount[RC_STRETCH_PIC], s_traceCmdUs[RC_SET_COLOR] / 1000.0, s_traceCmdCount[RC_SET_COLOR], s_traceCmdUs[RC_CLEARDEPTH] / 1000.0, s_traceCmdCount[RC_CLEARDEPTH], s_traceCmdUs[RC_POSTPROCESS] / 1000.0, s_traceCmdCount[RC_POSTPROCESS], s_traceCmdUs[RC_GAMMA] / 1000.0, s_traceCmdCount[RC_GAMMA], s_traceCmdUs[RC_DRAW_BUFFER] / 1000.0, s_traceCmdCount[RC_DRAW_BUFFER]);
+		ri.Printf(PRINT_ALL, "[backend] postprocess CPU: tonemap %.2f | lut %.2f | bloom %.2f | movement blur %.2f | camera blur %.2f | sun rays %.2f | render scale %.2f ms || sun-flare query wait (GPU sync) %.2f ms\n", s_tracePPUs[0] / 1000.0, s_tracePPUs[1] / 1000.0, s_tracePPUs[2] / 1000.0, s_tracePPUs[3] / 1000.0, s_tracePPUs[4] / 1000.0, s_tracePPUs[5] / 1000.0, s_tracePPUs[6] / 1000.0, rbTraceSunQueryUs / 1000.0);
+		{
+			// Real GPU time per command (GL_TIME_ELAPSED). The frame is drained first, so reading the results never stalls.
+			double gpuTotalUs = 0.0;
+			int q;
+			qglFinish();
+			for(q = 0; q < s_traceNumQueries; q++) {
+				GLuint ns = 0;
+				qglGetQueryObjectuiv(s_traceQueries[q], GL_QUERY_RESULT, &ns);
+				gpuTotalUs += ns / 1000.0;
+				if(s_traceQueryCmd[q] == RC_DRAW_SURFS)
+					ri.Printf(PRINT_ALL, "[gpu] view %d: %.2f ms\n", s_traceQueryView[q], ns / 1000000.0);
+				else
+					ri.Printf(PRINT_ALL, "[gpu] %s: %.2f ms\n", s_traceQueryCmd[q] == RC_POSTPROCESS ? "postprocess" : "gamma", ns / 1000000.0);
+			}
+			ri.Printf(PRINT_ALL, "[gpu] total of timed commands: %.2f ms (2D/UI and the final blit are not included)\n", gpuTotalUs / 1000.0);
+		}
+		s_traceActive = false;
+		ri.Cvar_Set("r_backendViews", "0");
+	}
+#endif
+
+	PROFILER_BEGIN(stageStart);
+	RB_PresentToScreen();
+	PROFILER_END(stageStart, backEndPresentMsec);
+
+	PROFILER_BEGIN(stageStart);
 	if(!glState.finishCalled) {
 		qglFinish();
 	}
+	PROFILER_END(stageStart, backEndFinishMsec);
 
+	PROFILER_BEGIN(stageStart);
 	GLimp_EndFrame();
+	PROFILER_END(stageStart, backEndSwapMsec);
 
 	backEnd.projection2D = false;
 
@@ -1342,7 +1496,6 @@ const void* RB_SwapBuffers(const void* data) {
 /*
 =============
 RB_PostProcess
-
 =============
 */
 const void* RB_PostProcess(const void* data) {
@@ -1389,8 +1542,7 @@ const void* RB_PostProcess(const void* data) {
 
 		// Use an intermediate FBO because it can't blit to the same FBO directly
 		// and can't read from an MSAA dstFbo later.
-		RB_ToneMap(srcFbo, srcBox, tr.screenScratchFbo, srcBox, autoExposure);
-		FBO_FastBlit(tr.screenScratchFbo, srcBox, srcFbo, srcBox, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+		RB_ToneMap(srcFbo, srcBox, tr.screenScratchFbo, srcBox, autoExposure), FBO_FastBlit(tr.screenScratchFbo, srcBox, srcFbo, srcBox, GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
 		if(RB_LUT(srcFbo, srcBox, tr.screenScratchFbo, srcBox)) {
 			FBO_FastBlit(tr.screenScratchFbo, srcBox, srcFbo, srcBox, GL_COLOR_BUFFER_BIT, GL_NEAREST);
@@ -1424,31 +1576,31 @@ const void* RB_PostProcess(const void* data) {
 		FBO_FastBlit(tr.screenScratchFbo, fullBox, dstFbo, fullBox, GL_COLOR_BUFFER_BIT, GL_LINEAR);
 	}
 
-	if(0) {
-		ivec4_t dstBox2;
-		VectorSet4(dstBox2, 0, glConfig.vidHeight - 128, 128, 128);
-		FBO_BlitFromTexture(tr.sunShadowDepthImage[0], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 128, glConfig.vidHeight - 128, 128, 128);
-		FBO_BlitFromTexture(tr.sunShadowDepthImage[1], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 256, glConfig.vidHeight - 128, 128, 128);
-		FBO_BlitFromTexture(tr.sunShadowDepthImage[2], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 384, glConfig.vidHeight - 128, 128, 128);
-		FBO_BlitFromTexture(tr.sunShadowDepthImage[3], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-	}
+	// if(0) {
+	//	ivec4_t dstBox2;
+	//	VectorSet4(dstBox2, 0, glConfig.vidHeight - 128, 128, 128);
+	//	FBO_BlitFromTexture(tr.sunShadowDepthImage[0], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
+	//	VectorSet4(dstBox2, 128, glConfig.vidHeight - 128, 128, 128);
+	//	FBO_BlitFromTexture(tr.sunShadowDepthImage[1], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
+	//	VectorSet4(dstBox2, 256, glConfig.vidHeight - 128, 128, 128);
+	//	FBO_BlitFromTexture(tr.sunShadowDepthImage[2], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
+	//	VectorSet4(dstBox2, 384, glConfig.vidHeight - 128, 128, 128);
+	//	FBO_BlitFromTexture(tr.sunShadowDepthImage[3], NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
+	// }
 
-	if(0) {
-		ivec4_t dstBox2;
-		VectorSet4(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
-		FBO_BlitFromTexture(tr.renderDepthImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-		VectorSet4(dstBox2, 512, glConfig.vidHeight - 256, 256, 256);
-		FBO_BlitFromTexture(tr.screenShadowImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-	}
+	// if(0) {
+	//	ivec4_t dstBox2;
+	//	VectorSet4(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
+	//	FBO_BlitFromTexture(tr.renderDepthImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
+	//	VectorSet4(dstBox2, 512, glConfig.vidHeight - 256, 256, 256);
+	//	FBO_BlitFromTexture(tr.screenShadowImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
+	// }
 
-	if(0) {
-		ivec4_t dstBox2;
-		VectorSet4(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
-		FBO_BlitFromTexture(tr.sunRaysImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
-	}
+	// if(0) {
+	//	ivec4_t dstBox2;
+	//	VectorSet4(dstBox2, 256, glConfig.vidHeight - 256, 256, 256);
+	//	FBO_BlitFromTexture(tr.sunRaysImage, NULL, NULL, dstFbo, dstBox2, NULL, NULL, 0);
+	// }
 
 	return (const void*)(cmd + 1);
 }
@@ -1490,9 +1642,52 @@ void RB_ExecuteRenderCommands(const void* data) {
 	int t1, t2;
 
 	t1 = ri.Milliseconds();
+#ifdef PROFILER_ENABLED
+	s_backEndFrameStart = t1;
+	if(!r_backendViews->integer) {
+		s_traceArmFrame = 0;
+	} else if(!s_traceActive && s_traceArmFrame == 0) {
+		// r_backendViews N (N > 1): wait N frames so the console can be closed before the capture
+		s_traceArmFrame = tr.frameCount + (r_backendViews->integer > 1 ? r_backendViews->integer : 0) + 1;
+	}
+	if(r_backendViews->integer && !s_traceActive && tr.frameCount >= s_traceArmFrame) {
+		s_traceArmFrame = 0;
+		s_traceNumQueries = 0;
+		rbTraceSunQueryUs = 0.0;
+		Com_Memset(s_tracePPUs, 0, sizeof(s_tracePPUs));
+		s_traceActive = true;
+		s_traceViewNum = 0;
+		s_traceViewsUs = 0.0;
+		s_traceDrawListUs = 0.0;
+		s_traceDrawListCalls = 0;
+		Com_Memset(s_traceCmdUs, 0, sizeof(s_traceCmdUs));
+		Com_Memset(s_traceCmdCount, 0, sizeof(s_traceCmdCount));
+		s_traceFrameStartUs = RB_MicrosNow();
+	}
+#endif
 
 	while(1) {
+#ifdef PROFILER_ENABLED
+		int traceCmdId;
+		double traceCmdStartUs;
+		bool traceGpuTimed = false;
+#endif
 		data = PADP(data, sizeof(void*));
+
+#ifdef PROFILER_ENABLED
+		traceCmdId = *(const int*)data;
+		traceCmdStartUs = s_traceActive ? RB_MicrosNow() : 0.0;
+		if(s_traceActive && (traceCmdId == RC_DRAW_SURFS || traceCmdId == RC_POSTPROCESS || traceCmdId == RC_GAMMA) && s_traceNumQueries < TRACE_MAX_GPU_QUERIES) {
+			if(!s_traceQueriesInit) {
+				qglGenQueries(TRACE_MAX_GPU_QUERIES, s_traceQueries);
+				s_traceQueriesInit = true;
+			}
+			qglBeginQuery(GL_TIME_ELAPSED, s_traceQueries[s_traceNumQueries]);
+			s_traceQueryCmd[s_traceNumQueries] = traceCmdId;
+			s_traceQueryView[s_traceNumQueries] = (traceCmdId == RC_DRAW_SURFS) ? s_traceViewNum : -1;
+			traceGpuTimed = true;
+		}
+#endif
 
 		switch(*(const int*)data) {
 			case RC_SET_COLOR: data = RB_SetColor(data); break;
@@ -1515,5 +1710,16 @@ void RB_ExecuteRenderCommands(const void* data) {
 				backEnd.pc.msec = t2 - t1;
 				return;
 		}
+
+#ifdef PROFILER_ENABLED
+		if(traceGpuTimed) {
+			qglEndQuery(GL_TIME_ELAPSED);
+			s_traceNumQueries++;
+		}
+		if(s_traceActive && traceCmdId > 0 && traceCmdId < 16) {
+			s_traceCmdUs[traceCmdId] += RB_MicrosNow() - traceCmdStartUs;
+			s_traceCmdCount[traceCmdId]++;
+		}
+#endif
 	}
 }

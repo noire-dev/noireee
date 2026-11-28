@@ -24,11 +24,29 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 #include "tr_types.h"
 
-#define REF_API_VERSION 9
+#define REF_API_VERSION 10
 
-//
 // these are the functions exported by the refresh module
-//
+typedef struct {
+	int sceneMsec;
+	int jigglePhysicsMsec;
+	int entityLightingMsec;
+	int lightShadowMsec;
+	int sunShadowMsec;
+	int cubeReflectionMsec;
+	int sortingMsec;
+	int visibilityMsec;
+	int visibilityWorldMsec;
+	int visibilityPolygonMsec;
+	int visibilityEntityMsec;
+	int frontEndMsec;
+	int backEndMsec;
+	int backEndSubmitMsec;   // CPU time issuing GL commands (frame start -> swap command)
+	int backEndPresentMsec;  // final blit to the window
+	int backEndFinishMsec;   // qglFinish(): waiting for the GPU to finish the frame
+	int backEndSwapMsec;     // GLimp_EndFrame (SwapBuffers / vsync)
+} rendererPerfStats_t;
+
 typedef struct {
 	// called before the library is unloaded
 	// if the system is just reconfiguring, pass destroyWindow = false,
@@ -99,6 +117,7 @@ typedef struct {
 	void (*TakeVideoFrame)(int h, int w, byte* captureBuffer, byte* encodeBuffer, bool motionJpeg);
 	void (*AddPointLightToScene)(const vec3_t origin, float radius, const vec3_t color, float intensity, qhandle_t hShader, bool shadows);
 	void (*AddProjectorToScene)(const vec3_t origin, const vec3_t angles, float fov, float radius, const vec3_t color, float intensity, qhandle_t cookieShader, bool shadows);
+	void (*GetPerformanceStats)(rendererPerfStats_t* stats);
 } refexport_t;
 
 //

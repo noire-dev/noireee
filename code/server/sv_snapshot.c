@@ -536,44 +536,44 @@ static void SV_AddEntitiesVisibleFromPoint(vec3_t origin, clientSnapshot_t* fram
 
 		// ignore if not touching a PV leaf
 		// check area
-		if(!CM_AreasConnected(clientarea, svEnt->areanum)) {
-			// doors can legally straddle two areas, so
-			// we may need to check another one
-			if(!CM_AreasConnected(clientarea, svEnt->areanum2)) {
-				continue;  // blocked by a door
-			}
-		}
+		// if(!CM_AreasConnected(clientarea, svEnt->areanum)) {
+		//	// doors can legally straddle two areas, so
+		//	// we may need to check another one
+		//	if(!CM_AreasConnected(clientarea, svEnt->areanum2)) {
+		//		continue;  // blocked by a door
+		//	}
+		//}
 
-		bitvector = clientpvs;
+		// bitvector = clientpvs;
 
-		// check individual leafs
-		if(!svEnt->numClusters) {
-			continue;
-		}
-		l = 0;
-		for(i = 0; i < svEnt->numClusters; i++) {
-			l = svEnt->clusternums[i];
-			if(bitvector[l >> 3] & (1 << (l & 7))) {
-				break;
-			}
-		}
+		//// check individual leafs
+		// if(!svEnt->numClusters) {
+		//	continue;
+		// }
+		// l = 0;
+		// for(i = 0; i < svEnt->numClusters; i++) {
+		//	l = svEnt->clusternums[i];
+		//	if(bitvector[l >> 3] & (1 << (l & 7))) {
+		//		break;
+		//	}
+		// }
 
-		// if we haven't found it to be visible,
-		// check overflow clusters that coudln't be stored
-		if(i == svEnt->numClusters) {
-			if(svEnt->lastCluster) {
-				for(; l <= svEnt->lastCluster; l++) {
-					if(bitvector[l >> 3] & (1 << (l & 7))) {
-						break;
-					}
-				}
-				if(l == svEnt->lastCluster) {
-					continue;  // not visible
-				}
-			} else {
-				continue;
-			}
-		}
+		//// if we haven't found it to be visible,
+		//// check overflow clusters that coudln't be stored
+		// if(i == svEnt->numClusters) {
+		//	if(svEnt->lastCluster) {
+		//		for(; l <= svEnt->lastCluster; l++) {
+		//			if(bitvector[l >> 3] & (1 << (l & 7))) {
+		//				break;
+		//			}
+		//		}
+		//		if(l == svEnt->lastCluster) {
+		//			continue;  // not visible
+		//		}
+		//	} else {
+		//		continue;
+		//	}
+		// }
 
 		// calculate distance from the entity to the client
 		VectorSubtract(ent->r.currentOrigin, origin, entDir);

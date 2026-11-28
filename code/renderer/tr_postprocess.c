@@ -255,7 +255,15 @@ static bool RB_UpdateSunFlareVis(void) {
 
 	// Note: On desktop OpenGL this is a sample count (glRefConfig.occlusionQueryTarget == GL_SAMPLES_PASSED)
 	// but on OpenGL ES this is a boolean (glRefConfig.occlusionQueryTarget == GL_ANY_SAMPLES_PASSED)
+#ifdef PROFILER_ENABLED
+	{
+		double queryStartUs = RB_MicrosNow();
+		qglGetQueryObjectuiv(tr.sunFlareQuery[tr.sunFlareQueryIndex], GL_QUERY_RESULT, &sampleCount);
+		rbTraceSunQueryUs += RB_MicrosNow() - queryStartUs;
+	}
+#else
 	qglGetQueryObjectuiv(tr.sunFlareQuery[tr.sunFlareQueryIndex], GL_QUERY_RESULT, &sampleCount);
+#endif
 	return sampleCount > 0;
 }
 

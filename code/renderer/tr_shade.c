@@ -150,6 +150,8 @@ void RB_BeginSurface(shader_t* shader, int fogNum, bool useCubemap, const vec3_t
 	tess.currentStageIteratorFunc = state->optimalStageIteratorFunc;
 	tess.useInternalVao = true;
 	tess.useCacheVao = false;
+	tess.replayVao = false;
+	tess.recordRun = NULL;  // set by the backend after this call when a world run is being recorded
 
 	tess.shaderTime = backEnd.refdef.floatTime - tess.shader->timeOffset;
 	if(tess.shader->clampTime && tess.shaderTime >= tess.shader->clampTime) {
@@ -1745,9 +1747,12 @@ void RB_EndSurface(void) {
 		return;
 	}
 
-	if(tess.useCacheVao) {
+	if(tess.useCacheVao && !tess.replayVao) {
 		// upload indexes now
 		VaoCache_Commit();
+
+		// remember where this batch landed so the whole run can be replayed next time
+		if(tess.recordRun) R_WorldRunAddSegment(tess.recordRun, tess.firstIndex, tess.numIndexes, tess.numVertexes, VaoCache_QueuedSurfaces());
 	}
 
 	//
@@ -1775,4 +1780,5 @@ void RB_EndSurface(void) {
 	tess.firstIndex = 0;
 	tess.useCacheVao = false;
 	tess.useInternalVao = false;
+	tess.replayVao = false;
 }

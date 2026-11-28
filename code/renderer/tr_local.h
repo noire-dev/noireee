@@ -869,50 +869,6 @@ typedef struct {
 } fog_t;
 
 /*
- * Группы объёмов видимости (func_volume / func_display / worldspawn "volumeflags").
- *
- * VOLUME_WORLD — обычная геометрия мира (базовая группа всех поверхностей, включая brush-энтити).
- * VOLUME_SKY  — небо и 3D-скайбокс. Чёткое правило: КОПИЯ неба (мини-мир
- *               3D-скайбокса) помечается func_volume со spawnflags 2.
- *               Сам небесный купол (isSky, "портальное небо")
- *               объёмами не скрывается никогда — это фон кадра.
- * Биты 4, 8, 16, ... — кастомные группы (func_volume spawnflags).
- *
- * Правила видимости (R_AddWorldSurface), для всех поверхностей кроме небесного
- * купола isSky. У каждой камеры (viewParms_t) своя маска объёмов — её заполняет
- * R_SetupVolumeRules():
- *  - проход 3D-скайбокса (VPF_SKYBOX3D) — СТРОГО ~VOLUME_SKY (0xFFFFFFFD):
- *    рисуются только поверхности группы VOLUME_SKY (мини-мир + купол),
- *    никакая другая геометрия мира в этот проход не попадает;
- *  - все остальные камеры — правила сцены из RE_BeginScene:
- *      worldspawn "volumeflags" (вне display) и func_display blacklist —
- *      НЕ РИСУЙ поверхности, чьи volumeFlags пересекаются с маской
- *      (по умолчанию VOLUME_SKY — мир не рисует поверхности скайбокса);
- *      func_display whitelist — РИСУЙ ТОЛЬКО поверхности, чьи volumeFlags
- *      входят в белый список (volumeShowFlags), остальное скрывается.
- *
- * Тени: поверхности группы VOLUME_SKY не участвуют в тенях от солнца и в тенях
- * от dlight.
- *
- * По умолчанию worldspawn "volumeflags" = VOLUME_SKY — вне display-объёмов
- * копия неба скрыта, виден только сам небесный купол.
- *
- * Noire: Это куда точнее чем ебанный PVS, PVS никогда не работал нормально на открытых пространствах,
- * его архитектура рассчитана на закрытые пространства, это математически доказуемо, большая карта
- * 16тыс на 16тыс юнитов будет компилироваться крайне долго если размер сетки 256, её рекурсивный обход
- * сожрет больше FPS чем сэкономленная геометрия, а за огромное время компиляции, можно самому грамотно
- * расставить объёмы туда, где они точно отрежут больше половины карты, за одну лишь битовую операцию.
- * Увеличение blocksize в BSP, сделает VIS еще вреднее, он так и геометрию не обрежет, так и рекурсией
- * задавит и так нагруженный CPU.
- * Так еще объёмы видимости более прозрачны и понятны, даже мапперам, так как мапперу проще поставить
- * объем в подвале, чем пытаться по всей карте расставлять hint и другие вещи.
- * P.S: Я сам не ебу куда эти hint расставлять, ибо тут все от удачи зависит, один hint помогает, делает
- * BSP разрез там где это необходимо, а другой разрежет на кучу мелких листьев и принесет больше вреда чем пользы.
- */
-#define VOLUME_WORLD 0x00000001
-#define VOLUME_SKY 0x00000002
-
-/*
  * Флаги прохода рендера (viewParms_t.flags).
  *
  * Состав камеры:
@@ -930,7 +886,7 @@ typedef struct {
  * Подпроходы-отражения и двухпроходный 3D-скайбокс (misc_skybox):
  *  VPF_CUBEMAP          — грань кубмапы отражений (VPF_CUBEMAP внутри неё сам по себе не используется — кубмапы без кубмап)
  *  VPF_WATERREFLECTION  — планарное отражение воды; сама вода не рисуется
- *  VPF_SKYBOX3D         — ПРОХОД 1 3D-скайбокса: камера в мини-мире, рендерится СТРОГО только группа неба (маска ~VOLUME_SKY, 0xFFFFFFFD): 2D-скай + геометрия мини-мира, ничего из основного мира
+ *  VPF_SKYBOX3D         — ПРОХОД 1 3D-скайбокса: поверхности func_sky, sky-shaders и entities внутри func_sky
  *  VPF_SKYDRAWN         — ПРОХОД 2 (основной мир): скайбокс уже на экране, SURF_SKY не рисуется (просвечивает проход 1). По его ГЛУБИНЕ считается оклюзия sun rays (только тут солнце перекрывается настоящей картой)
  *  VPF_KEEPCOLOR        — не чистить цветовой буфер: второй проход рисуется поверх первого (кубмапы и отражения воды)
  */
@@ -966,9 +922,6 @@ typedef struct {
 	int portalRecursion;  // number of portal transitions from the primary view
 	viewParmFlags_t flags;
 
-	unsigned volumeFlags;
-	bool volumeShowOnly;
-	unsigned volumeShowFlags;
 	uint64_t occlusionHidden;      // func_occlusion: биты групп, скрытых оклюзией (только основной вид игрока, иначе 0)
 	int frameSceneNum;             // copied from tr.frameSceneNum
 	int frameCount;                // copied from tr.frameCount
@@ -1018,13 +971,69 @@ typedef enum {
 	SF_MAX = 0x7fffffff  // ensures that sizeof( surfaceType_t ) == sizeof( int )
 } surfaceType_t;
 
+struct msurface_s;
+
 typedef struct drawSurf_s {
 	uint64_t sort;  // bit combination for fast compares
 	bool useCubemap;
 	vec3_t cubemapOrigin;
 	float cubemapBound;
 	surfaceType_t* surface;  // any of surface*_t
+	dlightMask_t dlightBits;
+	bool hasDlightBits;
 } drawSurf_t;
+
+/*
+ * World run replay.
+ *
+ * Cached world drawSurfs are sorted, so surfaces with the same (sort, useCubemap)
+ * form one contiguous "run" that the backend turns into one tess batch. The
+ * first time a run is drawn the backend records which VaoCache index ranges the
+ * batch ended up in; afterwards the whole run is drawn by replaying those ranges
+ * with no per-surface work (no rb_surfaceTable call, no VaoCache queue, no hashing).
+ * A recorded run is valid only while the VaoCache epoch is unchanged.
+ */
+#define WORLD_RUN_MIN_SURFACES 4
+#define WORLD_RUN_MAX_SEGS 8
+
+typedef struct worldRunSeg_s {
+	int firstIndex;  // in VaoCache index units, exactly what tess.firstIndex held after VaoCache_Commit
+	int numIndexes;
+	int numVertexes;
+	uint32_t epoch;  // VaoCache epoch this segment was committed in
+} worldRunSeg_t;
+
+typedef struct worldRun_s {
+	int first;  // index of the first drawSurf of the run in cache->drawSurfs
+	int count;  // number of drawSurfs in the run
+	int numSegs;
+	int recordedSurfaces;  // surfaces accounted for by the recorded segments
+	bool overflow;         // more than WORLD_RUN_MAX_SEGS segments: never replay
+	const struct shader_s* recShader;  // tess.shader at record time (remaps invalidate)
+	worldRunSeg_t segs[WORLD_RUN_MAX_SEGS];
+} worldRun_t;
+
+/* Persistent, immutable BSP draw-list for an identical visibility-filter state. */
+typedef struct worldSurfaceCache_s {
+	uint64_t key;
+	uint64_t lastUsed;
+	bool valid;
+	drawSurf_t* drawSurfs;
+	int numDrawSurfs;
+	int capacity;
+	int references;
+	dlightMask_t dlightMask;
+	vec3_t visBounds[2];
+	struct msurface_s** waterSurfaces;
+	int numWaterSurfaces;
+	int waterCapacity;
+	/* run replay (see worldRun_t) */
+	worldRun_t* runs;
+	int numRuns;
+	int runCapacity;
+	int* runAt;  // per drawSurf: run index + 1 if a run starts here, else 0
+	int runAtCapacity;
+} worldSurfaceCache_t;
 
 #define MAX_FACE_POINTS 64
 
@@ -1315,9 +1324,9 @@ typedef struct msurface_s {
 	int fogIndex;
 	int surfaceFlags;
 	bool hasFog;
+	bool isSky;              // поверхность входит в геометрию неба; назначается func_sky
 	uint64_t occlusionMask;  // func_occlusion: биты групп, внутри которых поверхность лежит целиком (0 = вне групп, рисуется всегда)
 	int occlusionSlot;       // индекс в world_t.occSpecial* для зеркал/воды мира, иначе -1
-	unsigned volumeFlags;    // группы объёмов, к которым принадлежит поверхность: базовая (VOLUME_WORLD / VOLUME_SKY) + func_volume spawnflags; КОПИЯ неба (мини-мир 3D-скайбокса) несёт РОВНО VOLUME_SKY
 	bool useCubemap;
 	vec3_t cubemapOrigin;
 	float cubemapBound;
@@ -1413,18 +1422,9 @@ typedef struct occlusionState_s {
 	byte slotIssued[OCC_QUERY_SLOTS][OCC_NUM_OBJECTS];
 } occlusionState_t;
 
-typedef struct volumeInfo_s {
+typedef struct skyArea_s {
 	vec3_t bounds[2];
-	unsigned spawnflags;  // ключ "spawnflags" — маска видимости; отдельная область одного collision brush
-	bool addIfFull;       // ключ "addIfFull" "1" — старая логика: вся поверхность должна целиком находиться внутри объёма
-} volumeInfo_t;
-
-typedef struct displayInfo_s {
-	vec3_t bounds[2];
-	unsigned spawnflags;  // ключ "spawnflags" — маска видимости; отдельная область одного collision brush
-	bool whitelist;       // ключ "whitelist" "0/1" — 1: скрывать всё, кроме перечисленного
-	bool hideSky;         // ключ "hideSky" "0/1" — отключить sky shader и 3D skybox внутри объёма
-} displayInfo_t;
+} skyArea_t;
 
 // func_soundscape: эффекты и звуки области, задаются ключами энтити
 typedef struct {
@@ -1501,11 +1501,9 @@ typedef struct {
 	vec3_t skyboxOrigin;  // точка внутри мини-мира, к которой привязывается камера прохода 1
 	float skyboxScale;    // делитель смещения игрока (scale n => смещение/ n)
 
-	// func_volume / func_display
-	int numVolumes;
-	volumeInfo_t* volumes;
-	int numDisplays;
-	displayInfo_t* displays;
+	// func_sky: отдельная область для каждого collision brush
+	int numSkyAreas;
+	skyArea_t* skyAreas;
 	int numPortals;
 	portalInfo_t* portals;
 
@@ -1525,10 +1523,6 @@ typedef struct {
 	occRange_t occSpecial[OCC_MAX_SPECIAL];
 	struct msurface_s* occSpecialSurf[OCC_MAX_SPECIAL];
 	vao_t* occVao;  // боксы в мировых координатах, одна VAO на карту
-
-	// базовая маска объёмов из worldspawn ("volumeflags"), активна, когда игрок
-	// не находится ни в одном display-объёме; по умолчанию VOLUME_SKY
-	unsigned baseVolumeFlags;
 
 	// единый рантайм-путь освещения динамических энтити: таблица light-энтити
 	// карты (classname "light") заполняется при загрузке BSP вместо lightgrid
@@ -1794,6 +1788,10 @@ typedef struct {
 	int c_fogDraws;
 	int c_dlightDraws;
 
+	int c_runReplays;      // world runs drawn by replay (no per-surface work)
+	int c_runReplaySurfs;  // surfaces skipped thanks to replay
+	int c_runRecords;      // world runs drawn the slow way while recording
+
 	int msec;  // total msec for backend run
 } backEndCounters_t;
 
@@ -1815,6 +1813,7 @@ typedef struct {
 	FBO_t* last2DFBO;
 	bool colorMask[4];
 	bool depthFill;
+	const dlightMask_t* currentDlightBits;  // per-drawsurf BSP light mask snapshot
 } backEndState_t;
 
 /*
@@ -1902,21 +1901,6 @@ typedef struct {
 	float waterFoundDistSq;
 	vec3_t waterFoundCenter;
 
-	// правила видимости объёмов СЦЕНЫ (RE_BeginScene -> R_SetupVolumeRules ->
-	// viewParms_t.volumeFlags -> R_AddWorldSurface).
-	// volumeFlags — маска-ЧЁРНЫЙ СПИСОК: НЕ РИСУЙ поверхности, чьи volumeFlags
-	// пересекаются с ней. Вне display-объёмов маска берётся из worldspawn
-	// "volumeflags" (по умолчанию VOLUME_SKY — вне display скрыта КОПИЯ неба,
-	// см. VOLUME_SKY); внутри func_display — его spawnflags.
-	unsigned volumeFlags;
-	bool hideSky;  // active func_display can suppress sky surfaces and the 3D skybox
-
-	// func_display whitelist: РИСУЙ ТОЛЬКО поверхности, чьи volumeFlags
-	// пересекаются с volumeShowFlags; всё остальное скрывается.
-	// Проход 3D-скайбокса оба правила игнорирует: у него СТРОГО ~VOLUME_SKY.
-	bool volumeShowOnly;
-	unsigned volumeShowFlags;
-
 	trRefEntity_t* currentEntity;
 	trRefEntity_t worldEntity;  // point currentEntity at this when rendering world
 	int currentEntityNum;
@@ -1969,6 +1953,7 @@ typedef struct {
 
 	frontEndCounters_t pc;
 	int frontEndMsec;  // not in pc due to clearing issue
+	rendererPerfStats_t perfStats;  // per-frame timings for the client performance overlay
 
 	//
 	// put large tables at the end, so most elements will be
@@ -2037,6 +2022,17 @@ typedef struct {
 
 extern backEndState_t backEnd;
 extern trGlobals_t tr;
+
+#ifdef PROFILER_ENABLED
+#define PROFILER_TIMER(name) int name = 0
+#define PROFILER_BEGIN(name) ((name) = ri.Milliseconds())
+#define PROFILER_END(name, field) (tr.perfStats.field += ri.Milliseconds() - (name))
+#else
+#define PROFILER_TIMER(name)
+#define PROFILER_BEGIN(name) ((void)0)
+#define PROFILER_END(name, field) ((void)0)
+#endif
+
 extern glstate_t glState;  // outside of TR since it shouldn't be cleared during ref re-init
 extern glRefConfig_t glRefConfig;
 
@@ -2132,6 +2128,12 @@ extern cvar_t* r_dynamicLight;
 extern cvar_t* r_dynamicLightUpdate;
 extern cvar_t* r_dynamicLightResolution;
 extern cvar_t* r_dynamicLightCull;
+extern cvar_t* r_worldRunReplay;
+extern cvar_t* r_backendViews;
+#ifdef PROFILER_ENABLED
+double RB_MicrosNow(void);
+extern double rbTraceSunQueryUs;
+#endif
 
 extern cvar_t* r_skyTopColor;
 extern cvar_t* r_skyBottomColor;
@@ -2234,7 +2236,7 @@ void R_AddLightningBoltSurfaces(trRefEntity_t* e);
 void R_AddPolygonSurfaces(void);
 void R_AddFlareSurfaces(void);
 
-// загрузка worldspawn ("volumeflags"), misc_skybox / func_volume / func_display из энтити-лампы карты
+// загрузка misc_skybox / func_sky и остальных renderer-owned entity systems
 void R_LoadMapEntitySystems(void);
 
 // разбор энтити-лампы карты (tr_bsp.c), общий для всех func_* систем
@@ -2250,10 +2252,10 @@ void R_SoundZonesShutdown(void);
 void RE_SetSoundEffect(const char* name, const char* value, bool applyLocal, bool apply3D);
 void RE_SoundZones(const vec3_t origin);
 bool RE_GetSoundscape(soundscape_t* out);
-// true, если точка попадает в одну из отдельных brush-областей func_volume с VOLUME_SKY
-bool R_PointInSkyGroupVolume(const world_t* world, const vec3_t point);
-// назначение volumeFlags поверхностям мира по отдельным brush-областям func_volume
-void R_AssignVolumeFlagsToWorldSurfaces(void);
+// true, если точка попадает в одну из отдельных brush-областей func_sky
+bool R_PointInSkyArea(const world_t* world, const vec3_t point);
+// назначение isSky поверхностям мира по отдельным brush-областям func_sky
+void R_AssignSkyFlagsToWorldSurfaces(void);
 
 void R_DecomposeSort(uint64_t sort, int* entityNum, shader_t** shader, int* fogNum, int* dlightMap);
 
@@ -2429,6 +2431,8 @@ typedef struct shaderCommands_s {
 	vao_t* vao;
 	bool useInternalVao;
 	bool useCacheVao;
+	bool replayVao;           // index range already committed to the VaoCache (run replay): skip VaoCache_Commit
+	worldRun_t* recordRun;    // run whose VaoCache segments are being recorded, or NULL
 
 	stageVars_t svars Q_ALIGN(16);
 
@@ -2484,7 +2488,15 @@ WORLD MAP
 */
 
 void R_AddBrushModelSurfaces(trRefEntity_t* e);
-void R_AddWorldSurfaces(void);
+worldSurfaceCache_t* R_AddWorldSurfaces(void);
+void R_ResetWorldSurfaceCaches(void);
+void R_ReleaseWorldSurfaceCache(worldSurfaceCache_t* cache);
+void R_BuildWorldRuns(worldSurfaceCache_t* cache);
+void R_WorldRunBeginRecord(worldRun_t* run, const struct shader_s* shader);
+void R_WorldRunAddSegment(worldRun_t* run, int firstIndex, int numIndexes, int numVertexes, int numSurfaces);
+bool R_WorldRunReplayable(const worldRun_t* run, const struct shader_s* shader);
+void R_SortWorldDrawSurfs(drawSurf_t* drawSurfs, int numDrawSurfs);
+void R_FixWorldSurfaceCacheSortKeys(int newShader);
 
 /*
 ============================================================
@@ -2578,6 +2590,8 @@ iqmAnimation_t* R_LoadIQMAnimation(const char* name);
 void RB_UpdateTessVao(unsigned int attribBits);
 
 void VaoCache_Commit(void);
+uint32_t VaoCache_Epoch(void);
+int VaoCache_QueuedSurfaces(void);
 void VaoCache_DrawElements(int numIndexes, int firstIndex);
 void VaoCache_Init(void);
 void VaoCache_BindVao(void);
@@ -2761,6 +2775,7 @@ typedef struct {
 	viewParms_t viewParms;
 	drawSurf_t* drawSurfs;
 	int numDrawSurfs;
+	worldSurfaceCache_t* worldCache;
 } drawSurfsCommand_t;
 
 typedef struct {
@@ -2825,13 +2840,14 @@ void RB_ExecuteRenderCommands(const void* data);
 
 void R_IssuePendingRenderCommands(void);
 
-void R_AddDrawSurfCmd(drawSurf_t* drawSurfs, int numDrawSurfs);
+void R_AddDrawSurfCmd(drawSurf_t* drawSurfs, int numDrawSurfs, worldSurfaceCache_t* worldCache);
 void R_AddPostProcessCmd(void);
 
 void RE_SetColor(const float* rgba);
 void RE_StretchPic(float x, float y, float w, float h, float s1, float t1, float s2, float t2, qhandle_t hShader);
 void RE_BeginFrame(void);
 void RE_EndFrame(int* frontEndMsec, int* backEndMsec);
+void RE_GetPerformanceStats(rendererPerfStats_t* stats);
 void RE_SaveJPG(char* filename, int quality, int image_width, int image_height, unsigned char* image_buffer, int padding);
 size_t RE_SaveJPGToBuffer(byte* buffer, size_t bufSize, int quality, int image_width, int image_height, byte* image_buffer, int padding);
 void RE_TakeVideoFrame(int width, int height, byte* captureBuffer, byte* encodeBuffer, bool motionJpeg);

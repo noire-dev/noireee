@@ -124,6 +124,8 @@ cvar_t* r_dynamicLight;
 cvar_t* r_dynamicLightUpdate;
 cvar_t* r_dynamicLightResolution;
 cvar_t* r_dynamicLightCull;
+cvar_t* r_worldRunReplay;
+cvar_t* r_backendViews;
 
 cvar_t* r_skyTopColor;
 cvar_t* r_skyBottomColor;
@@ -968,6 +970,8 @@ void R_Register(void) {
 	r_dynamicLight = ri.Cvar_Get("r_dynamicLight", "2", CVAR_ARCHIVE | CVAR_LATCH);
 	r_dynamicLightUpdate = ri.Cvar_Get("r_dynamicLightUpdate", "1", CVAR_ARCHIVE);
 	r_dynamicLightCull = ri.Cvar_Get("r_dynamicLightCull", "1", CVAR_ARCHIVE);
+	r_worldRunReplay = ri.Cvar_Get("r_worldRunReplay", "1", CVAR_ARCHIVE);
+	r_backendViews = ri.Cvar_Get("r_backendViews", "0", 0);
 	r_dynamicLightResolution = ri.Cvar_Get("r_dynamicLightResolution", "128", CVAR_ARCHIVE | CVAR_LATCH);
 
 	r_skyTopColor = ri.Cvar_Get("r_skyTopColor", "1.00 1.00 1.00", CVAR_ARCHIVE);
@@ -1281,6 +1285,7 @@ void RE_Shutdown(bool destroyWindow) {
 		R_ShutdownVaos();
 		GLSL_ShutdownGPUShaders();
 	}
+	R_ResetWorldSurfaceCaches();
 
 	// shut down platform specific OpenGL stuff
 	if(destroyWindow) {
@@ -1347,6 +1352,7 @@ refexport_t* GetRefAPI(int apiVersion, refimport_t* rimp) {
 
 	re.BeginFrame = RE_BeginFrame;
 	re.EndFrame = RE_EndFrame;
+	re.GetPerformanceStats = RE_GetPerformanceStats;
 
 	re.MarkFragments = R_MarkFragments;
 	re.LerpTag = R_LerpTag;

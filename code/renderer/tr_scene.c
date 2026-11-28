@@ -571,7 +571,6 @@ int RE_GetModelBone(qhandle_t model, int index, char* name, int size) {
 	return data->num_joints;
 }
 
-
 /*
 =====================
 R_GetEntityJiggles
@@ -820,48 +819,6 @@ void RE_BeginScene(const refdef_t* fd) {
 		tr.refdef.blurFactor = 0.0f;
 	}
 
-	/*
-	 * func_display: в начале сцены ищем первый объём, в котором находится камера,
-	 * и задаём правила видимости объёмов СЦЕНЫ (кроме небесного купола isSky —
-	 * тот объёмами не скрывается никогда). Эти правила R_SetupVolumeRules()
-	 * раздаёт всем камерам кадра — миру, отражениям, кубмапам, теням.
-	 *
-	 * Единственное исключение — проход 3D-скайбокса (VPF_SKYBOX3D): он всегда
-	 * рендерится СТРОГО с volumeFlags = ~VOLUME_SKY (0xFFFFFFFD), только группа
-	 * неба, и правил сцены не получает.
-	 *
-	 * - вне display-объёмов действует worldspawn "volumeflags" (blacklist):
-	 *   НЕ РИСУЙ поверхности, чьи volumeFlags пересекаются с маской.
-	 *   По умолчанию VOLUME_SKY — вне display скрыта КОПИЯ неба (мини-мир,
-	 *   помеченный func_volume spawnflags 2); сам небесный купол остаётся виден.
-	 * - func_display blacklist: НЕ РИСУЙ перечисленные volumeFlags.
-	 * - func_display whitelist: РИСУЙ ТОЛЬКО поверхности с перечисленными
-	 *   volumeFlags, всё остальное скрыто.
-	 */
-	tr.volumeFlags = tr.world ? tr.world->baseVolumeFlags : 0;
-	tr.volumeShowOnly = false;
-	tr.volumeShowFlags = 0;
-	tr.hideSky = false;
-	if(tr.world && !(tr.refdef.rdflags & RDF_NOWORLDMODEL)) {
-		int i;
-
-		for(i = 0; i < tr.world->numDisplays; i++) {
-			displayInfo_t* di = &tr.world->displays[i];
-
-			if(tr.refdef.vieworg[0] >= di->bounds[0][0] && tr.refdef.vieworg[0] <= di->bounds[1][0] && tr.refdef.vieworg[1] >= di->bounds[0][1] && tr.refdef.vieworg[1] <= di->bounds[1][1] && tr.refdef.vieworg[2] >= di->bounds[0][2] && tr.refdef.vieworg[2] <= di->bounds[1][2]) {
-				tr.hideSky = di->hideSky;
-				if(di->whitelist) {
-					// whitelist: РИСУЙ ТОЛЬКО поверхности с volumeFlags из списка
-					tr.volumeShowOnly = true;
-					tr.volumeShowFlags = di->spawnflags;
-				} else {
-					// blacklist: НЕ РИСУЙ перечисленные volumeFlags
-					tr.volumeFlags = di->spawnflags;
-				}
-				break;
-			}
-		}
-	}
 
 	// derived info
 
@@ -950,6 +907,8 @@ Rendering a scene may require multiple portal views to be rendered
 void RE_RenderScene(const refdef_t* fd) {
 	viewParms_t parms;
 	int startTime;
+	int sceneMsec;
+	PROFILER_TIMER(stageStart);
 
 	if(!tr.registered) return;
 
@@ -968,20 +927,20 @@ void RE_RenderScene(const refdef_t* fd) {
 
 	RE_BeginScene(fd);
 
-	// hair / cloth: step the jiggle simulation of this scene's entities
+	PROFILER_BEGIN(stageStart);
 	R_JiggleUpdateScene();
+	PROFILER_END(stageStart, jigglePhysicsMsec);
 
-	// единый рантайм-путь освещения энтити: round-robin бюджет пересчёта
-	// (r_entityFrameCount энтити за кадр) до начала построения drawsurf'ов
+	PROFILER_BEGIN(stageStart);
 	R_UpdateEntityLighting();
+	PROFILER_END(stageStart, entityLightingMsec);
 
-	// SmileTheory: playing with shadow mapping
-	if(!(fd->rdflags & RDF_NOWORLDMODEL) && tr.refdef.num_dlights && r_dynamicLight->integer >= 2) {
-		R_RenderDlightCubemaps(fd);
-	}
+	PROFILER_BEGIN(stageStart);
+	if(!(fd->rdflags & RDF_NOWORLDMODEL) && tr.refdef.num_dlights && r_dynamicLight->integer >= 2) R_RenderDlightCubemaps(fd);
+	PROFILER_END(stageStart, lightShadowMsec);
 
-	// playing with even more shadows
-	if(glRefConfig.framebufferObject && r_shadows->integer && !(fd->rdflags & RDF_NOWORLDMODEL) && r_shadows->integer) {
+	PROFILER_BEGIN(stageStart);
+	if(glRefConfig.framebufferObject && r_shadows->integer && !(fd->rdflags & RDF_NOWORLDMODEL)) {
 		bool sunDirectionChanged = !VectorCompare(tr.refdef.sunDir, tr.lastCascadeSunDirection);
 
 		if(sunDirectionChanged) {
@@ -1024,6 +983,9 @@ void RE_RenderScene(const refdef_t* fd) {
 			Mat4Copy(tr.lastCascadeSunMvp, tr.refdef.sunShadowMvp[3]);
 		}
 	}
+	PROFILER_END(stageStart, sunShadowMsec);
+
+	PROFILER_BEGIN(stageStart);
 	if(!(fd->rdflags & RDF_NOWORLDMODEL) && r_cubeReflections->integer && tr.cubemap) {
 		static int current_side = 0;
 		if(r_cubeReflections->integer == 1) {
@@ -1053,10 +1015,13 @@ void RE_RenderScene(const refdef_t* fd) {
 			R_RenderCubemapSide(current_side, true);
 			current_side = (current_side + 1) % 6;
 		} else if(r_cubeReflections->integer == 4) {
+			int i;
+
 			VectorCopy(tr.refdef.vieworg, tr.cubemap->origin);
-			for(int i = 0; i < 6; i++) R_RenderCubemapSide(i, true);
+			for(i = 0; i < 6; i++) R_RenderCubemapSide(i, true);
 		}
 	}
+	PROFILER_END(stageStart, cubeReflectionMsec);
 
 	// setup view parms for the initial view
 	//
@@ -1094,23 +1059,12 @@ void RE_RenderScene(const refdef_t* fd) {
 	}
 
 	/*
-	 * 3D skybox (misc_skybox), метод Source Engine — 2 прохода в один кадр.
-	 * Правила объёмов у проходов РАЗНЫЕ (ставит R_SetupVolumeRules):
-	 *
-	 * Проход 1 (VPF_SKYBOX3D): камера в точке skyboxOrigin + playerOrigin / scale,
-	 * углы (viewaxis) и FOV те же, что у игрока. volumeFlags = СТРОГО
-	 * ~VOLUME_SKY (0xFFFFFFFD) — рендерится ТОЛЬКО группа неба: 2D-скай из
-	 * SURF_SKY и геометрия/пропы мини-мира (обоим назначено чистое
-	 * VOLUME_SKY); ни одна поверхность основного мира сюда не попадает.
-	 * Рендер прямо в основной фреймбуфер.
-	 *
-	 * Проход 2 (VPF_SKYDRAWN): основной мир, volumeFlags = правила сцены —
-	 * worldspawn "volumeflags" (по умолчанию VOLUME_SKY, 0000 0000 0000 0000
-	 * 0000 0000 0000 0010) либо func_display, если игрок внутри него.
-	 * Поверхности скайбокса (группа VOLUME_SKY) миром НЕ рисуются. RB_DrawSurfs
-	 * этого прохода очищает только глубину — картинка неба и мини-мира
-	 * остаётся на экране, стены рисуются поверх, а в просветах SURF_SKY
-	 * (которые в этом проходе не рисуются) просвечивает проход 1.
+	 * 3D skybox (misc_skybox), два прохода в один кадр.
+	 * Проход 1 (VPF_SKYBOX3D) рисует поверхности isSky, sky-shaders и entities внутри func_sky.
+	 * Проход 2 рисует основной мир, исключает поверхности isSky и entities из func_sky;
+	 * если камера сама внутри func_sky, BSP-геометрия основного мира скрывается целиком.
+	 * Sky-shaders в основном проходе остаются обычными sky-порталами, если
+	 * отдельный 3D-скайбокс не был нарисован.
 	 *
 	 * Скайбокс рисуется до постобработки и вместе с миром, так что
 	 * bloom/тонемап/sun rays работают как обычно.
@@ -1120,11 +1074,10 @@ void RE_RenderScene(const refdef_t* fd) {
 	 * (оклюзия прошлого кадра), весь проход 1 пропускается; основной вид тогда рисуется
 	 * как при r_3dsky 0 (VPF_SKYSKIPPED): обычный купол вместо картинки прохода 1.
 	 */
-	if(tr.world && tr.world->hasSkybox && r_3dsky->integer && !tr.hideSky && !(fd->rdflags & RDF_NOWORLDMODEL) &&
-	   R_OcclusionSkyHidden() && !R_PointInSkyGroupVolume(tr.world, fd->vieworg)) {
+	if(tr.world && tr.world->hasSkybox && r_3dsky->integer && !(fd->rdflags & RDF_NOWORLDMODEL) && R_OcclusionSkyHidden() && !R_PointInSkyArea(tr.world, fd->vieworg)) {
 		// (игрок внутри коробки скайбокса — проход 1 и есть вся картинка, его пропускать нельзя)
 		parms.flags |= VPF_SKYSKIPPED;
-	} else if(tr.world && tr.world->hasSkybox && r_3dsky->integer && !tr.hideSky && !(fd->rdflags & RDF_NOWORLDMODEL)) {
+	} else if(tr.world && tr.world->hasSkybox && r_3dsky->integer && !(fd->rdflags & RDF_NOWORLDMODEL)) {
 		viewParms_t skyParms = parms;
 
 		/*
@@ -1133,20 +1086,17 @@ void RE_RenderScene(const refdef_t* fd) {
 		 * за размеры копии мира.
 		 *
 		 * Но если игрок ФИЗИЧЕСКИ вошёл в одну из областей коробки скайбокса
-		 * (func_volume со spawnflags 2 — один brush на область; func_display whitelist
-		 * + spawnflags 2 — типичный способ сделать её видимой изнутри), его
+		 * (func_sky — один brush на область), его
 		 * координаты ~ skyboxOrigin: смещение vieworg/scale раздувалось на
 		 * skyboxOrigin/scale, камера вылетала из мини-мира в пустоту, PVS
-		 * становился пустым — проход 1 рисовался ЧЁРНЫМ. Экран оставался
-		 * совсем пустым: whitelist (например, "whitelist" "1", spawnflags 2)
-		 * скрывал основной мир, а купол проход 2 не рисует по VPF_SKYDRAWN,
-		 * рассчитывая на картинку прохода 1.
+		 * становился пустым — проход 1 рисовался ЧЁРНЫМ. Основной проход
+		 * продолжал бы исключать sky-геометрию, ожидая картинку прохода 1.
 		 *
 		 * Коробка — это и есть пространство копии в её масштабе, поэтому
 		 * внутри неё камера ставится прямо в точку игрока (1:1): стоя в
 		 * коробке, видишь мини-мир и небо вокруг себя.
 		 */
-		if(R_PointInSkyGroupVolume(tr.world, fd->vieworg)) {
+		if(R_PointInSkyArea(tr.world, fd->vieworg)) {
 			VectorCopy(fd->vieworg, skyParms.or.origin);
 		} else {
 			VectorMA(tr.world->skyboxOrigin, 1.0f / tr.world->skyboxScale, fd->vieworg, skyParms.or.origin);
@@ -1165,5 +1115,9 @@ void RE_RenderScene(const refdef_t* fd) {
 
 	RE_EndScene();
 
-	tr.frontEndMsec += ri.Milliseconds() - startTime;
+	sceneMsec = ri.Milliseconds() - startTime;
+#ifdef PROFILER_ENABLED
+	tr.perfStats.sceneMsec += sceneMsec;
+#endif
+	tr.frontEndMsec += sceneMsec;
 }

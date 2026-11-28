@@ -1,7 +1,7 @@
 /*
  * tr_sound.c -- func_soundscape
  *
- * Рендерер уже умеет искать брашевые области под камерой (func_display), поэтому звуковые среды живут здесь.
+ * Звуковые среды хранят собственные brush-области и проверяют положение слушателя.
  *
  *   func_soundscape  (brush)  playlooping / playlooping_volume
  *                             playrandom<1..5>  playrandom_time<n>  playrandom_rtime<n>

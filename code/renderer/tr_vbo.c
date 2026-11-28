@@ -638,6 +638,14 @@ static struct {
 	int indexOffset;
 } vc;
 
+/* Bumped whenever cached batches/offsets become invalid (buffer recycle). World run replay checks it. */
+static uint32_t vaoCacheEpoch = 1;
+
+uint32_t VaoCache_Epoch(void) { return vaoCacheEpoch; }
+
+/* Number of surfaces in the queue that VaoCache_Commit is about to commit / just committed. */
+int VaoCache_QueuedSurfaces(void) { return vcq.numSurfaces; }
+
 static uint64_t VaoCache_RotateLeft64(uint64_t value, unsigned int bits) { return (value << bits) | (value >> (64 - bits)); }
 
 static uint64_t VaoCache_Mix64(uint64_t value) {
@@ -797,6 +805,8 @@ void VaoCache_Init(void) {
 	int vertexBufferSize;
 	int indexBufferSize;
 
+	vaoCacheEpoch++;
+
 	if(glRefConfig.vaoCacheGlIndexType == GL_UNSIGNED_SHORT) {
 		vertexBufferSize = sizeof(srfVert_t) * USHRT_MAX;
 		indexBufferSize = sizeof(unsigned short) * USHRT_MAX * 4;
@@ -918,6 +928,7 @@ void VaoCache_CheckAdd(bool* endSurface, bool* recycleVertexBuffer, bool* recycl
 }
 
 void VaoCache_RecycleVertexBuffer(void) {
+	vaoCacheEpoch++;
 	vaoCacheStats.vertexBufferRecycles++;
 	qglBindBuffer(GL_ARRAY_BUFFER, vc.vao->vertexesVBO);
 	qglBufferData(GL_ARRAY_BUFFER, vc.vao->vertexesSize, NULL, GL_DYNAMIC_DRAW);
@@ -925,6 +936,7 @@ void VaoCache_RecycleVertexBuffer(void) {
 }
 
 void VaoCache_RecycleIndexBuffer(void) {
+	vaoCacheEpoch++;
 	vaoCacheStats.fullCacheRecycles++;
 	/* This path invalidates cached batches and recycles the vertex buffer too. */
 	vaoCacheStats.vertexBufferRecycles++;

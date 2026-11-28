@@ -134,17 +134,19 @@ void* R_GetCommandBuffer(int bytes) { return R_GetCommandBufferReserved(bytes, P
 R_AddDrawSurfCmd
 =============
 */
-void R_AddDrawSurfCmd(drawSurf_t* drawSurfs, int numDrawSurfs) {
+void R_AddDrawSurfCmd(drawSurf_t* drawSurfs, int numDrawSurfs, worldSurfaceCache_t* worldCache) {
 	drawSurfsCommand_t* cmd;
 
 	cmd = R_GetCommandBuffer(sizeof(*cmd));
 	if(!cmd) {
+		R_ReleaseWorldSurfaceCache(worldCache);
 		return;
 	}
 	cmd->commandId = RC_DRAW_SURFS;
 
 	cmd->drawSurfs = drawSurfs;
 	cmd->numDrawSurfs = numDrawSurfs;
+	cmd->worldCache = worldCache;
 
 	cmd->refdef = tr.refdef;
 	cmd->viewParms = tr.viewParms;
@@ -231,12 +233,13 @@ RE_BeginFrame
 ====================
 */
 void RE_BeginFrame(void) {
-	drawBufferCommand_t* cmd = NULL;
+	drawBufferCommand_t* cmd;
 
 	if(!tr.registered) {
 		return;
 	}
 	glState.finishCalled = false;
+	Com_Memset(&tr.perfStats, 0, sizeof(tr.perfStats));
 
 	tr.frameCount++;
 	tr.frameSceneNum = 0;
@@ -253,12 +256,11 @@ void RE_BeginFrame(void) {
 		r_textureMode->modified = false;
 	}
 
-	if(!(cmd = R_GetCommandBuffer(sizeof(*cmd)))) return;
+	cmd = R_GetCommandBuffer(sizeof(*cmd));
+	if(!cmd) return;
 
-	if(cmd) {
-		cmd->commandId = RC_DRAW_BUFFER;
-		cmd->buffer = (int)GL_BACK;
-	}
+	cmd->commandId = RC_DRAW_BUFFER;
+	cmd->buffer = (int)GL_BACK;
 }
 
 /*
@@ -289,6 +291,9 @@ void RE_EndFrame(int* frontEndMsec, int* backEndMsec) {
 
 	R_IssueRenderCommands(true);
 
+	tr.perfStats.frontEndMsec = tr.frontEndMsec;
+	tr.perfStats.backEndMsec = backEnd.pc.msec;
+
 	R_InitNextFrame();
 
 	if(frontEndMsec) {
@@ -299,6 +304,18 @@ void RE_EndFrame(int* frontEndMsec, int* backEndMsec) {
 		*backEndMsec = backEnd.pc.msec;
 	}
 	backEnd.pc.msec = 0;
+}
+
+/*
+====================
+RE_GetPerformanceStats
+
+Copy the most recently completed frame's renderer timing breakdown.
+====================
+*/
+void RE_GetPerformanceStats(rendererPerfStats_t* stats) {
+	if(!stats) return;
+	*stats = tr.perfStats;
 }
 
 /*

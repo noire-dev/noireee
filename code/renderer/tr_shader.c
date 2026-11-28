@@ -2099,6 +2099,9 @@ sortedIndex.
 static void FixRenderCommandList(int newShader) {
 	renderCommandList_t* cmdList = &backEndData->commands;
 
+	/* Cached world lists are persistent and are not copied into RC_DRAW_SURFS. */
+	R_FixWorldSurfaceCacheSortKeys(newShader);
+
 	if(cmdList) {
 		const void* curCmd = cmdList->cmds;
 

@@ -622,9 +622,7 @@ void CM_LoadMap(const char* name, bool clientload, int* checksum) {
 CM_ClearMap
 ==================
 */
-void CM_ClearMap(void) {
-	Com_Memset(&cm, 0, sizeof(cm));
-}
+void CM_ClearMap(void) { Com_Memset(&cm, 0, sizeof(cm)); }
 
 /*
 ==================

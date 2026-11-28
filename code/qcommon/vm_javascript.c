@@ -219,7 +219,7 @@ static int GAPI_EntitySpawn(float x, float y, float z, float ax, float ay, float
 	entity->s.eType = ET_PHYSICS;
 	entity->takedamage = true;
 	entity->s.pos.trType = TR_INTERPOLATE;
-	entity->physicsMass = 10.0f;
+	entity->physicsMass = 0.0f;
 	if(!GAPI_SetEntityModel(entity, modelName)) {
 		G_FreeEntity(entity);
 		return -1;

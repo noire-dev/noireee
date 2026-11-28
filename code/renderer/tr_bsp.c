@@ -1582,7 +1582,7 @@ R_BuildBrushBounds
 
 Build an AABB from the axial planes of one BSP brush. Q3 BSP stores the
 axial bevel planes on every brush; using the plane equations instead of
-model bounds keeps disconnected brushes in func_volume and func_display as
+model bounds keeps disconnected brushes in func_sky as
 separate regions.
 =================
 */
@@ -1703,7 +1703,7 @@ static void R_LoadSubmodels(lump_t* l, lump_t* brushesLump, lump_t* brushSidesLu
 				}
 			}
 		} else if(numBrushes > 0) {
-			ri.Printf(PRINT_WARNING, "WARNING: inline model *%d has invalid brush range; func_volume/func_display will use model bounds\n", i);
+			ri.Printf(PRINT_WARNING, "WARNING: inline model *%d has invalid brush range; func_sky will use model bounds\n", i);
 		}
 
 		if(i == 0) {
@@ -2451,21 +2451,12 @@ static bool R_GetPortalFaceForModel(int modelIndex, portalInfo_t* portal) {
 =================
 R_LoadMapEntitySystems
 
-Рендерерские системы, живущие в энтити-лампе карты. Парсим своим
-указателем — entityParsePoint (R_GetEntityToken) для cgame не трогаем.
+Загружаем renderer-owned entity systems из entity lump.
 
-  worldspawn  — "volumeflags" "n": базовая маска-чёрный список объёмов, активная,
-                когда игрок не находится ни в одном display-объёме. По умолчанию
-                VOLUME_SKY — мир не рисует поверхности 3D-скайбокса (и всё, что
-                несёт бит VOLUME_SKY).
-  light       — рантайм-источники освещения динамических энтити: "origin",
-                "light" (яркость = радиус влияния), "color"/"_color"
   misc_skybox — 3D-скайбокс: "origin" "x y z", "scale" "n"
-                проход 1 рисует мир камерой skyboxOrigin + playerOrigin / scale
-  func_volume — "spawnflags" "n", "addIfFull" "0/1"; каждый brush из model "*N" становится отдельной областью;
-                по умолчанию поверхности назначаются при любом пересечении brush-области,
-                addIfFull 1 включает прежнее правило (вся поверхность строго внутри)
-  func_display— "spawnflags" "n", "whitelist" "0/1", "hideSky" "0/1"; каждый brush из model "*N" становится отдельной областью
+  func_sky    — каждый brush из model "*N" задаёт область, поверхности которой
+                получают isSky и рисуются только в проходе 3D-неба
+  light       — рантайм-источники освещения динамических энтити
 =================
 */
 void R_LoadMapEntitySystems(void) {
@@ -2474,7 +2465,7 @@ void R_LoadMapEntitySystems(void) {
 	static char keys[MAX_MAP_ENTITY_KEYS][MAX_MAP_ENTITY_VALUENAME];
 	static char values[MAX_MAP_ENTITY_KEYS][MAX_MAP_ENTITY_VALUENAME];
 	int numKeys, i, pass;
-	int numVolumes, numDisplays, numPortals;
+	int numSkyAreas, numPortals;
 	int numLights;
 
 	w = &s_worldData;
@@ -2482,12 +2473,13 @@ void R_LoadMapEntitySystems(void) {
 	p = w->entityString;
 	if(!p) return;
 
-	numVolumes = 0;
-	numDisplays = 0;
+	numSkyAreas = 0;
 	numPortals = 0;
 	numLights = 0;
 	w->numPortals = 0;
 	w->portals = NULL;
+	w->numSkyAreas = 0;
+	w->skyAreas = NULL;
 
 	w->hasSkybox = false;
 	w->skyboxScale = 16.0f;
@@ -2496,17 +2488,12 @@ void R_LoadMapEntitySystems(void) {
 	w->numLightEnts = 0;
 	w->lightEnts = NULL;
 
-	// базовая маска-чёрный список объёмов вне display-объёмов; worldspawn может
-	// переопределить ключом "volumeflags". По умолчанию VOLUME_SKY (0x2) — мир
-	// НЕ рисует поверхности скайбокса (группу VOLUME_SKY), рисует только купол.
-	w->baseVolumeFlags = VOLUME_SKY;
 
 	for(pass = 0; pass < 2; pass++) {
 		p = w->entityString;
 
 		if(pass == 1) {
-			if(numVolumes > 0) w->volumes = ri.Hunk_Alloc(numVolumes * sizeof(volumeInfo_t), h_low);
-			if(numDisplays > 0) w->displays = ri.Hunk_Alloc(numDisplays * sizeof(displayInfo_t), h_low);
+			if(numSkyAreas > 0) w->skyAreas = ri.Hunk_Alloc(numSkyAreas * sizeof(skyArea_t), h_low);
 			if(numPortals > 0) w->portals = ri.Hunk_Alloc(numPortals * sizeof(portalInfo_t), h_low);
 			// таблица light-энтити для рантайм-освещения динамических моделей
 			if(numLights > 0) w->lightEnts = ri.Hunk_Alloc(numLights * sizeof(lightEnt_t), h_low);
@@ -2519,15 +2506,7 @@ void R_LoadMapEntitySystems(void) {
 			classname = R_EntityValue(numKeys, keys, values, "classname");
 			if(!classname) continue;
 
-			if(!Q_stricmp(classname, "worldspawn")) {
-				// базовая маска-чёрный список вне display-объёмов ("volumeflags");
-				// поверхности, чьи volumeFlags пересекаются с ней, мир не рисует.
-				// По умолчанию VOLUME_SKY: поверхности скайбокса (чистая группа
-				// VOLUME_SKY) рисует только проход 3D-скайбокса
-				v = R_EntityValue(numKeys, keys, values, "volumeflags");
-				w->baseVolumeFlags = v ? (unsigned)atoi(v) : VOLUME_SKY;
-				continue;
-			}
+			if(!Q_stricmp(classname, "worldspawn")) continue;
 
 			if(!Q_stricmp(classname, "misc_skybox")) {
 				float scale = 16.0f;
@@ -2604,58 +2583,37 @@ void R_LoadMapEntitySystems(void) {
 
 			if(pass == 0) {
 				// первый проход — подсчёт ёмкости массивов для Hunk_Alloc
-				if(!Q_stricmp(classname, "func_volume")) {
+				if(!Q_stricmp(classname, "func_sky")) {
 					const char* modelValue = R_EntityValue(numKeys, keys, values, "model");
 					int modelIndex = (modelValue && modelValue[0] == '*') ? atoi(modelValue + 1) : 0;
 					int brushRegions = (modelIndex > 0 && modelIndex < w->numBModels) ? w->bmodels[modelIndex].numBrushes : 0;
-					// One func_volume may contain several disconnected collision brushes.
-					// Reserve one region per brush; if brush data is unavailable, reserve
-					// one slot for the legacy model-bounds fallback (or a warning).
-					numVolumes += brushRegions > 0 ? brushRegions : 1;
-				} else if(!Q_stricmp(classname, "func_display")) {
-					const char* modelValue = R_EntityValue(numKeys, keys, values, "model");
-					int modelIndex = (modelValue && modelValue[0] == '*') ? atoi(modelValue + 1) : 0;
-					if(modelIndex > 0 && modelIndex < w->numBModels) {
-						// Один func_display может состоять из нескольких BSP-brushes.
-						// Для каждого brush создаём отдельную область; если brush-данных
-						// нет, оставляем совместимость со старой общей model AABB.
-						int brushRegions = w->bmodels[modelIndex].numBrushes;
-						numDisplays += brushRegions > 0 ? brushRegions : 1;
-					} else {
-						// Оставляем слот для предупреждения во втором проходе парсера.
-						numDisplays++;
-					}
-				} else if(!Q_stricmp(classname, "func_portal_in") || !Q_stricmp(classname, "func_portal_out") || !Q_stricmp(classname, "func_portal_mirror"))
+					numSkyAreas += brushRegions > 0 ? brushRegions : 1;
+				} else if(!Q_stricmp(classname, "func_portal_in") || !Q_stricmp(classname, "func_portal_out") || !Q_stricmp(classname, "func_portal_mirror")) {
 					numPortals++;
+				}
 				continue;
 			}
 
-			if(!Q_stricmp(classname, "func_volume") && w->numVolumes < numVolumes) {
+			if(!Q_stricmp(classname, "func_sky") && w->numSkyAreas < numSkyAreas) {
 				int modelIndex, brushIndex, addedRegions = 0;
-				unsigned spawnflags;
-				bool addIfFull;
-				bmodel_t* volumeModel;
+				bmodel_t* skyModel;
 
 				v = R_EntityValue(numKeys, keys, values, "model");
 				modelIndex = (v && v[0] == '*') ? atoi(v + 1) : 0;
 				if(modelIndex <= 0 || modelIndex >= w->numBModels) {
-					ri.Printf(PRINT_WARNING, "WARNING: func_volume with bad or missing model key, ignored\n");
+					ri.Printf(PRINT_WARNING, "WARNING: func_sky with bad or missing model key, ignored\n");
 					continue;
 				}
 
-				volumeModel = &w->bmodels[modelIndex];
-				v = R_EntityValue(numKeys, keys, values, "spawnflags");
-				spawnflags = v ? (unsigned)atoi(v) : 0;
-				v = R_EntityValue(numKeys, keys, values, "addIfFull");
-				addIfFull = v ? atoi(v) != 0 : false;
+				skyModel = &w->bmodels[modelIndex];
 
-				// Каждый collision brush func_volume становится отдельной областью.
-				// Это не заполняет промежутки между разнесёнными brush-ами общей AABB.
-				for(brushIndex = 0; volumeModel->brushBounds && brushIndex < volumeModel->numBrushes && w->numVolumes < numVolumes; brushIndex++) {
+				// Каждый collision brush func_sky — отдельная область. Промежутки
+				// между разнесёнными brush не заполняются общей AABB модели.
+				for(brushIndex = 0; skyModel->brushBounds && brushIndex < skyModel->numBrushes && w->numSkyAreas < numSkyAreas; brushIndex++) {
 					int axis;
 					bool valid = true;
 					for(axis = 0; axis < 3; axis++) {
-						if(volumeModel->brushBounds[brushIndex][0][axis] > volumeModel->brushBounds[brushIndex][1][axis]) {
+						if(skyModel->brushBounds[brushIndex][0][axis] > skyModel->brushBounds[brushIndex][1][axis]) {
 							valid = false;
 							break;
 						}
@@ -2663,83 +2621,18 @@ void R_LoadMapEntitySystems(void) {
 					if(!valid) continue;
 
 					{
-						volumeInfo_t* vo = &w->volumes[w->numVolumes++];
-						memset(vo, 0, sizeof(*vo));
-						VectorCopy(volumeModel->brushBounds[brushIndex][0], vo->bounds[0]);
-						VectorCopy(volumeModel->brushBounds[brushIndex][1], vo->bounds[1]);
-						vo->spawnflags = spawnflags;
-						vo->addIfFull = addIfFull;
+						skyArea_t* area = &w->skyAreas[w->numSkyAreas++];
+						VectorCopy(skyModel->brushBounds[brushIndex][0], area->bounds[0]);
+						VectorCopy(skyModel->brushBounds[brushIndex][1], area->bounds[1]);
 						addedRegions++;
 					}
 				}
 
-				// BSP без пригодных collision brush bounds остаётся совместимым
-				// со старым поведением: один объём по bounds inline-модели.
-				if(addedRegions == 0 && w->numVolumes < numVolumes) {
-					volumeInfo_t* vo = &w->volumes[w->numVolumes++];
-					memset(vo, 0, sizeof(*vo));
-					VectorCopy(volumeModel->bounds[0], vo->bounds[0]);
-					VectorCopy(volumeModel->bounds[1], vo->bounds[1]);
-					vo->spawnflags = spawnflags;
-					vo->addIfFull = addIfFull;
-				}
-			} else if(!Q_stricmp(classname, "func_display") && w->numDisplays < numDisplays) {
-				int modelIndex, brushIndex, addedRegions = 0;
-				unsigned spawnflags;
-				bool whitelist, hideSky;
-				bmodel_t* displayModel;
-
-				v = R_EntityValue(numKeys, keys, values, "model");
-				modelIndex = (v && v[0] == '*') ? atoi(v + 1) : 0;
-				if(modelIndex <= 0 || modelIndex >= w->numBModels) {
-					ri.Printf(PRINT_WARNING, "WARNING: func_display with bad or missing model key, ignored\n");
-					continue;
-				}
-
-				displayModel = &w->bmodels[modelIndex];
-				v = R_EntityValue(numKeys, keys, values, "spawnflags");
-				spawnflags = v ? (unsigned)atoi(v) : 0;
-				v = R_EntityValue(numKeys, keys, values, "whitelist");
-				whitelist = v ? atoi(v) != 0 : false;
-				v = R_EntityValue(numKeys, keys, values, "hideSky");
-				hideSky = v ? atoi(v) != 0 : false;
-
-				// Создаём отдельную AABB-область для каждого collision brush,
-				// входящего в inline model func_display. Разрывы между brush-ами
-				// больше не заполняются общей AABB всей модели.
-				for(brushIndex = 0; displayModel->brushBounds && brushIndex < displayModel->numBrushes && w->numDisplays < numDisplays; brushIndex++) {
-					int axis;
-					bool valid = true;
-					for(axis = 0; axis < 3; axis++) {
-						if(displayModel->brushBounds[brushIndex][0][axis] > displayModel->brushBounds[brushIndex][1][axis]) {
-							valid = false;
-							break;
-						}
-					}
-					if(!valid) continue;
-
-					{
-						displayInfo_t* di = &w->displays[w->numDisplays++];
-						memset(di, 0, sizeof(*di));
-						VectorCopy(displayModel->brushBounds[brushIndex][0], di->bounds[0]);
-						VectorCopy(displayModel->brushBounds[brushIndex][1], di->bounds[1]);
-						di->spawnflags = spawnflags;
-						di->whitelist = whitelist;
-						di->hideSky = hideSky;
-						addedRegions++;
-					}
-				}
-
-				// Совместимость с BSP-моделями без brush collision data:
-				// используем прежнюю общую границу модели.
-				if(addedRegions == 0 && w->numDisplays < numDisplays) {
-					displayInfo_t* di = &w->displays[w->numDisplays++];
-					memset(di, 0, sizeof(*di));
-					VectorCopy(displayModel->bounds[0], di->bounds[0]);
-					VectorCopy(displayModel->bounds[1], di->bounds[1]);
-					di->spawnflags = spawnflags;
-					di->whitelist = whitelist;
-					di->hideSky = hideSky;
+				// Если brush bounds отсутствуют, используем границы inline-модели.
+				if(addedRegions == 0 && w->numSkyAreas < numSkyAreas) {
+					skyArea_t* area = &w->skyAreas[w->numSkyAreas++];
+					VectorCopy(skyModel->bounds[0], area->bounds[0]);
+					VectorCopy(skyModel->bounds[1], area->bounds[1]);
 				}
 			} else if((!Q_stricmp(classname, "func_portal_in") || !Q_stricmp(classname, "func_portal_out") || !Q_stricmp(classname, "func_portal_mirror")) && w->numPortals < numPortals) {
 				portalInfo_t* portal = &w->portals[w->numPortals];
@@ -2777,8 +2670,7 @@ void R_LoadMapEntitySystems(void) {
 
 		// сброс счётчиков заполнения перед вторым проходом
 		if(pass == 0) {
-			w->numVolumes = 0;
-			w->numDisplays = 0;
+			w->numSkyAreas = 0;
 			w->numPortals = 0;
 			w->numLightEnts = 0;
 		}
@@ -2809,45 +2701,30 @@ void R_LoadMapEntitySystems(void) {
 		ri.Printf(PRINT_ALL, "...%d runtime light entities loaded\n", w->numLightEnts);
 	}
 
-	if(w->numVolumes || w->numDisplays || w->numPortals) {
-		ri.Printf(PRINT_ALL, "...loaded %d volume areas, %d display areas, %d portal endpoints\n", w->numVolumes, w->numDisplays, w->numPortals);
+	if(w->numSkyAreas || w->numPortals) {
+		ri.Printf(PRINT_ALL, "...loaded %d sky areas, %d portal endpoints\n", w->numSkyAreas, w->numPortals);
 	}
 }
 
 /*
 =================
-R_PointInSkyGroupVolume
+R_PointInSkyArea
 
-Test membership against the individual func_volume brush regions assigned
-VOLUME_SKY. Do not use a single union AABB: disconnected skybox brushes must
-not make the empty space between them count as being inside the miniature world.
+Проверяет, находится ли точка внутри одной из отдельных brush-областей
+func_sky. Разнесённые brush не объединяются общей AABB.
 =================
 */
-bool R_PointInSkyGroupVolume(const world_t* world, const vec3_t point) {
+bool R_PointInSkyArea(const world_t* world, const vec3_t point) {
 	int i, axis;
-	if(!world || !point) return false;
-	for(i = 0; i < world->numVolumes; i++) {
-		const volumeInfo_t* volume = &world->volumes[i];
-		if(!(volume->spawnflags & VOLUME_SKY)) continue;
+	if(!world || !point || !world->skyAreas) return false;
+	for(i = 0; i < world->numSkyAreas; i++) {
+		const skyArea_t* area = &world->skyAreas[i];
 		for(axis = 0; axis < 3; axis++) {
-			if(point[axis] < volume->bounds[0][axis] || point[axis] > volume->bounds[1][axis]) break;
+			if(point[axis] < area->bounds[0][axis] || point[axis] > area->bounds[1][axis]) break;
 		}
 		if(axis == 3) return true;
 	}
 	return false;
-}
-
-/*
-=================
-R_PointInsideVolumeBounds
-=================
-*/
-static bool R_PointInsideVolumeBounds(const vec3_t point, const vec3_t bounds[2]) {
-	int axis;
-	for(axis = 0; axis < 3; axis++) {
-		if(point[axis] < bounds[0][axis] || point[axis] > bounds[1][axis]) return false;
-	}
-	return true;
 }
 
 /*
@@ -2880,13 +2757,13 @@ static bool R_TriangleBoxOverlapAxis(const vec3_t axis, const vec3_t v0, const v
 
 /*
 =================
-R_TriangleIntersectsVolumeBounds
+R_TriangleIntersectsSkyBounds
 
 Exact triangle-vs-AABB overlap using the 13 separating axes: 3 box axes,
 triangle normal, and 9 edge/box-axis cross products.
 =================
 */
-static bool R_TriangleIntersectsVolumeBounds(const vec3_t a, const vec3_t b, const vec3_t c, const vec3_t bounds[2]) {
+static bool R_TriangleIntersectsSkyBounds(const vec3_t a, const vec3_t b, const vec3_t c, const vec3_t bounds[2]) {
 	vec3_t center, halfSize, v0, v1, v2;
 	vec3_t edges[3], axis, boxAxis;
 	int i, j;
@@ -2929,15 +2806,13 @@ static bool R_TriangleIntersectsVolumeBounds(const vec3_t a, const vec3_t b, con
 
 /*
 =================
-R_SurfaceIntersectsVolumeBounds
+R_SurfaceIntersectsSkyBounds
 
-Returns true when any actual triangle of the BSP surface intersects the
-volume. It deliberately does not rely only on surface AABB overlap, which
-would incorrectly include diagonal surfaces whose bounds overlap the volume
-while the surface itself misses it.
+Returns true when any actual triangle of the BSP surface intersects a sky
+brush. It deliberately does not rely only on surface AABB overlap.
 =================
 */
-static bool R_SurfaceIntersectsVolumeBounds(const srfBspSurface_t* bsp, const vec3_t surfaceBounds[2], const vec3_t volumeBounds[2]) {
+static bool R_SurfaceIntersectsSkyBounds(const srfBspSurface_t* bsp, const vec3_t surfaceBounds[2], const vec3_t skyBounds[2]) {
 	int i;
 	bool testedTriangle = false;
 
@@ -2950,7 +2825,7 @@ static bool R_SurfaceIntersectsVolumeBounds(const srfBspSurface_t* bsp, const ve
 			if(i0 < 0 || i1 < 0 || i2 < 0 || i0 >= bsp->numVerts || i1 >= bsp->numVerts || i2 >= bsp->numVerts) continue;
 
 			testedTriangle = true;
-			if(R_TriangleIntersectsVolumeBounds(bsp->verts[i0].xyz, bsp->verts[i1].xyz, bsp->verts[i2].xyz, volumeBounds)) return true;
+			if(R_TriangleIntersectsSkyBounds(bsp->verts[i0].xyz, bsp->verts[i1].xyz, bsp->verts[i2].xyz, skyBounds)) return true;
 		}
 	}
 
@@ -2959,87 +2834,42 @@ static bool R_SurfaceIntersectsVolumeBounds(const srfBspSurface_t* bsp, const ve
 	// Редкий fallback для поверхностей без пригодных треугольных индексов:
 	// используем пересечение их bounds, а не требуем попадания всех вершин.
 	for(i = 0; i < 3; i++) {
-		if(surfaceBounds[1][i] < volumeBounds[0][i] || surfaceBounds[0][i] > volumeBounds[1][i]) return false;
+		if(surfaceBounds[1][i] < skyBounds[0][i] || surfaceBounds[0][i] > skyBounds[1][i]) return false;
 	}
 	return true;
 }
 
 /*
 =================
-R_SurfaceFullyInsideVolumeBounds
+R_AssignSkyFlagsToWorldSurfaces
 
-Legacy func_volume behavior: every surface vertex must be contained by the
-volume. Used only when the entity has "addIfFull" "1".
+Поверхности, пересекающие любой brush func_sky, получают isSky. Обычный
+проход мира исключает такие поверхности, а проход VPF_SKYBOX3D принимает
+только их (плюс shader sky surfaces для sky-портала).
 =================
 */
-static bool R_SurfaceFullyInsideVolumeBounds(const srfBspSurface_t* bsp, const vec3_t volumeBounds[2]) {
-	int i;
-	if(!bsp || !bsp->verts || bsp->numVerts <= 0) return false;
-	for(i = 0; i < bsp->numVerts; i++) {
-		if(!R_PointInsideVolumeBounds(bsp->verts[i].xyz, volumeBounds)) return false;
-	}
-	return true;
-}
+void R_AssignSkyFlagsToWorldSurfaces(void) {
+	world_t* w = &s_worldData;
+	int i, areaIndex;
 
-/*
-=================
-R_AssignVolumeFlagsToWorldSurfaces
-
-Разметка поверхностей группами объёмов. Базовые группы для ВСЕХ поверхностей
-карты (мир и brush-энтити):
-  - небо (isSky)          -> VOLUME_SKY
-  - остальная геометрия   -> VOLUME_WORLD
-По умолчанию func_volume назначает spawnflags поверхности при любом реальном
-пересечении её треугольников с brush-областью. Это позволяет включать большие
-поверхности, лишь частично заходящие в volume. Ключ "addIfFull" "1" включает
-прежнее поведение: ВСЕ вершины поверхности должны целиком находиться внутри
-области. Каждый collision brush остаётся самостоятельной областью.
-
-Для VOLUME_SKY поверхность получает РОВНО VOLUME_SKY, без VOLUME_WORLD и
-кастомных битов. Для остальных групп spawnflags добавляются поверх базовой
-группы мира; с группой неба они не смешиваются.
-=================
-*/
-void R_AssignVolumeFlagsToWorldSurfaces(void) {
-	world_t* w;
-	int i, v;
-	msurface_t* surf;
-	srfBspSurface_t* bspSurf;
-	volumeInfo_t* vol;
-	bool matchesVolume;
-
-	w = &s_worldData;
-
-	// Базовые группы для всех поверхностей, включая brush-энтити.
-	for(i = 0; i < w->numsurfaces; i++) {
-		surf = &w->surfaces[i];
-		surf->volumeFlags = (surf->shader && surf->shader->isSky) ? VOLUME_SKY : VOLUME_WORLD;
-	}
+	for(i = 0; i < w->numsurfaces; i++) w->surfaces[i].isSky = false;
 
 	for(i = 0; i < w->numWorldSurfaces; i++) {
+		msurface_t* surf = &w->surfaces[i];
 		surfaceType_t surfaceType;
-		surf = &w->surfaces[i];
+		srfBspSurface_t* bspSurf;
+
+		if(!surf->data) continue;
 		surfaceType = *surf->data;
 		if(surfaceType != SF_FACE && surfaceType != SF_GRID && surfaceType != SF_TRIANGLES) continue;
 
 		bspSurf = (srfBspSurface_t*)surf->data;
 		if(!bspSurf->verts || bspSurf->numVerts <= 0) continue;
 
-		for(v = 0; v < w->numVolumes; v++) {
-			vol = &w->volumes[v];
-			if(vol->addIfFull) {
-				matchesVolume = R_SurfaceFullyInsideVolumeBounds(bspSurf, vol->bounds);
-			} else {
-				matchesVolume = R_SurfaceIntersectsVolumeBounds(bspSurf, surf->cullinfo.bounds, vol->bounds);
-			}
-
-			if(matchesVolume) {
-				if(vol->spawnflags & VOLUME_SKY) {
-					// Копия мира для 3D skybox принадлежит только VOLUME_SKY.
-					surf->volumeFlags = VOLUME_SKY;
-				} else if(surf->volumeFlags != VOLUME_SKY) {
-					surf->volumeFlags |= vol->spawnflags;
-				}
+		for(areaIndex = 0; areaIndex < w->numSkyAreas; areaIndex++) {
+			if(R_SurfaceIntersectsSkyBounds(bspSurf, surf->cullinfo.bounds, w->skyAreas[areaIndex].bounds)) {
+				surf->isSky = true;
+				break;
 			}
 		}
 	}
@@ -3330,8 +3160,8 @@ void R_LoadOcclusionSystem(void) {
 			msurface_t* surf = &w->surfaces[i];
 			vec3_t sb[2];
 
-			// небо — отдельная система (OCC_OBJ_SKY), группами его не скрываем
-			if(surf->shader && surf->shader->isSky) continue;
+			// Небо — отдельная система (OCC_OBJ_SKY), группами его не скрываем.
+			if(surf->isSky || (surf->shader && surf->shader->isSky)) continue;
 			if(!R_OcclusionSurfaceBounds(surf, sb)) continue;
 
 			for(g = 0; g < w->numOccGroups; g++) {
@@ -3364,12 +3194,23 @@ void R_LoadOcclusionSystem(void) {
 			msurface_t* surf = &w->surfaces[i];
 			vec3_t sb[2];
 
-			if(!surf->shader || !surf->shader->isSky) continue;
+			/*
+			 * OCC_OBJ_SKY occludes the expensive skybox pass from the MAIN
+			 * world view. Its boxes must therefore describe only the actual
+			 * sky apertures (sky-shader surfaces outside func_sky).
+			 *
+			 * surf->isSky means the surface belongs to the mini-world inside
+			 * func_sky. There can be thousands of those surfaces; they are not
+			 * windows into the skybox and must never become occlusion boxes.
+			 * Counting them here was the reason six visible windows could trip
+			 * OCC_MAX_SKY_BOXES.
+			 */
+			if(surf->isSky || !surf->shader || !surf->shader->isSky) continue;
 			if(!R_OcclusionSurfaceBounds(surf, sb)) continue;
 
 			if(skyBoxes >= OCC_MAX_SKY_BOXES) {
 				// слишком много небесных поверхностей: проверка неба потеряла бы смысл — небо рисуется всегда
-				ri.Printf(PRINT_WARNING, "WARNING: more than %d sky surfaces, 3D skybox occlusion disabled\n", OCC_MAX_SKY_BOXES);
+				ri.Printf(PRINT_WARNING, "WARNING: more than %d sky aperture surfaces, 3D skybox occlusion disabled\n", OCC_MAX_SKY_BOXES);
 				numBoxes = skyFirst;
 				skyBoxes = 0;
 				break;
@@ -3499,6 +3340,10 @@ void RE_LoadWorldMap(const char* name) {
 		ri.Error(ERR_DROP, "ERROR: attempted to redundantly load world map");
 	}
 
+	/* Cached draw lists may still be referenced by queued backend commands. */
+	if(tr.registered) R_IssuePendingRenderCommands();
+	R_ResetWorldSurfaceCaches();
+
 	// set default map light scale
 	tr.sunShadowScale = 0.5f;
 
@@ -3564,10 +3409,9 @@ void RE_LoadWorldMap(const char* name) {
 	R_LoadSubmodels(&header->lumps[LUMP_MODELS], &header->lumps[LUMP_BRUSHES], &header->lumps[LUMP_BRUSHSIDES]);
 	R_LoadVisibility(&header->lumps[LUMP_VISIBILITY]);
 
-	// worldspawn volumeflags / misc_skybox / func_volume / func_display /
-	// light-энтити из энтити-лампы, затем разметка world-поверхностей группами объёмов
+	// misc_skybox / func_sky / light-энтити и разметка world-поверхностей флагом isSky
 	R_LoadMapEntitySystems();
-	R_AssignVolumeFlagsToWorldSurfaces();
+	R_AssignSkyFlagsToWorldSurfaces();
 	R_LoadSoundZones(&s_worldData);  // func_soundscape
 
 	// Collision traces used to bake the entity sunlight grid need an active world.
@@ -3588,7 +3432,7 @@ void RE_LoadWorldMap(const char* name) {
 	// planar water reflections (independent of the cubemaps)
 	R_AssignWaterPlanesToWorldSurfaces();
 
-	// func_occlusion: группы, маски поверхностей, боксы неба/зеркал/воды (после volumeFlags и water planes)
+	// func_occlusion: группы, маски поверхностей, боксы неба/зеркал/воды (после разметки isSky и water planes)
 	R_LoadOcclusionSystem();
 
 	s_worldData.dataSize = (byte*)ri.Hunk_Alloc(0, h_low) - startMarker;

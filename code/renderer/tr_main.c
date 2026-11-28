@@ -1267,19 +1267,19 @@ the already-rendered parent skybox in the color buffer.
 */
 static bool R_RenderPortalSkybox(viewParms_t* portalParms) {
 	viewParms_t skyParms;
-	bool insideSkyboxVolume = false;
+	bool insideSkyboxArea = false;
 
-	if(!portalParms || !tr.world || !tr.world->hasSkybox || !r_3dsky->integer || tr.hideSky) return false;
+	if(!portalParms || !tr.world || !tr.world->hasSkybox || !r_3dsky->integer) return false;
 	if(tr.world->skyboxScale <= 0.0001f) return false;
 
 	skyParms = *portalParms;
 
 	// Match RE_RenderScene's existing misc_skybox camera placement. If the
-	// virtual camera is inside any individual VOLUME_SKY brush area, it is
-	// already expressed in mini-world coordinates and must not be scaled.
-	insideSkyboxVolume = R_PointInSkyGroupVolume(tr.world, portalParms->or.origin);
+	// virtual camera is inside a func_sky brush area, it is already expressed
+	// in mini-world coordinates and must not be scaled.
+	insideSkyboxArea = R_PointInSkyArea(tr.world, portalParms->or.origin);
 
-	if(insideSkyboxVolume) {
+	if(insideSkyboxArea) {
 		VectorCopy(portalParms->or.origin, skyParms.or.origin);
 	} else {
 		VectorMA(tr.world->skyboxOrigin, 1.0f / tr.world->skyboxScale, portalParms->or.origin, skyParms.or.origin);
@@ -1477,6 +1477,10 @@ static void R_RadixSort(drawSurf_t* source, int size) {
 #endif
 }
 
+void R_SortWorldDrawSurfs(drawSurf_t* drawSurfs, int numDrawSurfs) {
+	if(drawSurfs && numDrawSurfs > 1) R_RadixSort(drawSurfs, numDrawSurfs);
+}
+
 //==========================================================================================
 
 /*
@@ -1493,6 +1497,7 @@ void R_AddDrawSurf(surfaceType_t* surface, shader_t* shader, int fogIndex, int d
 	VectorCopy(cubemapOrigin, tr.refdef.drawSurfs[index].cubemapOrigin);
 	tr.refdef.drawSurfs[index].cubemapBound = cubemapBound;
 	tr.refdef.drawSurfs[index].surface = surface;
+	tr.refdef.drawSurfs[index].hasDlightBits = false;
 	tr.refdef.numDrawSurfs++;
 }
 
@@ -1513,51 +1518,50 @@ void R_DecomposeSort(uint64_t sort, int* entityNum, shader_t** shader, int* fogN
 R_SortDrawSurfs
 =================
 */
-void R_SortDrawSurfs(drawSurf_t* drawSurfs, int numDrawSurfs) {
+void R_SortDrawSurfs(drawSurf_t* drawSurfs, int numDrawSurfs, worldSurfaceCache_t* worldCache) {
 	shader_t* shader;
 	int fogNum;
 	int entityNum;
 	int dlighted;
-	int i;
 
-	// it is possible for some views to not have any surfaces
-	if(numDrawSurfs < 1) {
-		// we still need to add it for hyperspace cases
-		R_AddDrawSurfCmd(drawSurfs, numDrawSurfs);
-		return;
-	}
+	// Sort only the transient stream. The immutable BSP stream is sorted once
+	// when its cache entry is built and is never copied into this buffer.
+	if(numDrawSurfs > 1) R_RadixSort(drawSurfs, numDrawSurfs);
 
-	// sort the drawsurfs by sort type, then orientation, then shader
-	R_RadixSort(drawSurfs, numDrawSurfs);
-
-	// skip pass through drawing if rendering a shadow map
+	// Shadow passes do not recurse through portals.
 	if(tr.viewParms.flags & (VPF_SHADOWMAPS | VPF_DEPTHSHADOW)) {
-		R_AddDrawSurfCmd(drawSurfs, numDrawSurfs);
+		R_AddDrawSurfCmd(drawSurfs, numDrawSurfs, worldCache);
 		return;
 	}
 
-	// Check for any portal aperture, which may cause another view to be
-	// rendered first.
-	for(i = 0; i < numDrawSurfs; i++) {
-		R_DecomposeSort((drawSurfs + i)->sort, &entityNum, &shader, &fogNum, &dlighted);
+	// Visit portal surfaces in the same globally sorted order as the old
+	// concatenated draw list. Merge the two portal prefixes without copying
+	// either stream; on equal sort keys BSP surfaces win, as they were appended
+	// before transient surfaces in the original list.
+	{
+		int worldPortalIndex = 0;
+		int transientPortalIndex = 0;
+		int numWorldDrawSurfs = worldCache ? worldCache->numDrawSurfs : 0;
 
-		if(shader->sort > SS_PORTAL) {
-			break;
+		while(worldPortalIndex < numWorldDrawSurfs || transientPortalIndex < numDrawSurfs) {
+			drawSurf_t* portalSurf;
+			uint64_t worldSort = worldPortalIndex < numWorldDrawSurfs ? worldCache->drawSurfs[worldPortalIndex].sort : ~(uint64_t)0;
+			uint64_t transientSort = transientPortalIndex < numDrawSurfs ? drawSurfs[transientPortalIndex].sort : ~(uint64_t)0;
+
+			if(worldSort <= transientSort) {
+				portalSurf = &worldCache->drawSurfs[worldPortalIndex++];
+			} else {
+				portalSurf = &drawSurfs[transientPortalIndex++];
+			}
+
+			R_DecomposeSort(portalSurf->sort, &entityNum, &shader, &fogNum, &dlighted);
+			if(shader->sort > SS_PORTAL) break;
+			if(shader->sort == SS_BAD) ri.Error(ERR_DROP, "Shader '%s'with sort == SS_BAD", shader->name);
+			R_PortalViewBySurface(portalSurf, entityNum);
 		}
-
-		// no shader should ever have this sort type
-		if(shader->sort == SS_BAD) {
-			ri.Error(ERR_DROP, "Shader '%s'with sort == SS_BAD", shader->name);
-		}
-
-		// Render every visible portal aperture, including self-reflecting ones. Each child view is
-		// restricted to that aperture's screen-space scissor, so later portals
-		// do not overwrite unrelated portal images. Nested views repeat this
-		// pass until r_portalRecursionCount is reached.
-		R_PortalViewBySurface((drawSurfs + i), entityNum);
 	}
 
-	R_AddDrawSurfCmd(drawSurfs, numDrawSurfs);
+	R_AddDrawSurfCmd(drawSurfs, numDrawSurfs, worldCache);
 }
 
 static void R_AddEntitySurface(int entityNum) {
@@ -1567,6 +1571,30 @@ static void R_AddEntitySurface(int entityNum) {
 	tr.currentEntityNum = entityNum;
 
 	ent = tr.currentEntity = &tr.refdef.entities[tr.currentEntityNum];
+
+	/*
+	 * func_sky owns a separate entity set, just like its isSky world surfaces:
+	 * entities whose origin is inside one of its brushes are rendered only in
+	 * the 3D-sky pass.
+	 *
+	 * If the camera itself is inside func_sky, the regular/main view is only
+	 * the empty shell around that pass. Do not draw ANY regular scene entities
+	 * there: otherwise entities from the outer world remain visible over the
+	 * mini-world. The sky pass is exempt and draws only entities inside func_sky.
+	 * Shadow views keep their own entity selection, as they are independent of
+	 * the camera's position.
+	 */
+	{
+		bool skyView = (tr.viewParms.flags & VPF_SKYBOX3D) != 0;
+		bool shadowView = (tr.viewParms.flags & (VPF_DEPTHSHADOW | VPF_SHADOWMAPS)) != 0;
+		bool cameraInsideSkyArea = tr.world && !skyView && !shadowView && R_PointInSkyArea(tr.world, tr.viewParms.or.origin);
+		bool entityInsideSkyArea;
+
+		if(cameraInsideSkyArea) return;
+
+		entityInsideSkyArea = tr.world && R_PointInSkyArea(tr.world, ent->e.origin);
+		if(entityInsideSkyArea != skyView) return;
+	}
 
 	DlightMask_Clear(&ent->needDlights);
 
@@ -1642,10 +1670,17 @@ void R_AddEntitySurfaces(void) {
 R_GenerateDrawSurfs
 ====================
 */
-void R_GenerateDrawSurfs(void) {
-	R_AddWorldSurfaces();
+worldSurfaceCache_t* R_GenerateDrawSurfs(void) {
+	worldSurfaceCache_t* worldCache;
+	PROFILER_TIMER(stageStart);
 
+	PROFILER_BEGIN(stageStart);
+	worldCache = R_AddWorldSurfaces();
+	PROFILER_END(stageStart, visibilityWorldMsec);
+
+	PROFILER_BEGIN(stageStart);
 	if(!(tr.viewParms.flags & VPF_CUBEMAP)) R_AddPolygonSurfaces();
+	PROFILER_END(stageStart, visibilityPolygonMsec);
 
 	// The portal projection (including its oblique depth row and matching
 	// extracted frustum) is finalized before BSP traversal in R_RenderView.
@@ -1653,7 +1688,10 @@ void R_GenerateDrawSurfs(void) {
 	if(!(tr.viewParms.flags & VPF_SHADOWMAPS) && !tr.viewParms.isPortal) R_SetFarClip();
 	if(!tr.viewParms.isPortal) R_SetupProjectionZ(&tr.viewParms);
 
+	PROFILER_BEGIN(stageStart);
 	R_AddEntitySurfaces();
+	PROFILER_END(stageStart, visibilityEntityMsec);
+	return worldCache;
 }
 
 /*
@@ -1738,6 +1776,12 @@ void R_NoteWaterSurface(const msurface_t* surf) {
 			R_LocalPointToWorld(corner, worldCorner);
 			AddPointToBounds(worldCorner, bounds[0], bounds[1]);
 		}
+	}
+
+	/* The camera-independent BSP cache also stores off-screen water planes.
+	 * Keep the cheap bounds/frustum test here, only for this small candidate set. */
+	for(i = 0; i < ((tr.viewParms.flags & VPF_FARPLANEFRUSTUM) ? 5 : 4); i++) {
+		if(BoxOnPlaneSide(bounds[0], bounds[1], &tr.viewParms.frustum[i]) == 2) return;
 	}
 
 	// Keep the authored face orientation: only reflect when the camera is on
@@ -1825,7 +1869,7 @@ void R_RenderWaterReflection(void) {
 	newParms.targetFbo = tr.waterReflectionFbo;
 	newParms.targetFboLayer = 0;
 
-	if(tr.world && tr.world->hasSkybox && r_3dsky->integer && !tr.hideSky && r_planarReflectionsSkybox->integer) {
+	if(tr.world && tr.world->hasSkybox && r_3dsky->integer && r_planarReflectionsSkybox->integer) {
 		viewParms_t skyParms = newParms;
 		VectorMA(tr.world->skyboxOrigin, 1.0f / tr.world->skyboxScale, newParms.or.origin, skyParms.or.origin);
 		VectorCopy(skyParms.or.origin, skyParms.pvsOrigin);
@@ -1862,32 +1906,13 @@ static bool R_OcclusionPrimaryView(const viewParms_t* parms) {
 
 /*
 ================
-R_SetupVolumeRules
+R_SetupViewRules
 
-Правила видимости объёмов для ОДНОЙ камеры (применяет R_AddWorldSurface).
-
-По умолчанию каждая камера получает правила сцены из RE_BeginScene:
-  - вне func_display — worldspawn "volumeflags" (blacklist; по умолчанию VOLUME_SKY — мир не рисует поверхности 3D-скайбокса);
-  - внутри func_display — его spawnflags (blacklist) или whitelist.
-
-Единственное исключение — проход 3D-скайбокса (VPF_SKYBOX3D): он рендерится
-СТРОГО с volumeFlags = ~VOLUME_SKY, т.е. 1111 1111 1111 1111
-1111 1111 1111 1101 (0xFFFFFFFD) — рисует ТОЛЬКО поверхности группы неба
-(мини-мир + купол) и ничего, кроме неё. worldspawn / func_display на этот
-проход не влияют.
+Подготавливает per-view состояние аппаратной окклюзии. Отбор sky-геометрии
+не требует масок: он выполняется напрямую по msurface_t.isSky в R_AddWorldSurface.
 ================
 */
-static void R_SetupVolumeRules(viewParms_t* parms) {
-	parms->volumeFlags = tr.volumeFlags;
-	parms->volumeShowOnly = tr.volumeShowOnly;
-	parms->volumeShowFlags = tr.volumeShowFlags;
-
-	if(parms->flags & VPF_SKYBOX3D) {  // 3D-скайбокс: СТРОГО только группа неба (~VOLUME_SKY = 0xFFFFFFFD)
-		parms->volumeFlags = ~VOLUME_SKY;
-		parms->volumeShowOnly = false;
-		parms->volumeShowFlags = 0;
-	}
-
+static void R_SetupViewRules(viewParms_t* parms) {
 	parms->occlusionHidden = 0;
 	parms->flags &= ~VPF_OCCLUSIONTEST;
 	if(tr.occlusion.active && R_OcclusionPrimaryView(parms)) {
@@ -1907,17 +1932,17 @@ or a remote portal location
 void R_RenderView(viewParms_t* parms) {
 	int firstDrawSurf;
 	int numDrawSurfs;
+	worldSurfaceCache_t* worldCache;
+	PROFILER_TIMER(stageStart);
 
-	if(parms->viewportWidth <= 0 || parms->viewportHeight <= 0) {
-		return;
-	}
+	if(parms->viewportWidth <= 0 || parms->viewportHeight <= 0) return;
 
 	tr.viewCount++;
 
 	tr.viewParms = *parms;
 	tr.viewParms.frameSceneNum = tr.frameSceneNum;
 	tr.viewParms.frameCount = tr.frameCount;
-	R_SetupVolumeRules(&tr.viewParms);
+	R_SetupViewRules(&tr.viewParms);
 
 	// Portal cameras need their map-sized far clip before projection/frustum
 	// setup. The primary view keeps its existing visBounds-based calculation.
@@ -1945,7 +1970,9 @@ void R_RenderView(viewParms_t* parms) {
 	// R_AddWorldSurface() notes the nearest planar water surface of this view
 	tr.waterFound = false;
 
-	R_GenerateDrawSurfs();
+	PROFILER_BEGIN(stageStart);
+	worldCache = R_GenerateDrawSurfs();
+	PROFILER_END(stageStart, visibilityMsec);
 
 	// if we overflowed MAX_DRAWSURFS, the drawsurfs
 	// wrapped around in the buffer and we will be missing
@@ -1958,14 +1985,16 @@ void R_RenderView(viewParms_t* parms) {
 	// planar water reflection (r_planarReflections): the mirrored view has to be queued before this view
 	if(tr.waterFound && r_planarReflections->integer && tr.waterReflectionFbo) R_RenderWaterReflection();
 
-	R_SortDrawSurfs(tr.refdef.drawSurfs + firstDrawSurf, numDrawSurfs - firstDrawSurf);
+	PROFILER_BEGIN(stageStart);
+	R_SortDrawSurfs(tr.refdef.drawSurfs + firstDrawSurf, numDrawSurfs - firstDrawSurf, worldCache);
+	PROFILER_END(stageStart, sortingMsec);
 }
 
 static void R_RenderOneDlightCubemap(const refdef_t* fd, int lightIndex, int face, int savedNumDrawSurfs) {
 	viewParms_t shadowParms;
-	(void)fd;
 	int j, jStart, jEnd;
 
+	(void)fd;
 	Com_Memset(&shadowParms, 0, sizeof(shadowParms));
 	shadowParms.viewportX = 0;
 	shadowParms.viewportY = 0;
@@ -2358,13 +2387,14 @@ void R_RenderSunShadowMaps(const refdef_t* fd, int level) {
 		VectorCopy(lightOrigin, shadowParms.pvsOrigin);
 
 		{
+			worldSurfaceCache_t* worldCache;
 			tr.viewCount++;
 
 			tr.viewParms = shadowParms;
 			tr.viewParms.frameSceneNum = tr.frameSceneNum;
 			tr.viewParms.frameCount = tr.frameCount;
-			// каскады солнца идут мимо R_RenderView — правила объёмов ставим явно
-			R_SetupVolumeRules(&tr.viewParms);
+			// каскады солнца идут мимо R_RenderView — per-view состояние окклюзии ставим явно
+			R_SetupViewRules(&tr.viewParms);
 
 			firstDrawSurf = tr.refdef.numDrawSurfs;
 
@@ -2375,12 +2405,12 @@ void R_RenderSunShadowMaps(const refdef_t* fd, int level) {
 
 			R_SetupProjectionOrtho(&tr.viewParms, lightviewBounds);
 
-			R_AddWorldSurfaces();
+			worldCache = R_AddWorldSurfaces();
 			// R_AddPolygonSurfaces();
 
 			if(level != 3 && (level == 0 || r_shadowUpdate->integer != 0)) R_AddEntitySurfaces();
 
-			R_SortDrawSurfs(tr.refdef.drawSurfs + firstDrawSurf, tr.refdef.numDrawSurfs - firstDrawSurf);
+			R_SortDrawSurfs(tr.refdef.drawSurfs + firstDrawSurf, tr.refdef.numDrawSurfs - firstDrawSurf, worldCache);
 		}
 
 		Mat4Multiply(tr.viewParms.projectionMatrix, tr.viewParms.world.modelMatrix, tr.refdef.sunShadowMvp[level]);
@@ -2472,7 +2502,7 @@ void R_RenderCubemapSide(int cubemapSide, bool subscene) {
 	// 3D skybox в кубмапах отражений: тот же двухпроходный приём, что и в
 	// основном виде, — сначала небо и мини-мир камерой скайбокса, поверх —
 	// геометрия основного мира. Управляется r_cubeReflectionsSkybox.
-	if(tr.world && tr.world->hasSkybox && r_3dsky->integer && !tr.hideSky && r_cubeReflectionsSkybox->integer) {
+	if(tr.world && tr.world->hasSkybox && r_3dsky->integer && r_cubeReflectionsSkybox->integer) {
 		viewParms_t skyParms = parms;
 
 		VectorMA(tr.world->skyboxOrigin, 1.0f / tr.world->skyboxScale, parms.or.origin, skyParms.or.origin);

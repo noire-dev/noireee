@@ -219,7 +219,7 @@ static bool R_SunGridTraceClear(const vec3_t start, const vec3_t end) {
 	if(!R_TraceWorld(start, end, &trace)) return true;
 	if(trace.startsolid || trace.allsolid) return false;
 	if(trace.fraction >= 1.0f) return true;
-	/* Sky surfaces/volumes are not blockers for entity sunlight. */
+	/* Sky surfaces are not blockers for entity sunlight. */
 	return (trace.surfaceFlags & SURF_SKY) != 0;
 }
 
@@ -270,8 +270,8 @@ static bool R_SunGridWorldBounds(world_t* world, vec3_t bounds[2]) {
 		msurface_t* surface = &world->surfaces[i];
 		srfBspSurface_t* bsp;
 
-		/* The VOLUME_SKY group (including the 3D skybox copy) never defines the grid AABB. */
-		if(surface->volumeFlags & VOLUME_SKY) continue;
+		/* Sky geometry never defines the entity-sunlight grid AABB. */
+		if(surface->isSky || (surface->shader && surface->shader->isSky)) continue;
 		if(!surface->data) continue;
 		if(*surface->data != SF_FACE && *surface->data != SF_GRID && *surface->data != SF_TRIANGLES) continue;
 
@@ -455,7 +455,7 @@ void R_BuildEntitySunGrid(world_t* world) {
 
 	if(!R_SunGridWorldBounds(world, worldBounds)) {
 		R_FreeEntitySunGrid(world);
-		ri.Printf(PRINT_WARNING, "WARNING: entity sunlight grid: no non-VOLUME_SKY world geometry found; using unoccluded sunlight\n");
+		ri.Printf(PRINT_WARNING, "WARNING: entity sunlight grid: no non-sky world geometry found; using unoccluded sunlight\n");
 		return;
 	}
 
@@ -1175,7 +1175,7 @@ static void R_ApplyEntityLighting(trRefEntity_t* ent, const entityLightState_t* 
 	VectorCopy(state->lightDir, ent->lightDir);
 	ent->numBspLights = state->numBspLights;
 	if(ent->numBspLights > 0) {
-		memcpy(ent->bspLightIndices, state->bspLightIndices, ent->numBspLights * sizeof(ent->bspLightIndices[0]));
+		Com_Memcpy(ent->bspLightIndices, state->bspLightIndices, ent->numBspLights * sizeof(ent->bspLightIndices[0]));
 	}
 
 	R_FinishEntityLighting(ent);

@@ -368,9 +368,19 @@ static bool RB_SurfaceVaoCached(int numVerts, srfVert_t* verts, int numIndexes, 
 	bool recycleIndexBuffer = false;
 	bool endSurface = false;
 
-	if(!(!ShaderRequiresCPUDeforms(tess.shader) && !tess.shader->isSky && !tess.shader->isPortal)) return false;
+	// only deform-free, non-sky and non-portal surfaces can live in the VaoCache
+	if(ShaderRequiresCPUDeforms(tess.shader) || tess.shader->isSky || tess.shader->isPortal) return false;
 
 	if(!numIndexes || !numVerts) return false;
+
+	/*
+	 * A batch that started with a surface outside the VaoCache (poly, sprite,
+	 * CPU-deformed mesh) must not mix: the cached queue still holds the
+	 * surfaces of the previously committed batch, and appending to it would
+	 * re-commit and re-draw that old geometry. Flush the batch instead so the
+	 * cached run starts from a clean queue.
+	 */
+	if(tess.numVertexes > 0 && !tess.useCacheVao) endSurface = true;
 
 	VaoCache_BindVao();
 
@@ -379,8 +389,10 @@ static bool RB_SurfaceVaoCached(int numVerts, srfVert_t* verts, int numIndexes, 
 	VaoCache_CheckAdd(&endSurface, &recycleVertexBuffer, &recycleIndexBuffer, numVerts, numIndexes);
 
 	if(endSurface) {
+		worldRun_t* recordRun = tess.recordRun;  // the batch continues in a new segment of the same run
 		RB_EndSurface();
 		RB_BeginSurface(tess.shader, tess.fogNum, tess.useCubemap, tess.cubemapOrigin, tess.cubemapBound);
+		tess.recordRun = recordRun;
 	}
 
 	/* Index recycling also clears the vertex buffer and all cached batches. */
@@ -407,11 +419,9 @@ RB_SurfaceTriangles
 =============
 */
 static void RB_SurfaceTriangles(srfBspSurface_t* srf) {
-	if(RB_SurfaceVaoCached(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, &srf->dlightBits)) {
-		return;
-	}
-
-	RB_SurfaceVertsAndIndexes(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, &srf->dlightBits);
+	const dlightMask_t* dlightBits = backEnd.currentDlightBits ? backEnd.currentDlightBits : &srf->dlightBits;
+	if(RB_SurfaceVaoCached(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, dlightBits)) return;
+	RB_SurfaceVertsAndIndexes(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, dlightBits);
 }
 
 static void LerpMeshVertexes(mdvSurface_t* surf, float backlerp) {
@@ -521,11 +531,9 @@ RB_SurfaceFace
 ==============
 */
 static void RB_SurfaceFace(srfBspSurface_t* srf) {
-	if(RB_SurfaceVaoCached(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, &srf->dlightBits)) {
-		return;
-	}
-
-	RB_SurfaceVertsAndIndexes(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, &srf->dlightBits);
+	const dlightMask_t* dlightBits = backEnd.currentDlightBits ? backEnd.currentDlightBits : &srf->dlightBits;
+	if(RB_SurfaceVaoCached(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, dlightBits)) return;
+	RB_SurfaceVertsAndIndexes(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, dlightBits);
 }
 
 static float LodErrorForVolume(vec3_t local, float radius) {
@@ -574,12 +582,13 @@ static void RB_SurfaceGrid(srfBspSurface_t* srf) {
 	int lodWidth, lodHeight;
 	int numVertexes;
 	dlightMask_t dlightBits;
+	const dlightMask_t* surfaceDlightBits = backEnd.currentDlightBits ? backEnd.currentDlightBits : &srf->dlightBits;
 
-	if(RB_SurfaceVaoCached(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, &srf->dlightBits)) return;
+	if(RB_SurfaceVaoCached(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, surfaceDlightBits)) return;
 
 	RB_CheckVao(tess.vao);
 
-	DlightMask_Copy(&dlightBits, &srf->dlightBits);
+	DlightMask_Copy(&dlightBits, surfaceDlightBits);
 	DlightMask_Or(&tess.dlightBits, &dlightBits);
 
 	// determine the allowable discrepance

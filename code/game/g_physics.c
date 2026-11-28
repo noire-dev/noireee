@@ -370,83 +370,83 @@ void G_RunPhysics(gentity_t* ent) {
 	// Buoyancy is evaluated on a transformed grid inside the model's local AABB.
 	// Twenty-five vertical slices smooth the old one-point/stepwise lift. The game owns
 	// material values; Bullet only supplies geometry and accepts forces/torques.
-	if(ent->physicsMass > 0.0f) {
-		const physicsMaterialDef_t* material = G_PhysicsMaterial(ent);
-		float samplePoints[225 * 4];
-		vec3_t localMins, localMaxs;
-		int i, wet = 0, validSamples = 0;
-		bool wetSamples[225];
-		float submergedFraction;
-		trap_Phys_GetWaterSamples(ent->s.number, samplePoints, localMins, localMaxs);
-		for(i = 0; i < 225; ++i) {
-			vec3_t point;
-			wetSamples[i] = false;
-			if(samplePoints[i * 4 + 3] < 0.5f) continue;
-			++validSamples;
-			VectorSet(point, samplePoints[i * 4 + 0], samplePoints[i * 4 + 1], samplePoints[i * 4 + 2]);
-			wetSamples[i] = (trap_PointContents(point, -1) & CONTENTS_WATER) != 0;
-			if(wetSamples[i]) ++wet;
-		}
-		if(validSamples > 0 && wet > 0 && material->buoyancy > 0.0f) {
-			float force = ent->physicsMass * fabsf(g_gravity.value) * material->buoyancy / (float)validSamples;
-			for(i = 0; i < 225; ++i) {
-				if(!wetSamples[i]) continue;
-				trap_Phys_ApplyForceAtPosition(ent->s.number, 0.0f, 0.0f, force, samplePoints[i * 4 + 0], samplePoints[i * 4 + 1], samplePoints[i * 4 + 2]);
-			}
-		}
-		submergedFraction = validSamples > 0 ? (float)wet / (float)validSamples : 0.0f;
-		if(submergedFraction > 0.0f) {
-			float velocity[3], angular[3], drag;
-			float angularDamping;
-			float dimensions[3], axes[3][3];
-			float longest;
+	/*if(ent->physicsMass > 0.0f) {
+	    const physicsMaterialDef_t* material = G_PhysicsMaterial(ent);
+	    float samplePoints[225 * 4];
+	    vec3_t localMins, localMaxs;
+	    int i, wet = 0, validSamples = 0;
+	    bool wetSamples[225];
+	    float submergedFraction;
+	    trap_Phys_GetWaterSamples(ent->s.number, samplePoints, localMins, localMaxs);
+	    for(i = 0; i < 225; ++i) {
+	        vec3_t point;
+	        wetSamples[i] = false;
+	        if(samplePoints[i * 4 + 3] < 0.5f) continue;
+	        ++validSamples;
+	        VectorSet(point, samplePoints[i * 4 + 0], samplePoints[i * 4 + 1], samplePoints[i * 4 + 2]);
+	        wetSamples[i] = (trap_PointContents(point, -1) & CONTENTS_WATER) != 0;
+	        if(wetSamples[i]) ++wet;
+	    }
+	    if(validSamples > 0 && wet > 0 && material->buoyancy > 0.0f) {
+	        float force = ent->physicsMass * fabsf(g_gravity.value) * material->buoyancy / (float)validSamples;
+	        for(i = 0; i < 225; ++i) {
+	            if(!wetSamples[i]) continue;
+	            trap_Phys_ApplyForceAtPosition(ent->s.number, 0.0f, 0.0f, force, samplePoints[i * 4 + 0], samplePoints[i * 4 + 1], samplePoints[i * 4 + 2]);
+	        }
+	    }
+	    submergedFraction = validSamples > 0 ? (float)wet / (float)validSamples : 0.0f;
+	    if(submergedFraction > 0.0f) {
+	        float velocity[3], angular[3], drag;
+	        float angularDamping;
+	        float dimensions[3], axes[3][3];
+	        float longest;
 
-			trap_Phys_GetLinearVelocity(ent->s.number, &velocity[0], &velocity[1], &velocity[2]);
-			drag = material->waterLinearDrag * ent->physicsMass * submergedFraction;
-			trap_Phys_ApplyCentralForce(ent->s.number, -velocity[0] * drag, -velocity[1] * drag, -velocity[2] * drag);
+	        trap_Phys_GetLinearVelocity(ent->s.number, &velocity[0], &velocity[1], &velocity[2]);
+	        drag = material->waterLinearDrag * ent->physicsMass * submergedFraction;
+	        trap_Phys_ApplyCentralForce(ent->s.number, -velocity[0] * drag, -velocity[1] * drag, -velocity[2] * drag);
 
-			trap_Phys_GetAngularVelocity(ent->s.number, &angular[0], &angular[1], &angular[2]);
-			angularDamping = expf(-material->waterAngularDrag * submergedFraction * dt);
-			VectorScale(angular, angularDamping, angular);
-			trap_Phys_SetAngularVelocity(ent->s.number, angular[0], angular[1], angular[2]);
+	        trap_Phys_GetAngularVelocity(ent->s.number, &angular[0], &angular[1], &angular[2]);
+	        angularDamping = expf(-material->waterAngularDrag * submergedFraction * dt);
+	        VectorScale(angular, angularDamping, angular);
+	        trap_Phys_SetAngularVelocity(ent->s.number, angular[0], angular[1], angular[2]);
 
-			// Long floating props should settle with their broad face horizontal.
-			// Align the thinnest local AABB axis (the face normal) with world up;
-			// this also makes tall fence-like props tip over instead of floating upright.
-			VectorSet(dimensions, localMaxs[0] - localMins[0], localMaxs[1] - localMins[1], localMaxs[2] - localMins[2]);
-			trap_Phys_GetAngles(ent->s.number, &angles[0], &angles[1], &angles[2]);
-			AngleVectors(angles, axes[0], axes[1], axes[2]);
-			VectorScale(axes[1], -1.0f, axes[1]);  // Q3 right is opposite local +Y
-			longest = dimensions[0];
-			if(dimensions[1] > longest) longest = dimensions[1];
-			if(dimensions[2] > longest) longest = dimensions[2];
-			if(material->buoyancy >= 0.35f && longest > 1.0f) {
-				int thinAxis = 0;
-				float thinnest = dimensions[0];
-				if(dimensions[1] < thinnest) {
-					thinAxis = 1;
-					thinnest = dimensions[1];
-				}
-				if(dimensions[2] < thinnest) {
-					thinAxis = 2;
-					thinnest = dimensions[2];
-				}
-				if(thinnest > 0.01f && longest > thinnest * 1.25f) {
-					vec3_t faceNormal, worldUp, torqueAxis, torque;
-					float torqueScale, dampingScale;
-					VectorCopy(axes[thinAxis], faceNormal);
-					if(faceNormal[2] < 0.0f) VectorScale(faceNormal, -1.0f, faceNormal);
-					VectorSet(worldUp, 0.0f, 0.0f, 1.0f);
-					CrossProduct(faceNormal, worldUp, torqueAxis);
-					torqueScale = ent->physicsMass * fabsf(g_gravity.value) * longest * 0.045f * material->buoyancy * submergedFraction;
-					dampingScale = ent->physicsMass * longest * longest * 0.020f * submergedFraction;
-					VectorScale(torqueAxis, torqueScale, torque);
-					VectorMA(torque, -dampingScale, angular, torque);
-					trap_Phys_ApplyTorque(ent->s.number, torque[0], torque[1], torque[2]);
-				}
-			}
-		}
-	}
+	        // Long floating props should settle with their broad face horizontal.
+	        // Align the thinnest local AABB axis (the face normal) with world up;
+	        // this also makes tall fence-like props tip over instead of floating upright.
+	        VectorSet(dimensions, localMaxs[0] - localMins[0], localMaxs[1] - localMins[1], localMaxs[2] - localMins[2]);
+	        trap_Phys_GetAngles(ent->s.number, &angles[0], &angles[1], &angles[2]);
+	        AngleVectors(angles, axes[0], axes[1], axes[2]);
+	        VectorScale(axes[1], -1.0f, axes[1]);  // Q3 right is opposite local +Y
+	        longest = dimensions[0];
+	        if(dimensions[1] > longest) longest = dimensions[1];
+	        if(dimensions[2] > longest) longest = dimensions[2];
+	        if(material->buoyancy >= 0.35f && longest > 1.0f) {
+	            int thinAxis = 0;
+	            float thinnest = dimensions[0];
+	            if(dimensions[1] < thinnest) {
+	                thinAxis = 1;
+	                thinnest = dimensions[1];
+	            }
+	            if(dimensions[2] < thinnest) {
+	                thinAxis = 2;
+	                thinnest = dimensions[2];
+	            }
+	            if(thinnest > 0.01f && longest > thinnest * 1.25f) {
+	                vec3_t faceNormal, worldUp, torqueAxis, torque;
+	                float torqueScale, dampingScale;
+	                VectorCopy(axes[thinAxis], faceNormal);
+	                if(faceNormal[2] < 0.0f) VectorScale(faceNormal, -1.0f, faceNormal);
+	                VectorSet(worldUp, 0.0f, 0.0f, 1.0f);
+	                CrossProduct(faceNormal, worldUp, torqueAxis);
+	                torqueScale = ent->physicsMass * fabsf(g_gravity.value) * longest * 0.045f * material->buoyancy * submergedFraction;
+	                dampingScale = ent->physicsMass * longest * longest * 0.020f * submergedFraction;
+	                VectorScale(torqueAxis, torqueScale, torque);
+	                VectorMA(torque, -dampingScale, angular, torque);
+	                trap_Phys_ApplyTorque(ent->s.number, torque[0], torque[1], torque[2]);
+	            }
+	        }
+	    }
+	}*/
 
 	if(!trap_Phys_IsSleeping(ent->s.number)) {
 		trap_Phys_GetPosition(ent->s.number, &origin[0], &origin[1], &origin[2]);

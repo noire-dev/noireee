@@ -14,6 +14,17 @@ cvar_t* cl_debuggraph;
 cvar_t* cl_graphheight;
 cvar_t* cl_graphscale;
 cvar_t* cl_graphshift;
+static cvar_t* cl_drawPerf;
+
+#define PERF_FRAME_SAMPLES 60
+static int perfFrameSamples[PERF_FRAME_SAMPLES];
+static int perfFrameSampleCount;
+static int perfFrameSampleIndex;
+static int perfFrameSampleSum;
+static int perfLastFrameTime;
+static float perfAverageFrameMsec;
+static float perfAverageFps;
+static rendererPerfStats_t perfRendererStats;
 
 void adjustFrom640(float* x, float* y, float* w, float* h, float* corner, float* fontScale) {
 	if(x) *x = *x * cls.scale;
@@ -98,12 +109,147 @@ void SCR_DrawDebugGraph(void) {
 	}
 }
 
+static void SCR_UpdatePerfFrameStats(void) {
+	int now, frameMsec;
+
+	if(!cl_drawPerf || !cl_drawPerf->integer) {
+		perfLastFrameTime = 0;
+		perfFrameSampleCount = 0;
+		perfFrameSampleIndex = 0;
+		perfFrameSampleSum = 0;
+		perfAverageFrameMsec = 0.0f;
+		perfAverageFps = 0.0f;
+		return;
+	}
+
+	now = Sys_Milliseconds();
+	if(!perfLastFrameTime) {
+		perfLastFrameTime = now;
+		return;
+	}
+
+	frameMsec = now - perfLastFrameTime;
+	perfLastFrameTime = now;
+	if(frameMsec <= 0) return;
+
+	if(perfFrameSampleCount == PERF_FRAME_SAMPLES) {
+		perfFrameSampleSum -= perfFrameSamples[perfFrameSampleIndex];
+	} else {
+		perfFrameSampleCount++;
+	}
+
+	perfFrameSamples[perfFrameSampleIndex] = frameMsec;
+	perfFrameSampleSum += frameMsec;
+	perfFrameSampleIndex = (perfFrameSampleIndex + 1) % PERF_FRAME_SAMPLES;
+
+	if(perfFrameSampleSum > 0 && perfFrameSampleCount > 0) {
+		perfAverageFrameMsec = (float)perfFrameSampleSum / (float)perfFrameSampleCount;
+		perfAverageFps = 1000.0f / perfAverageFrameMsec;
+	}
+}
+
+static void SCR_DrawPerfSection(float x, float* y, float scale, const char* title) {
+	float sectionColor[4] = {0.96, 0.24, 0.48, 1.00};
+	float dividerColor[4] = {0.82, 0.16, 0.32, 1.00};
+
+	*y += 4.0f * scale;
+	drawString(x, *y, title, FONTSTYLE_DROPSHADOW, sectionColor, 0.54f * scale, 64);
+	*y += 14.0f * scale;
+	drawRoundedRect(x, *y, (280.0f - 24.0f) * scale, 1.0f * scale, 0.0f, dividerColor, 0);
+	*y += 4.0f * scale;
+}
+
+static void SCR_DrawPerfRow(float x, float right, float y, float scale, const char* label, int msec) {
+	char value[32];
+
+	drawString(x, y, label, FONTSTYLE_DROPSHADOW, color_white, 0.53f * scale, 64);
+	Com_sprintf(value, sizeof(value), "%d ms", msec);
+	drawString(right, y, value, FONTSTYLE_RIGHT | FONTSTYLE_DROPSHADOW, color_white, 0.53f * scale, 32);
+}
+
+static void SCR_DrawPerformanceOverlay(void) {
+	float scale, x, y, right;
+	float panelColor[4] = {0.025f, 0.032f, 0.047f, 0.91f};
+	float headerColor[4] = {0.24f, 0.16f, 0.32f, 0.96f};
+	float fpsColor[4] = {0.96f, 0.96f, 0.32f, 1.0f};
+	float frameColor[4] = {0.88f, 0.91f, 0.97f, 1.0f};
+	char line[256];
+	const float panelWidth = 280.0f;
+	const float panelHeight = 290.0f;
+
+	if(!cl_drawPerf || !cl_drawPerf->integer) return;
+
+	scale = cls.scale;
+	x = 12.0f * scale;
+	y = 12.0f * scale;
+	right = x + (panelWidth - 14.0f) * scale;
+
+	drawRoundedRect(x, y, panelWidth * scale, panelHeight * scale, 7.0f * scale, panelColor, 0);
+	drawRoundedRect(x, y, panelWidth * scale, 24.0f * scale, 7.0f * scale, headerColor, NO_BOTTOM_LEFT | NO_BOTTOM_RIGHT);
+	drawString(x + 11.0f * scale, y + 6.0f * scale, "PROFILER", FONTSTYLE_DROPSHADOW, color_white, 0.60f * scale, 64);
+
+	y += 31.0f * scale;
+	if(perfAverageFps > 0.0f) {
+		Com_sprintf(line, sizeof(line), "FPS: %.0f", perfAverageFps);
+	} else {
+		Com_sprintf(line, sizeof(line), "FPS: --");
+	}
+	drawString(x + 12.0f * scale, y, line, FONTSTYLE_DROPSHADOW, fpsColor, 0.78f * scale, 64);
+	if(perfAverageFrameMsec > 0.0f) {
+		Com_sprintf(line, sizeof(line), "Frame: %.2f ms avg", perfAverageFrameMsec);
+	} else {
+		Com_sprintf(line, sizeof(line), "Frame: -- ms");
+	}
+	drawString(right, y + 1.0f * scale, line, FONTSTYLE_RIGHT | FONTSTYLE_DROPSHADOW, frameColor, 0.53f * scale, 64);
+
+	y += 18.0f * scale;
+
+	SCR_DrawPerfSection(x + 12.0f * scale, &y, scale, "RENDERER");
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Frontend", perfRendererStats.frontEndMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Backend", perfRendererStats.backEndMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 24.0f * scale, right, y, scale, "Submit (CPU)", perfRendererStats.backEndSubmitMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 24.0f * scale, right, y, scale, "Present blit", perfRendererStats.backEndPresentMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 24.0f * scale, right, y, scale, "Finish (GPU wait)", perfRendererStats.backEndFinishMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 24.0f * scale, right, y, scale, "Swap / vsync", perfRendererStats.backEndSwapMsec);
+	y += 14.0f * scale;
+
+	SCR_DrawPerfSection(x + 12.0f * scale, &y, scale, "FRONTEND");
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Jiggle Physics", perfRendererStats.jigglePhysicsMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Entity Lighting", perfRendererStats.entityLightingMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Light Shadows", perfRendererStats.lightShadowMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Sun Shadows", perfRendererStats.sunShadowMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Cube Reflections", perfRendererStats.cubeReflectionMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Surface sorting", perfRendererStats.sortingMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Total", perfRendererStats.sceneMsec);
+	y += 14.0f * scale;
+
+	SCR_DrawPerfSection(x + 12.0f * scale, &y, scale, "FRONTEND DRAWLIST");
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Drawlist world", perfRendererStats.visibilityWorldMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Drawlist polygon", perfRendererStats.visibilityPolygonMsec);
+	y += 13.0f * scale;
+	SCR_DrawPerfRow(x + 12.0f * scale, right, y, scale, "Drawlist entity", perfRendererStats.visibilityEntityMsec);
+	y += 13.0f * scale;
+}
+
 void SCR_Init(void) {
 	cl_timegraph = Cvar_Get("timegraph", "0", CVAR_CHEAT);
 	cl_debuggraph = Cvar_Get("debuggraph", "0", CVAR_CHEAT);
 	cl_graphheight = Cvar_Get("graphheight", "32", CVAR_CHEAT);
 	cl_graphscale = Cvar_Get("graphscale", "1", CVAR_CHEAT);
 	cl_graphshift = Cvar_Get("graphshift", "0", CVAR_CHEAT);
+	cl_drawPerf = Cvar_Get("drawPerf", "0", CVAR_ARCHIVE);
 
 	scr_initialized = true;
 }
@@ -178,6 +324,10 @@ void SCR_DrawScreenField(void) {
 	if(cl_debuggraph->integer || cl_timegraph->integer || cl_debugMove->integer) {
 		SCR_DrawDebugGraph();
 	}
+
+	if(cl_drawPerf && cl_drawPerf->integer) {
+		SCR_DrawPerformanceOverlay();
+	}
 }
 
 void SCR_UpdateScreen(void) {
@@ -188,6 +338,8 @@ void SCR_UpdateScreen(void) {
 	if(++recursive > 2) Com_Error(ERR_FATAL, "SCR_UpdateScreen: recursively called");
 	recursive = 1;
 
+	SCR_UpdatePerfFrameStats();
+
 	// If there is no VM, there are also no rendering commands issued. Stop the renderer in
 	// that case.
 	if(uivm || com_dedicated->integer) {
@@ -197,6 +349,8 @@ void SCR_UpdateScreen(void) {
 			re.EndFrame(&time_frontend, &time_backend);
 		else
 			re.EndFrame(NULL, NULL);
+
+		if(cl_drawPerf && cl_drawPerf->integer && re.GetPerformanceStats) re.GetPerformanceStats(&perfRendererStats);
 	}
 
 	recursive = 0;

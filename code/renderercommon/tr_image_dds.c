@@ -104,7 +104,7 @@ void R_LoadDDS(const char* filename, byte** pic, int* width, int* height, GLenum
 
 	if(width) *width = 0;
 	if(height) *height = 0;
-	if(picFormat) *picFormat = GL_RGBA8;
+	*picFormat = GL_RGBA8;
 	if(numMips) *numMips = 1;
 
 	*pic = NULL;
