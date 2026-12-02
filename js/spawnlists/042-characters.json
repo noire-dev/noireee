@@ -1,0 +1,243 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "characters",
+      "name": "Characters",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/player/ctm_fbi"
+        },
+        {
+          "item": "models/player/ctm_fbi_varianta"
+        },
+        {
+          "item": "models/player/ctm_fbi_variantb"
+        },
+        {
+          "item": "models/player/ctm_fbi_variantc"
+        },
+        {
+          "item": "models/player/ctm_fbi_variantd"
+        },
+        {
+          "item": "models/player/ctm_gign"
+        },
+        {
+          "item": "models/player/ctm_gign_varianta"
+        },
+        {
+          "item": "models/player/ctm_gign_variantb"
+        },
+        {
+          "item": "models/player/ctm_gign_variantc"
+        },
+        {
+          "item": "models/player/ctm_gign_variantd"
+        },
+        {
+          "item": "models/player/ctm_gsg9"
+        },
+        {
+          "item": "models/player/ctm_gsg9_varianta"
+        },
+        {
+          "item": "models/player/ctm_gsg9_variantb"
+        },
+        {
+          "item": "models/player/ctm_gsg9_variantc"
+        },
+        {
+          "item": "models/player/ctm_gsg9_variantd"
+        },
+        {
+          "item": "models/player/ctm_idf"
+        },
+        {
+          "item": "models/player/ctm_idf_variantb"
+        },
+        {
+          "item": "models/player/ctm_idf_variantc"
+        },
+        {
+          "item": "models/player/ctm_idf_variantd"
+        },
+        {
+          "item": "models/player/ctm_idf_variante"
+        },
+        {
+          "item": "models/player/ctm_idf_variantf"
+        },
+        {
+          "item": "models/player/ctm_sas"
+        },
+        {
+          "item": "models/player/ctm_sas_varianta"
+        },
+        {
+          "item": "models/player/ctm_sas_variantb"
+        },
+        {
+          "item": "models/player/ctm_sas_variantc"
+        },
+        {
+          "item": "models/player/ctm_sas_variantd"
+        },
+        {
+          "item": "models/player/ctm_sas_variante"
+        },
+        {
+          "item": "models/player/ctm_st6"
+        },
+        {
+          "item": "models/player/ctm_swat_varianta"
+        },
+        {
+          "item": "models/player/ctm_swat"
+        },
+        {
+          "item": "models/player/ctm_st6_varianta"
+        },
+        {
+          "item": "models/player/ctm_st6_variantb"
+        },
+        {
+          "item": "models/player/ctm_st6_variantc"
+        },
+        {
+          "item": "models/player/ctm_st6_variantd"
+        },
+        {
+          "item": "models/player/ctm_swat_variantb"
+        },
+        {
+          "item": "models/player/ctm_swat_variantc"
+        },
+        {
+          "item": "models/player/ctm_swat_variantd"
+        },
+        {
+          "item": "models/player/tm_anarchist"
+        },
+        {
+          "item": "models/player/tm_anarchist_varianta"
+        },
+        {
+          "item": "models/player/tm_anarchist_variantb"
+        },
+        {
+          "item": "models/player/tm_anarchist_variantc"
+        },
+        {
+          "item": "models/player/tm_anarchist_variantd"
+        },
+        {
+          "item": "models/player/tm_balkan_varianta"
+        },
+        {
+          "item": "models/player/tm_balkan_variantb"
+        },
+        {
+          "item": "models/player/tm_balkan_variantc"
+        },
+        {
+          "item": "models/player/tm_balkan_variantd"
+        },
+        {
+          "item": "models/player/tm_balkan_variante"
+        },
+        {
+          "item": "models/player/tm_leet_varianta"
+        },
+        {
+          "item": "models/player/tm_leet_variantb"
+        },
+        {
+          "item": "models/player/tm_leet_variantc"
+        },
+        {
+          "item": "models/player/tm_leet_variantd"
+        },
+        {
+          "item": "models/player/tm_leet_variante"
+        },
+        {
+          "item": "models/player/tm_phoenix"
+        },
+        {
+          "item": "models/player/tm_phoenix_varianta"
+        },
+        {
+          "item": "models/player/tm_phoenix_variantb"
+        },
+        {
+          "item": "models/player/tm_phoenix_variantc"
+        },
+        {
+          "item": "models/player/tm_phoenix_variantd"
+        },
+        {
+          "item": "models/player/tm_pirate"
+        },
+        {
+          "item": "models/player/tm_pirate_varianta"
+        },
+        {
+          "item": "models/player/tm_pirate_variantc"
+        },
+        {
+          "item": "models/player/tm_pirate_variantb"
+        },
+        {
+          "item": "models/player/tm_pirate_variantd"
+        },
+        {
+          "item": "models/player/tm_professional"
+        },
+        {
+          "item": "models/player/tm_professional_var1"
+        },
+        {
+          "item": "models/player/tm_professional_var2"
+        },
+        {
+          "item": "models/player/tm_professional_var3"
+        },
+        {
+          "item": "models/player/tm_professional_var4"
+        },
+        {
+          "item": "models/player/tm_separatist"
+        },
+        {
+          "item": "models/player/tm_separatist_varianta"
+        },
+        {
+          "item": "models/player/tm_separatist_variantb"
+        },
+        {
+          "item": "models/player/tm_separatist_variantd"
+        },
+        {
+          "item": "models/player/tm_separatist_variantc"
+        },
+        {
+          "item": "models/hostage/hostage"
+        },
+        {
+          "item": "models/hostage/hostage_varianta"
+        },
+        {
+          "item": "models/hostage/hostage_variantb"
+        },
+        {
+          "item": "models/hostage/hostage_variantc"
+        },
+        {
+          "item": "models/player/zombie"
+        }
+      ]
+    }
+  ]
+}

@@ -33,6 +33,9 @@ function NoireSettings_Init(appID) {
     for (var i = 0; i < ctx[id].tabs.length; i++) {
         ctx[id].tabs[i].button = ui.button(id, -1, 10, 10 + i * 29, 204, 24, ctx[id].tabs[i].name, UI.BOLD, color.windowItem, 0.80);
         api.element(id, ctx[id].tabs[i].button, "baseCorner", 4);
+        api.element(id, ctx[id].tabs[i].button, "hoverStyle", 0);
+        api.element(id, ctx[id].tabs[i].button, "hoverColor", -1);
+        api.element(id, ctx[id].tabs[i].button, "hoverTextColor", color.accent4);
     }
 
     ctx[id].tabStartID = 50;
@@ -73,6 +76,8 @@ function NoireSettings_UpdateTab(id) {
         ctx[id].playerModelList = ui.list(id, ctx[id].tabEndID += 1, 236, y, 92, 92, 0.65, 6, 4, LSTYLE.GRID, 0);
         ui.setMargin(id, ctx[id].playerModelList, 6, 6, 6, 6);
         api.element(id, ctx[id].playerModelList, "colorText", color.empty);
+        api.element(id, ctx[id].playerModelList, "selectColor", -1);
+        api.element(id, ctx[id].playerModelList, "selectTextColor", color.accent3);
         NoireSettings_FillPlayerModels(id);
     }
 
@@ -204,7 +209,8 @@ function NoireSettings_UpdateTab(id) {
 
     for (var i = ctx[id].tabStartID; i <= ctx[id].tabEndID; i++) {
         api.element(id, i, "baseCorner", 4);
-        api.element(id, i, "hoverStyle", UI.ACCENT);
+        api.element(id, i, "hoverColor", -1);
+        api.element(id, i, "hoverTextColor", color.accent3);
     }
     if (ctx[id].tabs[ctx[id].currentTab].name === "Appearance") {
         for (var i = 0; i < ctx[id].accentColors.length; i++) {
@@ -281,9 +287,11 @@ function NoireSettings_Call(id, eid, key) {
     for (var i = 0; i < ctx[id].tabs.length; i++) {
         if (eid == ctx[id].tabs[i].button) {
             for (var j = 0; j < ctx[id].tabs.length; j++) {
+                api.element(id, ctx[id].tabs[j].button, "colorText", color.white);
                 api.element(id, ctx[id].tabs[j].button, "colorBackground", color.windowItem);
             }
-            api.element(id, ctx[id].tabs[i].button, "colorBackground", color.enabled);
+            api.element(id, ctx[id].tabs[i].button, "colorText", color.white);
+            api.element(id, ctx[id].tabs[i].button, "colorBackground", color.accent3);
             api.window(id, "name", translation.get("Settings") + " - " + translation.get(ctx[id].tabs[i].name));
 
             ctx[id].currentTab = i;
@@ -361,27 +369,27 @@ function NoireSettings_Exit(id) {
 }
 
 function NoireSettings_Minimize(id) {
-    if (api.window(id, "minimized")) api.window(id, "minimized", 0);
-    else api.window(id, "minimized", 1);
+    if (api.window(id, "minimized")) api.window(id, "minimized", false);
+    else api.window(id, "minimized", true);
 }
 
 function NoireSettings_Pin(id) {
-    if (api.window(id, "pinned")) api.window(id, "pinned", 0);
-    else api.window(id, "pinned", 1);
+    if (api.window(id, "pinned")) api.window(id, "pinned", false);
+    else api.window(id, "pinned", true);
 }
 
 function NoireSettings_Link(id) {
     if (api.window(id, "linked")) {
-        api.window(id, "linked", 0);
+        api.window(id, "linked", false);
     } else {
         ui.teleportWindowToPlayer(id, 128);
-        api.window(id, "linked", 1);
+        api.window(id, "linked", true);
     }
 }
 
 function NoireSettings_Keyboard(id) {
-    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", 0);
-    else api.window(id, "keyboardCapture", 1);
+    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", false);
+    else api.window(id, "keyboardCapture", true);
 }
 
 app.register("noire.settings", "Settings", NoireSettings_Init, NoireSettings_Key, NoireSettings_Call, NoireSettings_Update, NoireSettings_BackgroundUpdate, NoireSettings_Shutdown);

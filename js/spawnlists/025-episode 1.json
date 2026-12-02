@@ -1,0 +1,327 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "episode-1",
+      "name": "Episode 1",
+      "icon": "textures/games/16/episodic",
+      "items": [
+        {
+          "item": "models/props_c17/door03_left"
+        },
+        {
+          "item": "models/props_c17/door03_left"
+        },
+        {
+          "item": "models/props_c17/hospital_bed01"
+        },
+        {
+          "item": "models/props_c17/hospital_surgerytable01"
+        },
+        {
+          "item": "models/props_c17/hospital_cart01"
+        },
+        {
+          "item": "models/props_c17/hospital_ivstand01"
+        },
+        {
+          "item": "models/props_c17/hospital_shelf01"
+        },
+        {
+          "item": "models/props_c17/hospital_surgerylight01"
+        },
+        {
+          "item": "models/props_c17/powerbox"
+        },
+        {
+          "item": "models/props_c17/slidinggate001"
+        },
+        {
+          "item": "models/props_lab/mobileprojector"
+        },
+        {
+          "item": "models/props_junk/flare"
+        },
+        {
+          "item": "models/extras/crank"
+        },
+        {
+          "item": "models/extras/widget"
+        },
+        {
+          "item": "models/props_debris/metal_panel01a_breakable"
+        },
+        {
+          "item": "models/props_c17/hospital_railing_160_01"
+        },
+        {
+          "item": "models/props_c17/hospital_railing_256_01"
+        },
+        {
+          "item": "models/props_c17/hospital_railing_32_01"
+        },
+        {
+          "item": "models/props_c17/hospital_railing_64_01"
+        },
+        {
+          "item": "models/props_c17/metalladder004"
+        },
+        {
+          "item": "models/props_c17/metalladder005"
+        },
+        {
+          "item": "models/props_lab/scrapyarddumpster_static"
+        },
+        {
+          "item": "models/props_c17/undergroundelevator"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcard001b"
+        },
+        {
+          "item": "models/props_combine/combine_citadeldestroyed001"
+        },
+        {
+          "item": "models/props_combine/advisorpod_docked"
+        },
+        {
+          "item": "models/advisorpod"
+        },
+        {
+          "item": "models/props_combine/combine_ballsocket"
+        },
+        {
+          "item": "models/props_combine/combine_bridge_b01"
+        },
+        {
+          "item": "models/props_combine/combine_citadelwall_destroyed01"
+        },
+        {
+          "item": "models/props_combine/combine_citadelwall_destroyed02"
+        },
+        {
+          "item": "models/props_combine/combine_citadelwall_destroyed03"
+        },
+        {
+          "item": "models/props_combine/combine_core_arm01"
+        },
+        {
+          "item": "models/props_combine/combine_core_platform01"
+        },
+        {
+          "item": "models/props_combine/combine_core_ring01"
+        },
+        {
+          "item": "models/props_combine/combine_core_tube01"
+        },
+        {
+          "item": "models/props_combine/combine_debris128pile001a"
+        },
+        {
+          "item": "models/props_combine/combine_debris256barricade001a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_ceiling01a_shard01"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_ceiling01a_shard02"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_ceiling02a_shard01"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_ceiling01a_shard03"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_cover01a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_cover02a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_cover03a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_floor01a"
+        },
+        {
+          "item": "models/props_combine/combine_destroyedpipes01"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_floor02a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_ceiling02a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_ceiling01a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_wall01a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_wall02a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_shard01a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_shard01b"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_shard02a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_shard02b"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_shard03a"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_wall01a_shard01"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_wall01a_shard02"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_wall02a_shard01"
+        },
+        {
+          "item": "models/props_combine/combine_explosivepanel_wall02a_shard02"
+        },
+        {
+          "item": "models/props_combine/combine_hatch01"
+        },
+        {
+          "item": "models/props_combine/coreball"
+        },
+        {
+          "item": "models/props_combine/corecontrol_set001"
+        },
+        {
+          "item": "models/props_combine/corecontrolmonitor"
+        },
+        {
+          "item": "models/props_combine/stalkercar"
+        },
+        {
+          "item": "models/crashedgunship"
+        },
+        {
+          "item": "models/combine_dropship_container_static"
+        },
+        {
+          "item": "models/ep1_combine_wall"
+        },
+        {
+          "item": "models/props_combine/combinewallcrushed"
+        },
+        {
+          "item": "models/props_combine/stalkerpod_physanim"
+        },
+        {
+          "item": "models/props_combine/soldier_bed"
+        },
+        {
+          "item": "models/props_combine/stalkerpod_lid"
+        },
+        {
+          "item": "models/props_combine/stalkerpod"
+        },
+        {
+          "item": "models/props_combine/stalkerpod_legs"
+        },
+        {
+          "item": "models/props_combine/stalkerpod_nolid"
+        },
+        {
+          "item": "models/props_combine/stalkerpod_torso"
+        },
+        {
+          "item": "models/zombie/zombie_soldier"
+        },
+        {
+          "item": "models/zombie/zombie_soldier_legs"
+        },
+        {
+          "item": "models/zombie/zombie_soldier_torso"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_01"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_02"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_03"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_card_cluster_01"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_card_cluster_02"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_card_cluster_02_skybox"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_cluster_01"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_tall_01"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_tall_02"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_tall_cluster_01"
+        },
+        {
+          "item": "models/props_trainstation/train_outro_car01"
+        },
+        {
+          "item": "models/props_trainstation/train_outro_porch01"
+        },
+        {
+          "item": "models/props_trainstation/train_outro_porch02"
+        },
+        {
+          "item": "models/props_trainstation/train_outro_porch03"
+        },
+        {
+          "item": "models/vehicles/vehicle_van"
+        },
+        {
+          "item": "models/vehicles/vehicle_vandoor"
+        },
+        {
+          "item": "models/effects/intro_vortshield"
+        },
+        {
+          "item": "models/props_combine/combine_citadelburst"
+        },
+        {
+          "item": "models/props_combine/combine_citadelbeacon"
+        },
+        {
+          "item": "models/props_combine/combine_lightning001b"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloudlight001a"
+        },
+        {
+          "item": "models/props_combine/combine_citadelsplode001a"
+        },
+        {
+          "item": "models/props_combine/combine_citadeltwirl"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloud001a"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloud002a"
+        }
+      ]
+    }
+  ]
+}

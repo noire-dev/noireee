@@ -37,4 +37,16 @@ function GameTool_Create_Call(toolID, targetID, playerID, arg1, arg2, arg3, arg4
     console.log("tool - " + tool.list[toolID].name + " is client-side");
 }
 
-tool.register("noiredev.create", "Create", GameTool_Create_Init, GameTool_Create_Call);
+function GameTool_Create_PanelInit(entry) {
+    var elementID = tool.allocElement(entry);
+    if (elementID < 0) return;
+    ui.button(entry.windowID, elementID, entry.x, entry.y, entry.w, 24 * entry.scale,
+        "Spawns prop from spawn menu", UI.LEFT | UI.WRAP, color.empty, 0.80 * entry.scale);
+    api.element(entry.windowID, elementID, "colorText", color.dark3);
+    api.element(entry.windowID, elementID, "hoverStyle", 0);
+    api.element(entry.windowID, elementID, "baseMargin", 0);
+}
+
+tool.register("noiredev.create", "Create", GameTool_Create_Init, GameTool_Create_Call, {
+    init: GameTool_Create_PanelInit
+});

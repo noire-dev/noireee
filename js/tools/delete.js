@@ -37,4 +37,16 @@ function GameTool_Delete_Call(toolID, targetID, playerID, arg1, arg2, arg3, arg4
     entity.delete(targetID);
 }
 
-tool.register("noiredev.delete", "Delete", GameTool_Delete_Init, GameTool_Delete_Call);
+function GameTool_Delete_PanelInit(entry) {
+    var elementID = tool.allocElement(entry);
+    if (elementID < 0) return;
+    ui.button(entry.windowID, elementID, entry.x, entry.y, entry.w, 24 * entry.scale,
+        "Removes prop", UI.LEFT | UI.WRAP, color.empty, 0.80 * entry.scale);
+    api.element(entry.windowID, elementID, "colorText", color.dark3);
+    api.element(entry.windowID, elementID, "hoverStyle", 0);
+    api.element(entry.windowID, elementID, "baseMargin", 0);
+}
+
+tool.register("noiredev.delete", "Delete", GameTool_Delete_Init, GameTool_Delete_Call, {
+    init: GameTool_Delete_PanelInit
+});

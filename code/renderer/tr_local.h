@@ -63,7 +63,7 @@ typedef unsigned int vaoCacheGlIndex_t;
 
 #define MAX_FBOS 64
 #define MAX_RENDER_DLIGHTS (MAX_DLIGHTS * 8)  // aggregate backing storage for multiple views per frame
-#define MAX_VAOS 4096
+#define MAX_VAOS 16384
 
 typedef struct cubemap_s {
 	vec3_t origin;
@@ -1007,8 +1007,8 @@ typedef struct worldRun_s {
 	int first;  // index of the first drawSurf of the run in cache->drawSurfs
 	int count;  // number of drawSurfs in the run
 	int numSegs;
-	int recordedSurfaces;  // surfaces accounted for by the recorded segments
-	bool overflow;         // more than WORLD_RUN_MAX_SEGS segments: never replay
+	int recordedSurfaces;              // surfaces accounted for by the recorded segments
+	bool overflow;                     // more than WORLD_RUN_MAX_SEGS segments: never replay
 	const struct shader_s* recShader;  // tess.shader at record time (remaps invalidate)
 	worldRunSeg_t segs[WORLD_RUN_MAX_SEGS];
 } worldRun_t;
@@ -1532,7 +1532,7 @@ typedef struct {
 	// Precomputed entity sunlight visibility grid (one byte per cell).
 	byte* entitySunGrid;
 	byte* entitySunGridDirect;
-	byte* entitySunGridLinks; // cached clear 6-neighbour BSP connections
+	byte* entitySunGridLinks;  // cached clear 6-neighbour BSP connections
 	int entitySunGridDims[3];
 	vec3_t entitySunGridMins;  // padded world AABB minimum / grid origin
 	float entitySunGridCellSize;
@@ -1640,7 +1640,7 @@ void R_Modellist_f(void);
 
 //====================================================
 
-#define MAX_DRAWIMAGES 2048
+#define MAX_DRAWIMAGES 16384
 #define MAX_SKINS 16384
 
 #define MAX_DRAWSURFS 0x40000
@@ -1952,7 +1952,7 @@ typedef struct {
 	bool lastViewAxisValid;
 
 	frontEndCounters_t pc;
-	int frontEndMsec;  // not in pc due to clearing issue
+	int frontEndMsec;               // not in pc due to clearing issue
 	rendererPerfStats_t perfStats;  // per-frame timings for the client performance overlay
 
 	//
@@ -2431,8 +2431,8 @@ typedef struct shaderCommands_s {
 	vao_t* vao;
 	bool useInternalVao;
 	bool useCacheVao;
-	bool replayVao;           // index range already committed to the VaoCache (run replay): skip VaoCache_Commit
-	worldRun_t* recordRun;    // run whose VaoCache segments are being recorded, or NULL
+	bool replayVao;         // index range already committed to the VaoCache (run replay): skip VaoCache_Commit
+	worldRun_t* recordRun;  // run whose VaoCache segments are being recorded, or NULL
 
 	stageVars_t svars Q_ALIGN(16);
 

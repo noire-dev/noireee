@@ -1,0 +1,204 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "super-flat",
+      "name": "Super Flat",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/squad/sf_bars/sf_bar1"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar2"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar3"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar4"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar5"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar6"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar7"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar8"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x1"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x2"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x3"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x4"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x5"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x6"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x7"
+        },
+        {
+          "item": "models/squad/sf_bars/sf_bar25x25x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x1"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x2"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x3"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x4"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x5"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x6"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x7"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate1x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate2x2"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate2x3"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate2x4"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate2x5"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate2x6"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate2x7"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate2x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate3x3"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate3x4"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate3x5"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate3x6"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate3x7"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate3x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate4x4"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate4x5"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate4x6"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate4x7"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate4x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate5x5"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate5x6"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate5x7"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate5x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate6x6"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate6x7"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate6x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate7x7"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate7x8"
+        },
+        {
+          "item": "models/squad/sf_plates/sf_plate8x8"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri1x1"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri2x2"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri3x3"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri4x4"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri5x5"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri6x6"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri7x7"
+        },
+        {
+          "item": "models/squad/sf_tris/sf_tri8x8"
+        },
+        {
+          "item": "models/squad/sf_tubes/sf_tube1x360"
+        },
+        {
+          "item": "models/squad/sf_tubes/sf_tube1x270"
+        },
+        {
+          "item": "models/squad/sf_tubes/sf_tube1x180"
+        },
+        {
+          "item": "models/squad/sf_tubes/sf_tube1x90"
+        }
+      ]
+    }
+  ]
+}

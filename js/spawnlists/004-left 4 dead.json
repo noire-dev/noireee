@@ -1,0 +1,345 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "left-4-dead",
+      "name": "Left 4 Dead",
+      "icon": "textures/games/16/left4dead",
+      "items": [
+        {
+          "item": "models/survivors/survivor_biker"
+        },
+        {
+          "item": "models/survivors/survivor_manager"
+        },
+        {
+          "item": "models/survivors/survivor_namvet"
+        },
+        {
+          "item": "models/survivors/survivor_teenangst"
+        },
+        {
+          "item": "models/infected/boomer"
+        },
+        {
+          "item": "models/infected/hulk"
+        },
+        {
+          "item": "models/infected/hunter"
+        },
+        {
+          "item": "models/infected/smoker"
+        },
+        {
+          "item": "models/infected/witch"
+        },
+        {
+          "item": "models/infected/common_female01"
+        },
+        {
+          "item": "models/infected/common_female_nurse01"
+        },
+        {
+          "item": "models/infected/common_female_rural01"
+        },
+        {
+          "item": "models/infected/common_male01"
+        },
+        {
+          "item": "models/infected/common_male_baggagehandler_01"
+        },
+        {
+          "item": "models/infected/common_male_pilot"
+        },
+        {
+          "item": "models/infected/common_male_rural01"
+        },
+        {
+          "item": "models/infected/common_male_suit"
+        },
+        {
+          "item": "models/infected/common_military_male01"
+        },
+        {
+          "item": "models/infected/common_patient_male01"
+        },
+        {
+          "item": "models/infected/common_police_male01"
+        },
+        {
+          "item": "models/infected/common_surgeon_male01"
+        },
+        {
+          "item": "models/infected/common_tsaagent_male01"
+        },
+        {
+          "item": "models/infected/common_worker_male01"
+        },
+        {
+          "item": "models/deadbodies/bodies128_a"
+        },
+        {
+          "item": "models/deadbodies/bodies128_b"
+        },
+        {
+          "item": "models/deadbodies/bodies96_a"
+        },
+        {
+          "item": "models/deadbodies/bodies96_b"
+        },
+        {
+          "item": "models/deadbodies/bodieshall128"
+        },
+        {
+          "item": "models/deadbodies/bodieshall96"
+        },
+        {
+          "item": "models/deadbodies/dead_female02_suit"
+        },
+        {
+          "item": "models/deadbodies/dead_female_civilian_01"
+        },
+        {
+          "item": "models/deadbodies/dead_female_civilian_02"
+        },
+        {
+          "item": "models/deadbodies/dead_female_civilian_draped_01"
+        },
+        {
+          "item": "models/deadbodies/dead_female_civilian_draped_02"
+        },
+        {
+          "item": "models/deadbodies/dead_male_civilian_01"
+        },
+        {
+          "item": "models/deadbodies/dead_male_civilian_02"
+        },
+        {
+          "item": "models/deadbodies/dead_male_civilian_body"
+        },
+        {
+          "item": "models/deadbodies/dead_male_civilian_draped_01"
+        },
+        {
+          "item": "models/deadbodies/dead_male_legs_01"
+        },
+        {
+          "item": "models/deadbodies/dead_male_suit_01"
+        },
+        {
+          "item": "models/deadbodies/dead_male_torso_01"
+        },
+        {
+          "item": "models/deadbodies/dead_male_tsaagent_01"
+        },
+        {
+          "item": "models/deadbodies/dead_military_male01"
+        },
+        {
+          "item": "models/deadbodies/dead_pilot_01"
+        },
+        {
+          "item": "models/deadbodies/dead_police_male01"
+        },
+        {
+          "item": "models/props_debris/airliner_wreckage1"
+        },
+        {
+          "item": "models/props_debris/dead_cow"
+        },
+        {
+          "item": "models/props_debris/dead_cow_smallpile"
+        },
+        {
+          "item": "models/props_equipment/sleeping_bag1"
+        },
+        {
+          "item": "models/props_equipment/sleeping_bag2"
+        },
+        {
+          "item": "models/props_equipment/sleeping_bag3"
+        },
+        {
+          "item": "models/props_equipment/gas_pump"
+        },
+        {
+          "item": "models/props_equipment/gas_pump_nodebris"
+        },
+        {
+          "item": "models/props_equipment/fountain_drinks"
+        },
+        {
+          "item": "models/props_equipment/cooler"
+        },
+        {
+          "item": "models/props_fortifications/fortification_indoor_01"
+        },
+        {
+          "item": "models/props_signs/burgersign"
+        },
+        {
+          "item": "models/props_signs/eastern_waterworks_sign"
+        },
+        {
+          "item": "models/props_signs/highway_sign01"
+        },
+        {
+          "item": "models/props_signs/raisedbillboard"
+        },
+        {
+          "item": "models/props_signs/sign_apartment"
+        },
+        {
+          "item": "models/props_signs/sign_bookstore"
+        },
+        {
+          "item": "models/props_signs/sign_bookstore_overhang"
+        },
+        {
+          "item": "models/props_signs/sign_diner01"
+        },
+        {
+          "item": "models/props_signs/sign_eat01"
+        },
+        {
+          "item": "models/props_signs/sign_riverside"
+        },
+        {
+          "item": "models/props_signs/sign_theater01"
+        },
+        {
+          "item": "models/props_street/trashbin01"
+        },
+        {
+          "item": "models/props_street/firehydrant"
+        },
+        {
+          "item": "models/props_street/bus_stop"
+        },
+        {
+          "item": "models/props_unique/mopbucket01"
+        },
+        {
+          "item": "models/props_unique/luggagecart01"
+        },
+        {
+          "item": "models/props_unique/mop01"
+        },
+        {
+          "item": "models/props_unique/airport/airport_monitors"
+        },
+        {
+          "item": "models/props_unique/airport/airport_monitors"
+        },
+        {
+          "item": "models/props_unique/airport/atlas"
+        },
+        {
+          "item": "models/props_unique/airport/atlas_break_ball"
+        },
+        {
+          "item": "models/props_unique/airport/carousel"
+        },
+        {
+          "item": "models/props_unique/airport/line_post"
+        },
+        {
+          "item": "models/props_unique/airport/luggage1"
+        },
+        {
+          "item": "models/props_unique/airport/luggage2"
+        },
+        {
+          "item": "models/props_unique/airport/luggage3"
+        },
+        {
+          "item": "models/props_unique/airport/luggage4"
+        },
+        {
+          "item": "models/props_unique/airport/luggage_pile1"
+        },
+        {
+          "item": "models/props_unique/airport/phone_booth_airport"
+        },
+        {
+          "item": "models/props_unique/airport/skylight"
+        },
+        {
+          "item": "models/props_unique/airport/standup_board"
+        },
+        {
+          "item": "models/props_unique/airport/temp_barricade"
+        },
+        {
+          "item": "models/props_unique/airport/trash_bin1"
+        },
+        {
+          "item": "models/props_unique/hospital/exam_table"
+        },
+        {
+          "item": "models/props_unique/hospital/gurney"
+        },
+        {
+          "item": "models/props_unique/hospital/hospital_bed"
+        },
+        {
+          "item": "models/props_unique/hospital/iv_pole"
+        },
+        {
+          "item": "models/props_unique/hospital/surgery_lamp"
+        },
+        {
+          "item": "models/w_models/weapons/w_autoshot_m4super"
+        },
+        {
+          "item": "models/w_models/weapons/w_dual_pistol_1911"
+        },
+        {
+          "item": "models/w_models/weapons/w_eq_medkit"
+        },
+        {
+          "item": "models/w_models/weapons/w_eq_molotov"
+        },
+        {
+          "item": "models/w_models/weapons/w_eq_painpills"
+        },
+        {
+          "item": "models/w_models/weapons/w_eq_pipebomb"
+        },
+        {
+          "item": "models/w_models/weapons/w_minigun"
+        },
+        {
+          "item": "models/w_models/weapons/w_pistol_1911"
+        },
+        {
+          "item": "models/w_models/weapons/w_rifle_m16a2"
+        },
+        {
+          "item": "models/w_models/weapons/w_shotgun"
+        },
+        {
+          "item": "models/w_models/weapons/w_smg_uzi"
+        },
+        {
+          "item": "models/w_models/weapons/w_sniper_mini14"
+        },
+        {
+          "item": "models/effects/urban_puddle_model01a"
+        },
+        {
+          "item": "models/effects/urban_puddle_model01a"
+        },
+        {
+          "item": "models/effects/urban_puddle_model02a"
+        },
+        {
+          "item": "models/effects/urban_puddle_model03a"
+        },
+        {
+          "item": "models/hybridphysx/lawnmower_bloodpool"
+        }
+      ]
+    }
+  ]
+}

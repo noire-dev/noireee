@@ -1,0 +1,1806 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "map-props",
+      "name": "Map Props",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/items/cs_gift"
+        },
+        {
+          "item": "models/props/cs_militia/caseofbeer01"
+        },
+        {
+          "item": "models/props/cs_militia/circularsaw01"
+        },
+        {
+          "item": "models/props/cs_italy/bananna"
+        },
+        {
+          "item": "models/props/cs_italy/bananna_bunch"
+        },
+        {
+          "item": "models/props/cs_italy/orange"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_gib2"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_gib1"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_gib3"
+        },
+        {
+          "item": "models/props/cs_militia/fishriver01"
+        },
+        {
+          "item": "models/props/de_inferno/goldfish"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p7"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p8"
+        },
+        {
+          "item": "models/props/cs_office/water_bottle"
+        },
+        {
+          "item": "models/props/cs_militia/bottle01"
+        },
+        {
+          "item": "models/props/cs_militia/bottle02"
+        },
+        {
+          "item": "models/props/cs_militia/bottle03"
+        },
+        {
+          "item": "models/props/cs_office/fire_extinguisher"
+        },
+        {
+          "item": "models/props/de_nuke/lifepreserver"
+        },
+        {
+          "item": "models/props/cs_militia/paintbucket01"
+        },
+        {
+          "item": "models/props/cs_office/snowman_body"
+        },
+        {
+          "item": "models/props/cs_office/snowman_arm"
+        },
+        {
+          "item": "models/props/cs_office/snowman_face"
+        },
+        {
+          "item": "models/props/cs_office/snowman_hat"
+        },
+        {
+          "item": "models/props/de_tides/vending_hat"
+        },
+        {
+          "item": "models/props/de_tides/vending_tshirt"
+        },
+        {
+          "item": "models/props/de_tides/vending_turtle"
+        },
+        {
+          "item": "models/props/cs_militia/reload_bullet_tray"
+        },
+        {
+          "item": "models/props/cs_militia/reload_scale"
+        },
+        {
+          "item": "models/props/cs_militia/reloadingpress01"
+        },
+        {
+          "item": "models/props/cs_militia/axe"
+        },
+        {
+          "item": "models/props/cs_militia/toothbrushset01"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_bucket"
+        },
+        {
+          "item": "models/props/cs_office/coffee_mug"
+        },
+        {
+          "item": "models/props/cs_office/coffee_mug2"
+        },
+        {
+          "item": "models/props/cs_office/coffee_mug3"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_container1"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_container1a"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_container2"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_container3"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_container3a"
+        },
+        {
+          "item": "models/props/cs_assault/money"
+        },
+        {
+          "item": "models/props/cs_assault/dollar"
+        },
+        {
+          "item": "models/props/cs_militia/newspaperstack01"
+        },
+        {
+          "item": "models/props/cs_office/paper_towels"
+        },
+        {
+          "item": "models/props/de_inferno/clock01"
+        },
+        {
+          "item": "models/props/de_nuke/clock"
+        },
+        {
+          "item": "models/props/cs_militia/oldphone01"
+        },
+        {
+          "item": "models/props/cs_office/phone"
+        },
+        {
+          "item": "models/props/cs_office/phone_p1"
+        },
+        {
+          "item": "models/props/cs_office/phone_p2"
+        },
+        {
+          "item": "models/props/cs_office/computer"
+        },
+        {
+          "item": "models/props/cs_office/computer"
+        },
+        {
+          "item": "models/props/cs_office/computer_monitor"
+        },
+        {
+          "item": "models/props/cs_office/computer_monitor"
+        },
+        {
+          "item": "models/props/cs_office/tv_plasma"
+        },
+        {
+          "item": "models/props/cs_office/tv_plasma_p1"
+        },
+        {
+          "item": "models/props/cs_office/computer_case"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p1"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p2"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p3"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p4"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p5"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p6"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p7"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p8"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p9"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p2a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p3a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p5a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p5b"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p6a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p6b"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p9a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p7a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p4a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p8a"
+        },
+        {
+          "item": "models/props/cs_office/projector_p6"
+        },
+        {
+          "item": "models/props/cs_office/projector_p7"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p1"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p2"
+        },
+        {
+          "item": "models/props/cs_office/computer_mouse"
+        },
+        {
+          "item": "models/props/cs_office/projector"
+        },
+        {
+          "item": "models/props/cs_office/projector_remote"
+        },
+        {
+          "item": "models/props/cs_office/radio"
+        },
+        {
+          "item": "models/props/cs_office/exit_ceiling"
+        },
+        {
+          "item": "models/props/cs_office/exit_wall"
+        },
+        {
+          "item": "models/props/de_inferno/tv_monitor01"
+        },
+        {
+          "item": "models/props/cs_militia/tv_console"
+        },
+        {
+          "item": "models/props/cs_militia/television_console01"
+        },
+        {
+          "item": "models/props/cs_militia/microwave01"
+        },
+        {
+          "item": "models/props/cs_office/microwave"
+        },
+        {
+          "item": "models/props/cs_office/file_box"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p1"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p2"
+        },
+        {
+          "item": "models/props/cs_office/cardboard_box01"
+        },
+        {
+          "item": "models/props/cs_office/cardboard_box02"
+        },
+        {
+          "item": "models/props/cs_office/cardboard_box03"
+        },
+        {
+          "item": "models/props/cs_office/trash_can"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p"
+        },
+        {
+          "item": "models/props_c17/pottery01a"
+        },
+        {
+          "item": "models/props_c17/pottery02a"
+        },
+        {
+          "item": "models/props_c17/pottery03a"
+        },
+        {
+          "item": "models/props_c17/pottery04a"
+        },
+        {
+          "item": "models/props_c17/pottery05a"
+        },
+        {
+          "item": "models/props_c17/pottery06a"
+        },
+        {
+          "item": "models/props_c17/pottery07a"
+        },
+        {
+          "item": "models/props_c17/pottery08a"
+        },
+        {
+          "item": "models/props_c17/pottery09a"
+        },
+        {
+          "item": "models/props_c17/pottery_large01a"
+        },
+        {
+          "item": "models/props/de_inferno/claypot01"
+        },
+        {
+          "item": "models/props/de_inferno/claypot02"
+        },
+        {
+          "item": "models/props/de_train/barrel"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel"
+        },
+        {
+          "item": "models/props_c17/woodbarrel001"
+        },
+        {
+          "item": "models/props/de_dust/grainbasket01a"
+        },
+        {
+          "item": "models/props/de_dust/grainbasket01b"
+        },
+        {
+          "item": "models/props/de_dust/grainbasket01c"
+        },
+        {
+          "item": "models/props/cs_office/chair_office"
+        },
+        {
+          "item": "models/props/de_tides/patio_chair"
+        },
+        {
+          "item": "models/props/de_tides/patio_chair2"
+        },
+        {
+          "item": "models/props/de_inferno/chairantique"
+        },
+        {
+          "item": "models/props/cs_militia/barstool01"
+        },
+        {
+          "item": "models/props/de_inferno/bed"
+        },
+        {
+          "item": "models/props/cs_militia/bunkbed"
+        },
+        {
+          "item": "models/props/cs_militia/bunkbed2"
+        },
+        {
+          "item": "models/props/de_inferno/bench_concrete"
+        },
+        {
+          "item": "models/props/de_inferno/bench_wood"
+        },
+        {
+          "item": "models/props/cs_office/sofa_chair"
+        },
+        {
+          "item": "models/props/cs_office/sofa"
+        },
+        {
+          "item": "models/props/cs_militia/couch"
+        },
+        {
+          "item": "models/props/de_inferno/furniture_couch01a"
+        },
+        {
+          "item": "models/props/de_inferno/furniture_couch02a"
+        },
+        {
+          "item": "models/props/de_inferno/furniturecouch001a"
+        },
+        {
+          "item": "models/props/cs_office/table_coffee"
+        },
+        {
+          "item": "models/props/cs_office/table_meeting"
+        },
+        {
+          "item": "models/props/cs_militia/wood_bench"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_bench"
+        },
+        {
+          "item": "models/props/de_train/lockerbench"
+        },
+        {
+          "item": "models/props/cs_militia/wood_table"
+        },
+        {
+          "item": "models/props/de_inferno/tableantique"
+        },
+        {
+          "item": "models/props/de_inferno/tablecoffee"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_table1"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_table2"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_table3"
+        },
+        {
+          "item": "models/props/cs_militia/table_kitchen"
+        },
+        {
+          "item": "models/props/cs_militia/table_shed"
+        },
+        {
+          "item": "models/props/cs_militia/bar01"
+        },
+        {
+          "item": "models/props/de_tides/patio_table"
+        },
+        {
+          "item": "models/props/de_tides/patio_table2"
+        },
+        {
+          "item": "models/props/de_tides/restaurant_table"
+        },
+        {
+          "item": "models/props/de_inferno/furnituredrawer001a"
+        },
+        {
+          "item": "models/props/de_inferno/furniturecupboard001a"
+        },
+        {
+          "item": "models/props/cs_militia/gun_cabinet"
+        },
+        {
+          "item": "models/props/cs_italy/winerack_large"
+        },
+        {
+          "item": "models/props/cs_italy/winerack_small"
+        },
+        {
+          "item": "models/props/cs_office/bookshelf1"
+        },
+        {
+          "item": "models/props/cs_office/bookshelf2"
+        },
+        {
+          "item": "models/props/cs_office/bookshelf3"
+        },
+        {
+          "item": "models/props/cs_havana/bookcase_large"
+        },
+        {
+          "item": "models/props/cs_havana/bookcase_small"
+        },
+        {
+          "item": "models/props/cs_militia/furniture_shelf01a"
+        },
+        {
+          "item": "models/props/cs_office/file_cabinet1"
+        },
+        {
+          "item": "models/props/de_nuke/file_cabinet1_group"
+        },
+        {
+          "item": "models/props/cs_office/file_cabinet1_group"
+        },
+        {
+          "item": "models/props/cs_office/file_cabinet2"
+        },
+        {
+          "item": "models/props/cs_office/file_cabinet3"
+        },
+        {
+          "item": "models/props/cs_office/vending_machine"
+        },
+        {
+          "item": "models/props/cs_militia/dryer"
+        },
+        {
+          "item": "models/props/cs_militia/stove01"
+        },
+        {
+          "item": "models/props/cs_militia/refrigerator01"
+        },
+        {
+          "item": "models/props/cs_italy/it_logs"
+        },
+        {
+          "item": "models/props/cs_militia/logpile2"
+        },
+        {
+          "item": "models/props/de_inferno/logpile"
+        },
+        {
+          "item": "models/props/cs_militia/food_stack"
+        },
+        {
+          "item": "models/props/cs_office/paperbox_pile_01"
+        },
+        {
+          "item": "models/props/cs_militia/fertilizer"
+        },
+        {
+          "item": "models/props/cs_militia/soap_rope"
+        },
+        {
+          "item": "models/props/cs_militia/toilet"
+        },
+        {
+          "item": "models/props/de_inferno/radiator01a"
+        },
+        {
+          "item": "models/props/cs_militia/urine_trough"
+        },
+        {
+          "item": "models/props/cs_assault/camera"
+        },
+        {
+          "item": "models/props/de_tides/tides_flag_a"
+        },
+        {
+          "item": "models/props/de_tides/turtle_rock_flag"
+        },
+        {
+          "item": "models/props/cs_italy/it_lampholder1"
+        },
+        {
+          "item": "models/props/cs_italy/it_lampholder2"
+        },
+        {
+          "item": "models/props/de_nuke/winch"
+        },
+        {
+          "item": "models/props/de_inferno/wall_lamp"
+        },
+        {
+          "item": "models/props/de_tides/sign"
+        },
+        {
+          "item": "models/props/cs_assault/barrelwarning"
+        },
+        {
+          "item": "models/props/cs_assault/firehydrant"
+        },
+        {
+          "item": "models/props/cs_assault/pylon"
+        },
+        {
+          "item": "models/props/cs_militia/mailbox01"
+        },
+        {
+          "item": "models/props/cs_assault/meter"
+        },
+        {
+          "item": "models/props/cs_militia/sawhorse"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand"
+        },
+        {
+          "item": "models/props/cs_assault/streetsign01"
+        },
+        {
+          "item": "models/props/cs_assault/streetsign02"
+        },
+        {
+          "item": "models/props/cs_assault/trainstationsign"
+        },
+        {
+          "item": "models/props/cs_assault/chaintrainstationsign"
+        },
+        {
+          "item": "models/props/de_nuke/nuklogo"
+        },
+        {
+          "item": "models/props/cs_assault/noparking"
+        },
+        {
+          "item": "models/props/cs_assault/nostopssign"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand_p05"
+        },
+        {
+          "item": "models/props/de_tides/sign_swinging"
+        },
+        {
+          "item": "models/props/de_tides/tides_sign_a"
+        },
+        {
+          "item": "models/props/de_tides/tides_sign_b"
+        },
+        {
+          "item": "models/props/de_tides/tides_sign_c"
+        },
+        {
+          "item": "models/props/de_tides/tides_staffonly_sign"
+        },
+        {
+          "item": "models/props/de_tides/tides_banner_a"
+        },
+        {
+          "item": "models/props/cs_assault/billboard"
+        },
+        {
+          "item": "models/props/cs_office/offcertificatea"
+        },
+        {
+          "item": "models/props/cs_office/offcorkboarda"
+        },
+        {
+          "item": "models/props/cs_office/offinspa"
+        },
+        {
+          "item": "models/props/cs_office/offinspb"
+        },
+        {
+          "item": "models/props/cs_office/offinspc"
+        },
+        {
+          "item": "models/props/cs_office/offinspd"
+        },
+        {
+          "item": "models/props/cs_office/offinspf"
+        },
+        {
+          "item": "models/props/cs_office/offinspg"
+        },
+        {
+          "item": "models/props/cs_office/offpaintinga"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingb"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingc"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingd"
+        },
+        {
+          "item": "models/props/cs_office/offpaintinge"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingf"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingg"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingh"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingi"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingj"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingk"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingl"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingm"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingn"
+        },
+        {
+          "item": "models/props/cs_office/offpaintingo"
+        },
+        {
+          "item": "models/props/de_inferno/picture1"
+        },
+        {
+          "item": "models/props/de_inferno/picture2"
+        },
+        {
+          "item": "models/props/de_inferno/picture3"
+        },
+        {
+          "item": "models/props/cs_militia/mountedfish01"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_01"
+        },
+        {
+          "item": "models/props/cs_office/crates_indoor"
+        },
+        {
+          "item": "models/props/cs_office/crates_outdoor"
+        },
+        {
+          "item": "models/props/de_prodigy/prodcratesa"
+        },
+        {
+          "item": "models/props/de_prodigy/prodcratesb"
+        },
+        {
+          "item": "models/props/cs_militia/footlocker01_closed"
+        },
+        {
+          "item": "models/props/cs_militia/footlocker01_open"
+        },
+        {
+          "item": "models/props/de_prodigy/ammo_can_02"
+        },
+        {
+          "item": "models/props/de_prodigy/ammo_can_01"
+        },
+        {
+          "item": "models/props/de_prodigy/ammo_can_03"
+        },
+        {
+          "item": "models/props/de_prodigy/concretebags"
+        },
+        {
+          "item": "models/props/de_prodigy/concretebags2"
+        },
+        {
+          "item": "models/props/de_prodigy/concretebags3"
+        },
+        {
+          "item": "models/props/de_prodigy/concretebags4"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet02"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet02a"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet02b"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet02c"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet02d"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet02e"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet03"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet03a"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet03b"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet03c"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet03d"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet03e"
+        },
+        {
+          "item": "models/props/cs_assault/moneypalleta"
+        },
+        {
+          "item": "models/props/cs_assault/moneypalletb"
+        },
+        {
+          "item": "models/props/cs_assault/moneypalletc"
+        },
+        {
+          "item": "models/props/cs_assault/moneypalletd"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallete"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p1"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p1"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p1"
+        },
+        {
+          "item": "models/props/cs_assault/box_stack1"
+        },
+        {
+          "item": "models/props/cs_assault/box_stack2"
+        },
+        {
+          "item": "models/props/cs_assault/moneypallet_washerdryer"
+        },
+        {
+          "item": "models/props/cs_assault/dryer_box"
+        },
+        {
+          "item": "models/props/cs_assault/washer_box2"
+        },
+        {
+          "item": "models/props/cs_assault/washer_box"
+        },
+        {
+          "item": "models/props/cs_assault/dryer_box2"
+        },
+        {
+          "item": "models/props/de_nuke/crate_extralarge"
+        },
+        {
+          "item": "models/props/de_nuke/crate_extrasmall"
+        },
+        {
+          "item": "models/props/de_nuke/crate_large"
+        },
+        {
+          "item": "models/props/cs_militia/crate_extralargemill"
+        },
+        {
+          "item": "models/props/cs_militia/crate_extrasmallmill"
+        },
+        {
+          "item": "models/props/de_nuke/crate_small"
+        },
+        {
+          "item": "models/props/de_dust/du_crate_128x128"
+        },
+        {
+          "item": "models/props/de_dust/du_crate_64x64"
+        },
+        {
+          "item": "models/props/de_dust/du_crate_64x64_stone"
+        },
+        {
+          "item": "models/props/de_dust/du_crate_64x80"
+        },
+        {
+          "item": "models/props/de_dust/du_crate_96x96"
+        },
+        {
+          "item": "models/props/de_dust/stoneblock01a"
+        },
+        {
+          "item": "models/props/de_dust/stoneblocks48"
+        },
+        {
+          "item": "models/props/cs_militia/boxes_frontroom"
+        },
+        {
+          "item": "models/props/cs_militia/boxes_garage"
+        },
+        {
+          "item": "models/props/cs_militia/boxes_garage_lower"
+        },
+        {
+          "item": "models/props/cs_militia/crate_stackmill"
+        },
+        {
+          "item": "models/props/de_nuke/nuclearcontainerboxclosed"
+        },
+        {
+          "item": "models/props/de_inferno/hay_bails"
+        },
+        {
+          "item": "models/props/de_inferno/hay_bail_stack"
+        },
+        {
+          "item": "models/props/cs_militia/haybale_target"
+        },
+        {
+          "item": "models/props/cs_militia/haybale_target_02"
+        },
+        {
+          "item": "models/props/cs_militia/haybale_target_03"
+        },
+        {
+          "item": "models/props/de_inferno/cinderblock"
+        },
+        {
+          "item": "models/props/de_nuke/cinderblock_stack"
+        },
+        {
+          "item": "models/props/de_inferno/clayoven"
+        },
+        {
+          "item": "models/props/de_nuke/car_nuke_animation"
+        },
+        {
+          "item": "models/props/de_nuke/car_nuke_animation"
+        },
+        {
+          "item": "models/props/de_nuke/car_nuke_animation"
+        },
+        {
+          "item": "models/props/de_tides/truck"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_apc"
+        },
+        {
+          "item": "models/props/de_prodigy/tire1"
+        },
+        {
+          "item": "models/props/de_prodigy/tire2"
+        },
+        {
+          "item": "models/props/de_prodigy/tirestack3"
+        },
+        {
+          "item": "models/props/de_prodigy/tirestack"
+        },
+        {
+          "item": "models/props/de_prodigy/tirestack2"
+        },
+        {
+          "item": "models/props/cs_assault/forklift"
+        },
+        {
+          "item": "models/props/de_nuke/handtruck"
+        },
+        {
+          "item": "models/props/cs_assault/handtruck"
+        },
+        {
+          "item": "models/props/de_prodigy/pushcart"
+        },
+        {
+          "item": "models/props/de_dust/wagon"
+        },
+        {
+          "item": "models/props/de_inferno/wagon"
+        },
+        {
+          "item": "models/props/de_tides/vending_cart_wheell"
+        },
+        {
+          "item": "models/props/de_tides/vending_cart_wheelr"
+        },
+        {
+          "item": "models/props/de_tides/vending_cart_base"
+        },
+        {
+          "item": "models/props/de_tides/vending_cart_top"
+        },
+        {
+          "item": "models/props/de_tides/vending_cart"
+        },
+        {
+          "item": "models/props/de_inferno/cannon_gun"
+        },
+        {
+          "item": "models/props/de_inferno/cannon_base"
+        },
+        {
+          "item": "models/props/de_inferno/cart_wheel"
+        },
+        {
+          "item": "models/props/de_nuke/ventilationduct02large"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_merlon"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_orrery"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_sundial"
+        },
+        {
+          "item": "models/props/de_prodigy/desk_console1b"
+        },
+        {
+          "item": "models/props/de_prodigy/desk_console1"
+        },
+        {
+          "item": "models/props/de_prodigy/desk_console1a"
+        },
+        {
+          "item": "models/props/de_prodigy/desk_console2"
+        },
+        {
+          "item": "models/props/de_prodigy/desk_console3"
+        },
+        {
+          "item": "models/props/de_prodigy/spool"
+        },
+        {
+          "item": "models/props/de_prodigy/spoolwire"
+        },
+        {
+          "item": "models/props/cs_militia/furnace01"
+        },
+        {
+          "item": "models/props/de_prodigy/transformer"
+        },
+        {
+          "item": "models/props/de_train/acunit1"
+        },
+        {
+          "item": "models/props/de_train/acunit2"
+        },
+        {
+          "item": "models/props/cs_assault/acunit01"
+        },
+        {
+          "item": "models/props/cs_assault/acunit02"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_01"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_02"
+        },
+        {
+          "item": "models/props/de_train/pallet_barrels"
+        },
+        {
+          "item": "models/props/de_nuke/fuel_cask"
+        },
+        {
+          "item": "models/props/de_nuke/storagetank"
+        },
+        {
+          "item": "models/props/de_nuke/powerplanttank"
+        },
+        {
+          "item": "models/props_industrial/oil_storage"
+        },
+        {
+          "item": "models/props/de_train/de_train_signalbox_01"
+        },
+        {
+          "item": "models/props/de_train/processor"
+        },
+        {
+          "item": "models/props/de_train/processor_nobase"
+        },
+        {
+          "item": "models/props/de_train/de_train_horizontalcoolingtank"
+        },
+        {
+          "item": "models/props_c17/factorymachine01"
+        },
+        {
+          "item": "models/props_industrial/winch_deck"
+        },
+        {
+          "item": "models/props_industrial/winch_stern"
+        },
+        {
+          "item": "models/props/cs_militia/ladderrung"
+        },
+        {
+          "item": "models/props/cs_assault/ladderaluminium128"
+        },
+        {
+          "item": "models/props/de_train/ladderaluminium"
+        },
+        {
+          "item": "models/props/cs_militia/ladderwood"
+        },
+        {
+          "item": "models/props/cs_office/ladder1"
+        },
+        {
+          "item": "models/props/cs_militia/shelves"
+        },
+        {
+          "item": "models/props/cs_militia/shelves_wood"
+        },
+        {
+          "item": "models/props/cs_office/shelves_metal"
+        },
+        {
+          "item": "models/props/cs_italy/it_mkt_shelf1"
+        },
+        {
+          "item": "models/props/cs_office/shelves_metal1"
+        },
+        {
+          "item": "models/props/cs_office/shelves_metal2"
+        },
+        {
+          "item": "models/props/cs_office/shelves_metal3"
+        },
+        {
+          "item": "models/props_industrial/warehouse_shelf001"
+        },
+        {
+          "item": "models/props_industrial/warehouse_shelf002"
+        },
+        {
+          "item": "models/props_industrial/warehouse_shelf003"
+        },
+        {
+          "item": "models/props_industrial/warehouse_shelf004"
+        },
+        {
+          "item": "models/props/cs_assault/consolepanelloadingbay"
+        },
+        {
+          "item": "models/props/cs_assault/ticketmachine"
+        },
+        {
+          "item": "models/props/de_nuke/electricalbox01"
+        },
+        {
+          "item": "models/props/de_nuke/electricalbox02"
+        },
+        {
+          "item": "models/props/de_nuke/nuclearcontrolbox"
+        },
+        {
+          "item": "models/props/de_nuke/nucleartestcabinet"
+        },
+        {
+          "item": "models/props/de_nuke/equipment1"
+        },
+        {
+          "item": "models/props/de_prodigy/wall_console1"
+        },
+        {
+          "item": "models/props/de_prodigy/wall_console2"
+        },
+        {
+          "item": "models/props/de_prodigy/wall_console3"
+        },
+        {
+          "item": "models/props/de_train/lockers001a"
+        },
+        {
+          "item": "models/props/de_train/lockers_long"
+        },
+        {
+          "item": "models/props/de_nuke/equipment2"
+        },
+        {
+          "item": "models/props/de_nuke/equipment3a"
+        },
+        {
+          "item": "models/props/de_nuke/equipment3b"
+        },
+        {
+          "item": "models/props/de_inferno/fountain"
+        },
+        {
+          "item": "models/props/de_tides/flowerbed"
+        },
+        {
+          "item": "models/props/cs_militia/sheetrock_leaning"
+        },
+        {
+          "item": "models/props/cs_militia/boulder01"
+        },
+        {
+          "item": "models/props/cs_militia/militiarock01"
+        },
+        {
+          "item": "models/props/cs_militia/militiarock05"
+        },
+        {
+          "item": "models/props/cs_militia/militiarock02"
+        },
+        {
+          "item": "models/props/cs_militia/militiarock03"
+        },
+        {
+          "item": "models/props/de_inferno/de_inferno_boulder_01"
+        },
+        {
+          "item": "models/props/de_inferno/de_inferno_boulder_02"
+        },
+        {
+          "item": "models/props/de_inferno/de_inferno_boulder_03"
+        },
+        {
+          "item": "models/props_debris/plaster_ceilingpile002a"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff07e"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster01a"
+        },
+        {
+          "item": "models/props/cs_militia/roof_vent"
+        },
+        {
+          "item": "models/props/cs_assault/ventilationduct01"
+        },
+        {
+          "item": "models/props/cs_assault/ventilationduct02"
+        },
+        {
+          "item": "models/props/cs_assault/wall_vent"
+        },
+        {
+          "item": "models/props/de_inferno/ceiling_fan"
+        },
+        {
+          "item": "models/props/de_inferno/ceiling_fan_blade"
+        },
+        {
+          "item": "models/props/cs_office/plant01"
+        },
+        {
+          "item": "models/props/cs_office/plant01_p1"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl"
+        },
+        {
+          "item": "models/props/de_inferno/pot_big"
+        },
+        {
+          "item": "models/props/de_inferno/claypot03"
+        },
+        {
+          "item": "models/props/de_inferno/claypot03_damage_01"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p8"
+        },
+        {
+          "item": "models/props/de_inferno/potted_plant1"
+        },
+        {
+          "item": "models/props/de_inferno/potted_plant1_p1"
+        },
+        {
+          "item": "models/props/de_inferno/potted_plant2"
+        },
+        {
+          "item": "models/props/de_inferno/potted_plant2_p1"
+        },
+        {
+          "item": "models/props/de_inferno/potted_plant3"
+        },
+        {
+          "item": "models/props/de_inferno/potted_plant3_p1"
+        },
+        {
+          "item": "models/props/cs_havana/pole_a"
+        },
+        {
+          "item": "models/props/cs_italy/it_streetlampleg"
+        },
+        {
+          "item": "models/props/de_inferno/spirea"
+        },
+        {
+          "item": "models/props/de_inferno/spireb"
+        },
+        {
+          "item": "models/props/de_inferno/monument"
+        },
+        {
+          "item": "models/props/de_inferno/pillarc"
+        },
+        {
+          "item": "models/props/cs_havana/pillar_a"
+        },
+        {
+          "item": "models/props/de_inferno/churchprop01"
+        },
+        {
+          "item": "models/props/de_inferno/churchprop02"
+        },
+        {
+          "item": "models/props/de_inferno/churchprop03"
+        },
+        {
+          "item": "models/props/de_inferno/churchprop04"
+        },
+        {
+          "item": "models/props/de_inferno/churchprop05"
+        },
+        {
+          "item": "models/props/de_inferno/brickpillara"
+        },
+        {
+          "item": "models/props/de_inferno/brickpillarb"
+        },
+        {
+          "item": "models/props/cs_italy/it_lantern1"
+        },
+        {
+          "item": "models/props/cs_italy/it_lantern2"
+        },
+        {
+          "item": "models/props/de_nuke/wall_light_off"
+        },
+        {
+          "item": "models/props/de_nuke/wall_light"
+        },
+        {
+          "item": "models/props/cs_assault/floodlight01"
+        },
+        {
+          "item": "models/props/cs_assault/floodlight02"
+        },
+        {
+          "item": "models/props/de_train/de_train_floodlights_01"
+        },
+        {
+          "item": "models/props/de_train/light_security"
+        },
+        {
+          "item": "models/props/cs_office/light_security"
+        },
+        {
+          "item": "models/props/de_train/floodlight"
+        },
+        {
+          "item": "models/props/de_nuke/floodlight"
+        },
+        {
+          "item": "models/props/cs_assault/streetlight"
+        },
+        {
+          "item": "models/props/cs_militia/light_outdoor_glass"
+        },
+        {
+          "item": "models/props/cs_militia/light_outdoor"
+        },
+        {
+          "item": "models/props/cs_office/light_outsidewall"
+        },
+        {
+          "item": "models/props/de_tides/tides_light_fixture"
+        },
+        {
+          "item": "models/props/de_inferno/light_fixture"
+        },
+        {
+          "item": "models/props/de_nuke/light_red1"
+        },
+        {
+          "item": "models/props/cs_militia/spotlight"
+        },
+        {
+          "item": "models/props/cs_militia/light_shop2"
+        },
+        {
+          "item": "models/props/cs_assault/light_shop2"
+        },
+        {
+          "item": "models/props/cs_office/light_shop"
+        },
+        {
+          "item": "models/props/de_inferno/ceiling_light"
+        },
+        {
+          "item": "models/props_c17/light_industrialbell02_on"
+        },
+        {
+          "item": "models/props/de_nuke/industriallight01"
+        },
+        {
+          "item": "models/props/cs_militia/lightfixture01"
+        },
+        {
+          "item": "models/props/de_prodigy/lighthanging"
+        },
+        {
+          "item": "models/props/de_inferno/wall_lamp2"
+        },
+        {
+          "item": "models/props/de_inferno/wall_lamp3"
+        },
+        {
+          "item": "models/props/cs_office/light_ceiling"
+        },
+        {
+          "item": "models/props/cs_militia/lightfixture01_base"
+        },
+        {
+          "item": "models/props/de_train/light_inset"
+        },
+        {
+          "item": "models/props/cs_office/light_inset"
+        },
+        {
+          "item": "models/props/de_nuke/emergency_lighta"
+        },
+        {
+          "item": "models/props/de_nuke/emergency_lightb"
+        },
+        {
+          "item": "models/props/de_nuke/light_red2"
+        },
+        {
+          "item": "models/props/de_tides/lights_studio"
+        },
+        {
+          "item": "models/props_interiors/lightbulb02a"
+        },
+        {
+          "item": "models/props_c17/light_lightbare01_on"
+        },
+        {
+          "item": "models/props/de_chateau/light_chandelier02"
+        },
+        {
+          "item": "models/props_c17/light_floodlight02_off"
+        },
+        {
+          "item": "models/props/cs_assault/stoplight"
+        },
+        {
+          "item": "models/props/de_tides/tides_streetlight"
+        },
+        {
+          "item": "models/props/de_inferno/light_streetlight"
+        },
+        {
+          "item": "models/props/pi_fern"
+        },
+        {
+          "item": "models/props/pi_shrub"
+        },
+        {
+          "item": "models/props/cs_militia/fern01"
+        },
+        {
+          "item": "models/props/cs_militia/fern01lg"
+        },
+        {
+          "item": "models/props/cs_militia/tree_large_militia"
+        },
+        {
+          "item": "models/props/cs_militia/trees1"
+        },
+        {
+          "item": "models/props/cs_militia/trees2"
+        },
+        {
+          "item": "models/props/cs_militia/trees3"
+        },
+        {
+          "item": "models/props/de_dust/du_palm_tree01_skybx"
+        },
+        {
+          "item": "models/props/de_dust/palm_tree_head_skybox"
+        },
+        {
+          "item": "models/props/de_dust/palm_tree_trunk"
+        },
+        {
+          "item": "models/props/de_inferno/bushgreenbig"
+        },
+        {
+          "item": "models/props/de_inferno/bushgreensmall"
+        },
+        {
+          "item": "models/props/de_inferno/cactus"
+        },
+        {
+          "item": "models/props/de_inferno/cactus2"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p10"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p6"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p7"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p8"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p9"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_plants"
+        },
+        {
+          "item": "models/props/de_inferno/succulant"
+        },
+        {
+          "item": "models/props/de_inferno/largebush01"
+        },
+        {
+          "item": "models/props/de_inferno/largebush02"
+        },
+        {
+          "item": "models/props/de_inferno/largebush03"
+        },
+        {
+          "item": "models/props/de_inferno/largebush04"
+        },
+        {
+          "item": "models/props/de_inferno/largebush05"
+        },
+        {
+          "item": "models/props/de_inferno/largebush06"
+        },
+        {
+          "item": "models/props/de_inferno/tree_group"
+        },
+        {
+          "item": "models/props/de_inferno/tree_large"
+        },
+        {
+          "item": "models/props/de_inferno/tree_small"
+        },
+        {
+          "item": "models/props/de_inferno/vine_wall1"
+        },
+        {
+          "item": "models/props/de_inferno/vine_wall2"
+        },
+        {
+          "item": "models/props/de_prodigy/prodgrassa"
+        },
+        {
+          "item": "models/props/de_train/bush"
+        },
+        {
+          "item": "models/props/de_train/bush2"
+        },
+        {
+          "item": "models/props/de_tides/planter"
+        },
+        {
+          "item": "models/props/de_inferno/planterplantsunlit"
+        },
+        {
+          "item": "models/props/de_inferno/planterplantsvertex"
+        },
+        {
+          "item": "models/props/cs_militia/vine_wall2"
+        },
+        {
+          "item": "models/props/de_inferno/chimney01"
+        },
+        {
+          "item": "models/props/de_inferno/chimney02"
+        },
+        {
+          "item": "models/props/de_prodigy/platform"
+        },
+        {
+          "item": "models/props_industrial/bridge_deck"
+        },
+        {
+          "item": "models/props/cs_militia/housefence"
+        },
+        {
+          "item": "models/props/cs_militia/housefence_door"
+        },
+        {
+          "item": "models/props/de_nuke/nuclearfuelcontainer"
+        },
+        {
+          "item": "models/props/cs_militia/rockpileramp01"
+        },
+        {
+          "item": "models/props/cs_militia/rocksteppingstones01"
+        },
+        {
+          "item": "models/props/cs_militia/gun_cabinet_glass"
+        },
+        {
+          "item": "models/props/cs_office/awning_long"
+        },
+        {
+          "item": "models/props/cs_office/awning_short"
+        },
+        {
+          "item": "models/props/cs_office/doorknob"
+        },
+        {
+          "item": "models/props/cs_office/doorknobb"
+        },
+        {
+          "item": "models/props/de_train/de_train_doorhandle_01"
+        },
+        {
+          "item": "models/props/de_inferno/archwaysupport"
+        },
+        {
+          "item": "models/props/de_inferno/bell_large"
+        },
+        {
+          "item": "models/props/de_inferno/bell_largeb"
+        },
+        {
+          "item": "models/props/de_inferno/bell_small"
+        },
+        {
+          "item": "models/props/de_inferno/bell_smallb"
+        },
+        {
+          "item": "models/props/de_inferno/confessional"
+        },
+        {
+          "item": "models/props/de_inferno/de_inferno_well"
+        },
+        {
+          "item": "models/props/de_tides/tides_partyflags"
+        },
+        {
+          "item": "models/props/de_inferno/fireplace"
+        },
+        {
+          "item": "models/props_c17/elevator01"
+        },
+        {
+          "item": "models/props_junk/food_pile01"
+        },
+        {
+          "item": "models/props_junk/food_pile02"
+        },
+        {
+          "item": "models/props_junk/food_pile03"
+        },
+        {
+          "item": "models/props_industrial/light"
+        },
+        {
+          "item": "models/props/de_inferno/scaffolding"
+        },
+        {
+          "item": "models/props/de_inferno/laundrylineacross"
+        },
+        {
+          "item": "models/props/de_inferno/laundrylineflat"
+        },
+        {
+          "item": "models/props/de_nuke/craneb"
+        },
+        {
+          "item": "models/props/de_port/portwalkway"
+        },
+        {
+          "item": "models/props/de_prodigy/fan"
+        },
+        {
+          "item": "models/props/de_prodigy/fanoff"
+        },
+        {
+          "item": "models/props/de_prodigy/fanhousing"
+        },
+        {
+          "item": "models/props/de_prodigy/turret"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_09"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_11"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_10"
+        },
+        {
+          "item": "models/props/de_train/chainlinkgate"
+        },
+        {
+          "item": "models/props/de_train/de_train_securityguard"
+        },
+        {
+          "item": "models/props/de_train/trainbumperpost"
+        },
+        {
+          "item": "models/props/de_train/railroadtracks128"
+        },
+        {
+          "item": "models/props/de_train/railroadtracks256"
+        },
+        {
+          "item": "models/props/de_prodigy/prodtracks"
+        },
+        {
+          "item": "models/props/de_train/railroadtrackslong"
+        },
+        {
+          "item": "models/props/de_train/diesel"
+        },
+        {
+          "item": "models/props/de_train/flatcar"
+        },
+        {
+          "item": "models/props/de_train/boxcar"
+        },
+        {
+          "item": "models/props/de_train/boxcar2"
+        },
+        {
+          "item": "models/props/de_train/tanker"
+        },
+        {
+          "item": "models/props/de_train/train_wheels"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_boat"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_boat_metal"
+        },
+        {
+          "item": "models/props/de_piranesi/pi_boat_wood"
+        },
+        {
+          "item": "models/props/cs_militia/car_militia"
+        },
+        {
+          "item": "models/props/de_nuke/car_nuke"
+        },
+        {
+          "item": "models/props/de_nuke/car_nuke_black"
+        },
+        {
+          "item": "models/props/de_nuke/car_nuke_red"
+        },
+        {
+          "item": "models/props/de_nuke/car_nuke_glass"
+        },
+        {
+          "item": "models/props/cs_militia/van"
+        },
+        {
+          "item": "models/props/cs_militia/van_glass"
+        },
+        {
+          "item": "models/props/de_train/utility_truck"
+        },
+        {
+          "item": "models/props/de_train/utility_truck_windows"
+        },
+        {
+          "item": "models/props/de_nuke/truck_nuke"
+        },
+        {
+          "item": "models/props/de_nuke/truck_nuke_glass"
+        }
+      ]
+    }
+  ]
+}

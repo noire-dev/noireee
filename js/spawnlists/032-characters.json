@@ -1,0 +1,180 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "characters",
+      "name": "Characters",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/player/scout"
+        },
+        {
+          "item": "models/player/soldier"
+        },
+        {
+          "item": "models/player/pyro"
+        },
+        {
+          "item": "models/player/demo"
+        },
+        {
+          "item": "models/player/heavy"
+        },
+        {
+          "item": "models/player/engineer"
+        },
+        {
+          "item": "models/player/medic"
+        },
+        {
+          "item": "models/player/sniper"
+        },
+        {
+          "item": "models/player/spy"
+        },
+        {
+          "item": "models/player/hwm/scout"
+        },
+        {
+          "item": "models/player/hwm/soldier"
+        },
+        {
+          "item": "models/player/hwm/pyro"
+        },
+        {
+          "item": "models/player/hwm/demo"
+        },
+        {
+          "item": "models/player/hwm/heavy"
+        },
+        {
+          "item": "models/player/hwm/engineer"
+        },
+        {
+          "item": "models/player/hwm/medic"
+        },
+        {
+          "item": "models/player/hwm/sniper"
+        },
+        {
+          "item": "models/player/hwm/spy"
+        },
+        {
+          "item": "models/player/scout"
+        },
+        {
+          "item": "models/player/soldier"
+        },
+        {
+          "item": "models/player/pyro"
+        },
+        {
+          "item": "models/player/demo"
+        },
+        {
+          "item": "models/player/heavy"
+        },
+        {
+          "item": "models/player/engineer"
+        },
+        {
+          "item": "models/player/medic"
+        },
+        {
+          "item": "models/player/sniper"
+        },
+        {
+          "item": "models/player/spy"
+        },
+        {
+          "item": "models/player/hwm/scout"
+        },
+        {
+          "item": "models/player/hwm/soldier"
+        },
+        {
+          "item": "models/player/hwm/pyro"
+        },
+        {
+          "item": "models/player/hwm/demo"
+        },
+        {
+          "item": "models/player/hwm/heavy"
+        },
+        {
+          "item": "models/player/hwm/engineer"
+        },
+        {
+          "item": "models/player/hwm/medic"
+        },
+        {
+          "item": "models/player/hwm/sniper"
+        },
+        {
+          "item": "models/player/hwm/spy"
+        },
+        {
+          "item": "models/bots/scout/bot_scout"
+        },
+        {
+          "item": "models/bots/soldier/bot_soldier"
+        },
+        {
+          "item": "models/bots/pyro/bot_pyro"
+        },
+        {
+          "item": "models/bots/demo/bot_demo"
+        },
+        {
+          "item": "models/bots/heavy/bot_heavy"
+        },
+        {
+          "item": "models/bots/engineer/bot_engineer"
+        },
+        {
+          "item": "models/bots/medic/bot_medic"
+        },
+        {
+          "item": "models/bots/sniper/bot_sniper"
+        },
+        {
+          "item": "models/bots/spy/bot_spy"
+        },
+        {
+          "item": "models/bots/scout_boss/bot_scout_boss"
+        },
+        {
+          "item": "models/bots/soldier_boss/bot_soldier_boss"
+        },
+        {
+          "item": "models/bots/pyro_boss/bot_pyro_boss"
+        },
+        {
+          "item": "models/bots/demo_boss/bot_demo_boss"
+        },
+        {
+          "item": "models/bots/heavy_boss/bot_heavy_boss"
+        },
+        {
+          "item": "models/bots/demo/bot_sentry_buster"
+        },
+        {
+          "item": "models/bots/merasmus/merasmus"
+        },
+        {
+          "item": "models/props_halloween/halloween_demoeye"
+        },
+        {
+          "item": "models/props_halloween/eyeball_projectile"
+        },
+        {
+          "item": "models/props_halloween/ghost"
+        },
+        {
+          "item": "models/props_halloween/ghost_no_hat"
+        }
+      ]
+    }
+  ]
+}

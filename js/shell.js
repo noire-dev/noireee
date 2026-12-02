@@ -1,10 +1,21 @@
 const shell = {};
 
+// Full-screen menu registry is created before add-ons load, so scripts can
+// register tabs during their top-level initialization.
+shell.menu = {
+    current: "main",
+    applied: null,
+    window: -1,
+    elementStart: -1,
+    spawn: {}
+};
+
 cvar.register("shell.global.scale", "1.00", CVAR.ARCHIVE);
 cvar.register("shell.window.corner", "16", CVAR.ARCHIVE);
 cvar.register("shell.window.outline", "1", CVAR.ARCHIVE);
 cvar.register("shell.window.coloredOutline", "1", CVAR.ARCHIVE);
 cvar.register("shell.element.corner", "8", CVAR.ARCHIVE);
+
 
 function Shell_Init() {
     shell.width = api.glconfig(qvm.ui, "width");
@@ -16,17 +27,25 @@ function Shell_Init() {
         qvm.cmd(qvm.ui, EXEC.INSERT, "shell.restart");
     }
     color.init(qvm.ui);
+    Shell_RegisterSpawnMenuCvars();
 
     shell.desktop = {};
     shell.desktop.window = ui.window(0, "", "Desktop", "none", UI.NOTITLE | UI.NOSCALE | UI.NOZORDER | UI.NOSAVE, shell.width, shell.height, color.white, color.empty, color.empty);
     shell.desktop.appColor = 1024 + (1024 * shell.desktop.window);
-    if (!shell.onMap) {
-        shell.desktop.background = ui.picture(shell.desktop.window, -1, 0, 0, shell.width, shell.height, "menu/animbg", 0, color.white);
-    }
+    // Backdrop/vignette are rendered in Shell_Draw. Keeping them out of the
+    // element table lets page-owned controls start at the first free element.
+    shell.desktop.menuElementStart = ui.getFreeElement(shell.desktop.window);
 
-    shell.desktop.vignette = ui.picture(shell.desktop.window, -1, 0, 0, shell.width, shell.height, "menu/vignette", 0, color.transparent192);
-
-    Shell_MainMenu();
+    // Full-screen pages share the desktop window, so they do not block app-window input.
+    shell.menu.current = "main";
+    shell.menu.applied = null;
+    shell.menu.window = shell.desktop.window;
+    shell.menu.elementStart = shell.desktop.menuElementStart;
+    shell.menu.spawn = {
+        layoutKey: null,
+        panels: null,
+        headerBuilt: false
+    };
 
     shell.apps = {};
     shell.apps.window = ui.window(1, "", "App launcher", "none", UI.NOTITLE | UI.NOSAVE, 640, 508, color.white, color.empty, color.empty);
@@ -56,81 +75,85 @@ function Shell_Init() {
     shell.apps.anim.y = -1 - (shell.apps.h - shell.apps.buttonH);
     api.window(shell.apps.window, "x", (shell.width * 0.5) - (shell.apps.w * 0.5));
 
+    // Build the map catalog before executing per-map metadata scripts.
+    // A temporary list slot is used only to enumerate maps/*.bsp; maps.list
+    // is a persistent JS array after the native list slot is cleared.
+    maps.init(shell.desktop.window, limits.maxListsPerWindow - 1);
+    openjs.folder("js/maps", "mapScripts");
+
+    Shell_SetMenuPage("main");
+
     openjs.folder("js/startup", "startup");
 }
 
-function Shell_MainMenu() {
-    var scaleFactor = shell.scale * 1.25;
-    var x = 72 * scaleFactor;
-    var y = 200 * scaleFactor;
-    var space = 28 * scaleFactor;
-    var pagespace = 32 * scaleFactor;
-    var size = 1.00 * scaleFactor;
-
-    var logox = x + (8 * scaleFactor);
-    var logobgx = x - (8 * scaleFactor);
-    var logotextx = x + (120 * scaleFactor);
-    var logoy = 64 * scaleFactor;
-    var logobgy = (64 + 16) * scaleFactor;
-    var logosize = 96 * scaleFactor;
-    var logotextsize = 1.16 * scaleFactor;
-    var logobgw = 320 * scaleFactor;
-    var logotextw = 174 * scaleFactor;
-    var logobgh = 64 * scaleFactor;
-    var logocorner = 8 * scaleFactor;
-
-    color.logobg = color.create(qvm.ui, shell.desktop.appColor + 0, 0, 0, 0, 164);
-    color.logobgOutline = color.create(qvm.ui, shell.desktop.appColor + 1, 192, 192, 192, 48);
-
-    shell.desktop.logobgOut = ui.button(shell.desktop.window, -1, logobgx - 1, logobgy - 1, logobgw + 2, logobgh + 2, "", 0, color.logobgOutline);
-    api.element(shell.desktop.window, shell.desktop.logobgOut, "baseCorner", logocorner);
-    shell.desktop.logobg = ui.button(shell.desktop.window, -1, logobgx, logobgy, logobgw, logobgh, "", 0, color.logobg);
-    api.element(shell.desktop.window, shell.desktop.logobg, "baseCorner", logocorner);
-    shell.desktop.logoText = ui.button(shell.desktop.window, -1, logotextx, logobgy, logotextw, logobgh, "noire's mod", UI.CENTER | UI.BOLD, color.empty, logotextsize);
-    api.element(shell.desktop.window, shell.desktop.logoText, "baseCorner", logocorner);
-    api.element(shell.desktop.window, shell.desktop.logoText, "hoverStyle", 0);
-    shell.desktop.logo = ui.picture(shell.desktop.window, -1, logox, logoy, logosize, logosize, "menu/logo", 0, color.white);
-
-    if (shell.onMap) {
-        shell.desktop.resume = ui.button(shell.desktop.window, -1, x, y, 338, 28, "Resume game", UI.LEFT | UI.BOLD, color.empty, size);
-        api.element(shell.desktop.window, shell.desktop.resume, "hoverStyle", UI.ACCENT);
-        ui.func(shell.desktop.window, shell.desktop.resume, function () { qvm.cmd(qvm.ui, EXEC.INSERT, "shell.close"); });
-        y += space;
-        y += pagespace;
+function Shell_ApplyMenuPage() {
+    var page = shell.menu.current;
+    if (page !== "main" && page !== "spawn" && page !== "newgame") {
+        page = "main";
+        shell.menu.current = page;
     }
-    shell.desktop.create = ui.button(shell.desktop.window, -1, x, y, 338, 28, "Start New Game", UI.LEFT | UI.BOLD, color.empty, size);
-    api.element(shell.desktop.window, shell.desktop.create, "hoverStyle", UI.ACCENT);
-    ui.func(shell.desktop.window, shell.desktop.create, function () { app.launch(app.getByNameID("noire.mapbrowser")); });
-    shell.desktop.connect = ui.button(shell.desktop.window, -1, x, y += space, 338, 28, "Find Multiplayer Game", UI.LEFT | UI.BOLD, color.empty, size);
-    api.element(shell.desktop.window, shell.desktop.connect, "hoverStyle", UI.ACCENT);
-    y += pagespace;
-    shell.desktop.profile = ui.button(shell.desktop.window, -1, x, y += space, 338, 28, "Profile", UI.LEFT | UI.BOLD, color.empty, size);
-    api.element(shell.desktop.window, shell.desktop.profile, "hoverStyle", UI.ACCENT);
-    shell.desktop.mods = ui.button(shell.desktop.window, -1, x, y += space, 338, 28, "Mods", UI.LEFT | UI.BOLD, color.empty, size);
-    api.element(shell.desktop.window, shell.desktop.mods, "hoverStyle", UI.ACCENT);
-    shell.desktop.demos = ui.button(shell.desktop.window, -1, x, y += space, 338, 28, "Demos", UI.LEFT | UI.BOLD, color.empty, size);
-    api.element(shell.desktop.window, shell.desktop.demos, "hoverStyle", UI.ACCENT);
-    y += pagespace;
-    shell.desktop.options = ui.button(shell.desktop.window, -1, x, y += space, 338, 28, "Options", UI.LEFT | UI.BOLD, color.empty, size);
-    api.element(shell.desktop.window, shell.desktop.options, "hoverStyle", UI.ACCENT);
-    ui.func(shell.desktop.window, shell.desktop.options, function () { app.launch(app.getByNameID("noire.settings")); });
-    y += pagespace;
-    if (shell.onMap) {
-        shell.desktop.disconnect = ui.button(shell.desktop.window, -1, x, y += space, 338, 28, "Disconnect", UI.LEFT | UI.BOLD, color.empty, size);
-        api.element(shell.desktop.window, shell.desktop.disconnect, "hoverStyle", UI.ACCENT);
-        ui.func(shell.desktop.window, shell.desktop.disconnect, function () { qvm.cmd(qvm.ui, EXEC.INSERT, "disconnect"); });
-    }
-    shell.desktop.quit = ui.button(shell.desktop.window, -1, x, y += space, 338, 28, "Quit", UI.LEFT | UI.BOLD, color.empty, size);
-    api.element(shell.desktop.window, shell.desktop.quit, "hoverStyle", UI.ACCENT);
-    ui.func(shell.desktop.window, shell.desktop.quit, function () { qvm.cmd(qvm.ui, EXEC.INSERT, "quit"); });
+    if (shell.menu.applied === page) return;
+
+    // Replace only page-owned UI elements. The desktop backdrop is drawn separately in Shell_Draw().
+    // The full-screen page shares the desktop window, so clear its native list slots on every page switch.
+    for (var listID = 0; listID < limits.maxListsPerWindow; listID++) ui.listClear(shell.menu.window, listID);
+    ui.clearWindow(shell.menu.window, shell.menu.elementStart, limits.maxElements - 1);
+    api.window(shell.menu.window, "focusedElement", -1);
+    api.window(shell.menu.window, "keyCapture", -1);
+    shell.menu.spawn.panels = null;
+    shell.menu.spawn.layoutKey = null;
+    shell.menu.spawn.geometryKey = null;
+    shell.menu.spawn.geometryChanged = false;
+    shell.menu.spawn.activeTabs = { left: null, right: null };
+    shell.menu.applied = page;
+
+    if (page === "spawn") Shell_SpawnMenu();
+    else if (page === "newgame") Shell_NewGame();
+    else Shell_MainMenu();
+}
+
+function Shell_SetMenuPage(page) {
+    if (page !== "main" && page !== "spawn" && page !== "newgame") return false;
+    shell.menu.current = page;
+    Shell_ApplyMenuPage();
+    return true;
 }
 
 function Shell_Draw() {
     Animation.update();
+
+    if (shell.menu && shell.menu.applied !== shell.menu.current) Shell_ApplyMenuPage();
+
+    // Draw the desktop backdrop in the JS draw phase. The desktop window has
+    // no opaque background; C renders its UI elements and all other windows
+    // after this function, preserving the normal z-order and hit-testing.
+    if (!shell.onMap) cgui.shader(qvm.ui, 0, 0, shell.width, shell.height, "menu/animbg", color.white);
+    cgui.shader(qvm.ui, 0, 0, shell.width, shell.height, "menu/vignette", color.transparent192);
+
+    // Spawn Menu pages update their regular UI elements here; C renders those
+    // elements afterwards in the desktop window's normal element order.
+    if (shell.menu && shell.menu.current === "spawn") Shell_DrawSpawnMenu();
+
     api.window(shell.apps.window, "y", shell.apps.anim.y);
 }
 
 function Shell_Key(key, windowID) {
+    if (shell.menu && windowID === shell.menu.window && shell.menu.current === "newgame" &&
+        key === KEY.ESCAPE && api.window(windowID, "keyCapture") < 0) {
+        Shell_SetMenuPage("main");
+        return;
+    }
+    if (shell.menu && windowID === shell.menu.window && shell.menu.current === "spawn" &&
+        key !== KEY.MOUSE1 && key !== KEY.MOUSE2 && key !== KEY.MOUSE3 && key !== KEY.MOUSE4 && key !== KEY.MOUSE5 &&
+        key !== KEY.MWHEELUP && key !== KEY.MWHEELDOWN) {
+        ["left", "right"].forEach(function (zone) {
+            var tab = spawnTab.active[zone];
+            if (tab && tab.key) {
+                try { tab.key(key); }
+                catch (error) { console.log("#ff5spawnTab key '" + tab.nameid + "' failed: " + error); }
+            }
+        });
+    }
     var nameID = api.window(windowID, "nameID");
     app.key(app.getByNameID(nameID), key, windowID);
 }
@@ -141,6 +164,20 @@ function Shell_Callback(windowID, elementID, key) {
     if (key != KEY.MOUSE1 && key != KEY.MOUSE2 && key != KEY.ENTER) return;
 
     ui.callFunc(windowID, elementID);
+
+    if (shell.menu && windowID === shell.menu.window && shell.menu.current === "spawn") {
+        var leftRange = SHELL_MENU_TAB_RANGES.left;
+        var rightRange = SHELL_MENU_TAB_RANGES.right;
+        var tabZone = elementID >= leftRange.start && elementID <= leftRange.end ? "left" :
+            (elementID >= rightRange.start && elementID <= rightRange.end ? "right" : null);
+        if (tabZone) {
+            var activeTab = spawnTab.active[tabZone];
+            if (activeTab && activeTab.callback) {
+                try { activeTab.callback(elementID, key); }
+                catch (error) { console.log("#ff5spawnTab callback '" + activeTab.nameid + "' failed: " + error); }
+            }
+        }
+    }
 
     if (windowID == shell.apps.window) {
         if (elementID == shell.apps.button) {

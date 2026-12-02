@@ -5,6 +5,8 @@
 
 shell_s shell;
 
+static void UI_ListPreparePreview(int windowID, int listID, listEntry_s* entry);
+
 Q_EXPORT intptr_t vmMain(int command, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11) {  // Точка входа движка (функция должна быть первой)
 	switch(command) {
 		case UI_GETAPIVERSION: return UI_API_VERSION;
@@ -85,6 +87,9 @@ static void UI_OpenShell(void) {  // Открытие UI
 static void UI_CloseShell(void) {  // Закрытие UI (состояние сохраняется)
 	trap_Key_SetCatcher(trap_Key_GetCatcher() & ~KEYCATCH_UI);
 	trap_Key_ClearStates();
+	shell.listScrollDragging = false;
+	shell.listScrollWindow = NONE;
+	shell.listScrollElement = NONE;
 	shell.rendered = false;
 }
 
@@ -93,6 +98,8 @@ static void UI_ShellInit(void) {  // Инициализация Shell
 
 	memset(&shell, 0, sizeof(shell));
 	shell.scale = trap_Cvar_VariableValue("shell.global.scale");
+	shell.listScrollWindow = NONE;
+	shell.listScrollElement = NONE;
 	shell.windowCorner = trap_Cvar_VariableValue("shell.window.corner");
 	shell.windowOutline = trap_Cvar_VariableValue("shell.window.outline");
 	shell.windowColoredOutline = trap_Cvar_VariableValue("shell.window.coloredOutline");
@@ -197,7 +204,7 @@ static void UI_AdjustToWindow(element_s* element) {  // Локальная по�
 	element->corner = element->baseCorner * scale;
 	element->margin = element->baseMargin * scale;
 	if(element->type == ETYPE_LIST) {
-		element->w = (element->baseW * element->col) * scale;
+		element->w = ((element->baseW * element->col) + element->baseScrollBarGutter) * scale;
 		element->h = (element->baseH * element->row) * scale;
 		element->itemW = element->baseW * scale;
 		element->itemH = element->baseH * scale;
@@ -282,18 +289,124 @@ static void UI_ListClampScroll(element_s* element, const uiList_s* list) {
 	visibleCount = UI_ListVisibleCount(list);
 	columns = (int)fmax(1.0, (double)element->col);
 	pageSize = (int)fmax(1.0, (double)(element->col * element->row));
-	maxScroll = visibleCount > pageSize
-		? ((visibleCount - pageSize + columns - 1) / columns) * columns
-		: 0;
+	maxScroll = visibleCount > pageSize ? ((visibleCount - pageSize + columns - 1) / columns) * columns : 0;
 	if(element->scroll < 0) element->scroll = 0;
 	if(element->scroll > maxScroll) element->scroll = maxScroll;
 }
 
-static void UI_ListClearHiddenSelection(element_s* element, const uiList_s* list) {
-	int selectedIndex;
+typedef struct {
+	float x, y, w, h;
+	float thumbY, thumbH;
+	int columns;
+	int maxScrollRows;
+} uiListScrollBar_s;
+
+static bool UI_ListGetScrollBarMetrics(element_s* element, const uiList_s* list, uiListScrollBar_s* bar) {
+	int visibleCount, totalRows, visibleRows, scrollRows;
+	float uiScale, inset, trackH, minThumb;
+	if(!element || !list || !bar) return false;
+	memset(bar, 0, sizeof(*bar));
+
+	visibleCount = UI_ListVisibleCount(list);
+	bar->columns = (int)fmax(1.0, (double)element->col);
+	visibleRows = (int)fmax(1.0, (double)element->row);
+	totalRows = (visibleCount + bar->columns - 1) / bar->columns;
+	if(totalRows <= visibleRows) return false;
+
+	uiScale = (float)fmax(0.75, (double)shell.scale);
+	inset = 2.0f * uiScale;
+	bar->w = 10.5f * uiScale;
+	bar->x = element->x + element->w - bar->w - inset;
+	bar->y = element->y + inset;
+	trackH = element->h - inset * 2.0f;
+	if(trackH <= 1.0f) return false;
+	bar->h = trackH;
+	bar->maxScrollRows = totalRows - visibleRows;
+
+	minThumb = 20.0f * uiScale;
+	bar->thumbH = (float)fmax((double)minThumb, (double)(trackH * ((float)visibleRows / (float)totalRows)));
+	if(bar->thumbH > trackH) bar->thumbH = trackH;
+	scrollRows = element->scroll / bar->columns;
+	if(scrollRows < 0) scrollRows = 0;
+	if(scrollRows > bar->maxScrollRows) scrollRows = bar->maxScrollRows;
+	bar->thumbY = bar->y + (trackH - bar->thumbH) * ((float)scrollRows / (float)bar->maxScrollRows);
+	return true;
+}
+
+static void UI_ListScrollToCursor(element_s* element, const uiList_s* list, float cursorY, float grabOffset) {
+	uiListScrollBar_s bar;
+	float usableH, ratio;
+	int scrollRows;
+	if(!UI_ListGetScrollBarMetrics(element, list, &bar)) return;
+	usableH = bar.h - bar.thumbH;
+	if(usableH <= 0.0f) return;
+	ratio = (cursorY - grabOffset - bar.y) / usableH;
+	if(ratio < 0.0f) ratio = 0.0f;
+	if(ratio > 1.0f) ratio = 1.0f;
+	scrollRows = (int)floor((double)(ratio * (float)bar.maxScrollRows) + 0.5);
+	element->scroll = scrollRows * bar.columns;
+	UI_ListClampScroll(element, list);
+}
+
+static bool UI_ListBeginScrollDrag(element_s* element, uiList_s* list) {
+	window_s* window;
+	uiListScrollBar_s bar;
+	float hitSlop;
+	if(!element || !list || !UI_ListGetScrollBarMetrics(element, list, &bar)) return false;
+	window = (window_s*)element->parentWindow;
+	hitSlop = 2.0f * (float)fmax(0.75, (double)shell.scale);
+	if(!UI_CursorInRect(bar.x - hitSlop, bar.y, bar.w + hitSlop * 2.0f, bar.h)) return false;
+
+	shell.listScrollDragging = true;
+	shell.listScrollWindow = window->id;
+	shell.listScrollElement = element->id;
+	if(UI_CursorInRect(bar.x - hitSlop, bar.thumbY, bar.w + hitSlop * 2.0f, bar.thumbH)) {
+		shell.listScrollGrabOffset = (float)shell.cursorY - bar.thumbY;
+	} else {
+		// Clicking the track moves the thumb toward the clicked position.
+		shell.listScrollGrabOffset = bar.thumbH * 0.5f;
+	}
+	UI_ListScrollToCursor(element, list, (float)shell.cursorY, shell.listScrollGrabOffset);
+	return true;
+}
+
+static void UI_ListUpdateScrollDrag(void) {
+	window_s* window;
+	element_s* element;
+	uiList_s* list;
+	uiListScrollBar_s bar;
+	if(!shell.listScrollDragging || !shell.cursorIsDragging) return;
+	if(shell.listScrollWindow < 0 || shell.listScrollWindow >= SHELL_MAX_WINDOWS || shell.listScrollElement < 0 || shell.listScrollElement >= WINDOW_MAX_ELEMENTS) {
+		shell.listScrollDragging = false;
+		return;
+	}
+	window = &shell.window[shell.listScrollWindow];
+	element = &window->element[shell.listScrollElement];
+	if(!window->created || !element->created || element->type != ETYPE_LIST || element->listID < 0 || element->listID >= WINDOW_MAX_LISTS) {
+		shell.listScrollDragging = false;
+		return;
+	}
+	UI_AdjustToWindow(element);
+	list = &window->lists[element->listID];
+	if(!UI_ListGetScrollBarMetrics(element, list, &bar)) {
+		shell.listScrollDragging = false;
+		return;
+	}
+	UI_ListScrollToCursor(element, list, (float)shell.cursorY, shell.listScrollGrabOffset);
+}
+
+static void UI_ListClearHiddenSelection(element_s* element, uiList_s* list) {
+	int i;
 	if(!element || !list) return;
-	selectedIndex = (int)element->value;
-	if(selectedIndex >= 0 && selectedIndex < list->count && list->entry[selectedIndex].isHidden) {
+	if(list->selectedItem >= 0 && (list->selectedItem >= list->count || list->entry[list->selectedItem].isHidden)) {
+		list->selectedItem = -1;
+		for(i = 0; i < list->count; i++) list->entry[i].selected = false;
+		element->value = 0;
+		element->field[0] = '\0';
+	} else if(list->selectedItem >= 0) {
+		element->value = list->selectedItem;
+		StringCopy(element->field, list->entry[list->selectedItem].name, MAX_JS_STRINGSIZE);
+	} else {
 		element->value = 0;
 		element->field[0] = '\0';
 	}
@@ -330,6 +443,7 @@ static void UI_GeneralCallback(element_s* e) {  // Обработка актив
 			if(e->listID < 0 || e->listID >= WINDOW_MAX_LISTS) break;
 			list = &window->lists[e->listID];
 			UI_ListClampScroll(e, list);
+			if(UI_ListBeginScrollDrag(e, list)) break;
 			for(rawIndex = 0; rawIndex < list->count && !selected; rawIndex++) {
 				listEntry_s* entry = &list->entry[rawIndex];
 				int row, col;
@@ -340,6 +454,9 @@ static void UI_GeneralCallback(element_s* e) {  // Обработка актив
 				row = pageIndex / e->col;
 				col = pageIndex % e->col;
 				if(UI_CursorInRect(e->x + (e->itemW * col), e->y + (e->itemH * row), e->itemW, e->itemH)) {
+					int selectedIndex;
+					for(selectedIndex = 0; selectedIndex < list->count; selectedIndex++) list->entry[selectedIndex].selected = (selectedIndex == rawIndex);
+					list->selectedItem = rawIndex;
 					e->value = rawIndex;
 					StringCopy(e->field, entry->name, MAX_JS_STRINGSIZE);
 					selected = true;
@@ -451,7 +568,12 @@ int UI_KeyEvent(int key, bool isDown, bool isChar) {  // [SAFE] Обработк
 	int i;
 
 	if(!isDown) {  // Обработка поднятия клавиш
-		if(key == K_MOUSE1) shell.cursorIsDragging = false;
+		if(key == K_MOUSE1) {
+			shell.cursorIsDragging = false;
+			shell.listScrollDragging = false;
+			shell.listScrollWindow = NONE;
+			shell.listScrollElement = NONE;
+		}
 		if(key == K_ALT) shell.cursorIsMovingDesktop = false;
 		return 0;
 	}
@@ -608,7 +730,9 @@ int UI_KeyEvent(int key, bool isDown, bool isChar) {  // [SAFE] Обработк
 				break;
 			default: UI_KeyCallback(element, key); break;
 		}
-		if(UI_CursorOnItem(element) && element->type != ETYPE_FIELD) JS_ShellCallback(activeWindow->id, element->id, key);
+		if(UI_CursorOnItem(element) && element->type != ETYPE_FIELD && !(element->type == ETYPE_LIST && shell.listScrollDragging)) {
+			JS_ShellCallback(activeWindow->id, element->id, key);
+		}
 	}
 
 	return 0;
@@ -646,6 +770,7 @@ int UI_MouseEvent(int dx, int dy) {  // Обработка событий мыш
 		shell.cursorX = clamp(shell.cursorX + dx, 0, glconfig.vidWidth);
 		shell.cursorY = clamp(shell.cursorY + dy, 0, glconfig.vidHeight);
 	}
+	UI_ListUpdateScrollDrag();
 
 	shell.focusedWindow = NONE;
 	for(i = SHELL_MAX_WINDOWS - 1; i >= 0; i--) {  // Поиск окна под курсором
@@ -689,25 +814,131 @@ static void UI_DrawTip(const char* text) {  // Отрисовка подсказ
 }
 
 #define UISTYLE_Y e->y + (e->h - (FONT_SIZE * e->scale)) * 0.5
-#define UISTYLE_HOVER UI_ItemFocused(e) ? e->hoverStyle : 0
-#define UISTYLE_BACKGROUND e->x, e->y, e->w, e->h, e->corner, cgui.colors[e->colorBackground], e->style | hoverStyle
-#define UISTYLE_CENTER_TEXT(text) e->x + (e->w * 0.5), text_y, text, FONTSTYLE_CENTER | e->style | hoverStyle, cgui.colors[e->colorText], e->scale, 256
-#define UISTYLE_RIGHT_TEXT(text) (e->x + e->w) - e->margin, text_y, text, FONTSTYLE_RIGHT | e->style | hoverStyle, cgui.colors[e->colorText], e->scale, 256
-#define UISTYLE_LEFT_TEXT(text) e->x + e->margin, text_y, text, e->style | hoverStyle, cgui.colors[e->colorText], e->scale, 256
+#define UISTYLE_HOVER (UI_ItemFocused(e) && e->hoverStyle != 0 ? e->hoverStyle : 0)
+#define UISTYLE_TEXT_COLOR (UI_ItemFocused(e) && e->hoverTextColor != -1 ? e->hoverTextColor : e->colorText)
+#define UISTYLE_BACKGROUND e->x, e->y, e->w, e->h, e->corner, cgui.colors[(UI_ItemFocused(e) && e->hoverColor != -1) ? e->hoverColor : e->colorBackground], (e->style & ~FONTSTYLE_WRAP) | hoverStyle
+#define UISTYLE_CENTER_TEXT(text) e->x + (e->w * 0.5), text_y, text, FONTSTYLE_CENTER | (e->style & ~FONTSTYLE_WRAP) | hoverStyle, cgui.colors[UISTYLE_TEXT_COLOR], e->scale, 256
+#define UISTYLE_RIGHT_TEXT(text) (e->x + e->w) - e->margin, text_y, text, FONTSTYLE_RIGHT | (e->style & ~FONTSTYLE_WRAP) | hoverStyle, cgui.colors[UISTYLE_TEXT_COLOR], e->scale, 256
+#define UISTYLE_LEFT_TEXT(text) e->x + e->margin, text_y, text, (e->style & ~FONTSTYLE_WRAP) | hoverStyle, cgui.colors[UISTYLE_TEXT_COLOR], e->scale, 256
 
 static void UI_Picture_Draw(element_s* e) {
-	int hoverStyle = UISTYLE_HOVER;
+	/* UI.WRAP is accepted by picture elements for API consistency; pictures have no text caption. */
+	int pictureStyle = e->style & ~FONTSTYLE_WRAP;
+	if(UI_ItemFocused(e) && e->hoverColor != -1) drawRoundedRect(e->x, e->y, e->w, e->h, e->corner, cgui.colors[e->hoverColor], pictureStyle);
 
 	trap_R_SetColor(cgui.colors[e->colorBackground]);
 	drawShader(e->x, e->y, e->w, e->h, e->text);
 	trap_R_SetColor(NULL);
 }
 
+static void UI_WrapAppend(char* destination, int destinationSize, const char* text) {
+	int used = (int)strlen(destination);
+	if(used < destinationSize - 1) Q_strcat(destination, destinationSize, text);
+}
+
+static int UI_WrapButtonText(const char* source, char* destination, int destinationSize, float maxWidth, float fontScale, int textStyle, int* maxChars) {
+	char line[MAX_JS_STRINGSIZE];
+	char word[MAX_JS_STRINGSIZE];
+	char candidate[MAX_JS_STRINGSIZE];
+	const char* cursor = source;
+	float glyphWidth = FONT_SIZE * fontScale * FONT_WIDTH;
+	int lineCount = 1;
+	int maxWordChars;
+	bool pendingSpace = false;
+
+	if(glyphWidth < 0.001f) glyphWidth = 0.001f;
+	*maxChars = (int)floor(maxWidth / glyphWidth) + 1;
+	if(*maxChars < 1) *maxChars = 1;
+	if(*maxChars > MAX_JS_STRINGSIZE) *maxChars = MAX_JS_STRINGSIZE;
+
+	destination[0] = '\0';
+	line[0] = '\0';
+	while(*cursor && (int)strlen(destination) < destinationSize - 1) {
+		int wordLength = 0;
+		float candidateWidth;
+		float candidateChars;
+		float wordWidth;
+
+		if(*cursor == '\r') {
+			cursor++;
+			continue;
+		}
+		if(*cursor == '\n') {
+			UI_WrapAppend(destination, destinationSize, "\n");
+			line[0] = '\0';
+			pendingSpace = false;
+			lineCount++;
+			cursor++;
+			continue;
+		}
+		if(*cursor == ' ' || *cursor == '\t') {
+			while(*cursor == ' ' || *cursor == '\t') cursor++;
+			if(line[0]) pendingSpace = true;
+			if(!*cursor) break;
+			if(*cursor == '\n') continue;
+		}
+
+		while(cursor[wordLength] && cursor[wordLength] != ' ' && cursor[wordLength] != '\t' && cursor[wordLength] != '\r' && cursor[wordLength] != '\n' && wordLength < MAX_JS_STRINGSIZE - 1) {
+			word[wordLength] = cursor[wordLength];
+			wordLength++;
+		}
+		word[wordLength] = '\0';
+		cursor += wordLength;
+		if(wordLength <= 0) continue;
+
+		Q_strncpyz(candidate, line, sizeof(candidate));
+		if(line[0] && pendingSpace) Q_strcat(candidate, sizeof(candidate), " ");
+		Q_strcat(candidate, sizeof(candidate), word);
+		candidateWidth = stringWidth(candidate, fontScale, textStyle, MAX_JS_STRINGSIZE);
+		candidateChars = candidateWidth / glyphWidth;
+		if(line[0] && (candidateWidth > maxWidth || candidateChars > *maxChars)) {
+			UI_WrapAppend(destination, destinationSize, "\n");
+			UI_WrapAppend(destination, destinationSize, word);
+			Q_strncpyz(line, word, sizeof(line));
+			lineCount++;
+		} else {
+			if(line[0] && pendingSpace) UI_WrapAppend(destination, destinationSize, " ");
+			UI_WrapAppend(destination, destinationSize, word);
+			Q_strncpyz(line, candidate, sizeof(line));
+		}
+
+		/* Keep a single long word intact instead of truncating it at the line limit. */
+		wordWidth = stringWidth(word, fontScale, textStyle, MAX_JS_STRINGSIZE);
+		maxWordChars = (int)ceil(wordWidth / glyphWidth) + 1;
+		if(maxWordChars > *maxChars) *maxChars = maxWordChars;
+		if(*maxChars > MAX_JS_STRINGSIZE) *maxChars = MAX_JS_STRINGSIZE;
+		pendingSpace = false;
+	}
+
+	return lineCount;
+}
+
 static void UI_Button_Draw(element_s* e) {
 	float text_y = UISTYLE_Y;
 	int hoverStyle = UISTYLE_HOVER;
+	int textStyle = e->style | hoverStyle;
+	int backgroundStyle = (e->style & ~FONTSTYLE_WRAP) | hoverStyle;
 
-	drawRoundedRect(UISTYLE_BACKGROUND);
+	drawRoundedRect(e->x, e->y, e->w, e->h, e->corner, cgui.colors[(UI_ItemFocused(e) && e->hoverColor != -1) ? e->hoverColor : e->colorBackground], backgroundStyle);
+
+	if(e->style & FONTSTYLE_WRAP) {
+		char wrappedText[MAX_JS_STRINGSIZE * 2];
+		float textWidth = fmax(1.0, (double)(e->w - (e->margin * 2.0f)));
+		int maxChars = 256;
+		UI_WrapButtonText(e->text, wrappedText, sizeof(wrappedText), textWidth, e->scale, textStyle & ~FONTSTYLE_WRAP, &maxChars);
+
+		/* Wrapped text is top-aligned; vertical centering makes multi-line descriptions look awkward. */
+		text_y = e->y;
+
+		if(e->style & FONTSTYLE_CENTER)
+			drawString(e->x + (e->w * 0.5f), text_y, wrappedText, FONTSTYLE_CENTER | textStyle, cgui.colors[UISTYLE_TEXT_COLOR], e->scale, maxChars);
+		else if(e->style & FONTSTYLE_RIGHT)
+			drawString((e->x + e->w) - e->margin, text_y, wrappedText, FONTSTYLE_RIGHT | textStyle, cgui.colors[UISTYLE_TEXT_COLOR], e->scale, maxChars);
+		else
+			drawString(e->x + e->margin, text_y, wrappedText, textStyle, cgui.colors[UISTYLE_TEXT_COLOR], e->scale, maxChars);
+		return;
+	}
+
 	if(e->style & FONTSTYLE_CENTER)
 		drawString(UISTYLE_CENTER_TEXT(e->text));
 	else if(e->style & FONTSTYLE_RIGHT)
@@ -789,7 +1020,9 @@ static void UI_Field_Draw(element_s* e) {
 static void UI_List_Draw(element_s* e) {
 	window_s* window = (window_s*)e->parentWindow;
 	uiList_s* list;
+	uiListScrollBar_s scrollBar;
 	int rawIndex, visibleIndex = 0, pageIndex;
+	int thumbColor;
 
 	if(e->listID < 0 || e->listID >= WINDOW_MAX_LISTS) return;
 	list = &window->lists[e->listID];
@@ -798,7 +1031,10 @@ static void UI_List_Draw(element_s* e) {
 
 	for(rawIndex = 0; rawIndex < list->count; rawIndex++) {
 		listEntry_s* entry = &list->entry[rawIndex];
+		int previewType = entry->previewType == LIST_PREVIEW_AUTO ? e->previewType : entry->previewType;
 		int row, col;
+		int itemTextColor;
+		bool itemHovered;
 		float itemX, itemY, iconX, iconY, iconW, iconH;
 		if(entry->isHidden) continue;
 		if(visibleIndex++ < e->scroll) continue;
@@ -812,30 +1048,48 @@ static void UI_List_Draw(element_s* e) {
 		iconY = itemY + e->margin4[1];
 		iconW = e->itemW - (e->margin4[2] + e->margin4[0]);
 		iconH = e->itemH - (e->margin4[3] + e->margin4[1]);
+		itemHovered = UI_CursorInRect(itemX, itemY, e->itemW, e->itemH) && shell.focusedWindow == window->id;
+		itemTextColor = e->colorText;
+		if(entry->selected) {
+			int selectedColor = e->selectColor;
+			if(e->selectTextColor != -1) itemTextColor = e->selectTextColor;
+			if(selectedColor != -1) {
+				if(e->selectedStyle & UI_SELECTED_ACCENT_OUTLINE) {
+					float outline = (float)fmax(1.0, (double)shell.scale);
+					float innerW = (float)fmax(0.0, (double)e->itemW - (outline * 2.0));
+					float innerH = (float)fmax(0.0, (double)e->itemH - (outline * 2.0));
+					drawRoundedRect(itemX, itemY, e->itemW, e->itemH, e->corner, cgui.colors[selectedColor], 0);
+					if(innerW > 0.0f && innerH > 0.0f) {
+						drawRoundedRect(itemX + outline, itemY + outline, innerW, innerH, (float)fmax(0.0, (double)e->corner - outline), cgui.colors[e->colorBackground], 0);
+					}
+				} else {
+					drawRoundedRect(itemX, itemY, e->itemW, e->itemH, e->corner, cgui.colors[selectedColor], e->selectedStyle);
+				}
+			}
+		} else if(itemHovered && e->hoverColor != -1) {
+			drawRoundedRect(itemX, itemY, e->itemW, e->itemH, e->corner, cgui.colors[e->hoverColor], e->hoverStyle);
+		}
+		if(itemHovered && e->hoverTextColor != -1) itemTextColor = e->hoverTextColor;
 
-		if(UI_CursorInRect(itemX, itemY, e->itemW, e->itemH) && shell.focusedWindow == window->id)
-			drawRoundedRect(itemX, itemY, e->itemW, e->itemH, e->corner, cgui.colors[JSC_CONTEXTMENU], 0);
+		// Register previews only for entries that are currently visible in a list.
+		if((e->listStyle == LSTYLE_GRID || e->listStyle == LSTYLE_LIST_ICON) && !entry->previewPrepared) UI_ListPreparePreview(window->id, e->listID, entry);
 
 		if(e->listStyle == LSTYLE_GRID) {
-			if(entry->previewType == LIST_PREVIEW_MODEL && entry->previewHandle) {
+			if(entry->previewHandle && entry->previewIsModel) {
 				char modelPath[MAX_JS_STRINGSIZE];
 				COM_StripExtension(entry->path, modelPath, sizeof(modelPath));
 				drawModelHandle(iconX, iconY, iconW, iconH, entry->previewHandle, modelPath, 100.0f);
-			} else if(entry->previewType == LIST_PREVIEW_IMAGE && entry->previewHandle) {
+			} else if(entry->previewHandle) {
 				drawhShader(iconX, iconY, iconW, iconH, entry->previewHandle);
-			} else if(entry->type == LIST_ENTRY_DIRECTORY && entry->previewType != LIST_PREVIEW_NONE) {
+			} else if(entry->type == LIST_ENTRY_DIRECTORY && previewType != LIST_PREVIEW_NONE && previewType != LIST_PREVIEW_MODEL) {
 				drawShader(iconX, iconY, iconW, iconH, "menu/loading");
 			} else if(entry->iconPath[0]) {
 				drawShader(iconX, iconY, iconW, iconH, entry->iconPath);
 			}
-			drawString(itemX + (e->itemW * 0.50f), itemY + (e->itemH * 0.85f), entry->name,
-				FONTSTYLE_CENTER | e->style, cgui.colors[e->colorText], e->scale,
-				(e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
+			drawString(itemX + (e->itemW * 0.50f), itemY + (e->itemH * e->textY), entry->name, FONTSTYLE_CENTER | (e->style & ~FONTSTYLE_WRAP), cgui.colors[itemTextColor], e->scale, (e->itemW / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
 		} else if(e->listStyle == LSTYLE_LIST) {
 			float textX = itemX + e->margin;
-			drawString(textX, itemY + (e->itemH - (FONT_SIZE * e->scale)) * 0.5f,
-				entry->name, FONTSTYLE_LEFT | e->style, cgui.colors[e->colorText], e->scale,
-				((itemX + e->itemW - textX) / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
+			drawString(textX, itemY + (e->itemH - (FONT_SIZE * e->scale)) * 0.5f, entry->name, FONTSTYLE_LEFT | (e->style & ~FONTSTYLE_WRAP), cgui.colors[itemTextColor], e->scale, ((itemX + e->itemW - textX) / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
 		} else if(e->listStyle == LSTYLE_LIST_ICON) {
 			float textX = itemX + e->margin;
 			float iconSize = (float)fmin(e->itemH * 0.70f, 20.0f * e->scale);
@@ -843,16 +1097,28 @@ static void UI_List_Draw(element_s* e) {
 			float iconY = itemY + (e->itemH - iconSize) * 0.5f;
 
 			// Reserve a consistent icon column even when an entry has no icon.
-			if(entry->previewType == LIST_PREVIEW_IMAGE && entry->previewHandle) {
+			if(entry->previewHandle && !entry->previewIsModel) {
 				drawhShader(iconX, iconY, iconSize, iconSize, entry->previewHandle);
 			} else if(entry->iconPath[0]) {
 				drawShader(iconX, iconY, iconSize, iconSize, entry->iconPath);
 			}
 			textX += iconSize + e->margin;
-			drawString(textX, itemY + (e->itemH - (FONT_SIZE * e->scale)) * 0.5f,
-				entry->name, FONTSTYLE_LEFT | e->style, cgui.colors[e->colorText], e->scale,
-				((itemX + e->itemW - textX) / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
+			drawString(textX, itemY + (e->itemH - (FONT_SIZE * e->scale)) * 0.5f, entry->name, FONTSTYLE_LEFT | (e->style & ~FONTSTYLE_WRAP), cgui.colors[itemTextColor], e->scale, ((itemX + e->itemW - textX) / ((FONT_SIZE * FONT_WIDTH) * e->scale)) - 1);
 		}
+	}
+
+	// Slim overlay scrollbar (GNOME/GMod-inspired). It only appears when
+	// the list contains more rows than fit in the viewport.
+	if(UI_ListGetScrollBarMetrics(e, list, &scrollBar)) {
+		bool hovered = UI_CursorInRect(scrollBar.x - (2.0f * shell.scale), scrollBar.y, scrollBar.w + (4.0f * shell.scale), scrollBar.h) && shell.focusedWindow == window->id;
+		float trackRadius = scrollBar.w * 0.5f;
+		float thumbInset = (float)fmax(1.0, (double)shell.scale);
+		float thumbW = (float)fmax(1.0, (double)(scrollBar.w - (thumbInset * 2.0f)));
+		float thumbX = scrollBar.x + ((scrollBar.w - thumbW) * 0.5f);
+		float thumbRadius = thumbW * 0.5f;
+		thumbColor = (hovered || (shell.listScrollDragging && shell.listScrollWindow == window->id && shell.listScrollElement == e->id)) ? JSC_ENABLED : JSC_SCROLLBAR;
+		drawRoundedRect(scrollBar.x, scrollBar.y, scrollBar.w, scrollBar.h, trackRadius, cgui.colors[JSC_SCROLLBARBG], 0);
+		drawRoundedRect(thumbX, scrollBar.thumbY, thumbW, scrollBar.thumbH, thumbRadius, cgui.colors[thumbColor], 0);
 	}
 }
 
@@ -861,8 +1127,8 @@ static void UI_WindowButton_Draw(element_s* e) {
 
 	if((!(trap_Key_GetCatcher() & KEYCATCH_UI) && !window->linked) || (!(trap_Key_GetCatcher() & KEYCATCH_UI) && window->linked && window->worldDisable)) return;
 
-	drawRoundedRect(e->x, e->y, e->w, e->h, e->corner, cgui.colors[e->colorBackground], e->style);
-	drawString(e->x + (e->w * 0.456f), (e->y + (e->h * 0.525)) - ((FONT_SIZE * 0.50) * e->scale), e->text, UI_CENTER | FONTSTYLE_BOLD, cgui.colors[e->colorText], e->scale, 256);
+	drawRoundedRect(e->x, e->y, e->w, e->h, e->corner, cgui.colors[(UI_ItemFocused(e) && e->hoverColor != -1) ? e->hoverColor : e->colorBackground], e->style & ~FONTSTYLE_WRAP);
+	drawString(e->x + (e->w * 0.456f), (e->y + (e->h * 0.525)) - ((FONT_SIZE * 0.50) * e->scale), e->text, UI_CENTER | FONTSTYLE_BOLD, cgui.colors[UISTYLE_TEXT_COLOR], e->scale, 256);
 }
 
 static void UI_ElementRender(int windowID, int elementID) {  // Отрисовка элемента
@@ -882,7 +1148,7 @@ static void UI_ElementRender(int windowID, int elementID) {  // Отрисовк
 		case ETYPE_SPIN: UI_Spin_Draw(element); break;
 		case ETYPE_FIELD: UI_Field_Draw(element); break;
 		case ETYPE_LIST: UI_List_Draw(element); break;
-		
+
 		case ETYPE_WINDOWBUTTON: UI_WindowButton_Draw(element); break;
 	}
 	if(shell.debug) drawOutline(element->x, element->y, element->w, element->h, 2, cgui.colors[JSC_DEBUG1]);
@@ -1039,7 +1305,9 @@ static void UI_ShellDraw(void) {  // Отрисовка всех окон и п�
 			drawRoundedRect(window->x, window->y - th, window->w, th, tc, cgui.colors[window->colorTitle], NO_BOTTOM_LEFT | NO_BOTTOM_RIGHT | adaptiveStyle);
 			drawString(window->x + (window->w * 0.5), (window->y - th) + (th - FONT_SIZE * (0.75 * shell.scale)) * 0.5, window->name, FONTSTYLE_CENTER | FONTSTYLE_BOLD, cgui.colors[window->colorText], 0.75 * shell.scale, 256);
 		}
-		for(j = 0; j < WINDOW_MAX_ELEMENTS; j++) UI_ElementRender(shell.zOrder[i], j);
+		for(j = 0; j < WINDOW_MAX_ELEMENTS; j++) {
+			UI_ElementRender(shell.zOrder[i], j);
+		}
 		if(!(window->style & UI_NOTITLE)) drawShader(clamp(window->x + (8 * shell.scale), 0, glconfig.vidWidth - (th * 0.70)), clamp(window->y - (th * 0.85), 0, glconfig.vidHeight - (th * 0.70)), th * 0.70, th * 0.70, window->icon);
 	}
 
@@ -1224,6 +1492,7 @@ int UI_Window(int windowID, char* nameID, char* name, char* icon, int style, flo
 	}
 
 	memset(shell.window[id].lists, 0, sizeof(shell.window[id].lists));
+	for(i = 0; i < WINDOW_MAX_LISTS; i++) shell.window[id].lists[i].selectedItem = -1;
 	memset(shell.window[id].element, 0, sizeof(shell.window[id].element));
 	shell.window[id].created = true;
 	shell.window[id].minimized = false;
@@ -1281,10 +1550,15 @@ static int UI_GenericItem(int windowID, int elementID, int type, float x, float 
 	shell.window[windowID].element[id].baseH = h;
 	StringCopy(shell.window[windowID].element[id].text, text, MAX_JS_STRINGSIZE);
 	shell.window[windowID].element[id].style = style;
-	shell.window[windowID].element[id].hoverStyle = FONTSTYLE_UNDERLINE;
+	shell.window[windowID].element[id].hoverStyle = 0;
 	shell.window[windowID].element[id].baseScale = scale;
 	shell.window[windowID].element[id].colorText = JSC_WHITE;
 	shell.window[windowID].element[id].colorBackground = color;
+	shell.window[windowID].element[id].hoverColor = -1;
+	shell.window[windowID].element[id].selectColor = -1;
+	shell.window[windowID].element[id].hoverTextColor = -1;
+	shell.window[windowID].element[id].selectTextColor = -1;
+	shell.window[windowID].element[id].baseScrollBarGutter = 0.0f;
 	shell.window[windowID].element[id].baseCorner = trap_Cvar_VariableValue("shell.element.corner");
 	shell.window[windowID].element[id].baseMargin = trap_Cvar_VariableValue("shell.element.corner") * 1.50;
 	shell.window[windowID].element[id].scroll = 0;
@@ -1373,19 +1647,12 @@ static bool UI_ValidList(int windowID, int listID) {
 	return true;
 }
 
-static bool UI_IsImageExtension(const char* extension) {
-	return !Q_stricmp(extension, ".png") || !Q_stricmp(extension, ".jpg") ||
-		!Q_stricmp(extension, ".jpeg") || !Q_stricmp(extension, ".tga") ||
-		!Q_stricmp(extension, ".dds");
-}
+static bool UI_IsImageExtension(const char* extension) { return !Q_stricmp(extension, ".png") || !Q_stricmp(extension, ".jpg") || !Q_stricmp(extension, ".jpeg") || !Q_stricmp(extension, ".tga") || !Q_stricmp(extension, ".dds"); }
 
 static int UI_ListFileType(const char* extension) {
 	if(UI_IsImageExtension(extension)) return LIST_FILETYPE_IMAGE;
-	if(!Q_stricmp(extension, ".md3") || !Q_stricmp(extension, ".mdc") ||
-		!Q_stricmp(extension, ".mdr") || !Q_stricmp(extension, ".glm") ||
-		!Q_stricmp(extension, ".iqm")) return LIST_FILETYPE_MODEL;
-	if(!Q_stricmp(extension, ".mp3") || !Q_stricmp(extension, ".wav") ||
-		!Q_stricmp(extension, ".ogg")) return LIST_FILETYPE_AUDIO;
+	if(!Q_stricmp(extension, ".md3") || !Q_stricmp(extension, ".mdc") || !Q_stricmp(extension, ".mdr") || !Q_stricmp(extension, ".glm") || !Q_stricmp(extension, ".iqm")) return LIST_FILETYPE_MODEL;
+	if(!Q_stricmp(extension, ".mp3") || !Q_stricmp(extension, ".wav") || !Q_stricmp(extension, ".ogg")) return LIST_FILETYPE_AUDIO;
 	if(!Q_stricmp(extension, ".bsp")) return LIST_FILETYPE_MAP;
 	if(!Q_stricmp(extension, ".cfg")) return LIST_FILETYPE_CONFIG;
 	if(!Q_stricmp(extension, ".js") || !Q_stricmp(extension, ".ns")) return LIST_FILETYPE_SCRIPT;
@@ -1403,6 +1670,21 @@ static void UI_ListJoinPath(char* output, size_t outputSize, const char* directo
 static char listScanBuffer[131072];
 static char listPreviewBuffer[32768];
 
+static int UI_ListEffectivePreviewType(int windowID, int listID, const listEntry_s* entry) {
+	int i;
+	element_s* element;
+
+	if(entry->previewType != LIST_PREVIEW_AUTO) return entry->previewType;
+	for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
+		element = &shell.window[windowID].element[i];
+		if(element->created && element->type == ETYPE_LIST && element->listID == listID) {
+			if(element->previewType < LIST_PREVIEW_AUTO || element->previewType > LIST_PREVIEW_NONE) return LIST_PREVIEW_AUTO;
+			return element->previewType;
+		}
+	}
+	return LIST_PREVIEW_AUTO;
+}
+
 static void UI_ListFindDirectoryPreview(listEntry_s* entry) {
 	char* file;
 	char* bufferEnd = listPreviewBuffer + sizeof(listPreviewBuffer);
@@ -1411,7 +1693,7 @@ static void UI_ListFindDirectoryPreview(listEntry_s* entry) {
 	char previewPath[MAX_JS_STRINGSIZE];
 	char extension[LIST_MAX_EXTENSION] = "";
 
-	if(entry->type != LIST_ENTRY_DIRECTORY || entry->previewType != LIST_PREVIEW_IMAGE) return;
+	if(entry->type != LIST_ENTRY_DIRECTORY) return;
 	memset(listPreviewBuffer, 0, sizeof(listPreviewBuffer));
 	count = trap_FS_GetFileList(entry->path, "", listPreviewBuffer, sizeof(listPreviewBuffer));
 	listPreviewBuffer[sizeof(listPreviewBuffer) - 1] = '\0';
@@ -1429,6 +1711,7 @@ static void UI_ListFindDirectoryPreview(listEntry_s* entry) {
 					UI_ListJoinPath(previewPath, sizeof(previewPath), entry->path, file);
 					COM_StripExtension(previewPath, entry->iconPath, sizeof(entry->iconPath));
 					entry->previewHandle = trap_R_RegisterShaderNoMip(entry->iconPath);
+					entry->previewIsModel = false;
 					return;
 				}
 			}
@@ -1437,23 +1720,60 @@ static void UI_ListFindDirectoryPreview(listEntry_s* entry) {
 	}
 }
 
-static void UI_ListPreparePreview(listEntry_s* entry) {
+static void UI_ListPreparePreview(int windowID, int listID, listEntry_s* entry) {
 	char previewPath[MAX_JS_STRINGSIZE];
+	int previewType;
 
-	if(entry->previewHandle) return;
-	if(entry->previewType == LIST_PREVIEW_MODEL && entry->type == LIST_ENTRY_FILE) {
+	if(entry->previewPrepared) return;
+	entry->previewPrepared = true;
+	previewType = UI_ListEffectivePreviewType(windowID, listID, entry);
+
+	if(entry->previewHandle || previewType == LIST_PREVIEW_NONE) return;
+	entry->previewIsModel = false;
+
+	if(entry->type == LIST_ENTRY_DIRECTORY) {
+		if(previewType == LIST_PREVIEW_AUTO || previewType == LIST_PREVIEW_IMAGE) UI_ListFindDirectoryPreview(entry);
+		return;
+	}
+
+	if(previewType == LIST_PREVIEW_MODEL || (previewType == LIST_PREVIEW_AUTO && entry->fileType == LIST_FILETYPE_MODEL)) {
 		COM_StripExtension(entry->path, previewPath, sizeof(previewPath));
 		entry->previewHandle = trap_R_RegisterModel(previewPath);
-	} else if(entry->previewType == LIST_PREVIEW_IMAGE) {
+		if(entry->previewHandle) {
+			entry->previewIsModel = true;
+			return;
+		}
+		if(previewType == LIST_PREVIEW_MODEL) return;
+	}
+
+	if(previewType == LIST_PREVIEW_IMAGE || previewType == LIST_PREVIEW_AUTO) {
 		if(entry->iconPath[0]) {
 			Q_strncpyz(previewPath, entry->iconPath, sizeof(previewPath));
 			entry->previewHandle = trap_R_RegisterShaderNoMip(previewPath);
-		} else if(entry->type == LIST_ENTRY_DIRECTORY) {
-			UI_ListFindDirectoryPreview(entry);
-		} else {
-			COM_StripExtension(entry->path, previewPath, sizeof(previewPath));
-			entry->previewHandle = trap_R_RegisterShaderNoMip(previewPath);
+			if(entry->previewHandle) return;
 		}
+		if(previewType == LIST_PREVIEW_AUTO && entry->fileType == LIST_FILETYPE_MODEL) return;
+		COM_StripExtension(entry->path, previewPath, sizeof(previewPath));
+		if(previewPath[0]) entry->previewHandle = trap_R_RegisterShaderNoMip(previewPath);
+	}
+}
+
+void UI_ListRefreshPreview(int windowID, int elementID) {
+	element_s* element;
+	uiList_s* list;
+	int i;
+
+	if(windowID < 0 || windowID >= SHELL_MAX_WINDOWS || elementID < 0 || elementID >= WINDOW_MAX_ELEMENTS) return;
+	element = &shell.window[windowID].element[elementID];
+	if(!element->created || element->type != ETYPE_LIST || !UI_ValidList(windowID, element->listID)) return;
+	if(element->previewType < LIST_PREVIEW_AUTO || element->previewType > LIST_PREVIEW_NONE) element->previewType = LIST_PREVIEW_AUTO;
+	list = &shell.window[windowID].lists[element->listID];
+	for(i = 0; i < list->count; i++) {
+		listEntry_s* entry = &list->entry[i];
+		if(entry->previewType != LIST_PREVIEW_AUTO) continue;
+		entry->previewHandle = 0;
+		entry->previewIsModel = false;
+		entry->previewPrepared = false;
 	}
 }
 
@@ -1462,6 +1782,7 @@ static listEntry_s* UI_ListAppendEntry(uiList_s* list) {
 	if(list->count < 0 || list->count >= LIST_MAX_ENTRIES) return NULL;
 	entry = &list->entry[list->count++];
 	memset(entry, 0, sizeof(*entry));
+	entry->previewType = LIST_PREVIEW_AUTO;
 	return entry;
 }
 
@@ -1471,8 +1792,17 @@ int UI_List(int windowID, int elementID, float x, float y, float w, float h, flo
 	id = UI_GenericItem(windowID, elementID, ETYPE_LIST, x, y, w, h, "", 0, 0, scale);
 	if(id == NONE) return id;
 	shell.window[windowID].element[id].listStyle = listStyle;
+	shell.window[windowID].element[id].previewType = LIST_PREVIEW_AUTO;
+	shell.window[windowID].element[id].colorBackground = JSC_CONTEXTMENU;
+	shell.window[windowID].element[id].hoverColor = -1;
+	shell.window[windowID].element[id].selectColor = -1;
+	shell.window[windowID].element[id].hoverTextColor = -1;
+	shell.window[windowID].element[id].selectTextColor = -1;
+	shell.window[windowID].element[id].selectedStyle = shell.window[windowID].element[id].hoverStyle;
+	if(shell.window[windowID].lists[listID].count == 0) shell.window[windowID].lists[listID].selectedItem = -1;
 	shell.window[windowID].element[id].col = (int)fmax(1.0, (double)col);
 	shell.window[windowID].element[id].row = (int)fmax(1.0, (double)row);
+	shell.window[windowID].element[id].textY = 0.85f;
 	shell.window[windowID].element[id].listID = listID;
 	return id;
 }
@@ -1485,9 +1815,13 @@ void UI_ListSetCount(int windowID, int listID, int count) {
 	oldCount = clamp(list->count, 0, LIST_MAX_ENTRIES);
 	newCount = clamp(count, 0, LIST_MAX_ENTRIES);
 	if(newCount > oldCount) {
-		for(i = oldCount; i < newCount; i++) UI_ListPreparePreview(&list->entry[i]);
+		for(i = oldCount; i < newCount; i++) list->entry[i].previewPrepared = false;
 	} else if(newCount < oldCount) {
 		memset(&list->entry[newCount], 0, (oldCount - newCount) * sizeof(listEntry_s));
+		if(list->selectedItem >= newCount) {
+			list->selectedItem = -1;
+			for(i = 0; i < newCount; i++) list->entry[i].selected = false;
+		}
 		for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
 			element_s* element = &shell.window[windowID].element[i];
 			if(!element->created || element->type != ETYPE_LIST || element->listID != listID) continue;
@@ -1508,6 +1842,7 @@ void UI_ListClear(int windowID, int listID) {
 	list = &shell.window[windowID].lists[listID];
 	memset(list->entry, 0, sizeof(list->entry));
 	list->count = 0;
+	list->selectedItem = -1;
 	for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
 		element_s* element = &shell.window[windowID].element[i];
 		if(element->created && element->type == ETYPE_LIST && element->listID == listID) {
@@ -1582,7 +1917,7 @@ int UI_ListAddFiles(int windowID, int listID, const char* folder, const char* ex
 			UI_ListJoinPath(iconPath, sizeof(iconPath), iconDir, entry->name);
 			Q_strncpyz(entry->iconPath, iconPath, sizeof(entry->iconPath));
 		}
-		UI_ListPreparePreview(entry);
+		entry->previewPrepared = false;
 		added++;
 		file = terminator + 1;
 	}
@@ -1590,6 +1925,28 @@ int UI_ListAddFiles(int windowID, int listID, const char* folder, const char* ex
 		trap_Print("#ff5UI list: entry limit reached (4096)\n");
 	}
 	return added;
+}
+
+float UI_ElementTextWidth(int windowID, int elementID) {
+	window_s* window;
+	element_s* element;
+	float textScale;
+
+	if(windowID < 0 || windowID >= SHELL_MAX_WINDOWS) return 0.0f;
+	if(elementID < 0 || elementID >= WINDOW_MAX_ELEMENTS) return 0.0f;
+
+	window = &shell.window[windowID];
+	element = &window->element[elementID];
+	if(!window->created || !element->created || element->type == ETYPE_PICTURE || element->type == ETYPE_LIST) return 0.0f;
+
+	// Mirror UI_AdjustToWindow() exactly, including the special window-button scale.
+	if(element->type == ETYPE_WINDOWBUTTON)
+		textScale = element->baseScale * shell.scale;
+	else
+		textScale = element->baseScale * ((window->style & UI_NOSCALE) ? 1.0f : window->scaleFactor);
+
+	// Use the same font renderer, style flags and character limit as UI_Button_Draw().
+	return stringWidth(element->text, textScale, element->style, 256);
 }
 
 void UI_SetMargin(int windowID, int elementID, float x, float y, float w, float h) {  // Устанавливает отступы

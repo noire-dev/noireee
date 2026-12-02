@@ -1,0 +1,129 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "weapons",
+      "name": "Weapons",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/weapons/w_models/w_baseball"
+        },
+        {
+          "item": "models/weapons/w_models/w_bat"
+        },
+        {
+          "item": "models/weapons/w_models/w_bonesaw"
+        },
+        {
+          "item": "models/weapons/w_models/w_bottle"
+        },
+        {
+          "item": "models/weapons/w_models/w_builder"
+        },
+        {
+          "item": "models/weapons/w_models/w_cigarette_case"
+        },
+        {
+          "item": "models/weapons/w_models/w_fireaxe"
+        },
+        {
+          "item": "models/weapons/w_models/w_flaregun_shell"
+        },
+        {
+          "item": "models/weapons/w_models/w_frontierjustice"
+        },
+        {
+          "item": "models/weapons/w_models/w_grenade_grenadelauncher"
+        },
+        {
+          "item": "models/weapons/w_models/w_grenadelauncher"
+        },
+        {
+          "item": "models/weapons/w_models/w_knife"
+        },
+        {
+          "item": "models/weapons/w_models/w_medigun"
+        },
+        {
+          "item": "models/weapons/w_models/w_medigun_overhealer"
+        },
+        {
+          "item": "models/weapons/w_models/w_minigun"
+        },
+        {
+          "item": "models/weapons/w_models/w_nail"
+        },
+        {
+          "item": "models/weapons/w_models/w_pda_engineer"
+        },
+        {
+          "item": "models/weapons/w_models/w_pistol"
+        },
+        {
+          "item": "models/weapons/w_models/w_revolver"
+        },
+        {
+          "item": "models/weapons/w_models/w_rocket"
+        },
+        {
+          "item": "models/weapons/w_models/w_rocketlauncher"
+        },
+        {
+          "item": "models/weapons/w_models/w_sapper"
+        },
+        {
+          "item": "models/weapons/w_models/w_scattergun"
+        },
+        {
+          "item": "models/weapons/w_models/w_sd_sapper"
+        },
+        {
+          "item": "models/weapons/w_models/w_shotgun"
+        },
+        {
+          "item": "models/weapons/w_models/w_shovel"
+        },
+        {
+          "item": "models/weapons/w_models/w_smg"
+        },
+        {
+          "item": "models/weapons/w_models/w_sniperrifle"
+        },
+        {
+          "item": "models/weapons/w_models/w_stickybomb"
+        },
+        {
+          "item": "models/weapons/w_models/w_stickybomb2"
+        },
+        {
+          "item": "models/weapons/w_models/w_stickybomb3"
+        },
+        {
+          "item": "models/weapons/w_models/w_stickybomb_d"
+        },
+        {
+          "item": "models/weapons/w_models/w_stickybomb_launcher"
+        },
+        {
+          "item": "models/weapons/w_models/w_syringe"
+        },
+        {
+          "item": "models/weapons/w_models/w_syringegun"
+        },
+        {
+          "item": "models/weapons/w_models/w_toolbox"
+        },
+        {
+          "item": "models/weapons/w_models/w_ttg_max_gun"
+        },
+        {
+          "item": "models/weapons/w_models/w_wrangler"
+        },
+        {
+          "item": "models/weapons/w_models/w_wrench"
+        }
+      ]
+    }
+  ]
+}

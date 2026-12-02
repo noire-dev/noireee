@@ -39,6 +39,9 @@
 #define LSTYLE_LIST 2
 #define LSTYLE_LIST_ICON 3
 
+// selectedStyle flag: render the selected list entry with an accent outline.
+#define UI_SELECTED_ACCENT_OUTLINE 1048576
+
 #define LIST_ENTRY_DIRECTORY 0
 #define LIST_ENTRY_FILE 1
 
@@ -55,9 +58,10 @@
 #define LIST_FILETYPE_GAMEITEM 10
 #define LIST_FILETYPE_TOOL 11
 
-#define LIST_PREVIEW_NONE 0
-#define LIST_PREVIEW_IMAGE 1
-#define LIST_PREVIEW_MODEL 2
+#define LIST_PREVIEW_AUTO 0
+#define LIST_PREVIEW_MODEL 1
+#define LIST_PREVIEW_IMAGE 2
+#define LIST_PREVIEW_NONE 3
 
 // Static per-window UI list storage: four lists, with no per-operation malloc/free.
 #define LIST_MAX_EXTENSION 16
@@ -74,6 +78,11 @@ typedef struct {
 	char text[MAX_JS_STRINGSIZE];
 	int style;
 	int hoverStyle;
+	int hoverColor;       // cgui color index while hovered; -1 disables hover color, 0 is color.empty.
+	int selectColor;      // cgui color index while selected; -1 disables selection color, 0 is color.empty.
+	int hoverTextColor;   // cgui text color while hovered; -1 keeps colorText, 0 is color.empty.
+	int selectTextColor;  // cgui text color while selected; -1 keeps colorText, 0 is color.empty.
+	int selectedStyle;
 	float baseScale, scale;
 	int colorText, colorBackground;
 	int baseCorner, corner;
@@ -98,8 +107,11 @@ typedef struct {
 	int scroll;
 	float itemW, itemH;
 	int col, row;
+	float textY;
 
 	int listID;
+	int previewType;
+	float baseScrollBarGutter;
 
 	float baseMargin4[4], margin4[4];
 } element_s;
@@ -113,11 +125,15 @@ typedef struct {
 	char extension[LIST_MAX_EXTENSION];
 	int previewType;
 	int previewHandle;
+	bool previewIsModel;
+	bool previewPrepared;  // preview registration has already been attempted
 	bool isHidden;
+	bool selected;
 } listEntry_s;
 
 typedef struct {
 	int count;
+	int selectedItem;
 	listEntry_s entry[LIST_MAX_ENTRIES];
 } uiList_s;
 
@@ -165,6 +181,10 @@ typedef struct {
 	bool onMap;
 	int focusedWindow;
 	int activeWindow;
+	bool listScrollDragging;
+	int listScrollWindow;
+	int listScrollElement;
+	float listScrollGrabOffset;
 	int zOrder[SHELL_MAX_WINDOWS];
 	window_s window[SHELL_MAX_WINDOWS];
 	saveState_s saveState[SHELL_MAX_WINDOWS];
@@ -207,7 +227,9 @@ int UI_List(int windowID, int elementID, float x, float y, float w, float h, flo
 int UI_ListAddFiles(int windowID, int listID, const char* folder, const char* extension, const char* iconDir, int previewType);
 void UI_ListSetCount(int windowID, int listID, int count);
 void UI_ListClear(int windowID, int listID);
+void UI_ListRefreshPreview(int windowID, int elementID);
 void UI_SetMargin(int windowID, int elementID, float x, float y, float w, float h);
+float UI_ElementTextWidth(int windowID, int elementID);
 
 // Вызовы движка
 void trap_Key_SetBinding(int keynum, const char* binding);

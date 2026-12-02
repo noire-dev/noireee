@@ -95,6 +95,8 @@ color.init = function (vmIndex) {
     color.debug2 = color.copy(vmIndex, 12, color.green);
     color.loadingIsland = color.create(vmIndex, 13, 34, 34, 38, 255);
     color.hudColor = color.create(vmIndex, 14, 34, 34, 38, 255);
+    color.scrollbarBG = color.create(vmIndex, 15, 128, 128, 128, 255);
+    color.scrollbar = color.create(vmIndex, 16, 224, 224, 224, 255);
 
     // Accent colors
     cvar.register("shell.global.accentColor", String(color.blue3), CVAR.ARCHIVE);
@@ -117,4 +119,8 @@ color.init = function (vmIndex) {
     color.transparent64 = color.create(vmIndex, 608, 255, 255, 255, 64);
     color.transparent128 = color.create(vmIndex, 609, 255, 255, 255, 128);
     color.transparent192 = color.create(vmIndex, 610, 255, 255, 255, 192);
+
+    // Spawn Menu colors
+    color.smBG = color.create(vmIndex, 700, 82, 82, 82, 224);
+    color.smBGinactive = color.create(vmIndex, 701, 48, 48, 48, 224);
 };

@@ -1,0 +1,738 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "comic-props",
+      "name": "Comic Props",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/gibs/hgibs"
+        },
+        {
+          "item": "models/gibs/hgibs_rib"
+        },
+        {
+          "item": "models/gibs/hgibs_scapula"
+        },
+        {
+          "item": "models/gibs/hgibs_spine"
+        },
+        {
+          "item": "models/gibs/strider_weapon"
+        },
+        {
+          "item": "models/strider_parts/strider_brain"
+        },
+        {
+          "item": "models/gibs/fast_zombie_legs"
+        },
+        {
+          "item": "models/gibs/fast_zombie_torso"
+        },
+        {
+          "item": "models/gibs/antlion_gib_large_2"
+        },
+        {
+          "item": "models/gibs/antlion_worker_gibs_head"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_01"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_02"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_03"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_04_cockpit"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_05_tailfan"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_06_body"
+        },
+        {
+          "item": "models/gibs/wood_gib01a"
+        },
+        {
+          "item": "models/gibs/wood_gib01b"
+        },
+        {
+          "item": "models/gibs/wood_gib01c"
+        },
+        {
+          "item": "models/gibs/wood_gib01d"
+        },
+        {
+          "item": "models/gibs/wood_gib01e"
+        },
+        {
+          "item": "models/props_c17/bench01a"
+        },
+        {
+          "item": "models/props_c17/cashregister01a"
+        },
+        {
+          "item": "models/props_c17/chair_kleiner03a"
+        },
+        {
+          "item": "models/props_c17/chair_stool01a"
+        },
+        {
+          "item": "models/props_c17/chair_office01a"
+        },
+        {
+          "item": "models/props_c17/clock01"
+        },
+        {
+          "item": "models/props/de_nuke/clock"
+        },
+        {
+          "item": "models/props_c17/doll01"
+        },
+        {
+          "item": "models/props_c17/frame002a"
+        },
+        {
+          "item": "models/props_c17/gravestone001a"
+        },
+        {
+          "item": "models/props_c17/gravestone002a"
+        },
+        {
+          "item": "models/props_c17/gravestone003a"
+        },
+        {
+          "item": "models/props_c17/gravestone004a"
+        },
+        {
+          "item": "models/props_c17/furniturewashingmachine001a"
+        },
+        {
+          "item": "models/props_c17/furnituretoilet001a"
+        },
+        {
+          "item": "models/props_c17/furnituresink001a"
+        },
+        {
+          "item": "models/props_c17/lamp001a"
+        },
+        {
+          "item": "models/props_c17/metalpot001a"
+        },
+        {
+          "item": "models/props_c17/metalpot002a"
+        },
+        {
+          "item": "models/props_interiors/pot02a"
+        },
+        {
+          "item": "models/props_interiors/pot01a"
+        },
+        {
+          "item": "models/props_lab/cleaver"
+        },
+        {
+          "item": "models/props_lab/ladel"
+        },
+        {
+          "item": "models/props_c17/playground_carousel01"
+        },
+        {
+          "item": "models/props_c17/playground_jungle_gym01a"
+        },
+        {
+          "item": "models/props_c17/playground_jungle_gym01b"
+        },
+        {
+          "item": "models/props_c17/playground_swingset01"
+        },
+        {
+          "item": "models/props_c17/playground_swingset_seat01a"
+        },
+        {
+          "item": "models/props_c17/playground_teetertoter_seat"
+        },
+        {
+          "item": "models/props_c17/playground_teetertoter_stan"
+        },
+        {
+          "item": "models/props_c17/playgroundslide01"
+        },
+        {
+          "item": "models/props_c17/playgroundtick-tack-toe_block01a"
+        },
+        {
+          "item": "models/props_c17/playgroundtick-tack-toe_post01"
+        },
+        {
+          "item": "models/props_c17/statue_horse"
+        },
+        {
+          "item": "models/props_c17/streetsign001c"
+        },
+        {
+          "item": "models/props_c17/streetsign002b"
+        },
+        {
+          "item": "models/props_c17/streetsign003b"
+        },
+        {
+          "item": "models/props_c17/streetsign004e"
+        },
+        {
+          "item": "models/props_c17/streetsign004f"
+        },
+        {
+          "item": "models/props_c17/streetsign005b"
+        },
+        {
+          "item": "models/props_c17/streetsign005c"
+        },
+        {
+          "item": "models/props_c17/streetsign005d"
+        },
+        {
+          "item": "models/props_c17/briefcase001a"
+        },
+        {
+          "item": "models/props_c17/suitcase001a"
+        },
+        {
+          "item": "models/props_c17/suitcase_passenger_physics"
+        },
+        {
+          "item": "models/props_c17/tools_pliers01a"
+        },
+        {
+          "item": "models/props_c17/tools_wrench01a"
+        },
+        {
+          "item": "models/props_canal/mattpipe"
+        },
+        {
+          "item": "models/props_c17/trappropeller_blade"
+        },
+        {
+          "item": "models/props_c17/trappropeller_engine"
+        },
+        {
+          "item": "models/props_c17/trappropeller_lever"
+        },
+        {
+          "item": "models/props_junk/harpoon002a"
+        },
+        {
+          "item": "models/props_junk/shovel01a"
+        },
+        {
+          "item": "models/props_c17/pushbroom"
+        },
+        {
+          "item": "models/props_junk/meathook001a"
+        },
+        {
+          "item": "models/props_c17/tv_monitor01"
+        },
+        {
+          "item": "models/props_c17/pottery01a"
+        },
+        {
+          "item": "models/props_c17/pottery02a"
+        },
+        {
+          "item": "models/props_c17/pottery03a"
+        },
+        {
+          "item": "models/props_c17/pottery04a"
+        },
+        {
+          "item": "models/props_c17/pottery05a"
+        },
+        {
+          "item": "models/props_c17/pottery06a"
+        },
+        {
+          "item": "models/props_c17/pottery07a"
+        },
+        {
+          "item": "models/props_c17/pottery08a"
+        },
+        {
+          "item": "models/props_c17/pottery09a"
+        },
+        {
+          "item": "models/props_c17/pottery_large01a"
+        },
+        {
+          "item": "models/props_canal/canalmap001"
+        },
+        {
+          "item": "models/props_combine/breenbust"
+        },
+        {
+          "item": "models/props_combine/breenchair"
+        },
+        {
+          "item": "models/props_combine/breenclock"
+        },
+        {
+          "item": "models/props_combine/breendesk"
+        },
+        {
+          "item": "models/props_combine/breenglobe"
+        },
+        {
+          "item": "models/props_combine/combine_interface001"
+        },
+        {
+          "item": "models/props_combine/combine_interface002"
+        },
+        {
+          "item": "models/props_combine/combine_interface003"
+        },
+        {
+          "item": "models/props_combine/combine_intmonitor001"
+        },
+        {
+          "item": "models/props_combine/combine_intmonitor003"
+        },
+        {
+          "item": "models/props_combine/combine_monitorbay"
+        },
+        {
+          "item": "models/props_combine/combinethumper001a"
+        },
+        {
+          "item": "models/props_combine/combinethumper002"
+        },
+        {
+          "item": "models/props_combine/combinetower001"
+        },
+        {
+          "item": "models/props_combine/health_charger001"
+        },
+        {
+          "item": "models/props_combine/suit_charger001"
+        },
+        {
+          "item": "models/props_doors/door03_slotted_left"
+        },
+        {
+          "item": "models/props_interiors/bathtub01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_chair01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_chair03a"
+        },
+        {
+          "item": "models/props_interiors/furniture_couch01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_couch02a"
+        },
+        {
+          "item": "models/props_interiors/furniture_lamp01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_desk01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_shelf01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_vanity01a"
+        },
+        {
+          "item": "models/props_interiors/refrigerator01a"
+        },
+        {
+          "item": "models/props_interiors/refrigeratordoor01a"
+        },
+        {
+          "item": "models/props_interiors/refrigeratordoor02a"
+        },
+        {
+          "item": "models/props_interiors/sinkkitchen01a"
+        },
+        {
+          "item": "models/props_interiors/vendingmachinesoda01a"
+        },
+        {
+          "item": "models/props_interiors/vendingmachinesoda01a_door"
+        },
+        {
+          "item": "models/props_junk/bicycle01a"
+        },
+        {
+          "item": "models/props_junk/trashcluster01a"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001a"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001b"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001c"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001d"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite001a"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite001b"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite002a"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite002b"
+        },
+        {
+          "item": "models/props_junk/garbage_bag001a"
+        },
+        {
+          "item": "models/props_junk/garbage_carboard002a"
+        },
+        {
+          "item": "models/props_junk/garbage_coffeemug001a"
+        },
+        {
+          "item": "models/props_junk/popcan01a"
+        },
+        {
+          "item": "models/props_junk/glassjug01"
+        },
+        {
+          "item": "models/props_junk/glassbottle01a"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle003a"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle001a"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle002a"
+        },
+        {
+          "item": "models/props_junk/garbage_plasticbottle003a"
+        },
+        {
+          "item": "models/props_junk/garbage_metalcan001a"
+        },
+        {
+          "item": "models/props_junk/garbage_metalcan002a"
+        },
+        {
+          "item": "models/props_junk/garbage_milkcarton001a"
+        },
+        {
+          "item": "models/props_junk/garbage_milkcarton002a"
+        },
+        {
+          "item": "models/props_junk/garbage_newspaper001a"
+        },
+        {
+          "item": "models/props_junk/garbage_plasticbottle001a"
+        },
+        {
+          "item": "models/props_junk/garbage_plasticbottle002a"
+        },
+        {
+          "item": "models/props_lab/jar01a"
+        },
+        {
+          "item": "models/props_lab/jar01b"
+        },
+        {
+          "item": "models/props_junk/garbage_takeoutcarton001a"
+        },
+        {
+          "item": "models/props_junk/plasticbucket001a"
+        },
+        {
+          "item": "models/props_junk/metal_paintcan001a"
+        },
+        {
+          "item": "models/props_junk/metal_paintcan001b"
+        },
+        {
+          "item": "models/props_junk/metalbucket01a"
+        },
+        {
+          "item": "models/props_junk/metalbucket02a"
+        },
+        {
+          "item": "models/props_junk/metalgascan"
+        },
+        {
+          "item": "models/props_junk/gascan001a"
+        },
+        {
+          "item": "models/props_junk/plasticcrate01a"
+        },
+        {
+          "item": "models/props_junk/ravenholmsign"
+        },
+        {
+          "item": "models/props_junk/sawblade001a"
+        },
+        {
+          "item": "models/props_junk/shoe001a"
+        },
+        {
+          "item": "models/props_junk/terracotta01"
+        },
+        {
+          "item": "models/props_lab/cactus"
+        },
+        {
+          "item": "models/props_junk/trashbin01a"
+        },
+        {
+          "item": "models/props_junk/trafficcone001a"
+        },
+        {
+          "item": "models/props_junk/watermelon01"
+        },
+        {
+          "item": "models/props_outland/pumpkin01"
+        },
+        {
+          "item": "models/props/cs_italy/bananna_bunch"
+        },
+        {
+          "item": "models/props/cs_italy/bananna"
+        },
+        {
+          "item": "models/props/cs_italy/orange"
+        },
+        {
+          "item": "models/props_junk/wheebarrow01a"
+        },
+        {
+          "item": "models/props_junk/food_pile01"
+        },
+        {
+          "item": "models/props_junk/food_pile02"
+        },
+        {
+          "item": "models/props_junk/food_pile03"
+        },
+        {
+          "item": "models/props_lab/bewaredog"
+        },
+        {
+          "item": "models/props_lab/binderblue"
+        },
+        {
+          "item": "models/props_lab/binderbluelabel"
+        },
+        {
+          "item": "models/props_lab/bindergraylabel01a"
+        },
+        {
+          "item": "models/props_lab/bindergreen"
+        },
+        {
+          "item": "models/props_lab/bindergraylabel01b"
+        },
+        {
+          "item": "models/props_lab/bindergreenlabel"
+        },
+        {
+          "item": "models/props_lab/binderredlabel"
+        },
+        {
+          "item": "models/props_lab/blastwindow"
+        },
+        {
+          "item": "models/props_lab/box01a"
+        },
+        {
+          "item": "models/props_lab/box01b"
+        },
+        {
+          "item": "models/props_lab/chess"
+        },
+        {
+          "item": "models/props_lab/citizenradio"
+        },
+        {
+          "item": "models/props_lab/clipboard"
+        },
+        {
+          "item": "models/props_lab/corkboard001"
+        },
+        {
+          "item": "models/props_lab/corkboard002"
+        },
+        {
+          "item": "models/props_lab/crematorcase"
+        },
+        {
+          "item": "models/props_lab/desklamp01"
+        },
+        {
+          "item": "models/props_lab/eyescanner"
+        },
+        {
+          "item": "models/props_lab/frame001a"
+        },
+        {
+          "item": "models/props_lab/frame002a"
+        },
+        {
+          "item": "models/props_lab/harddrive02"
+        },
+        {
+          "item": "models/props_lab/harddrive01"
+        },
+        {
+          "item": "models/props_lab/headcrabprep"
+        },
+        {
+          "item": "models/props_lab/hevplate"
+        },
+        {
+          "item": "models/props_lab/huladoll"
+        },
+        {
+          "item": "models/props_junk/gnome"
+        },
+        {
+          "item": "models/props_lab/kennel_physics"
+        },
+        {
+          "item": "models/props_lab/partsbin01"
+        },
+        {
+          "item": "models/props_lab/monitor01a"
+        },
+        {
+          "item": "models/props_lab/monitor01b"
+        },
+        {
+          "item": "models/props_lab/monitor02"
+        },
+        {
+          "item": "models/props_silo/silo_launchroom_monitor"
+        },
+        {
+          "item": "models/props_c17/computer01_keyboard"
+        },
+        {
+          "item": "models/props_c17/consolebox01a"
+        },
+        {
+          "item": "models/props_c17/consolebox03a"
+        },
+        {
+          "item": "models/props_c17/consolebox05a"
+        },
+        {
+          "item": "models/props_lab/reciever01a"
+        },
+        {
+          "item": "models/props_lab/reciever01b"
+        },
+        {
+          "item": "models/props_lab/reciever01c"
+        },
+        {
+          "item": "models/props_lab/reciever01d"
+        },
+        {
+          "item": "models/props_lab/reciever_cart"
+        },
+        {
+          "item": "models/props_lab/securitybank"
+        },
+        {
+          "item": "models/props_lab/servers"
+        },
+        {
+          "item": "models/props_silo/silo_server_a"
+        },
+        {
+          "item": "models/props_silo/silo_server_b"
+        },
+        {
+          "item": "models/props_silo/silo_server_c"
+        },
+        {
+          "item": "models/props_silo/silo_server_d"
+        },
+        {
+          "item": "models/props_lab/plotter"
+        },
+        {
+          "item": "models/props_lab/tpplug"
+        },
+        {
+          "item": "models/props_lab/tpplugholder_single"
+        },
+        {
+          "item": "models/props_lab/tpplugholder"
+        },
+        {
+          "item": "models/props_lab/workspace001"
+        },
+        {
+          "item": "models/props_lab/workspace002"
+        },
+        {
+          "item": "models/props_lab/workspace003"
+        },
+        {
+          "item": "models/props_lab/workspace004"
+        },
+        {
+          "item": "models/props_silo/silo_workspace1"
+        },
+        {
+          "item": "models/props_trainstation/benchoutdoor01a"
+        },
+        {
+          "item": "models/props_trainstation/bench_indoor001a"
+        },
+        {
+          "item": "models/props_trainstation/payphone001a"
+        },
+        {
+          "item": "models/props_trainstation/payphone_reciever001a"
+        },
+        {
+          "item": "models/props_trainstation/traincar_seats001"
+        },
+        {
+          "item": "models/props_trainstation/trainstation_clock001"
+        },
+        {
+          "item": "models/props_vehicles/carparts_axel01a"
+        },
+        {
+          "item": "models/props_vehicles/carparts_door01a"
+        },
+        {
+          "item": "models/props_vehicles/carparts_muffler01a"
+        },
+        {
+          "item": "models/props_vehicles/carparts_tire01a"
+        },
+        {
+          "item": "models/props_vehicles/carparts_wheel01a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1701 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "debris-and-gibs",
+      "name": "Debris and Gibs",
+      "icon": "textures/icon16/page_link",
+      "items": [
+        {
+          "item": "models/props_debris/barricade_short01a"
+        },
+        {
+          "item": "models/props_debris/barricade_short02a"
+        },
+        {
+          "item": "models/props_debris/barricade_short03a"
+        },
+        {
+          "item": "models/props_debris/barricade_short04a"
+        },
+        {
+          "item": "models/props_debris/barricade_tall01a"
+        },
+        {
+          "item": "models/props_debris/barricade_tall02a"
+        },
+        {
+          "item": "models/props_debris/barricade_tall03a"
+        },
+        {
+          "item": "models/props_debris/barricade_tall04a"
+        },
+        {
+          "item": "models/props_debris/walldestroyed09c"
+        },
+        {
+          "item": "models/props_buildings/collapsedbuilding01awall"
+        },
+        {
+          "item": "models/props_debris/prison_wallchunk001a"
+        },
+        {
+          "item": "models/props_debris/prison_wallchunk001c"
+        },
+        {
+          "item": "models/props_debris/prison_wallchunk001f"
+        },
+        {
+          "item": "models/props_debris/building_brokenpillar001c"
+        },
+        {
+          "item": "models/props_debris/building_brokenpillar001e"
+        },
+        {
+          "item": "models/props_debris/building_brokenpillar001i"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk01"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk02"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk03"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk04"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk05"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk06"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk07"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk08"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_chunk09"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk01a"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk01b"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk01c"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk02a"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk02b"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk06c"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk06d"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk07a"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk08a"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk03a"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk04a"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk09a"
+        },
+        {
+          "item": "models/props_debris/concrete_chunk05g"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001a"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001b"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001c"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001d"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001e"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001f"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001g"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001h"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001i"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001j"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnchunk001k"
+        },
+        {
+          "item": "models/props_c17/pillarcluster_001a"
+        },
+        {
+          "item": "models/props_c17/pillarcluster_001f"
+        },
+        {
+          "item": "models/props_c17/pillarcluster_001c"
+        },
+        {
+          "item": "models/props_c17/pillarcluster_001b"
+        },
+        {
+          "item": "models/props_c17/pillarcluster_001d"
+        },
+        {
+          "item": "models/props_c17/overhaingcluster_001a"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_base"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk01"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk02"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk03"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk04"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk05"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk06"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk07"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk08"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_chunk09"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_core"
+        },
+        {
+          "item": "models/props_debris/concrete_column001a_top"
+        },
+        {
+          "item": "models/props_debris/walldestroyed09e"
+        },
+        {
+          "item": "models/props_debris/walldestroyed09f"
+        },
+        {
+          "item": "models/props_debris/walldestroyed09g"
+        },
+        {
+          "item": "models/props_debris/walldestroyed09a"
+        },
+        {
+          "item": "models/props_debris/concrete_debris256pile001a"
+        },
+        {
+          "item": "models/props_debris/concrete_cornerpile01a"
+        },
+        {
+          "item": "models/props_debris/plaster_floorpile002a"
+        },
+        {
+          "item": "models/props_debris/concrete_debris256barricade001a"
+        },
+        {
+          "item": "models/props_debris/concrete_debris128pile001a"
+        },
+        {
+          "item": "models/props_debris/concrete_debris128pile001b"
+        },
+        {
+          "item": "models/props_debris/concrete_floorpile01a"
+        },
+        {
+          "item": "models/props_wasteland/prison_wallpile002a"
+        },
+        {
+          "item": "models/props_debris/broken_pile001a"
+        },
+        {
+          "item": "models/props_debris/plaster_ceilingpile001a"
+        },
+        {
+          "item": "models/props_debris/plaster_ceilingpile001b"
+        },
+        {
+          "item": "models/props_debris/plaster_ceilingpile001c"
+        },
+        {
+          "item": "models/props_debris/plaster_floorpile001a"
+        },
+        {
+          "item": "models/props_debris/concrete_wallpile01a"
+        },
+        {
+          "item": "models/props_debris/beam01a"
+        },
+        {
+          "item": "models/props_debris/beam01b"
+        },
+        {
+          "item": "models/props_debris/beam01c"
+        },
+        {
+          "item": "models/props_debris/beam01d"
+        },
+        {
+          "item": "models/props_debris/beam01e"
+        },
+        {
+          "item": "models/props_debris/rebar001a_32"
+        },
+        {
+          "item": "models/props_debris/rebar001b_48"
+        },
+        {
+          "item": "models/props_debris/rebar001c_64"
+        },
+        {
+          "item": "models/props_debris/rebar001d_96"
+        },
+        {
+          "item": "models/props_debris/rebar002a_32"
+        },
+        {
+          "item": "models/props_debris/rebar002b_48"
+        },
+        {
+          "item": "models/props_debris/rebar002c_64"
+        },
+        {
+          "item": "models/props_debris/rebar002d_96"
+        },
+        {
+          "item": "models/props_debris/rebar003a_32"
+        },
+        {
+          "item": "models/props_debris/rebar003b_48"
+        },
+        {
+          "item": "models/props_debris/rebar003c_64"
+        },
+        {
+          "item": "models/props_debris/rebar004a_32"
+        },
+        {
+          "item": "models/props_debris/rebar004b_48"
+        },
+        {
+          "item": "models/props_debris/rebar004c_64"
+        },
+        {
+          "item": "models/props_debris/rebar004d_96"
+        },
+        {
+          "item": "models/props_debris/rebar_cluster001a"
+        },
+        {
+          "item": "models/props_debris/rebar_cluster001b"
+        },
+        {
+          "item": "models/props_debris/rebar_cluster002a"
+        },
+        {
+          "item": "models/props_debris/rebar_cluster002b"
+        },
+        {
+          "item": "models/props_debris/rebar_medthin01a"
+        },
+        {
+          "item": "models/props_debris/rebar_medthin02a"
+        },
+        {
+          "item": "models/props_debris/rebar_medthin02b"
+        },
+        {
+          "item": "models/props_debris/rebar_medthin02c"
+        },
+        {
+          "item": "models/props_debris/rebar_medthin03a"
+        },
+        {
+          "item": "models/props_debris/rebar_smallnorm01a"
+        },
+        {
+          "item": "models/props_debris/rebar_smallnorm01c"
+        },
+        {
+          "item": "models/props_debris/concrete_section128wall001a"
+        },
+        {
+          "item": "models/props_debris/walldestroyed08a"
+        },
+        {
+          "item": "models/props_debris/concrete_section128wall001b"
+        },
+        {
+          "item": "models/props_debris/concrete_section128wall001c"
+        },
+        {
+          "item": "models/props_debris/walldestroyed01a"
+        },
+        {
+          "item": "models/props_debris/walldestroyed02a"
+        },
+        {
+          "item": "models/props_debris/walldestroyed03a"
+        },
+        {
+          "item": "models/props_debris/walldestroyed05a"
+        },
+        {
+          "item": "models/props_debris/concrete_corner01a"
+        },
+        {
+          "item": "models/props_debris/concrete_wall01a"
+        },
+        {
+          "item": "models/props_debris/concrete_wall02a"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_base"
+        },
+        {
+          "item": "models/props_debris/tile_wall001a_core"
+        },
+        {
+          "item": "models/props_debris/concrete_section128wall002a"
+        },
+        {
+          "item": "models/props_debris/wall001a_base"
+        },
+        {
+          "item": "models/props_debris/walldestroyed06b"
+        },
+        {
+          "item": "models/props_debris/walldestroyed07b"
+        },
+        {
+          "item": "models/props_debris/plaster_wall001a"
+        },
+        {
+          "item": "models/props_debris/plaster_wall002a"
+        },
+        {
+          "item": "models/props_debris/windowdestroyed01b"
+        },
+        {
+          "item": "models/props_debris/windowdestroyed01d"
+        },
+        {
+          "item": "models/props_debris/windowdestroyed01a"
+        },
+        {
+          "item": "models/props_debris/building_brokenexterior001a"
+        },
+        {
+          "item": "models/props_debris/building_brokenexterior001b"
+        },
+        {
+          "item": "models/props_debris/building_brokenexterior001c"
+        },
+        {
+          "item": "models/props_debris/building_brokenexterior002a"
+        },
+        {
+          "item": "models/props_debris/building_brokenexterior002b"
+        },
+        {
+          "item": "models/props_debris/building_brokenexterior002c"
+        },
+        {
+          "item": "models/props_debris/building_brokenwindow001a"
+        },
+        {
+          "item": "models/props_debris/building_brokenwindow001b"
+        },
+        {
+          "item": "models/props_debris/concrete_section128floor001b"
+        },
+        {
+          "item": "models/props_debris/concrete_section128floor001a"
+        },
+        {
+          "item": "models/props_debris/concrete_section64floor001a"
+        },
+        {
+          "item": "models/props_debris/concrete_section64floor001b"
+        },
+        {
+          "item": "models/props_debris/concrete_section64floor001c"
+        },
+        {
+          "item": "models/props_debris/broken_floor001a"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnhole001a"
+        },
+        {
+          "item": "models/props_debris/concrete_spawnplug001a"
+        },
+        {
+          "item": "models/props_debris/destroyedceiling01a"
+        },
+        {
+          "item": "models/props_debris/destroyedceiling01b"
+        },
+        {
+          "item": "models/props_debris/destroyedceiling01c"
+        },
+        {
+          "item": "models/props_debris/destroyedceiling01d"
+        },
+        {
+          "item": "models/props_debris/plaster_ceiling001a"
+        },
+        {
+          "item": "models/props_debris/plaster_ceiling002a"
+        },
+        {
+          "item": "models/props_debris/plaster_floor001a"
+        },
+        {
+          "item": "models/props_debris/plaster_floor002a"
+        },
+        {
+          "item": "models/props_debris/plaster_floor003a"
+        },
+        {
+          "item": "models/props_debris/tile_walkway001a"
+        },
+        {
+          "item": "models/props_debris/tile_walkway001b"
+        },
+        {
+          "item": "models/props_debris/tile_walkwaypile001a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk01a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk01b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk01c"
+        },
+        {
+          "item": "models/props_debris/wood_chunk01d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk01e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk01f"
+        },
+        {
+          "item": "models/props_debris/wood_chunk02a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk02b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk02c"
+        },
+        {
+          "item": "models/props_debris/wood_chunk02d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk02e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk02f"
+        },
+        {
+          "item": "models/props_debris/wood_chunk03a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk03b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk03c"
+        },
+        {
+          "item": "models/props_debris/wood_chunk03d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk03e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk03f"
+        },
+        {
+          "item": "models/props_debris/wood_chunk04a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk04b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk04c"
+        },
+        {
+          "item": "models/props_debris/wood_chunk04d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk04e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk04f"
+        },
+        {
+          "item": "models/props_debris/wood_chunk05a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk05b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk05c"
+        },
+        {
+          "item": "models/props_debris/wood_chunk05d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk05e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk05f"
+        },
+        {
+          "item": "models/props_debris/wood_chunk06a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk06b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk06c"
+        },
+        {
+          "item": "models/props_debris/wood_chunk06d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk06e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk06f"
+        },
+        {
+          "item": "models/props_debris/wood_chunk07a"
+        },
+        {
+          "item": "models/props_debris/wood_chunk07b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk07c"
+        },
+        {
+          "item": "models/props_debris/wood_chunk07d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk07e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk07f"
+        },
+        {
+          "item": "models/props_debris/wood_chunk08b"
+        },
+        {
+          "item": "models/props_debris/wood_chunk08d"
+        },
+        {
+          "item": "models/props_debris/wood_chunk08e"
+        },
+        {
+          "item": "models/props_debris/wood_chunk08f"
+        },
+        {
+          "item": "models/props_debris/wood_splinters01a"
+        },
+        {
+          "item": "models/props_debris/wood_splinters01b"
+        },
+        {
+          "item": "models/props_debris/wood_splinters01c"
+        },
+        {
+          "item": "models/props_debris/wood_splinters01d"
+        },
+        {
+          "item": "models/props_debris/wood_splinters01e"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a_chunka"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a_chunka3"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a_chunka4"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a_chunkb2"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a_chunka1"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a_chunkb3"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a_shard01"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk02"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk01"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk03"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk04"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk05"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk06"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk07"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_chunk09"
+        },
+        {
+          "item": "models/items/item_item_crate_chunk01"
+        },
+        {
+          "item": "models/items/item_item_crate_chunk02"
+        },
+        {
+          "item": "models/items/item_item_crate_chunk05"
+        },
+        {
+          "item": "models/items/item_item_crate_chunk06"
+        },
+        {
+          "item": "models/items/item_item_crate_chunk07"
+        },
+        {
+          "item": "models/items/item_item_crate_chunk08"
+        },
+        {
+          "item": "models/items/item_item_crate_chunk09"
+        },
+        {
+          "item": "models/gibs/wood_gib01a"
+        },
+        {
+          "item": "models/gibs/wood_gib01b"
+        },
+        {
+          "item": "models/gibs/wood_gib01c"
+        },
+        {
+          "item": "models/gibs/wood_gib01d"
+        },
+        {
+          "item": "models/gibs/wood_gib01e"
+        },
+        {
+          "item": "models/props_wasteland/dockplank_chunk01a"
+        },
+        {
+          "item": "models/props_wasteland/dockplank_chunk01b"
+        },
+        {
+          "item": "models/props_wasteland/dockplank_chunk01c"
+        },
+        {
+          "item": "models/props_wasteland/dockplank_chunk01d"
+        },
+        {
+          "item": "models/props_wasteland/dockplank_chunk01e"
+        },
+        {
+          "item": "models/props_wasteland/dockplank_chunk01f"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk01a"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk01b"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk01d"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk01e"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk01f"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk01g"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk02d"
+        },
+        {
+          "item": "models/props_debris/metal_panelchunk02e"
+        },
+        {
+          "item": "models/props_debris/metal_panelshard01a"
+        },
+        {
+          "item": "models/props_debris/metal_panelshard01b"
+        },
+        {
+          "item": "models/props_debris/metal_panelshard01c"
+        },
+        {
+          "item": "models/props_debris/metal_panelshard01d"
+        },
+        {
+          "item": "models/props_debris/metal_panelshard01e"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk1"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk2"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk3"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk4"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk5"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk6"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk7"
+        },
+        {
+          "item": "models/props_junk/vent001_chunk8"
+        },
+        {
+          "item": "models/props_junk/terracotta_chunk01a"
+        },
+        {
+          "item": "models/props_junk/terracotta_chunk01b"
+        },
+        {
+          "item": "models/props_junk/terracotta_chunk01f"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle001a_chunk01"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle001a_chunk02"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle001a_chunk03"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle001a_chunk04"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle002a_chunk01"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle002a_chunk02"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle003a_chunk01"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle003a_chunk02"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle003a_chunk03"
+        },
+        {
+          "item": "models/props_junk/glassbottle01a_chunk01a"
+        },
+        {
+          "item": "models/props_junk/glassbottle01a_chunk02a"
+        },
+        {
+          "item": "models/props_junk/glassjug01_chunk01"
+        },
+        {
+          "item": "models/props_junk/glassjug01_chunk02"
+        },
+        {
+          "item": "models/props_junk/glassjug01_chunk03"
+        },
+        {
+          "item": "models/props_junk/garbage_coffeemug001a_chunk01"
+        },
+        {
+          "item": "models/props_junk/garbage_coffeemug001a_chunk02"
+        },
+        {
+          "item": "models/props_junk/garbage_coffeemug001a_chunk03"
+        },
+        {
+          "item": "models/props_junk/watermelon01_chunk01a"
+        },
+        {
+          "item": "models/props_junk/watermelon01_chunk01b"
+        },
+        {
+          "item": "models/props_junk/watermelon01_chunk01c"
+        },
+        {
+          "item": "models/props_junk/watermelon01_chunk02a"
+        },
+        {
+          "item": "models/props_junk/watermelon01_chunk02b"
+        },
+        {
+          "item": "models/props_junk/watermelon01_chunk02c"
+        },
+        {
+          "item": "models/props_wasteland/prison_sinkchunk001b"
+        },
+        {
+          "item": "models/props_wasteland/prison_sinkchunk001c"
+        },
+        {
+          "item": "models/props_wasteland/prison_sinkchunk001d"
+        },
+        {
+          "item": "models/props_wasteland/prison_sinkchunk001e"
+        },
+        {
+          "item": "models/props_wasteland/prison_sinkchunk001f"
+        },
+        {
+          "item": "models/props_wasteland/prison_sinkchunk001g"
+        },
+        {
+          "item": "models/props_wasteland/prison_sinkchunk001h"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01a"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01b"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01c"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01d"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01e"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01f"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01g"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01h"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01i"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01j"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01k"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01l"
+        },
+        {
+          "item": "models/props_wasteland/prison_toiletchunk01m"
+        },
+        {
+          "item": "models/props_wasteland/barricade001a_chunk01"
+        },
+        {
+          "item": "models/props_wasteland/barricade001a_chunk02"
+        },
+        {
+          "item": "models/props_wasteland/barricade001a_chunk03"
+        },
+        {
+          "item": "models/props_wasteland/barricade001a_chunk04"
+        },
+        {
+          "item": "models/props_wasteland/barricade001a_chunk05"
+        },
+        {
+          "item": "models/props_wasteland/barricade002a_chunk01"
+        },
+        {
+          "item": "models/props_wasteland/barricade002a_chunk02"
+        },
+        {
+          "item": "models/props_wasteland/barricade002a_chunk03"
+        },
+        {
+          "item": "models/props_wasteland/barricade002a_chunk04"
+        },
+        {
+          "item": "models/props_wasteland/barricade002a_chunk05"
+        },
+        {
+          "item": "models/props_wasteland/barricade002a_chunk06"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_bench001a_chunk01"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_bench001a_chunk02"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_bench001a_chunk03"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_bench001a_chunk04"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_bench001a_chunk05"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk01"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk02"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk03"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk04"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk05"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk06"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk07"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a_chunk08"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01a"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01b"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01c"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01d"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01f"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01g"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01h"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01i"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01k"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01l"
+        },
+        {
+          "item": "models/props_c17/canisterchunk01m"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02a"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02b"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02c"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02d"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02e"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02f"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02g"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02h"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02i"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02j"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02k"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02l"
+        },
+        {
+          "item": "models/props_c17/canisterchunk02m"
+        },
+        {
+          "item": "models/props_c17/oildrumchunk01a"
+        },
+        {
+          "item": "models/props_c17/oildrumchunk01b"
+        },
+        {
+          "item": "models/props_c17/oildrumchunk01c"
+        },
+        {
+          "item": "models/props_c17/oildrumchunk01d"
+        },
+        {
+          "item": "models/props_c17/oildrumchunk01e"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_10"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_01"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_02"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_03"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_04"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_05"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_06"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_07"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_08"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack_gib_09"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk01"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk010"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk02"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk03"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk04"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk05"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk06"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk07"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk08"
+        },
+        {
+          "item": "models/props_canal/boat001a_chunk09"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk01"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk02"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk03"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk04"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk05"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk06"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk07"
+        },
+        {
+          "item": "models/props_canal/boat001b_chunk08"
+        },
+        {
+          "item": "models/container_chunk01"
+        },
+        {
+          "item": "models/container_chunk02"
+        },
+        {
+          "item": "models/container_chunk03"
+        },
+        {
+          "item": "models/container_chunk04"
+        },
+        {
+          "item": "models/container_chunk05"
+        },
+        {
+          "item": "models/combine_apc_destroyed_gib02"
+        },
+        {
+          "item": "models/combine_apc_destroyed_gib03"
+        },
+        {
+          "item": "models/combine_apc_destroyed_gib04"
+        },
+        {
+          "item": "models/combine_apc_destroyed_gib05"
+        },
+        {
+          "item": "models/combine_apc_destroyed_gib06"
+        },
+        {
+          "item": "models/props_combine/breenbust_chunk01"
+        },
+        {
+          "item": "models/props_combine/breenbust_chunk02"
+        },
+        {
+          "item": "models/props_combine/breenbust_chunk03"
+        },
+        {
+          "item": "models/props_combine/breenbust_chunk04"
+        },
+        {
+          "item": "models/props_combine/breenbust_chunk05"
+        },
+        {
+          "item": "models/props_combine/breenbust_chunk06"
+        },
+        {
+          "item": "models/props_combine/breenbust_chunk07"
+        },
+        {
+          "item": "models/brokenglass_piece"
+        },
+        {
+          "item": "models/gibs/glass_shard"
+        },
+        {
+          "item": "models/gibs/glass_shard01"
+        },
+        {
+          "item": "models/gibs/glass_shard02"
+        },
+        {
+          "item": "models/gibs/glass_shard03"
+        },
+        {
+          "item": "models/gibs/glass_shard04"
+        },
+        {
+          "item": "models/gibs/glass_shard05"
+        },
+        {
+          "item": "models/gibs/glass_shard06"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board03a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board04a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board05a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board07a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board08a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board09a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_shard01a"
+        },
+        {
+          "item": "models/props_combine/tprotato1_chunk01"
+        },
+        {
+          "item": "models/props_combine/tprotato1_chunk03"
+        },
+        {
+          "item": "models/props_combine/tprotato1_chunk04"
+        },
+        {
+          "item": "models/props_combine/tprotato1_chunk05"
+        },
+        {
+          "item": "models/props_combine/tprotato2_chunk01"
+        },
+        {
+          "item": "models/props_combine/tprotato2_chunk03"
+        },
+        {
+          "item": "models/props_combine/tprotato2_chunk04"
+        },
+        {
+          "item": "models/props_combine/tprotato2_chunk05"
+        },
+        {
+          "item": "models/props_docks/channelmarker02b_chunk01b"
+        },
+        {
+          "item": "models/props_docks/channelmarker02b_chunk01c"
+        },
+        {
+          "item": "models/props_docks/channelmarker02b_chunk01d"
+        },
+        {
+          "item": "models/props_docks/channelmarker_gib01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_chair01a_gib01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_chair01a_gib02"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_chair01a_gib03"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_chair01a_gib05"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_vanity01a_gib01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_vanity01a_gib02"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_vanity01a_gib03"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_vanity01a_gib05"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniture_vanity01a_shard01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituredrawer002a_gib03"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituredrawer002a_gib05"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituredrawer002a_gib06"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituredrawer002a_gib07"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_chunk01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_chunk02"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_chunk03"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_chunk04"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_chunk05"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_chunk06"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_chunk07"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable001a_shard01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable002a_chunk01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable002a_chunk02"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable002a_chunk03"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable002a_chunk07"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable002a_chunk08"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable002a_chunk11"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable002a_shard01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable003a_gib01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable003a_gib03"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable003a_gib04"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable003a_gib05"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furnituretable003a_shard01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniturewooddrawer003a_chunk01"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniturewooddrawer003a_chunk02"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniturewooddrawer003a_chunk03"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniturewooddrawer003a_chunk04"
+        },
+        {
+          "item": "models/gibs/furniture_gibs/furniturewooddrawer003a_chunk05"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a_chunk01"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a_chunk02"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a_chunk03"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a_chunk04"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a_chunk05"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a_chunk06"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a_shard01"
+        },
+        {
+          "item": "models/props_c17/furniturechair001a_chunk01"
+        },
+        {
+          "item": "models/props_c17/furniturechair001a_chunk02"
+        },
+        {
+          "item": "models/props_c17/furniturechair001a_chunk03"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001a"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001b"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001c"
+        },
+        {
+          "item": "models/props_junk/garbage128_composite001d"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite001a"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite001b"
+        },
+        {
+          "item": "models/props_junk/trashcluster01a"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite002a"
+        },
+        {
+          "item": "models/props_junk/garbage256_composite002b"
+        },
+        {
+          "item": "models/props_junk/garbage_carboard001a"
+        },
+        {
+          "item": "models/props_junk/garbage_carboard002a"
+        },
+        {
+          "item": "models/gibs/antlion_gib_large_2"
+        },
+        {
+          "item": "models/gibs/antlion_gib_large_1"
+        },
+        {
+          "item": "models/gibs/antlion_gib_large_3"
+        },
+        {
+          "item": "models/gibs/antlion_gib_medium_1"
+        },
+        {
+          "item": "models/gibs/antlion_gib_medium_2"
+        },
+        {
+          "item": "models/gibs/antlion_gib_medium_3"
+        },
+        {
+          "item": "models/gibs/antlion_gib_small_1"
+        },
+        {
+          "item": "models/gibs/antlion_gib_small_2"
+        },
+        {
+          "item": "models/gibs/antlion_gib_small_3"
+        },
+        {
+          "item": "models/gibs/fast_zombie_torso"
+        },
+        {
+          "item": "models/gibs/fast_zombie_legs"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_headsection"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_midsection"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_engine"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_eye"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_sensorarray"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_wing"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_tailsection"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_04_cockpit"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_01"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_02"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_03"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_06_body"
+        },
+        {
+          "item": "models/gibs/helicopter_brokenpiece_05_tailfan"
+        },
+        {
+          "item": "models/gibs/agibs"
+        },
+        {
+          "item": "models/gibs/hgibs"
+        },
+        {
+          "item": "models/gibs/hgibs_rib"
+        },
+        {
+          "item": "models/gibs/hgibs_scapula"
+        },
+        {
+          "item": "models/gibs/hgibs_spine"
+        },
+        {
+          "item": "models/gibs/manhack_gib01"
+        },
+        {
+          "item": "models/gibs/manhack_gib02"
+        },
+        {
+          "item": "models/gibs/manhack_gib03"
+        },
+        {
+          "item": "models/gibs/manhack_gib04"
+        },
+        {
+          "item": "models/gibs/manhack_gib05"
+        },
+        {
+          "item": "models/gibs/manhack_gib06"
+        },
+        {
+          "item": "models/gibs/metal_gib1"
+        },
+        {
+          "item": "models/gibs/metal_gib2"
+        },
+        {
+          "item": "models/gibs/metal_gib3"
+        },
+        {
+          "item": "models/gibs/metal_gib4"
+        },
+        {
+          "item": "models/gibs/metal_gib5"
+        },
+        {
+          "item": "models/gibs/scanner_gib05"
+        },
+        {
+          "item": "models/gibs/scanner_gib01"
+        },
+        {
+          "item": "models/gibs/scanner_gib02"
+        },
+        {
+          "item": "models/gibs/scanner_gib04"
+        },
+        {
+          "item": "models/gibs/shield_scanner_gib3"
+        },
+        {
+          "item": "models/gibs/shield_scanner_gib1"
+        },
+        {
+          "item": "models/gibs/shield_scanner_gib2"
+        },
+        {
+          "item": "models/gibs/shield_scanner_gib4"
+        },
+        {
+          "item": "models/gibs/shield_scanner_gib5"
+        },
+        {
+          "item": "models/gibs/shield_scanner_gib6"
+        },
+        {
+          "item": "models/gibs/strider_head"
+        },
+        {
+          "item": "models/gibs/strider_gib6"
+        },
+        {
+          "item": "models/gibs/strider_gib7"
+        },
+        {
+          "item": "models/gibs/strider_gib1"
+        },
+        {
+          "item": "models/gibs/strider_gib2"
+        },
+        {
+          "item": "models/gibs/strider_gib3"
+        },
+        {
+          "item": "models/gibs/strider_gib4"
+        },
+        {
+          "item": "models/gibs/strider_gib5"
+        },
+        {
+          "item": "models/gibs/strider_left_leg"
+        },
+        {
+          "item": "models/gibs/strider_back_leg"
+        },
+        {
+          "item": "models/gibs/strider_right_leg"
+        }
+      ]
+    }
+  ]
+}

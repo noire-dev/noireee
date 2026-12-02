@@ -75,6 +75,7 @@ const vm = {
     listAddFiles: vmCount += 1,
     listClear: vmCount += 1,
     setMargin: vmCount += 1,
+    getElementTextWidth: vmCount += 1,
 };
 
 const CVAR = {
@@ -120,6 +121,8 @@ qvm.cmd = function (vmIndex, type, command) {
 cvar.register("hud.module", "default", CVAR.ARCHIVE);
 
 openjs.file("js/cvar");
+openjs.file("js/gamemode"); // game mode registry; IDs are assigned in registration order
+openjs.folder("js/gamemodes", "gamemodes"); // built-in and add-on game modes
 openjs.file("js/translation");
 openjs.file("js/api");
 openjs.file("js/color");
@@ -128,18 +131,26 @@ openjs.file("js/hooks");
 openjs.file("js/cgui");
 openjs.file("js/bodygroups"); // getBodygroups() / setBodygroups() for the UI
 openjs.file("js/ui");
+openjs.file("js/maps"); // map catalog and map-to-gamemode metadata API
 openjs.file("js/utils");
-openjs.file("js/app");
-openjs.file("js/tool");
+openjs.file("js/shell");
+openjs.file("js/shell/mainmenu");
+openjs.file("js/shell/newgame"); // full-screen New Game page, driven by gamemode registry
+openjs.file("js/shell/spawnmenu"); // defines spawnTab before add-on/app scripts load
+openjs.file("js/spawnmenu/panel"); // shared two-column presentation; registries stay independent
+openjs.file("js/tool"); // Toolgun registry only
+openjs.file("js/utility"); // settings-pack registry only
+openjs.file("js/app"); // app scripts can now register settings packs
+openjs.folder("js/utilities", "utilities"); // built-in settings packs; separate from Toolgun tools
 openjs.file("js/weapons"); // sets weapon.railgun for examples
 openjs.file("js/item"); // uses weapon.railgun for link weapon to item pickup
-openjs.file("js/shell");
 openjs.file("js/spawn");
 openjs.file("js/cg");
 openjs.file("js/hud/" + cvar.string("hud.module"));
 openjs.file("js/game");
 openjs.file("js/gameMain");
-openjs.file("js/spawnlists/spawnlists");
+openjs.file("js/spawnlist");
+openjs.folder("js/spawnmenu/tabs", "spawnmenuTabs"); // built-in Spawn Menu tabs, each self-registers
 
 // game mods: js/mods/*.js (hooks, npc, entity api, commands)
 openjs.folder("js/mods", "mods");

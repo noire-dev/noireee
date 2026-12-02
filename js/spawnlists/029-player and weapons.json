@@ -1,0 +1,264 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "player-and-weapons",
+      "name": "Player and Weapons",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/player/american_assault"
+        },
+        {
+          "item": "models/player/american_mg"
+        },
+        {
+          "item": "models/player/american_rifleman"
+        },
+        {
+          "item": "models/player/american_rocket"
+        },
+        {
+          "item": "models/player/american_sniper"
+        },
+        {
+          "item": "models/player/american_support"
+        },
+        {
+          "item": "models/player/german_assault"
+        },
+        {
+          "item": "models/player/german_mg"
+        },
+        {
+          "item": "models/player/german_rifleman"
+        },
+        {
+          "item": "models/player/german_rocket"
+        },
+        {
+          "item": "models/player/german_sniper"
+        },
+        {
+          "item": "models/player/german_support"
+        },
+        {
+          "item": "models/helmets/helmet_american"
+        },
+        {
+          "item": "models/helmets/helmet_german"
+        },
+        {
+          "item": "models/weapons/p_garand_rg_grenade"
+        },
+        {
+          "item": "models/weapons/p_k98_rg_grenade"
+        },
+        {
+          "item": "models/weapons/p_smoke_ger"
+        },
+        {
+          "item": "models/weapons/w_30cal"
+        },
+        {
+          "item": "models/weapons/w_30calpr"
+        },
+        {
+          "item": "models/weapons/w_30calsr"
+        },
+        {
+          "item": "models/weapons/w_amerk"
+        },
+        {
+          "item": "models/weapons/w_bar"
+        },
+        {
+          "item": "models/weapons/w_bazooka"
+        },
+        {
+          "item": "models/weapons/w_bazooka_rocket"
+        },
+        {
+          "item": "models/weapons/w_c96"
+        },
+        {
+          "item": "models/weapons/w_colt"
+        },
+        {
+          "item": "models/weapons/w_frag"
+        },
+        {
+          "item": "models/weapons/w_garand"
+        },
+        {
+          "item": "models/weapons/w_garand_gren"
+        },
+        {
+          "item": "models/weapons/w_garand_rg_grenade"
+        },
+        {
+          "item": "models/weapons/w_k98"
+        },
+        {
+          "item": "models/weapons/w_k98_rg"
+        },
+        {
+          "item": "models/weapons/w_k98_rg_grenade"
+        },
+        {
+          "item": "models/weapons/w_k98s"
+        },
+        {
+          "item": "models/weapons/w_m1carb"
+        },
+        {
+          "item": "models/weapons/w_mg42bd"
+        },
+        {
+          "item": "models/weapons/w_mg42bu"
+        },
+        {
+          "item": "models/weapons/w_mg42pr"
+        },
+        {
+          "item": "models/weapons/w_mg42sr"
+        },
+        {
+          "item": "models/weapons/w_mp40"
+        },
+        {
+          "item": "models/weapons/w_mp44"
+        },
+        {
+          "item": "models/weapons/w_p38"
+        },
+        {
+          "item": "models/weapons/w_panzerschreck_rocket"
+        },
+        {
+          "item": "models/weapons/w_pschreck"
+        },
+        {
+          "item": "models/weapons/w_smoke_ger"
+        },
+        {
+          "item": "models/weapons/w_smoke_us"
+        },
+        {
+          "item": "models/weapons/w_spade"
+        },
+        {
+          "item": "models/weapons/w_spring"
+        },
+        {
+          "item": "models/weapons/w_stick"
+        },
+        {
+          "item": "models/weapons/w_thompson"
+        },
+        {
+          "item": "models/weapons/w_tnt"
+        },
+        {
+          "item": "models/weapons/w_tnt_grey"
+        },
+        {
+          "item": "models/weapons/w_tnt_red"
+        },
+        {
+          "item": "models/ammo/ammo_axis"
+        },
+        {
+          "item": "models/ammo/ammo_us"
+        },
+        {
+          "item": "models/mapmodels/flags"
+        },
+        {
+          "item": "models/shells/shell_large"
+        },
+        {
+          "item": "models/shells/shell_medium"
+        },
+        {
+          "item": "models/shells/shell_small"
+        },
+        {
+          "item": "models/props_vehicles/generator_light"
+        },
+        {
+          "item": "models/props_vehicles/generator"
+        },
+        {
+          "item": "models/props_vehicles/222"
+        },
+        {
+          "item": "models/props_vehicles/222_snow_destroyed"
+        },
+        {
+          "item": "models/props_vehicles/222snow"
+        },
+        {
+          "item": "models/props_vehicles/halftrack_us1"
+        },
+        {
+          "item": "models/props_vehicles/halftrack_us1_destroyed"
+        },
+        {
+          "item": "models/props_vehicles/halftrack_us1snow"
+        },
+        {
+          "item": "models/props_vehicles/halftrack_us2snow"
+        },
+        {
+          "item": "models/props_vehicles/jeep_us"
+        },
+        {
+          "item": "models/props_vehicles/jeep_us_snow"
+        },
+        {
+          "item": "models/props_vehicles/kubelwagen"
+        },
+        {
+          "item": "models/props_vehicles/kubelwagen_snow"
+        },
+        {
+          "item": "models/props_vehicles/lcvp_closed"
+        },
+        {
+          "item": "models/props_vehicles/lcvp_open"
+        },
+        {
+          "item": "models/props_vehicles/sherman_tank"
+        },
+        {
+          "item": "models/props_vehicles/sherman_tank_destroyed"
+        },
+        {
+          "item": "models/props_vehicles/sherman_tank_snow"
+        },
+        {
+          "item": "models/props_vehicles/tiger_tank"
+        },
+        {
+          "item": "models/props_vehicles/tiger_tank_snow"
+        },
+        {
+          "item": "models/props_vehicles/tiger_tank_snow_wrecked1"
+        },
+        {
+          "item": "models/props_vehicles/tiger_tank_tan_wrecked1"
+        },
+        {
+          "item": "models/props_vehicles/tiger_tank_wrecked1"
+        },
+        {
+          "item": "models/props_vehicles/train_flatbed"
+        },
+        {
+          "item": "models/props_vehicles/b17_skybox32"
+        }
+      ]
+    }
+  ]
+}

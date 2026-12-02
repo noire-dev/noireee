@@ -1,0 +1,216 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "vehicles",
+      "name": "Vehicles",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/combine_helicopter"
+        },
+        {
+          "item": "models/combine_apc_wheelcollision"
+        },
+        {
+          "item": "models/buggy"
+        },
+        {
+          "item": "models/airboat"
+        },
+        {
+          "item": "models/props_canal/boat001a"
+        },
+        {
+          "item": "models/props_canal/boat001b"
+        },
+        {
+          "item": "models/props_canal/boat002b"
+        },
+        {
+          "item": "models/props_wasteland/boat_01"
+        },
+        {
+          "item": "models/props_wasteland/boat_fishing01a"
+        },
+        {
+          "item": "models/props_wasteland/boat_fishing02a"
+        },
+        {
+          "item": "models/props_wasteland/tugtop001"
+        },
+        {
+          "item": "models/props_wasteland/tugtop002"
+        },
+        {
+          "item": "models/props_combine/combine_train02a"
+        },
+        {
+          "item": "models/props_combine/combine_train02b"
+        },
+        {
+          "item": "models/props_combine/combinetrain01a"
+        },
+        {
+          "item": "models/props_trainstation/train005"
+        },
+        {
+          "item": "models/props_trainstation/train003"
+        },
+        {
+          "item": "models/props_trainstation/train002"
+        },
+        {
+          "item": "models/props_trainstation/train001"
+        },
+        {
+          "item": "models/props_trainstation/train004"
+        },
+        {
+          "item": "models/props_vehicles/car002a_physics"
+        },
+        {
+          "item": "models/props_vehicles/car001b_phy"
+        },
+        {
+          "item": "models/props_vehicles/car001b_hatchback"
+        },
+        {
+          "item": "models/props_vehicles/car001a_phy"
+        },
+        {
+          "item": "models/props_vehicles/car001a_hatchback"
+        },
+        {
+          "item": "models/props_vehicles/car002b_physics"
+        },
+        {
+          "item": "models/props_vehicles/car003a_physics"
+        },
+        {
+          "item": "models/props_vehicles/car003b_physics"
+        },
+        {
+          "item": "models/props_vehicles/car004a_physics"
+        },
+        {
+          "item": "models/props_vehicles/car004b_physics"
+        },
+        {
+          "item": "models/props_vehicles/car005a_physics"
+        },
+        {
+          "item": "models/props_vehicles/car005b_physics"
+        },
+        {
+          "item": "models/props_vehicles/van001a_physics"
+        },
+        {
+          "item": "models/props_vehicles/truck003a"
+        },
+        {
+          "item": "models/props_vehicles/truck001a"
+        },
+        {
+          "item": "models/props_vehicles/truck002a_cab"
+        },
+        {
+          "item": "models/props_vehicles/apc001"
+        },
+        {
+          "item": "models/props_vehicles/tanker001a"
+        },
+        {
+          "item": "models/props_vehicles/generatortrailer01"
+        },
+        {
+          "item": "models/props_vehicles/trailer002a"
+        },
+        {
+          "item": "models/props_vehicles/trailer001a"
+        },
+        {
+          "item": "models/props_vehicles/wagon001a"
+        },
+        {
+          "item": "models/props_vehicles/wagon001a_phy"
+        },
+        {
+          "item": "models/props_junk/wheebarrow01a"
+        },
+        {
+          "item": "models/props_junk/bicycle01a"
+        },
+        {
+          "item": "models/props_vehicles/apc_tire001"
+        },
+        {
+          "item": "models/props_vehicles/carparts_tire01a"
+        },
+        {
+          "item": "models/props_vehicles/carparts_wheel01a"
+        },
+        {
+          "item": "models/props_vehicles/tire001a_tractor"
+        },
+        {
+          "item": "models/props_vehicles/tire001c_car"
+        },
+        {
+          "item": "models/props_vehicles/tire001b_truck"
+        },
+        {
+          "item": "models/combine_apc_destroyed_gib06"
+        },
+        {
+          "item": "models/props_wasteland/wheel01"
+        },
+        {
+          "item": "models/props_wasteland/wheel01a"
+        },
+        {
+          "item": "models/props_wasteland/wheel02b"
+        },
+        {
+          "item": "models/props_wasteland/wheel02a"
+        },
+        {
+          "item": "models/props_citizen_tech/guillotine001a_wheel01"
+        },
+        {
+          "item": "models/props_wasteland/wheel03b"
+        },
+        {
+          "item": "models/props_wasteland/wheel03a"
+        },
+        {
+          "item": "models/props_c17/pulleywheels_small01"
+        },
+        {
+          "item": "models/props_c17/pulleywheels_large01"
+        },
+        {
+          "item": "models/props_wasteland/gear01"
+        },
+        {
+          "item": "models/props_wasteland/gear02"
+        },
+        {
+          "item": "models/props_vehicles/carparts_door01a"
+        },
+        {
+          "item": "models/props_c17/trappropeller_engine"
+        },
+        {
+          "item": "models/gibs/airboat_broken_engine"
+        },
+        {
+          "item": "models/props_vehicles/carparts_axel01a"
+        },
+        {
+          "item": "models/props_vehicles/carparts_muffler01a"
+        }
+      ]
+    }
+  ]
+}

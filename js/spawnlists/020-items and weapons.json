@@ -1,0 +1,171 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "items-and-weapons",
+      "name": "Items and Weapons",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/items/ar2_grenade"
+        },
+        {
+          "item": "models/items/boxbuckshot"
+        },
+        {
+          "item": "models/items/357ammo"
+        },
+        {
+          "item": "models/items/boxmrounds"
+        },
+        {
+          "item": "models/items/boxsrounds"
+        },
+        {
+          "item": "models/items/combine_rifle_ammo01"
+        },
+        {
+          "item": "models/items/combine_rifle_cartridge01"
+        },
+        {
+          "item": "models/items/crossbowrounds"
+        },
+        {
+          "item": "models/items/grenadeammo"
+        },
+        {
+          "item": "models/items/boxflares"
+        },
+        {
+          "item": "models/items/hevsuit"
+        },
+        {
+          "item": "models/items/battery"
+        },
+        {
+          "item": "models/items/healthkit"
+        },
+        {
+          "item": "models/healthvial"
+        },
+        {
+          "item": "models/weapons/w_missile_closed"
+        },
+        {
+          "item": "models/weapons/w_stunbaton"
+        },
+        {
+          "item": "models/weapons/w_crowbar"
+        },
+        {
+          "item": "models/weapons/w_physics"
+        },
+        {
+          "item": "models/weapons/w_physics"
+        },
+        {
+          "item": "models/weapons/w_357"
+        },
+        {
+          "item": "models/weapons/w_alyx_gun"
+        },
+        {
+          "item": "models/weapons/w_pistol"
+        },
+        {
+          "item": "models/weapons/w_irifle"
+        },
+        {
+          "item": "models/weapons/w_smg1"
+        },
+        {
+          "item": "models/weapons/w_crossbow"
+        },
+        {
+          "item": "models/weapons/w_shotgun"
+        },
+        {
+          "item": "models/weapons/w_annabelle"
+        },
+        {
+          "item": "models/weapons/w_rocket_launcher"
+        },
+        {
+          "item": "models/weapons/w_grenade"
+        },
+        {
+          "item": "models/weapons/w_slam"
+        },
+        {
+          "item": "models/weapons/w_bugbait"
+        },
+        {
+          "item": "models/airboatgun"
+        },
+        {
+          "item": "models/gibs/gunship_gibs_nosegun"
+        },
+        {
+          "item": "models/gibs/strider_weapon"
+        },
+        {
+          "item": "models/alyx_emptool_prop"
+        },
+        {
+          "item": "models/props_canal/mattpipe"
+        },
+        {
+          "item": "models/props_combine/bunker_gun01"
+        },
+        {
+          "item": "models/weapons/w_bullet"
+        },
+        {
+          "item": "models/items/flare"
+        },
+        {
+          "item": "models/weapons/flare"
+        },
+        {
+          "item": "models/weapons/rifleshell"
+        },
+        {
+          "item": "models/weapons/shell"
+        },
+        {
+          "item": "models/weapons/shotgun_shell"
+        },
+        {
+          "item": "models/weapons/w_missile_launch"
+        },
+        {
+          "item": "models/weapons/w_missile"
+        },
+        {
+          "item": "models/weapons/ar2_grenade"
+        },
+        {
+          "item": "models/crossbow_bolt"
+        },
+        {
+          "item": "models/items/ammocrate_rockets"
+        },
+        {
+          "item": "models/items/ammocrate_smg1"
+        },
+        {
+          "item": "models/items/ammocrate_ar2"
+        },
+        {
+          "item": "models/items/ammocrate_grenade"
+        },
+        {
+          "item": "models/items/item_item_crate_dynamic"
+        },
+        {
+          "item": "models/items/item_item_crate"
+        }
+      ]
+    }
+  ]
+}

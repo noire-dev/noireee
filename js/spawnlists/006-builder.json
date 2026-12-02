@@ -1,0 +1,240 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "builder",
+      "name": "Builder",
+      "icon": "textures/icon16/wrench_orange",
+      "items": [
+        {
+          "item": "models/props_phx/games/chess/black_dama"
+        },
+        {
+          "item": "models/props_phx/games/chess/black_pawn"
+        },
+        {
+          "item": "models/props_phx/games/chess/black_bishop"
+        },
+        {
+          "item": "models/props_phx/games/chess/black_king"
+        },
+        {
+          "item": "models/props_phx/games/chess/black_queen"
+        },
+        {
+          "item": "models/props_phx/games/chess/black_knight"
+        },
+        {
+          "item": "models/props_phx/games/chess/black_rook"
+        },
+        {
+          "item": "models/props_phx/games/chess/board"
+        },
+        {
+          "item": "models/props_phx/games/chess/white_dama"
+        },
+        {
+          "item": "models/props_phx/games/chess/white_pawn"
+        },
+        {
+          "item": "models/props_phx/games/chess/white_bishop"
+        },
+        {
+          "item": "models/props_phx/games/chess/white_king"
+        },
+        {
+          "item": "models/props_phx/games/chess/white_queen"
+        },
+        {
+          "item": "models/props_phx/games/chess/white_knight"
+        },
+        {
+          "item": "models/props_phx/games/chess/white_rook"
+        },
+        {
+          "item": "models/props_phx/huge/evildisc_corp"
+        },
+        {
+          "item": "models/props_phx/huge/tower"
+        },
+        {
+          "item": "models/props_phx/huge/road_short"
+        },
+        {
+          "item": "models/props_phx/huge/road_medium"
+        },
+        {
+          "item": "models/props_phx/huge/road_long"
+        },
+        {
+          "item": "models/props_phx/huge/road_curve"
+        },
+        {
+          "item": "models/props_phx/misc/small_ramp"
+        },
+        {
+          "item": "models/props_phx/misc/big_ramp"
+        },
+        {
+          "item": "models/props_phx/misc/t_light_head"
+        },
+        {
+          "item": "models/props_phx/misc/t_light_single_a"
+        },
+        {
+          "item": "models/props_phx/misc/t_light_single_b"
+        },
+        {
+          "item": "models/props_phx/misc/t_light_x"
+        },
+        {
+          "item": "models/props_phx/rocket1"
+        },
+        {
+          "item": "models/props_phx/misc/flakshell_big"
+        },
+        {
+          "item": "models/props_phx/ww2bomb"
+        },
+        {
+          "item": "models/props_phx/mk-82"
+        },
+        {
+          "item": "models/props_phx/box_amraam"
+        },
+        {
+          "item": "models/props_phx/amraam"
+        },
+        {
+          "item": "models/props_phx/box_torpedo"
+        },
+        {
+          "item": "models/props_phx/torpedo"
+        },
+        {
+          "item": "models/props_phx/cannon"
+        },
+        {
+          "item": "models/props_phx/cannonball"
+        },
+        {
+          "item": "models/props_phx/misc/smallcannonball"
+        },
+        {
+          "item": "models/props_phx/cannonball_solid"
+        },
+        {
+          "item": "models/props_phx/ball"
+        },
+        {
+          "item": "models/props_phx/oildrum001_explosive"
+        },
+        {
+          "item": "models/props_phx/misc/potato_launcher_explosive"
+        },
+        {
+          "item": "models/props_phx/misc/smallcannon"
+        },
+        {
+          "item": "models/props_phx/misc/smallcannonclip"
+        },
+        {
+          "item": "models/props_phx/misc/potato_launcher"
+        },
+        {
+          "item": "models/props_phx/misc/potato_launcher_cap"
+        },
+        {
+          "item": "models/props_phx/misc/potato_launcher_chamber"
+        },
+        {
+          "item": "models/props_phx/misc/potato"
+        },
+        {
+          "item": "models/props_phx/carseat"
+        },
+        {
+          "item": "models/props_phx/carseat2"
+        },
+        {
+          "item": "models/props_phx/carseat3"
+        },
+        {
+          "item": "models/xqm/modernchair"
+        },
+        {
+          "item": "models/props_phx/wheelaxis"
+        },
+        {
+          "item": "models/xqm/hoverboard"
+        },
+        {
+          "item": "models/xqm/podremake"
+        },
+        {
+          "item": "models/props_phx/facepunch_logo"
+        },
+        {
+          "item": "models/props_phx/sp_screen"
+        },
+        {
+          "item": "models/props_phx/rt_screen"
+        },
+        {
+          "item": "models/props_phx/misc/fender"
+        },
+        {
+          "item": "models/props_phx/playfield"
+        },
+        {
+          "item": "models/props_phx/misc/soccerball"
+        },
+        {
+          "item": "models/props_phx/construct/concrete_pipe01"
+        },
+        {
+          "item": "models/props_phx/construct/concrete_barrier00"
+        },
+        {
+          "item": "models/props_phx/construct/concrete_barrier01"
+        },
+        {
+          "item": "models/props_phx/misc/bunker01"
+        },
+        {
+          "item": "models/xqm/button1"
+        },
+        {
+          "item": "models/xqm/button2"
+        },
+        {
+          "item": "models/xqm/button3"
+        },
+        {
+          "item": "models/xqm/hydcontrolbox"
+        },
+        {
+          "item": "models/mechanics/various/211"
+        },
+        {
+          "item": "models/noesis/donut"
+        },
+        {
+          "item": "models/props_phx/misc/egg"
+        },
+        {
+          "item": "models/props_phx2/garbage_metalcan001a"
+        },
+        {
+          "item": "models/props_phx/empty_barrel"
+        },
+        {
+          "item": "models/props_phx/oildrum001"
+        },
+        {
+          "item": "models/props_phx/facepunch_barrel"
+        }
+      ]
+    }
+  ]
+}

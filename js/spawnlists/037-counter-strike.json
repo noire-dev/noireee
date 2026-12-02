@@ -1,0 +1,189 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "counter-strike-source",
+      "name": "Counter-Strike: Source",
+      "icon": "textures/games/16/cstrike",
+      "items": [
+        {
+          "item": "models/player/ct_gign"
+        },
+        {
+          "item": "models/player/ct_sas"
+        },
+        {
+          "item": "models/player/ct_urban"
+        },
+        {
+          "item": "models//player/ct_gsg9"
+        },
+        {
+          "item": "models/player/t_guerilla"
+        },
+        {
+          "item": "models/player/t_leet"
+        },
+        {
+          "item": "models/player/t_phoenix"
+        },
+        {
+          "item": "models//player/t_arctic"
+        },
+        {
+          "item": "models/characters/hostage_01"
+        },
+        {
+          "item": "models/characters/hostage_02"
+        },
+        {
+          "item": "models/characters/hostage_03"
+        },
+        {
+          "item": "models/characters/hostage_04"
+        },
+        {
+          "item": "models/weapons/w_pist_glock18"
+        },
+        {
+          "item": "models/weapons/w_pist_usp_silencer"
+        },
+        {
+          "item": "models/weapons/w_pist_deagle"
+        },
+        {
+          "item": "models/weapons/w_pist_fiveseven"
+        },
+        {
+          "item": "models/weapons/w_pist_p228"
+        },
+        {
+          "item": "models/weapons/w_pist_usp"
+        },
+        {
+          "item": "models/weapons/w_pist_elite_single"
+        },
+        {
+          "item": "models/weapons/w_pist_elite"
+        },
+        {
+          "item": "models/weapons/w_pist_elite_dropped"
+        },
+        {
+          "item": "models/weapons/w_rif_galil"
+        },
+        {
+          "item": "models/weapons/w_rif_famas"
+        },
+        {
+          "item": "models/weapons/w_rif_ak47"
+        },
+        {
+          "item": "models/weapons/w_rif_m4a1"
+        },
+        {
+          "item": "models/weapons/w_rif_m4a1_silencer"
+        },
+        {
+          "item": "models/weapons/w_rif_sg552"
+        },
+        {
+          "item": "models/weapons/w_rif_aug"
+        },
+        {
+          "item": "models/weapons/w_snip_scout"
+        },
+        {
+          "item": "models/weapons/w_snip_awp"
+        },
+        {
+          "item": "models/weapons/w_snip_g3sg1"
+        },
+        {
+          "item": "models/weapons/w_snip_sg550"
+        },
+        {
+          "item": "models/weapons/w_mach_m249para"
+        },
+        {
+          "item": "models/weapons/w_shot_m3super90"
+        },
+        {
+          "item": "models/weapons/w_shot_xm1014"
+        },
+        {
+          "item": "models/weapons/w_smg_mac10"
+        },
+        {
+          "item": "models/weapons/w_smg_mp5"
+        },
+        {
+          "item": "models/weapons/w_smg_p90"
+        },
+        {
+          "item": "models/weapons/w_smg_tmp"
+        },
+        {
+          "item": "models/weapons/w_smg_ump45"
+        },
+        {
+          "item": "models/weapons/w_c4"
+        },
+        {
+          "item": "models/weapons/w_c4_planted"
+        },
+        {
+          "item": "models/weapons/w_defuser"
+        },
+        {
+          "item": "models/weapons/w_eq_eholster"
+        },
+        {
+          "item": "models/weapons/w_eq_eholster_elite"
+        },
+        {
+          "item": "models/weapons/w_eq_fraggrenade"
+        },
+        {
+          "item": "models/weapons/w_eq_fraggrenade_thrown"
+        },
+        {
+          "item": "models/weapons/w_eq_flashbang"
+        },
+        {
+          "item": "models/weapons/w_eq_flashbang_thrown"
+        },
+        {
+          "item": "models/weapons/w_eq_smokegrenade"
+        },
+        {
+          "item": "models/weapons/w_eq_smokegrenade_thrown"
+        },
+        {
+          "item": "models/weapons/w_knife_ct"
+        },
+        {
+          "item": "models/weapons/w_knife_t"
+        },
+        {
+          "item": "models/shells/shell_12gauge"
+        },
+        {
+          "item": "models/shells/shell_338mag"
+        },
+        {
+          "item": "models/shells/shell_556"
+        },
+        {
+          "item": "models/shells/shell_57"
+        },
+        {
+          "item": "models/shells/shell_762nato"
+        },
+        {
+          "item": "models/shells/shell_9mm"
+        }
+      ]
+    }
+  ]
+}

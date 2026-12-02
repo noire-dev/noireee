@@ -1,0 +1,2034 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "debris-and-detail",
+      "name": "Debris and Detail",
+      "icon": "textures/icon16/page_link",
+      "items": [
+        {
+          "item": "models/props/pi_win"
+        },
+        {
+          "item": "models/props/pi_winbig"
+        },
+        {
+          "item": "models/props/pi_winfake"
+        },
+        {
+          "item": "models/props/pi_winfakebig"
+        },
+        {
+          "item": "models/props/pi_winwalk"
+        },
+        {
+          "item": "models/props/cs_italy/it_doora"
+        },
+        {
+          "item": "models/props/cs_italy/it_doorb"
+        },
+        {
+          "item": "models/props/cs_italy/it_doorc"
+        },
+        {
+          "item": "models/props/cs_italy/it_entarch1"
+        },
+        {
+          "item": "models/props/cs_italy/it_wnda"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndb"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndc"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndc2"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndg"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndx1"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndx1open"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndx2"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndx2open"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndy1"
+        },
+        {
+          "item": "models/props/cs_italy/it_wndz1"
+        },
+        {
+          "item": "models/props/cs_havana/wndb"
+        },
+        {
+          "item": "models/props/cs_havana/wndc"
+        },
+        {
+          "item": "models/props/cs_havana/wndd"
+        },
+        {
+          "item": "models/props/cs_havana/wndg"
+        },
+        {
+          "item": "models/props/cs_havana/wndl"
+        },
+        {
+          "item": "models/props/cs_havana/wndx1"
+        },
+        {
+          "item": "models/props/cs_havana/wndz2"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_inside_window"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_star_window"
+        },
+        {
+          "item": "models/props/de_dust/du_door_slim"
+        },
+        {
+          "item": "models/props/de_dust/du_door_temple_entrance"
+        },
+        {
+          "item": "models/props/de_dust/du_window_bridge"
+        },
+        {
+          "item": "models/props/de_dust/du_window_palace"
+        },
+        {
+          "item": "models/props/de_dust/du_window_2x4_arch"
+        },
+        {
+          "item": "models/props/de_dust/du_window_2x6_arch"
+        },
+        {
+          "item": "models/props/de_dust/du_window_2x6_arch_flat"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x4_square"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x4_square_flat"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x6_arch"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x6_square"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x8_arch"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x8_arch_flat"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x8_square"
+        },
+        {
+          "item": "models/props/de_dust/du_window_4x8_square_flat"
+        },
+        {
+          "item": "models/props/de_dust/du_window_6x10_arch"
+        },
+        {
+          "item": "models/props/de_dust/du_window_6x10_arch_flat"
+        },
+        {
+          "item": "models/props/de_dust/du_window_6x8_shutters"
+        },
+        {
+          "item": "models/props/de_dust/du_window_6x8_shutters_flat"
+        },
+        {
+          "item": "models/props/de_dust/du_window_6x8_sill"
+        },
+        {
+          "item": "models/props/de_train/tunnelarch"
+        },
+        {
+          "item": "models/props/de_inferno/doorarchb"
+        },
+        {
+          "item": "models/props/de_inferno/infarchc"
+        },
+        {
+          "item": "models/props/de_inferno/doorarcha"
+        },
+        {
+          "item": "models/props/de_inferno/brickwndwd"
+        },
+        {
+          "item": "models/props/de_inferno/brickinfdrd"
+        },
+        {
+          "item": "models/props/de_inferno/plasterinfdrc"
+        },
+        {
+          "item": "models/props/de_inferno/plasterinfdrd"
+        },
+        {
+          "item": "models/props/de_inferno/plasterinfwndwe"
+        },
+        {
+          "item": "models/props/de_inferno/stoneinfwndwa"
+        },
+        {
+          "item": "models/props/de_inferno/plasterinfwndwg"
+        },
+        {
+          "item": "models/props/de_inferno/plasterinfwndwg_inside"
+        },
+        {
+          "item": "models/props/de_inferno/plasterinfwndwh"
+        },
+        {
+          "item": "models/props/de_inferno/plasterinfwndwi"
+        },
+        {
+          "item": "models/props/de_inferno/stonewndwb"
+        },
+        {
+          "item": "models/props/de_inferno/brickwndwa"
+        },
+        {
+          "item": "models/props/de_inferno/infwndwa"
+        },
+        {
+          "item": "models/props/de_cbble/cb_doorarch"
+        },
+        {
+          "item": "models/props/de_cbble/cb_doorarch32"
+        },
+        {
+          "item": "models/props/de_cbble/cb_doorhalf32"
+        },
+        {
+          "item": "models/props/de_cbble/cb_wndarch"
+        },
+        {
+          "item": "models/props/de_cbble/cb_wnddbl"
+        },
+        {
+          "item": "models/props/de_cbble/cb_wnddbl16"
+        },
+        {
+          "item": "models/props/de_cbble/cb_wnddbl32"
+        },
+        {
+          "item": "models/props/de_cbble/cb_wndsng"
+        },
+        {
+          "item": "models/props/de_cbble/cb_wndsng16"
+        },
+        {
+          "item": "models/props/de_cbble/cb_wndsng32"
+        },
+        {
+          "item": "models/props/de_chateau/ch_wnd_b1_24"
+        },
+        {
+          "item": "models/props/de_chateau/ch_wnd_b1_fake"
+        },
+        {
+          "item": "models/props/de_chateau/ch_wnd_bottom_16"
+        },
+        {
+          "item": "models/props/de_chateau/ch_wnd_bottom_fake"
+        },
+        {
+          "item": "models/props/de_chateau/ch_wnd_ct1_28"
+        },
+        {
+          "item": "models/props/de_chateau/ch_wnd_top_16"
+        },
+        {
+          "item": "models/props/cs_militia/militiawindow01"
+        },
+        {
+          "item": "models/props/cs_militia/militiawindow02_breakable_frame"
+        },
+        {
+          "item": "models/props/cs_militia/militiawindow02_breakable"
+        },
+        {
+          "item": "models/props/cs_militia/vent01"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_frame"
+        },
+        {
+          "item": "models/props/cs_militia/wndw02"
+        },
+        {
+          "item": "models/props/cs_militia/wndw02inside"
+        },
+        {
+          "item": "models/props/de_inferno/railingspikedgate"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_frame"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_01"
+        },
+        {
+          "item": "models/props/de_train/de_train_windowframe_01"
+        },
+        {
+          "item": "models/props/de_train/de_train_windowframe_02"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_02"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_03"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_frame"
+        },
+        {
+          "item": "models/props/de_train/de_train_windowframe_03"
+        },
+        {
+          "item": "models/props/de_train/de_train_windowframe_04"
+        },
+        {
+          "item": "models/props/de_nuke/window01"
+        },
+        {
+          "item": "models/props/cs_militia/skylight"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p1"
+        },
+        {
+          "item": "models/props/de_dust/door01a"
+        },
+        {
+          "item": "models/props/de_tides/gate"
+        },
+        {
+          "item": "models/props/de_tides/gate_low"
+        },
+        {
+          "item": "models/props/de_tides/gate_large"
+        },
+        {
+          "item": "models/props/de_inferno/elevatordoor"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_archway"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_archway_b"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_archway_c"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_archway_d"
+        },
+        {
+          "item": "models/props/cs_havana/arch_c"
+        },
+        {
+          "item": "models/props/pi_arch128x32"
+        },
+        {
+          "item": "models/props/pi_arch192x32"
+        },
+        {
+          "item": "models/props/pi_arch64x32"
+        },
+        {
+          "item": "models/props/pi_arch96x32"
+        },
+        {
+          "item": "models/props/cs_italy/it_entarch2"
+        },
+        {
+          "item": "models/props/de_chateau/ch_arch_b1"
+        },
+        {
+          "item": "models/props/de_chateau/ch_arch_b2"
+        },
+        {
+          "item": "models/props/de_chateau/ch_arch_b3"
+        },
+        {
+          "item": "models/props/de_chateau/ch_arch_ct1"
+        },
+        {
+          "item": "models/props/de_chateau/ch_arch_ct2"
+        },
+        {
+          "item": "models/props/de_chateau/ch_arch_ct3"
+        },
+        {
+          "item": "models/props/cs_assault/fireescape_top"
+        },
+        {
+          "item": "models/props/cs_assault/fireescape_bottom"
+        },
+        {
+          "item": "models/props/cs_assault/fireescape_repeatable"
+        },
+        {
+          "item": "models/props/cs_assault/ladder_tall"
+        },
+        {
+          "item": "models/props/cs_assault/railingalley01"
+        },
+        {
+          "item": "models/props/cs_assault/railingalley02"
+        },
+        {
+          "item": "models/props/cs_assault/railingtraintrack01"
+        },
+        {
+          "item": "models/props/cs_assault/rustyrailing01"
+        },
+        {
+          "item": "models/props/cs_assault/rustyrailing02"
+        },
+        {
+          "item": "models/props/cs_assault/rustyrailing03"
+        },
+        {
+          "item": "models/props/cs_office/railing_stairs"
+        },
+        {
+          "item": "models/props/cs_office/railing_stairs2"
+        },
+        {
+          "item": "models/props/cs_office/railing_stairs3"
+        },
+        {
+          "item": "models/props/cs_office/railing_stairs4"
+        },
+        {
+          "item": "models/props/cs_italy/it_blc_med"
+        },
+        {
+          "item": "models/props/cs_italy/it_blc_small"
+        },
+        {
+          "item": "models/props/de_inferno/fencewooden01"
+        },
+        {
+          "item": "models/props/de_inferno/fencewooden02"
+        },
+        {
+          "item": "models/props/de_inferno/fencewooden03"
+        },
+        {
+          "item": "models/props/de_inferno/handrailstairs02"
+        },
+        {
+          "item": "models/props/de_inferno/handrailstairs01"
+        },
+        {
+          "item": "models/props/de_inferno/handrailstairs03"
+        },
+        {
+          "item": "models/props/de_inferno/railing01"
+        },
+        {
+          "item": "models/props/de_inferno/railing02"
+        },
+        {
+          "item": "models/props/de_inferno/railing03"
+        },
+        {
+          "item": "models/props/de_inferno/railingspiked"
+        },
+        {
+          "item": "models/props/de_inferno/railing04"
+        },
+        {
+          "item": "models/props/de_inferno/railing04long"
+        },
+        {
+          "item": "models/props/de_inferno/railing_backentrance"
+        },
+        {
+          "item": "models/props/de_inferno/railing_bombsite02"
+        },
+        {
+          "item": "models/props/de_inferno/railing_bridge"
+        },
+        {
+          "item": "models/props/de_inferno/railing_ctspawn"
+        },
+        {
+          "item": "models/props/de_inferno/railing_ctspawn_02"
+        },
+        {
+          "item": "models/props/de_inferno/railing_longhall"
+        },
+        {
+          "item": "models/props/de_inferno/railingbalcony"
+        },
+        {
+          "item": "models/props/de_inferno/railingbombsite"
+        },
+        {
+          "item": "models/props/de_nuke/railing_bombsitea"
+        },
+        {
+          "item": "models/props/de_nuke/railing_bombsiteb"
+        },
+        {
+          "item": "models/props/de_nuke/railing_catwalk"
+        },
+        {
+          "item": "models/props/de_nuke/railing_ramp_a"
+        },
+        {
+          "item": "models/props/de_nuke/railing_ramp_b"
+        },
+        {
+          "item": "models/props/de_nuke/railing_tunnels"
+        },
+        {
+          "item": "models/props/de_nuke/railing_warehouse"
+        },
+        {
+          "item": "models/props/de_tides/tides_fences_a"
+        },
+        {
+          "item": "models/props/de_tides/tides_fences_b"
+        },
+        {
+          "item": "models/props/de_tides/tides_fences_c"
+        },
+        {
+          "item": "models/props/de_tides/tides_fences_d"
+        },
+        {
+          "item": "models/props/de_tides/tides_fences_e"
+        },
+        {
+          "item": "models/props/de_tides/tides_fences_f"
+        },
+        {
+          "item": "models/props/de_train/de_train_roofbeams_01"
+        },
+        {
+          "item": "models/props/de_train/de_train_truss02d"
+        },
+        {
+          "item": "models/props/de_train/handrail_alley-stairs"
+        },
+        {
+          "item": "models/props/de_train/handrail_alley-upperdeck"
+        },
+        {
+          "item": "models/props/de_train/handrail_singlespan_128"
+        },
+        {
+          "item": "models/props/de_train/handrail_tower-lower"
+        },
+        {
+          "item": "models/props/de_train/handrail_tower-upper"
+        },
+        {
+          "item": "models/props/de_train/handrail_tspawn-balcony"
+        },
+        {
+          "item": "models/props/de_train/handrail_yarda-sniperspot"
+        },
+        {
+          "item": "models/props/de_train/handrail_yardb-catwalk"
+        },
+        {
+          "item": "models/props/de_train/handrail_yardb-lower"
+        },
+        {
+          "item": "models/props/de_inferno/wood_fence"
+        },
+        {
+          "item": "models/props/de_inferno/wood_fence_corner"
+        },
+        {
+          "item": "models/props/de_inferno/wood_fence_end"
+        },
+        {
+          "item": "models/props/de_tides/tides_woodenfences_a"
+        },
+        {
+          "item": "models/props/de_tides/tides_woodenfences_b"
+        },
+        {
+          "item": "models/props/de_tides/tides_woodenfences_c"
+        },
+        {
+          "item": "models/props/de_tides/tides_woodenfences_d"
+        },
+        {
+          "item": "models/props/cs_militia/fencewoodlog01_short"
+        },
+        {
+          "item": "models/props/cs_militia/fencewoodlog02_short"
+        },
+        {
+          "item": "models/props/cs_militia/fencewoodlog03_long"
+        },
+        {
+          "item": "models/props/cs_militia/fencewoodlog04_long"
+        },
+        {
+          "item": "models/props/cs_militia/fence_ranch"
+        },
+        {
+          "item": "models/props_rooftop/railing01a"
+        },
+        {
+          "item": "models/props/cs_office/clouds"
+        },
+        {
+          "item": "models/props/de_tides/clouds"
+        },
+        {
+          "item": "models/props/de_port/clouds"
+        },
+        {
+          "item": "models/props/de_port/clouds2"
+        },
+        {
+          "item": "models/props/cs_militia/bridgelight"
+        },
+        {
+          "item": "models/props/cs_militia/shedlight"
+        },
+        {
+          "item": "models/props/de_nuke/skylight_effects"
+        },
+        {
+          "item": "models/props/de_nuke/warehouselightingeffects"
+        },
+        {
+          "item": "models/props/cs_militia/wndw02beams"
+        },
+        {
+          "item": "models/props/de_train/lightwindowsa"
+        },
+        {
+          "item": "models/props/de_train/lightwindowsb"
+        },
+        {
+          "item": "models/props/cs_militia/river01"
+        },
+        {
+          "item": "models/props/cs_militia/river02"
+        },
+        {
+          "item": "models/props/cs_militia/river03"
+        },
+        {
+          "item": "models/props/de_inferno/lattice"
+        },
+        {
+          "item": "models/props/de_inferno/infsteps01"
+        },
+        {
+          "item": "models/props/cs_havana/gazebo"
+        },
+        {
+          "item": "models/props/de_inferno/inftowertop"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_01"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_d2a"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_d2b"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_d2c"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_d2d"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_d2e"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_medium"
+        },
+        {
+          "item": "models/props/de_dust/du_dome_small3"
+        },
+        {
+          "item": "models/props/de_chateau/ch_staircase"
+        },
+        {
+          "item": "models/props/de_inferno/roof01b"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroof"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_04"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_06"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_07"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_08"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_10"
+        },
+        {
+          "item": "models/props/de_tides/tides_brokenledge"
+        },
+        {
+          "item": "models/props/cs_militia/wallconcreterubble"
+        },
+        {
+          "item": "models/props/cs_militia/boulderring01"
+        },
+        {
+          "item": "models/props/de_dust/dustteeth_1"
+        },
+        {
+          "item": "models/props/de_dust/dustteeth_2"
+        },
+        {
+          "item": "models/props/de_dust/dustteeth_3"
+        },
+        {
+          "item": "models/props/de_dust/dustteeth_4"
+        },
+        {
+          "item": "models/props/de_dust/dustteeth_5"
+        },
+        {
+          "item": "models/props/de_dust/dustteeth_6"
+        },
+        {
+          "item": "models/props/de_dust/dustteeth_7"
+        },
+        {
+          "item": "models/props/de_train/de_train_ibeams_01"
+        },
+        {
+          "item": "models/props/de_train/de_train_ibeams_02"
+        },
+        {
+          "item": "models/props/de_train/de_train_tunnelbeams_01"
+        },
+        {
+          "item": "models/props/cs_militia/2x4walls01"
+        },
+        {
+          "item": "models/props/cs_militia/coveredbridge01_bottom"
+        },
+        {
+          "item": "models/props/cs_militia/coveredbridge01_left"
+        },
+        {
+          "item": "models/props/cs_militia/coveredbridge01_right"
+        },
+        {
+          "item": "models/props/cs_militia/coveredbridge01_top"
+        },
+        {
+          "item": "models/props/cs_italy/it_roofsup192"
+        },
+        {
+          "item": "models/props/cs_italy/it_roofsup240"
+        },
+        {
+          "item": "models/props/cs_militia/shedbeams"
+        },
+        {
+          "item": "models/props/cs_militia/shed_overhang"
+        },
+        {
+          "item": "models/props/cs_militia/roofbeams01"
+        },
+        {
+          "item": "models/props/de_inferno/roof01a"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits01"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits02"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits03"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits04"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits08"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits05"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits06"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits07"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits09"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits10"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits11"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits12"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits13"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits14"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits15"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits16"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits17"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits18"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits19"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits20"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits21"
+        },
+        {
+          "item": "models/props/de_inferno/roofbits22"
+        },
+        {
+          "item": "models/props/cs_militia/roofedges01"
+        },
+        {
+          "item": "models/props/de_nuke/catwalk_support_a"
+        },
+        {
+          "item": "models/props/de_nuke/catwalk_support_b"
+        },
+        {
+          "item": "models/props/de_nuke/catwalk_support_c"
+        },
+        {
+          "item": "models/props/de_nuke/floorbolts"
+        },
+        {
+          "item": "models/props/de_nuke/powerwires"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgea_wu"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgea_n"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgea_ne"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgea_e"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgea_s"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgea_w"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgeb_e"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgeb_n"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgeb_s"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgeb_w"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_bridgeb_w2"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_courtyard_e"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_courtyard_e2"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_courtyard_n"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_courtyard_s"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_courtyard_w"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_misca"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_hallway_a"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_hallway_a2"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_hallway_b"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_hallway_b2"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_miscb"
+        },
+        {
+          "item": "models/props/de_tides/woodframe_miscc"
+        },
+        {
+          "item": "models/props/cs_militia/bedroombeams"
+        },
+        {
+          "item": "models/props/cs_militia/garage_framework1"
+        },
+        {
+          "item": "models/props/cs_militia/garage_framework2"
+        },
+        {
+          "item": "models/props/cs_militia/garage_framework3"
+        },
+        {
+          "item": "models/props/cs_militia/garage_framework4"
+        },
+        {
+          "item": "models/props/cs_militia/garage_framework5"
+        },
+        {
+          "item": "models/props/cs_militia/garage_overhang"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_01"
+        },
+        {
+          "item": "models/props/de_inferno/pillarsa"
+        },
+        {
+          "item": "models/props/de_inferno/spiregroup"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_warehouseroof"
+        },
+        {
+          "item": "models/props/de_nuke/warehouse1roof"
+        },
+        {
+          "item": "models/props/de_nuke/warehouse_structure1"
+        },
+        {
+          "item": "models/props/cs_militia/middleroombeams"
+        },
+        {
+          "item": "models/props/cs_militia/shedboards01"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_bombsite_d"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_bombsitea"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_bombsiteb"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_bombsitec"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_ctspawna"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_ctspawnb"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_ctspawnc"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_tspawna"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_tspawnb"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_tunnela"
+        },
+        {
+          "item": "models/props/de_nuke/ibeams_tunnelb"
+        },
+        {
+          "item": "models/props/de_nuke/warehouse1a"
+        },
+        {
+          "item": "models/props/de_nuke/warehouse1b"
+        },
+        {
+          "item": "models/props/de_nuke/warehouse1c"
+        },
+        {
+          "item": "models/props/de_nuke/warehouse1d"
+        },
+        {
+          "item": "models/props/cs_office/address"
+        },
+        {
+          "item": "models/props/de_inferno/archroofa"
+        },
+        {
+          "item": "models/props/de_inferno/archroofb"
+        },
+        {
+          "item": "models/props/de_inferno/archroofb1"
+        },
+        {
+          "item": "models/props/de_inferno/archroofb2"
+        },
+        {
+          "item": "models/props/de_port/cargo_container01"
+        },
+        {
+          "item": "models/props/cs_assault/water_tower"
+        },
+        {
+          "item": "models/props/cs_militia/silo_01"
+        },
+        {
+          "item": "models/props/de_port/tankoil01"
+        },
+        {
+          "item": "models/props/de_port/tankoil02"
+        },
+        {
+          "item": "models/props/de_nuke/containmentbuilding"
+        },
+        {
+          "item": "models/props/de_nuke/coolingtank"
+        },
+        {
+          "item": "models/props/de_nuke/coolingtower"
+        },
+        {
+          "item": "models/props/de_nuke/turbinegenerator"
+        },
+        {
+          "item": "models/props_industrial/bridge"
+        },
+        {
+          "item": "models/props/de_dust/du_antenna_b"
+        },
+        {
+          "item": "models/props/de_nuke/chimneycluster01"
+        },
+        {
+          "item": "models/props/cs_assault/duct"
+        },
+        {
+          "item": "models/props_pipes/pipeset02d_256_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset02d_corner128d_001a"
+        },
+        {
+          "item": "models/props_rooftop/chimneypipe_cluster02b"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser03a"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser04a"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser05a"
+        },
+        {
+          "item": "models/props/cs_militia/fireplacechimney01"
+        },
+        {
+          "item": "models/props/cs_militia/wallconcretehole"
+        },
+        {
+          "item": "models/props/de_inferno/brokenwall"
+        },
+        {
+          "item": "models/props/cs_militia/bathroomwallhole01_tile"
+        },
+        {
+          "item": "models/props/cs_militia/grate"
+        },
+        {
+          "item": "models/props/cs_militia/bathroomwallhole01_wood_broken"
+        },
+        {
+          "item": "models/props/cs_militia/bathroomwallhole01_wood_broken_01"
+        },
+        {
+          "item": "models/props/cs_militia/bathroomwallhole01_wood_broken_02"
+        },
+        {
+          "item": "models/props/cs_militia/bathroomwallhole01_wood_broken_03"
+        },
+        {
+          "item": "models/props/cs_militia/bathroomwallhole01_wood_broken_04"
+        },
+        {
+          "item": "models/props/cs_havana/pole_a_skybox"
+        },
+        {
+          "item": "models/props/cs_assault/wirepipe"
+        },
+        {
+          "item": "models/props/cs_assault/wirespout"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_05"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_09"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_11"
+        },
+        {
+          "item": "models/props/de_dust/du_antenna_a"
+        },
+        {
+          "item": "models/props/de_dust/du_antenna_a_skybox"
+        },
+        {
+          "item": "models/props/de_dust/du_hanging_rugsa"
+        },
+        {
+          "item": "models/props/de_dust/du_hanging_rugsb"
+        },
+        {
+          "item": "models/props/de_prodigy/prodcables128"
+        },
+        {
+          "item": "models/props/de_prodigy/prodcables256"
+        },
+        {
+          "item": "models/props/de_prodigy/prodcablescornerin"
+        },
+        {
+          "item": "models/props/de_prodigy/prodcablescornerout"
+        },
+        {
+          "item": "models/props/de_dust/du_telephone_pole"
+        },
+        {
+          "item": "models/props/cs_militia/furnace01pipes"
+        },
+        {
+          "item": "models/props/cs_militia/furnace01pipes02"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards_p1"
+        },
+        {
+          "item": "models/props/de_nuke/skylight01"
+        },
+        {
+          "item": "models/props/cs_militia/sheddoor01"
+        },
+        {
+          "item": "models/props/cs_militia/riverlogs"
+        },
+        {
+          "item": "models/props/cs_militia/rocks01"
+        },
+        {
+          "item": "models/props/de_inferno/churchroof"
+        },
+        {
+          "item": "models/props/cs_militia/fireplace01"
+        },
+        {
+          "item": "models/props/cs_assault/vents"
+        },
+        {
+          "item": "models/props/cs_assault/wall_wires1"
+        },
+        {
+          "item": "models/props/cs_assault/wall_wires2"
+        },
+        {
+          "item": "models/props/cs_militia/showers"
+        },
+        {
+          "item": "models/props/cs_militia/ropeladder01"
+        },
+        {
+          "item": "models/props/cs_militia/fencebarbedwire01"
+        },
+        {
+          "item": "models/props/de_train/ammo_can_01"
+        },
+        {
+          "item": "models/props/de_train/de_train_gutter_01"
+        },
+        {
+          "item": "models/props/de_train/de_train_ibeam_01"
+        },
+        {
+          "item": "models/props/de_train/de_train_ibeam_02"
+        },
+        {
+          "item": "models/props/de_train/de_train_ibeam_03"
+        },
+        {
+          "item": "models/props/de_train/windowsfront"
+        },
+        {
+          "item": "models/props/de_train/windowsside"
+        },
+        {
+          "item": "models/props/de_inferno/wall_lamp_ring"
+        },
+        {
+          "item": "models/props/de_nuke/pipeset"
+        },
+        {
+          "item": "models/props/de_nuke/smokestack01"
+        },
+        {
+          "item": "models/props/de_nuke/pipesa_bombsite"
+        },
+        {
+          "item": "models/props/de_nuke/pipesb_bombsite"
+        },
+        {
+          "item": "models/props/de_tides/tides_chimney"
+        },
+        {
+          "item": "models/props/de_train/de_train_drainage_pipe"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_03"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_04"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_05"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_06"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_07"
+        },
+        {
+          "item": "models/props/de_train/biohazardtank_dm_08"
+        },
+        {
+          "item": "models/props_industrial/oil_pipes"
+        },
+        {
+          "item": "models/props_wasteland/dockpole01a"
+        },
+        {
+          "item": "models/props/cs_italy/banannagib1"
+        },
+        {
+          "item": "models/props/cs_italy/banannagib2"
+        },
+        {
+          "item": "models/props/cs_italy/orangegib1"
+        },
+        {
+          "item": "models/props/cs_italy/orangegib2"
+        },
+        {
+          "item": "models/props/cs_italy/orangegib3"
+        },
+        {
+          "item": "models/props/cs_militia/bottle01_breaka"
+        },
+        {
+          "item": "models/props/cs_militia/bottle01_breakb"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p10"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p11"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p12"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p13"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p14"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p2"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p3"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p4"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p5"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p6"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p7"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p8"
+        },
+        {
+          "item": "models/props/cs_militia/skylight_glass_p9"
+        },
+        {
+          "item": "models/props/cs_militia/militiawindow02_breakable_chunk_01"
+        },
+        {
+          "item": "models/props/cs_militia/militiawindow02_breakable_chunk_02"
+        },
+        {
+          "item": "models/props/cs_militia/militiawindow02_breakable_chunk_03"
+        },
+        {
+          "item": "models/props/cs_militia/militiawindow02_breakable_chunk_04"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_chunk_01"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_chunk_02"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_chunk_03"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_chunk_04"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_chunk_05"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_chunk_06"
+        },
+        {
+          "item": "models/props/cs_militia/wndw01_breakable_chunk_07"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p1a"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p1b"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p1c"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p1d"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p1e"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p2a"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p2b"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p2c"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p2d"
+        },
+        {
+          "item": "models/props/cs_office/computer_keyboard_p2e"
+        },
+        {
+          "item": "models/props/cs_office/computer_monitor_p1"
+        },
+        {
+          "item": "models/props/cs_office/computer_monitor_p1a"
+        },
+        {
+          "item": "models/props/cs_office/computer_monitor_p2"
+        },
+        {
+          "item": "models/props/cs_office/computer_monitor_p2a"
+        },
+        {
+          "item": "models/props/cs_office/projector_gib1"
+        },
+        {
+          "item": "models/props/cs_office/projector_gib2"
+        },
+        {
+          "item": "models/props/cs_office/projector_gib3"
+        },
+        {
+          "item": "models/props/cs_office/projector_p1"
+        },
+        {
+          "item": "models/props/cs_office/projector_p1a"
+        },
+        {
+          "item": "models/props/cs_office/projector_p1b"
+        },
+        {
+          "item": "models/props/cs_office/projector_p2"
+        },
+        {
+          "item": "models/props/cs_office/projector_p2a"
+        },
+        {
+          "item": "models/props/cs_office/projector_p2b"
+        },
+        {
+          "item": "models/props/cs_office/projector_p3"
+        },
+        {
+          "item": "models/props/cs_office/projector_p3a"
+        },
+        {
+          "item": "models/props/cs_office/projector_p3b"
+        },
+        {
+          "item": "models/props/cs_office/projector_p4"
+        },
+        {
+          "item": "models/props/cs_office/projector_p4a"
+        },
+        {
+          "item": "models/props/cs_office/projector_p4b"
+        },
+        {
+          "item": "models/props/cs_office/projector_p5"
+        },
+        {
+          "item": "models/props/cs_office/projector_p6a"
+        },
+        {
+          "item": "models/props/cs_office/projector_p6b"
+        },
+        {
+          "item": "models/props/cs_office/projector_p7a"
+        },
+        {
+          "item": "models/props/cs_office/projector_p7b"
+        },
+        {
+          "item": "models/props/cs_office/projector_remote_p1"
+        },
+        {
+          "item": "models/props/cs_office/projector_remote_p2"
+        },
+        {
+          "item": "models/props/cs_office/radio_p1"
+        },
+        {
+          "item": "models/props/cs_office/radio_p2"
+        },
+        {
+          "item": "models/props/cs_office/radio_p3"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p1a"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_gib1"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_gib2"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p4b"
+        },
+        {
+          "item": "models/props/cs_office/computer_caseb_p3b"
+        },
+        {
+          "item": "models/props/cs_office/tv_plasma_gib1"
+        },
+        {
+          "item": "models/props/cs_office/tv_plasma_gib2"
+        },
+        {
+          "item": "models/props/cs_office/tv_plasma_p2"
+        },
+        {
+          "item": "models/props/cs_office/tv_plasma_p3"
+        },
+        {
+          "item": "models/props/cs_office/tv_plasma_p4"
+        },
+        {
+          "item": "models/props/cs_office/coffee_mug_p1"
+        },
+        {
+          "item": "models/props/cs_office/coffee_mug_p2"
+        },
+        {
+          "item": "models/props/cs_office/coffee_mug_p3"
+        },
+        {
+          "item": "models/props/cs_office/file_box_gib1"
+        },
+        {
+          "item": "models/props/cs_office/file_box_gib2"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p1a"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p1b"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p1c"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p1d"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p2a"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p2b"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p2c"
+        },
+        {
+          "item": "models/props/cs_office/file_box_p2d"
+        },
+        {
+          "item": "models/props/de_dust/grainbasket01c_gib1"
+        },
+        {
+          "item": "models/props/de_dust/grainbasket01c_gib2"
+        },
+        {
+          "item": "models/props/de_inferno/claypot01_damage_01"
+        },
+        {
+          "item": "models/props/de_inferno/claypot01_damage_02"
+        },
+        {
+          "item": "models/props/de_inferno/claypot01_damage_03"
+        },
+        {
+          "item": "models/props/de_inferno/claypot01_damage_04"
+        },
+        {
+          "item": "models/props/de_inferno/claypot02_damage_01"
+        },
+        {
+          "item": "models/props/de_inferno/claypot02_damage_02"
+        },
+        {
+          "item": "models/props/de_inferno/claypot02_damage_03"
+        },
+        {
+          "item": "models/props/de_inferno/claypot02_damage_04"
+        },
+        {
+          "item": "models/props/de_inferno/claypot03_damage_02"
+        },
+        {
+          "item": "models/props/de_inferno/claypot03_damage_03"
+        },
+        {
+          "item": "models/props/de_inferno/claypot03_damage_04"
+        },
+        {
+          "item": "models/props/de_inferno/claypot03_damage_05"
+        },
+        {
+          "item": "models/props/de_inferno/claypot03_damage_06"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p2"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p3"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p4"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p5"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p6"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p7"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p8"
+        },
+        {
+          "item": "models/props/de_inferno/crate_fruit_break_p9"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p2"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p3"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p4"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p5"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p6"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p7"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p8"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit1_p9"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p2"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p3"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p4"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p5"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p6"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p7"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p8"
+        },
+        {
+          "item": "models/props/de_inferno/crates_fruit2_p9"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards_p2"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards_p3"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards_p4"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards_p5"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards_p6"
+        },
+        {
+          "item": "models/props/cs_militia/roofholeboards_p7"
+        },
+        {
+          "item": "models/props/cs_militia/vent01_break_01"
+        },
+        {
+          "item": "models/props/cs_militia/vent01_break_02"
+        },
+        {
+          "item": "models/props/cs_militia/vent01_break_03"
+        },
+        {
+          "item": "models/props/cs_militia/vent01_break_04"
+        },
+        {
+          "item": "models/props/cs_militia/vent01_break_05"
+        },
+        {
+          "item": "models/props/cs_militia/vent01_break_06"
+        },
+        {
+          "item": "models/props/cs_militia/vent01_break_07"
+        },
+        {
+          "item": "models/props/cs_office/plant01_gib1"
+        },
+        {
+          "item": "models/props/cs_office/plant01_gib2"
+        },
+        {
+          "item": "models/props/cs_office/plant01_gib3"
+        },
+        {
+          "item": "models/props/cs_office/plant01_p2"
+        },
+        {
+          "item": "models/props/cs_office/plant01_p3"
+        },
+        {
+          "item": "models/props/cs_office/plant01_p4"
+        },
+        {
+          "item": "models/props/cs_office/plant01_p5"
+        },
+        {
+          "item": "models/props/cs_office/plant01_p6"
+        },
+        {
+          "item": "models/props/cs_office/plant01_p7"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p1"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p2"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p3"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p4"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p5"
+        },
+        {
+          "item": "models/props/cs_office/trash_can_p6"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p1"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p10"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p9"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p11"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p2"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p3"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p4"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p5"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p6"
+        },
+        {
+          "item": "models/props/de_inferno/flower_barrel_p7"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p1"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p2"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p3"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p4"
+        },
+        {
+          "item": "models/props/de_inferno/fountain_bowl_p5"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_01"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_02"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_03"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_04"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_05"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_06"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_07"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_08"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_09"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_10"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_02_damage_11"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_04"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_05"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_06"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_07"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_08"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_09"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_10"
+        },
+        {
+          "item": "models/props/de_inferno/windowbreakable_damage_11"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p1"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p10"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p11"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p9"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p8"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p2"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p3"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p4"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p5"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p6"
+        },
+        {
+          "item": "models/props/de_inferno/wine_barrel_p7"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_01"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_02"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_03"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_04"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_05"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_06"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_07"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_08"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_09"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_10"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_11"
+        },
+        {
+          "item": "models/props/de_prodigy/wood_pallet_debris_12"
+        },
+        {
+          "item": "models/props/de_inferno/tablecoffee_damage_a01"
+        },
+        {
+          "item": "models/props/de_inferno/tablecoffee_damage_a02"
+        },
+        {
+          "item": "models/props/de_inferno/tablecoffee_damage_b01"
+        },
+        {
+          "item": "models/props/de_inferno/tablecoffee_damage_b02"
+        },
+        {
+          "item": "models/props/de_inferno/tablecoffee_damage_b03"
+        },
+        {
+          "item": "models/props/de_inferno/tablecoffee_damage_b04"
+        },
+        {
+          "item": "models/props/cs_office/table_coffee_p1"
+        },
+        {
+          "item": "models/props/cs_office/table_coffee_p2"
+        },
+        {
+          "item": "models/props/cs_office/table_coffee_p3"
+        },
+        {
+          "item": "models/props/de_inferno/splinter_damage_01"
+        },
+        {
+          "item": "models/props/de_inferno/splinter_damage_02"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand_p01"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand_p02"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand_p03"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand_p04"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand_p06"
+        },
+        {
+          "item": "models/props/de_tides/menu_stand_p07"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_02"
+        },
+        {
+          "item": "models/props/de_inferno/bombsiteroofbreak_03"
+        },
+        {
+          "item": "models/props/de_inferno/brokenboard"
+        },
+        {
+          "item": "models/props/de_inferno/brokenboard_damage_01"
+        },
+        {
+          "item": "models/props/de_inferno/brokenboard_damage_02"
+        },
+        {
+          "item": "models/props/de_inferno/chairantique_damage_01"
+        },
+        {
+          "item": "models/props/de_inferno/chairantique_damage_02"
+        },
+        {
+          "item": "models/props/de_inferno/chairantique_damage_03"
+        },
+        {
+          "item": "models/props/de_inferno/chairantique_damage_04"
+        },
+        {
+          "item": "models/props/cs_office/snowman_head"
+        },
+        {
+          "item": "models/props/cs_office/snowman_eye1"
+        },
+        {
+          "item": "models/props/cs_office/snowman_eye2"
+        },
+        {
+          "item": "models/props/cs_office/snowman_mouth1"
+        },
+        {
+          "item": "models/props/cs_office/snowman_nose"
+        }
+      ]
+    }
+  ]
+}

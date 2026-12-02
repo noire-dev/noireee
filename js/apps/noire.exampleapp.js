@@ -45,27 +45,27 @@ function ExampleApp_Exit(id) {
 }
 
 function ExampleApp_Minimize(id) {
-    if (api.window(id, "minimized")) api.window(id, "minimized", 0);
-    else api.window(id, "minimized", 1);
+    if (api.window(id, "minimized")) api.window(id, "minimized", false);
+    else api.window(id, "minimized", true);
 }
 
 function ExampleApp_Pin(id) {
-    if (api.window(id, "pinned")) api.window(id, "pinned", 0);
-    else api.window(id, "pinned", 1);
+    if (api.window(id, "pinned")) api.window(id, "pinned", false);
+    else api.window(id, "pinned", true);
 }
 
 function ExampleApp_Link(id) {
     if (api.window(id, "linked")) {
-        api.window(id, "linked", 0);
+        api.window(id, "linked", false);
     } else {
         ui.teleportWindowToPlayer(id, 128);
-        api.window(id, "linked", 1);
+        api.window(id, "linked", true);
     }
 }
 
 function ExampleApp_Keyboard(id) {
-    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", 0);
-    else api.window(id, "keyboardCapture", 1);
+    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", false);
+    else api.window(id, "keyboardCapture", true);
 }
 
 app.register("noire.exampleapp", "Example App", ExampleApp_Init, ExampleApp_Key, ExampleApp_Call, ExampleApp_Update, ExampleApp_BackgroundUpdate, ExampleApp_Shutdown);

@@ -1,0 +1,378 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "characters",
+      "name": "Characters",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/mossman"
+        },
+        {
+          "item": "models/alyx"
+        },
+        {
+          "item": "models/barney"
+        },
+        {
+          "item": "models/breen"
+        },
+        {
+          "item": "models/eli"
+        },
+        {
+          "item": "models/gman_high"
+        },
+        {
+          "item": "models/kleiner"
+        },
+        {
+          "item": "models/monk"
+        },
+        {
+          "item": "models/odessa"
+        },
+        {
+          "item": "models/vortigaunt"
+        },
+        {
+          "item": "models/vortigaunt_slave"
+        },
+        {
+          "item": "models/dog"
+        },
+        {
+          "item": "models/lamarr"
+        },
+        {
+          "item": "models/humans/group01/female_01"
+        },
+        {
+          "item": "models/humans/group01/female_02"
+        },
+        {
+          "item": "models/humans/group01/female_03"
+        },
+        {
+          "item": "models/humans/group01/female_04"
+        },
+        {
+          "item": "models/humans/group01/female_06"
+        },
+        {
+          "item": "models/humans/group01/female_07"
+        },
+        {
+          "item": "models/humans/group01/male_01"
+        },
+        {
+          "item": "models/humans/group01/male_02"
+        },
+        {
+          "item": "models/humans/group01/male_03"
+        },
+        {
+          "item": "models/humans/group01/male_04"
+        },
+        {
+          "item": "models/humans/group01/male_05"
+        },
+        {
+          "item": "models/humans/group01/male_06"
+        },
+        {
+          "item": "models/humans/group01/male_07"
+        },
+        {
+          "item": "models/humans/group01/male_08"
+        },
+        {
+          "item": "models/humans/group01/male_09"
+        },
+        {
+          "item": "models/humans/group01/male_cheaple"
+        },
+        {
+          "item": "modelshumans/group02/female_01"
+        },
+        {
+          "item": "modelshumans/group02/female_02"
+        },
+        {
+          "item": "modelshumans/group02/female_03"
+        },
+        {
+          "item": "modelshumans/group02/female_04"
+        },
+        {
+          "item": "modelshumans/group02/female_06"
+        },
+        {
+          "item": "modelshumans/group02/female_07"
+        },
+        {
+          "item": "modelshumans/group02/male_01"
+        },
+        {
+          "item": "modelshumans/group02/male_02"
+        },
+        {
+          "item": "modelshumans/group02/male_03"
+        },
+        {
+          "item": "modelshumans/group02/male_04"
+        },
+        {
+          "item": "modelshumans/group02/male_05"
+        },
+        {
+          "item": "modelshumans/group02/male_06"
+        },
+        {
+          "item": "modelshumans/group02/male_07"
+        },
+        {
+          "item": "modelshumans/group02/male_08"
+        },
+        {
+          "item": "modelshumans/group02/male_09"
+        },
+        {
+          "item": "modelshumans/group03/female_01"
+        },
+        {
+          "item": "modelshumans/group03/female_02"
+        },
+        {
+          "item": "modelshumans/group03/female_03"
+        },
+        {
+          "item": "modelshumans/group03/female_04"
+        },
+        {
+          "item": "modelshumans/group03/female_06"
+        },
+        {
+          "item": "modelshumans/group03/female_07"
+        },
+        {
+          "item": "modelshumans/group03/male_01"
+        },
+        {
+          "item": "modelshumans/group03/male_02"
+        },
+        {
+          "item": "modelshumans/group03/male_03"
+        },
+        {
+          "item": "modelshumans/group03/male_04"
+        },
+        {
+          "item": "modelshumans/group03/male_05"
+        },
+        {
+          "item": "modelshumans/group03/male_06"
+        },
+        {
+          "item": "modelshumans/group03/male_07"
+        },
+        {
+          "item": "modelshumans/group03/male_08"
+        },
+        {
+          "item": "modelshumans/group03/male_09"
+        },
+        {
+          "item": "modelshumans/group03m/female_01"
+        },
+        {
+          "item": "modelshumans/group03m/female_02"
+        },
+        {
+          "item": "modelshumans/group03m/female_03"
+        },
+        {
+          "item": "modelshumans/group03m/female_04"
+        },
+        {
+          "item": "modelshumans/group03m/female_06"
+        },
+        {
+          "item": "modelshumans/group03m/female_07"
+        },
+        {
+          "item": "modelshumans/group03m/male_01"
+        },
+        {
+          "item": "modelshumans/group03m/male_02"
+        },
+        {
+          "item": "modelshumans/group03m/male_03"
+        },
+        {
+          "item": "modelshumans/group03m/male_04"
+        },
+        {
+          "item": "modelshumans/group03m/male_05"
+        },
+        {
+          "item": "modelshumans/group03m/male_06"
+        },
+        {
+          "item": "modelshumans/group03m/male_07"
+        },
+        {
+          "item": "modelshumans/group03m/male_08"
+        },
+        {
+          "item": "modelshumans/group03m/male_09"
+        },
+        {
+          "item": "models/police"
+        },
+        {
+          "item": "models/combine_soldier"
+        },
+        {
+          "item": "models/combine_soldier"
+        },
+        {
+          "item": "models/combine_soldier_prisonguard"
+        },
+        {
+          "item": "models/combine_soldier_prisonguard"
+        },
+        {
+          "item": "models/combine_super_soldier"
+        },
+        {
+          "item": "models/stalker"
+        },
+        {
+          "item": "models/combine_strider"
+        },
+        {
+          "item": "models/gunship"
+        },
+        {
+          "item": "models/combine_dropship"
+        },
+        {
+          "item": "models/combine_scanner"
+        },
+        {
+          "item": "models/shield_scanner"
+        },
+        {
+          "item": "models/manhack"
+        },
+        {
+          "item": "models/props_combine/combine_mine01"
+        },
+        {
+          "item": "models/roller"
+        },
+        {
+          "item": "models/roller_spikes"
+        },
+        {
+          "item": "models/combine_turrets/floor_turret"
+        },
+        {
+          "item": "models/advisor"
+        },
+        {
+          "item": "models/mortarsynth"
+        },
+        {
+          "item": "models/synth"
+        },
+        {
+          "item": "models/soldier_stripped"
+        },
+        {
+          "item": "models/ichthyosaur"
+        },
+        {
+          "item": "models/pigeon"
+        },
+        {
+          "item": "models/crow"
+        },
+        {
+          "item": "models/seagull"
+        },
+        {
+          "item": "models/leech"
+        },
+        {
+          "item": "models/barnacle"
+        },
+        {
+          "item": "models/antlion"
+        },
+        {
+          "item": "models/antlion"
+        },
+        {
+          "item": "models/antlion"
+        },
+        {
+          "item": "models/antlion"
+        },
+        {
+          "item": "models/antlion_guard"
+        },
+        {
+          "item": "models/headcrabclassic"
+        },
+        {
+          "item": "models/zombie/classic"
+        },
+        {
+          "item": "models/zombie/classic_legs"
+        },
+        {
+          "item": "models/zombie/classic_torso"
+        },
+        {
+          "item": "models/headcrab"
+        },
+        {
+          "item": "models/gibs/fast_zombie_torso"
+        },
+        {
+          "item": "models/zombie/fast_torso"
+        },
+        {
+          "item": "models/zombie/fast"
+        },
+        {
+          "item": "models/gibs/fast_zombie_legs"
+        },
+        {
+          "item": "models/headcrabblack"
+        },
+        {
+          "item": "models/zombie/poison"
+        },
+        {
+          "item": "models/humans/charple01"
+        },
+        {
+          "item": "models/humans/charple02"
+        },
+        {
+          "item": "models/humans/charple03"
+        },
+        {
+          "item": "models/humans/charple04"
+        },
+        {
+          "item": "models/humans/corpse1"
+        }
+      ]
+    }
+  ]
+}

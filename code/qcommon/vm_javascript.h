@@ -98,6 +98,7 @@ typedef enum {
 	VM_LISTADDFILES,
 	VM_LISTCLEAR,
 	VM_SETMARGIN,
+	VM_GETELEMENTTEXTWIDTH,
 } vmcall_t;
 
 void VMCall(int func_id);

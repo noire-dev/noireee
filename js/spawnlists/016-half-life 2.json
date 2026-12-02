@@ -1,0 +1,114 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "half-life-2",
+      "name": "Half-Life 2",
+      "icon": "textures/games/16/hl2",
+      "items": [
+        {
+          "item": "models/effects/combineball"
+        },
+        {
+          "item": "models/effects/portalfunnel"
+        },
+        {
+          "item": "models/effects/portalrift"
+        },
+        {
+          "item": "models/effects/splode"
+        },
+        {
+          "item": "models/props_combine/portalskydome"
+        },
+        {
+          "item": "models/props_combine/portalball"
+        },
+        {
+          "item": "models/effects/splodearc"
+        },
+        {
+          "item": "models/effects/splodeglass"
+        },
+        {
+          "item": "models/props_combine/stasisvortex"
+        },
+        {
+          "item": "models/props_combine/stasisshield"
+        },
+        {
+          "item": "models/effects/vol_light"
+        },
+        {
+          "item": "models/effects/vol_light128x128"
+        },
+        {
+          "item": "models/effects/vol_light128x256"
+        },
+        {
+          "item": "models/effects/vol_light128x384"
+        },
+        {
+          "item": "models/effects/vol_light128x512"
+        },
+        {
+          "item": "models/effects/vol_light256x384"
+        },
+        {
+          "item": "models/effects/vol_light256x512"
+        },
+        {
+          "item": "models/effects/vol_light64x128"
+        },
+        {
+          "item": "models/effects/vol_light64x256"
+        },
+        {
+          "item": "models/editor/air_node"
+        },
+        {
+          "item": "models/editor/air_node_hint"
+        },
+        {
+          "item": "models/editor/axis_helper"
+        },
+        {
+          "item": "models/editor/axis_helper_thick"
+        },
+        {
+          "item": "models/editor/camera"
+        },
+        {
+          "item": "models/editor/climb_node"
+        },
+        {
+          "item": "models/editor/cone_helper"
+        },
+        {
+          "item": "models/editor/ground_node"
+        },
+        {
+          "item": "models/editor/ground_node_hint"
+        },
+        {
+          "item": "models/editor/node_hint"
+        },
+        {
+          "item": "models/editor/overlay_helper"
+        },
+        {
+          "item": "models/editor/playerstart"
+        },
+        {
+          "item": "models/editor/scriptedsequence"
+        },
+        {
+          "item": "models/editor/spot"
+        },
+        {
+          "item": "models/editor/spot_cone"
+        }
+      ]
+    }
+  ]
+}

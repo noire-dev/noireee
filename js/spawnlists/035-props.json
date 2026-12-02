@@ -1,0 +1,1248 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "props",
+      "name": "Props",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/props_2fort/bullskull001"
+        },
+        {
+          "item": "models/props_2fort/chalkboard01"
+        },
+        {
+          "item": "models/props_2fort/chimney003"
+        },
+        {
+          "item": "models/props_2fort/chimney005"
+        },
+        {
+          "item": "models/props_2fort/chimney006"
+        },
+        {
+          "item": "models/props_2fort/chimney007"
+        },
+        {
+          "item": "models/props_2fort/coffeemachine"
+        },
+        {
+          "item": "models/props_2fort/coffeepot"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal001"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal002"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal003"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal004"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal005"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal006"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal007"
+        },
+        {
+          "item": "models/props_2fort/corrugated_metal_cluster001"
+        },
+        {
+          "item": "models/props_2fort/cow001_reference"
+        },
+        {
+          "item": "models/props_2fort/fire_extinguisher"
+        },
+        {
+          "item": "models/props_2fort/fire_extinguisher_cabinet01"
+        },
+        {
+          "item": "models/props_2fort/frog"
+        },
+        {
+          "item": "models/props_2fort/grainconveyor001"
+        },
+        {
+          "item": "models/props_2fort/groundlight001"
+        },
+        {
+          "item": "models/props_2fort/groundlight002"
+        },
+        {
+          "item": "models/props_2fort/groundlight003"
+        },
+        {
+          "item": "models/props_2fort/hardhat001"
+        },
+        {
+          "item": "models/props_2fort/horseshoe001"
+        },
+        {
+          "item": "models/props_2fort/hose001"
+        },
+        {
+          "item": "models/props_2fort/hubcap"
+        },
+        {
+          "item": "models/props_2fort/ladder001"
+        },
+        {
+          "item": "models/props_2fort/lantern001"
+        },
+        {
+          "item": "models/props_2fort/lantern001_off"
+        },
+        {
+          "item": "models/props_2fort/lightbulb001"
+        },
+        {
+          "item": "models/props_2fort/locker001"
+        },
+        {
+          "item": "models/props_2fort/lunchbag"
+        },
+        {
+          "item": "models/props_2fort/metalbucket001"
+        },
+        {
+          "item": "models/props_2fort/milkjug001"
+        },
+        {
+          "item": "models/props_2fort/miningcrate001"
+        },
+        {
+          "item": "models/props_2fort/miningcrate002"
+        },
+        {
+          "item": "models/props_2fort/mop_and_bucket"
+        },
+        {
+          "item": "models/props_2fort/oildrum"
+        },
+        {
+          "item": "models/props_2fort/pick001"
+        },
+        {
+          "item": "models/props_2fort/propane_tank_tall01"
+        },
+        {
+          "item": "models/props_2fort/roof_metal001"
+        },
+        {
+          "item": "models/props_2fort/roof_metal002"
+        },
+        {
+          "item": "models/props_2fort/roof_metal003"
+        },
+        {
+          "item": "models/props_2fort/sink001"
+        },
+        {
+          "item": "models/props_2fort/sniper_fence01"
+        },
+        {
+          "item": "models/props_2fort/sniper_fence02"
+        },
+        {
+          "item": "models/props_2fort/tank001"
+        },
+        {
+          "item": "models/props_2fort/tank002"
+        },
+        {
+          "item": "models/props_2fort/telephone001"
+        },
+        {
+          "item": "models/props_2fort/telephonepole001"
+        },
+        {
+          "item": "models/props_2fort/telephonepole001_skybox"
+        },
+        {
+          "item": "models/props_2fort/thermos"
+        },
+        {
+          "item": "models/props_2fort/tire001"
+        },
+        {
+          "item": "models/props_2fort/tire002"
+        },
+        {
+          "item": "models/props_2fort/tire003"
+        },
+        {
+          "item": "models/props_2fort/tracks001"
+        },
+        {
+          "item": "models/props_2fort/trainwheel001"
+        },
+        {
+          "item": "models/props_2fort/trainwheel002"
+        },
+        {
+          "item": "models/props_2fort/trainwheel003"
+        },
+        {
+          "item": "models/props_2fort/trainwheel004"
+        },
+        {
+          "item": "models/props_2fort/wagonwheel001"
+        },
+        {
+          "item": "models/props_2fort/wastebasket01"
+        },
+        {
+          "item": "models/props_2fort/waterpump001"
+        },
+        {
+          "item": "models/props_2fort/weathervane001"
+        },
+        {
+          "item": "models/props_badlands/barrel01"
+        },
+        {
+          "item": "models/props_badlands/barrel02"
+        },
+        {
+          "item": "models/props_badlands/barrel03"
+        },
+        {
+          "item": "models/props_badlands/barrel_flatbed01"
+        },
+        {
+          "item": "models/props_farm/air_intake"
+        },
+        {
+          "item": "models/props_farm/box_cluster01"
+        },
+        {
+          "item": "models/props_farm/box_cluster02"
+        },
+        {
+          "item": "models/props_farm/concrete_block001"
+        },
+        {
+          "item": "models/props_farm/concrete_pipe001"
+        },
+        {
+          "item": "models/props_farm/concrete_pipe002"
+        },
+        {
+          "item": "models/props_farm/drain_pipe001"
+        },
+        {
+          "item": "models/props_farm/haypile001"
+        },
+        {
+          "item": "models/props_farm/oilcan01"
+        },
+        {
+          "item": "models/props_farm/oilcan01b"
+        },
+        {
+          "item": "models/props_farm/oilcan02"
+        },
+        {
+          "item": "models/props_farm/padlock"
+        },
+        {
+          "item": "models/props_farm/paint_can001"
+        },
+        {
+          "item": "models/props_farm/paint_can002"
+        },
+        {
+          "item": "models/props_farm/pallet001"
+        },
+        {
+          "item": "models/props_farm/roof_vent001"
+        },
+        {
+          "item": "models/props_farm/shelf_props01"
+        },
+        {
+          "item": "models/props_farm/spool_rope"
+        },
+        {
+          "item": "models/props_farm/spool_wire"
+        },
+        {
+          "item": "models/props_farm/stairs_wood001a"
+        },
+        {
+          "item": "models/props_farm/stairs_wood001b"
+        },
+        {
+          "item": "models/props_farm/tools_fork"
+        },
+        {
+          "item": "models/props_farm/tools_rope"
+        },
+        {
+          "item": "models/props_farm/tools_shovel"
+        },
+        {
+          "item": "models/props_farm/tractor_tire001"
+        },
+        {
+          "item": "models/props_farm/vent001"
+        },
+        {
+          "item": "models/props_farm/water_spigot"
+        },
+        {
+          "item": "models/props_farm/welding_machine01"
+        },
+        {
+          "item": "models/props_farm/wood_pile"
+        },
+        {
+          "item": "models/props_farm/wood_shack001"
+        },
+        {
+          "item": "models/props_farm/wood_support001"
+        },
+        {
+          "item": "models/props_farm/wooden_barrel"
+        },
+        {
+          "item": "models/props_forest/wood_patch1"
+        },
+        {
+          "item": "models/props_forest/wood_patch1_small"
+        },
+        {
+          "item": "models/props_forest/wood_patch2"
+        },
+        {
+          "item": "models/props_forest/wood_patch2_small"
+        },
+        {
+          "item": "models/props_forest/wood_patch3"
+        },
+        {
+          "item": "models/props_forest/wood_patch3_small"
+        },
+        {
+          "item": "models/props_forest/wood_patch4"
+        },
+        {
+          "item": "models/props_forest/wood_patch4_small"
+        },
+        {
+          "item": "models/props_forest/wood_pile"
+        },
+        {
+          "item": "models/props_forest/wood_pile_short"
+        },
+        {
+          "item": "models/props_forest/wood_platform1"
+        },
+        {
+          "item": "models/props_forest/wood_platform2"
+        },
+        {
+          "item": "models/props_forest/wood_platform3"
+        },
+        {
+          "item": "models/props_forest/wood_stairs128"
+        },
+        {
+          "item": "models/props_forest/wood_stairs48"
+        },
+        {
+          "item": "models/props_forest/wood_stairs96"
+        },
+        {
+          "item": "models/props_forest/basketball_hoop"
+        },
+        {
+          "item": "models/props_forest/bird"
+        },
+        {
+          "item": "models/props_forest/kitchen_shelf"
+        },
+        {
+          "item": "models/props_forest/kitchen_stove"
+        },
+        {
+          "item": "models/props_forest/milk_crate"
+        },
+        {
+          "item": "models/props_forest/saw_blade"
+        },
+        {
+          "item": "models/props_forest/saw_blade_large"
+        },
+        {
+          "item": "models/props_forest/train_engine_01"
+        },
+        {
+          "item": "models/props_forest/train_tunnel_01"
+        },
+        {
+          "item": "models/props_forest/wheelbarrow"
+        },
+        {
+          "item": "models/props_forest/woodpile_indoor"
+        },
+        {
+          "item": "models/props_gameplay/ball001"
+        },
+        {
+          "item": "models/props_gameplay/barbell"
+        },
+        {
+          "item": "models/props_gameplay/bottle001"
+        },
+        {
+          "item": "models/props_gameplay/can_crushed001"
+        },
+        {
+          "item": "models/props_gameplay/can_crushed002"
+        },
+        {
+          "item": "models/props_gameplay/cap_point_base"
+        },
+        {
+          "item": "models/props_gameplay/foot_spray_can01"
+        },
+        {
+          "item": "models/props_gameplay/haybale"
+        },
+        {
+          "item": "models/props_gameplay/orange_cone001"
+        },
+        {
+          "item": "models/props_gameplay/pill_bottle01"
+        },
+        {
+          "item": "models/props_gameplay/resupply_locker"
+        },
+        {
+          "item": "models/props_gameplay/sewer_entrance01"
+        },
+        {
+          "item": "models/props_gameplay/sewer_entrance02"
+        },
+        {
+          "item": "models/props_gameplay/sign_barricade001a"
+        },
+        {
+          "item": "models/props_gameplay/sign_gameplay01"
+        },
+        {
+          "item": "models/props_gameplay/sign_gameplay01_hanging01"
+        },
+        {
+          "item": "models/props_gameplay/sign_gameplay01_sm"
+        },
+        {
+          "item": "models/props_gameplay/sign_gameplay01_witharrow_l_sm"
+        },
+        {
+          "item": "models/props_gameplay/sign_gameplay01_witharrow_r_sm"
+        },
+        {
+          "item": "models/props_gameplay/sign_gameplay01_witharrow_l"
+        },
+        {
+          "item": "models/props_gameplay/sign_gameplay01_witharrow_r"
+        },
+        {
+          "item": "models/props_gameplay/sign_wood_cap001"
+        },
+        {
+          "item": "models/props_gameplay/sign_wood_cap002"
+        },
+        {
+          "item": "models/props_gameplay/tape_wrap"
+        },
+        {
+          "item": "models/props_gameplay/towel_rack"
+        },
+        {
+          "item": "models/props_gameplay/uniform_locker"
+        },
+        {
+          "item": "models/props_gameplay/uniform_locker_pj"
+        },
+        {
+          "item": "models/props_gameplay/weight_scale"
+        },
+        {
+          "item": "models/props_granary/grain_sack"
+        },
+        {
+          "item": "models/props_granary/hay_bale_round_skybox"
+        },
+        {
+          "item": "models/props_granary/rocket_launchpad1"
+        },
+        {
+          "item": "models/props_granary/rocket_launchpad2"
+        },
+        {
+          "item": "models/props_granary/rocket_launchpad3"
+        },
+        {
+          "item": "models/props_halloween/bombonomicon"
+        },
+        {
+          "item": "models/props_halloween/candle"
+        },
+        {
+          "item": "models/props_halloween/candle_cluster"
+        },
+        {
+          "item": "models/props_halloween/smlprop_spider"
+        },
+        {
+          "item": "models/props_halloween/tombstone_02"
+        },
+        {
+          "item": "models/props_halloween/tombstone_01"
+        },
+        {
+          "item": "models/props_halloween/smlprop_bat"
+        },
+        {
+          "item": "models/props_halloween/pumpkin_loot"
+        },
+        {
+          "item": "models/props_halloween/smlprop_ghost"
+        },
+        {
+          "item": "models/props_halloween/jackolantern_01"
+        },
+        {
+          "item": "models/props_halloween/jackolantern_02"
+        },
+        {
+          "item": "models/props_halloween/mann_manor_sign_01"
+        },
+        {
+          "item": "models/props_halloween/pumpkin_01"
+        },
+        {
+          "item": "models/props_halloween/pumpkin_02"
+        },
+        {
+          "item": "models/props_halloween/pumpkin_03"
+        },
+        {
+          "item": "models/props_halloween/pumpkin_explode"
+        },
+        {
+          "item": "models/props_harbor/blue_letter_sign_harbor01_ref"
+        },
+        {
+          "item": "models/props_harbor/bucket_elevator_harbor"
+        },
+        {
+          "item": "models/props_harbor/foundry_cauldron_harbor"
+        },
+        {
+          "item": "models/props_harbor/plates_harbor"
+        },
+        {
+          "item": "models/props_harbor/plates_harbor2"
+        },
+        {
+          "item": "models/props_harbor/plates_harbor3"
+        },
+        {
+          "item": "models/props_harbor/plates_harbor4"
+        },
+        {
+          "item": "models/props_harbor/red_letter_sign_harbor01_ref"
+        },
+        {
+          "item": "models/props_hydro/alpha_electric_logo"
+        },
+        {
+          "item": "models/props_hydro/barrel_crate"
+        },
+        {
+          "item": "models/props_hydro/barrel_crate_half"
+        },
+        {
+          "item": "models/props_hydro/cap_point_arrow"
+        },
+        {
+          "item": "models/props_hydro/cap_point_arrow_small"
+        },
+        {
+          "item": "models/props_hydro/construction_light"
+        },
+        {
+          "item": "models/props_hydro/dumptruck"
+        },
+        {
+          "item": "models/props_hydro/dumptruck_empty"
+        },
+        {
+          "item": "models/props_hydro/keg_large"
+        },
+        {
+          "item": "models/props_hydro/road_bumper01"
+        },
+        {
+          "item": "models/props_hydro/small_substation1"
+        },
+        {
+          "item": "models/props_hydro/substation_transformer01"
+        },
+        {
+          "item": "models/props_hydro/water_barrel"
+        },
+        {
+          "item": "models/props_hydro/water_barrel_cluster"
+        },
+        {
+          "item": "models/props_hydro/water_barrel_cluster2"
+        },
+        {
+          "item": "models/props_hydro/water_barrel_cluster3"
+        },
+        {
+          "item": "models/props_hydro/water_barrel_large"
+        },
+        {
+          "item": "models/props_hydro/water_machinery1"
+        },
+        {
+          "item": "models/props_hydro/water_machinery2"
+        },
+        {
+          "item": "models/props_hydro/water_machinery3"
+        },
+        {
+          "item": "models/props_hydro/water_machinery4"
+        },
+        {
+          "item": "models/props_lakeside/wood_crate_01"
+        },
+        {
+          "item": "models/props_lights/flood_light_base001"
+        },
+        {
+          "item": "models/props_lights/flood_light_left001"
+        },
+        {
+          "item": "models/props_lights/flood_light_right001"
+        },
+        {
+          "item": "models/props_lights/hangingbulb"
+        },
+        {
+          "item": "models/props_lights/light_cone_farm"
+        },
+        {
+          "item": "models/props_lights/light_cone_farm_32"
+        },
+        {
+          "item": "models/props_lights/light_fluorescent_basement"
+        },
+        {
+          "item": "models/props_lights/light_fluorescent_farm"
+        },
+        {
+          "item": "models/props_lights/light_fluorescent_farm_124"
+        },
+        {
+          "item": "models/props_lights/spotlight001a"
+        },
+        {
+          "item": "models/props_lights/walllight001a"
+        },
+        {
+          "item": "models/props_manor/baby_grand_01"
+        },
+        {
+          "item": "models/props_manor/banner_01"
+        },
+        {
+          "item": "models/props_manor/bookcase_132_01"
+        },
+        {
+          "item": "models/props_manor/bookcase_132_02"
+        },
+        {
+          "item": "models/props_manor/bookcase_132_03"
+        },
+        {
+          "item": "models/props_manor/bookpile_01"
+        },
+        {
+          "item": "models/props_manor/candelabra_01"
+        },
+        {
+          "item": "models/props_manor/cardboard_box_set_01"
+        },
+        {
+          "item": "models/props_manor/cardboard_box_set_02"
+        },
+        {
+          "item": "models/props_manor/chair_01"
+        },
+        {
+          "item": "models/props_manor/chandelier_01"
+        },
+        {
+          "item": "models/props_manor/coffin_01"
+        },
+        {
+          "item": "models/props_manor/coffin_02"
+        },
+        {
+          "item": "models/props_manor/couch_01"
+        },
+        {
+          "item": "models/props_manor/curtains_01"
+        },
+        {
+          "item": "models/props_manor/curtains_02"
+        },
+        {
+          "item": "models/props_manor/doorframe_01"
+        },
+        {
+          "item": "models/props_manor/gravestone_01"
+        },
+        {
+          "item": "models/props_manor/gravestone_02"
+        },
+        {
+          "item": "models/props_manor/gravestone_03"
+        },
+        {
+          "item": "models/props_manor/gravestone_04"
+        },
+        {
+          "item": "models/props_manor/gravestone_05"
+        },
+        {
+          "item": "models/props_manor/gravestone_06"
+        },
+        {
+          "item": "models/props_manor/gravestone_07"
+        },
+        {
+          "item": "models/props_manor/gravestone_08"
+        },
+        {
+          "item": "models/props_manor/ornate_rug_01"
+        },
+        {
+          "item": "models/props_manor/painting_02"
+        },
+        {
+          "item": "models/props_manor/painting_03"
+        },
+        {
+          "item": "models/props_manor/painting_04"
+        },
+        {
+          "item": "models/props_manor/painting_05"
+        },
+        {
+          "item": "models/props_manor/painting_06"
+        },
+        {
+          "item": "models/props_manor/painting_07"
+        },
+        {
+          "item": "models/props_manor/portrait_01"
+        },
+        {
+          "item": "models/props_manor/table_01"
+        },
+        {
+          "item": "models/props_manor/table_02"
+        },
+        {
+          "item": "models/props_manor/table_03"
+        },
+        {
+          "item": "models/props_manor/tarp_01"
+        },
+        {
+          "item": "models/props_manor/tractor_01"
+        },
+        {
+          "item": "models/props_manor/trailer_01"
+        },
+        {
+          "item": "models/props_manor/vase_01"
+        },
+        {
+          "item": "models/props_medieval/anvil"
+        },
+        {
+          "item": "models/props_medieval/bar_bench"
+        },
+        {
+          "item": "models/props_medieval/bar_table"
+        },
+        {
+          "item": "models/props_medieval/blacksmith_hammer"
+        },
+        {
+          "item": "models/props_medieval/blacksmith_tongs"
+        },
+        {
+          "item": "models/props_medieval/brazier"
+        },
+        {
+          "item": "models/props_medieval/fort_wall"
+        },
+        {
+          "item": "models/props_medieval/fort_wall_short"
+        },
+        {
+          "item": "models/props_medieval/medieval_door"
+        },
+        {
+          "item": "models/props_medieval/medieval_door_frame"
+        },
+        {
+          "item": "models/props_medieval/medieval_doorandframe"
+        },
+        {
+          "item": "models/props_medieval/medieval_resupply"
+        },
+        {
+          "item": "models/props_medieval/medieval_scroll"
+        },
+        {
+          "item": "models/props_medieval/medieval_small_window"
+        },
+        {
+          "item": "models/props_medieval/medieval_small_window_frame"
+        },
+        {
+          "item": "models/props_medieval/medieval_tall_window"
+        },
+        {
+          "item": "models/props_medieval/medieval_tall_window_frame"
+        },
+        {
+          "item": "models/props_medieval/pictureframe001"
+        },
+        {
+          "item": "models/props_medieval/portcullis"
+        },
+        {
+          "item": "models/props_medieval/portcullis_small"
+        },
+        {
+          "item": "models/props_medieval/sconce"
+        },
+        {
+          "item": "models/props_medieval/torch"
+        },
+        {
+          "item": "models/props_medieval/training_dummy"
+        },
+        {
+          "item": "models/props_medieval/medieval_meat"
+        },
+        {
+          "item": "models/props_medieval/target/target"
+        },
+        {
+          "item": "models/props_mining/billboard001"
+        },
+        {
+          "item": "models/props_mining/billboard002"
+        },
+        {
+          "item": "models/props_mining/billboard_skybox001"
+        },
+        {
+          "item": "models/props_mining/cranehook001"
+        },
+        {
+          "item": "models/props_mining/crank01"
+        },
+        {
+          "item": "models/props_mining/crank02"
+        },
+        {
+          "item": "models/props_mining/ingot001"
+        },
+        {
+          "item": "models/props_mining/sign001"
+        },
+        {
+          "item": "models/props_mining/watertower"
+        },
+        {
+          "item": "models/props_mining/watertower002"
+        },
+        {
+          "item": "models/props_movies/campervan/campervan"
+        },
+        {
+          "item": "models/props_mvm/barrel_crate"
+        },
+        {
+          "item": "models/props_mvm/mann_hatch_destruction_mvm_deathpit"
+        },
+        {
+          "item": "models/props_mvm/memoboard"
+        },
+        {
+          "item": "models/props_mvm/mvm_coaltown_sign"
+        },
+        {
+          "item": "models/props_mvm/mvm_human_skull"
+        },
+        {
+          "item": "models/props_mvm/mvm_museum_case"
+        },
+        {
+          "item": "models/props_mvm/mvm_museum_pedestal"
+        },
+        {
+          "item": "models/props_mvm/mvm_museum_phone"
+        },
+        {
+          "item": "models/props_mvm/mvm_museum_phone_board"
+        },
+        {
+          "item": "models/props_mvm/mvm_museum_plaque001"
+        },
+        {
+          "item": "models/props_mvm/office_window_vent"
+        },
+        {
+          "item": "models/props_mvm/oildrum"
+        },
+        {
+          "item": "models/props_mvm/sack_flat"
+        },
+        {
+          "item": "models/props_mvm/sack_stack"
+        },
+        {
+          "item": "models/props_mvm/sack_stack_pallet"
+        },
+        {
+          "item": "models/props_soho/arch001"
+        },
+        {
+          "item": "models/props_soho/redsign001"
+        },
+        {
+          "item": "models/props_soho/blusign001"
+        },
+        {
+          "item": "models/props_soho/bookstand001"
+        },
+        {
+          "item": "models/props_soho/bookstand002"
+        },
+        {
+          "item": "models/props_soho/bottlecrate001"
+        },
+        {
+          "item": "models/props_soho/bulb001"
+        },
+        {
+          "item": "models/props_soho/bus001"
+        },
+        {
+          "item": "models/props_soho/lightpole001b"
+        },
+        {
+          "item": "models/props_soho/trashbag001"
+        },
+        {
+          "item": "models/props_spytech/bench001a"
+        },
+        {
+          "item": "models/props_spytech/bench001b"
+        },
+        {
+          "item": "models/props_spytech/binder001"
+        },
+        {
+          "item": "models/props_spytech/chair"
+        },
+        {
+          "item": "models/props_spytech/computer_low"
+        },
+        {
+          "item": "models/props_spytech/computer_printer"
+        },
+        {
+          "item": "models/props_spytech/control_room_console01"
+        },
+        {
+          "item": "models/props_spytech/control_room_console02"
+        },
+        {
+          "item": "models/props_spytech/control_room_console03"
+        },
+        {
+          "item": "models/props_spytech/control_room_console04"
+        },
+        {
+          "item": "models/props_spytech/corkboard01"
+        },
+        {
+          "item": "models/props_spytech/exit_sign01"
+        },
+        {
+          "item": "models/props_spytech/fire_bell02"
+        },
+        {
+          "item": "models/props_spytech/hanging_ceiling_lamp"
+        },
+        {
+          "item": "models/props_spytech/intercom"
+        },
+        {
+          "item": "models/props_spytech/radar002"
+        },
+        {
+          "item": "models/props_spytech/rocket002_skybox"
+        },
+        {
+          "item": "models/props_spytech/siren"
+        },
+        {
+          "item": "models/props_spytech/siren001"
+        },
+        {
+          "item": "models/props_spytech/terminal_chair"
+        },
+        {
+          "item": "models/props_spytech/time_card_machine"
+        },
+        {
+          "item": "models/props_spytech/time_card_rack"
+        },
+        {
+          "item": "models/props_spytech/tv001"
+        },
+        {
+          "item": "models/props_spytech/wall_clock"
+        },
+        {
+          "item": "models/props_spytech/watercooler"
+        },
+        {
+          "item": "models/props_spytech/work_table001"
+        },
+        {
+          "item": "models/props_swamp/chainsaw"
+        },
+        {
+          "item": "models/props_swamp/crate_ref"
+        },
+        {
+          "item": "models/props_swamp/ropepile"
+        },
+        {
+          "item": "models/props_swamp/row_boat_ref"
+        },
+        {
+          "item": "models/props_swamp/airboat"
+        },
+        {
+          "item": "models/props_swamp/anchor_small"
+        },
+        {
+          "item": "models/props_swamp/bug_zapper"
+        },
+        {
+          "item": "models/props_swamp/buoy_ref"
+        },
+        {
+          "item": "models/props_swamp/connected_buoy"
+        },
+        {
+          "item": "models/props_swamp/man_box"
+        },
+        {
+          "item": "models/props_swamp/oildrum_open"
+        },
+        {
+          "item": "models/props_swamp/trophy_bass"
+        },
+        {
+          "item": "models/props_swamp/trophy_deer"
+        },
+        {
+          "item": "models/props_swamp/lamp_post001"
+        },
+        {
+          "item": "models/props_swamp/landrover"
+        },
+        {
+          "item": "models/props_swamp/railing_post"
+        },
+        {
+          "item": "models/props_swamp/signpost001"
+        },
+        {
+          "item": "models/props_swamp/picnic_table"
+        },
+        {
+          "item": "models/props_swamp/swamp_door"
+        },
+        {
+          "item": "models/props_training/target_demoman"
+        },
+        {
+          "item": "models/props_training/target_engineer"
+        },
+        {
+          "item": "models/props_training/target_heavy"
+        },
+        {
+          "item": "models/props_training/target_medic"
+        },
+        {
+          "item": "models/props_training/target_pyro"
+        },
+        {
+          "item": "models/props_training/target_scout"
+        },
+        {
+          "item": "models/props_training/target_sniper"
+        },
+        {
+          "item": "models/props_training/target_soldier"
+        },
+        {
+          "item": "models/props_training/target_spy"
+        },
+        {
+          "item": "models/props_trainyard/bomb_cart"
+        },
+        {
+          "item": "models/props_trainyard/bomb_cart_red"
+        },
+        {
+          "item": "models/props_trainyard/beer_keg001"
+        },
+        {
+          "item": "models/props_trainyard/blast_furnace_skybox001"
+        },
+        {
+          "item": "models/props_trainyard/cap_light"
+        },
+        {
+          "item": "models/props_trainyard/cart_base_separate"
+        },
+        {
+          "item": "models/props_trainyard/cart_bomb_separate"
+        },
+        {
+          "item": "models/props_trainyard/distillery_barrel001"
+        },
+        {
+          "item": "models/props_trainyard/loading_tower"
+        },
+        {
+          "item": "models/props_trainyard/metal_watertower001"
+        },
+        {
+          "item": "models/props_trainyard/metal_watertower002"
+        },
+        {
+          "item": "models/props_trainyard/train_billboard001"
+        },
+        {
+          "item": "models/props_trainyard/train_loader001"
+        },
+        {
+          "item": "models/props_trainyard/train_sign002"
+        },
+        {
+          "item": "models/props_trainyard/train_signal_skybox002"
+        },
+        {
+          "item": "models/props_vehicles/mining_car_metal"
+        },
+        {
+          "item": "models/props_vehicles/mining_cart_supplies001"
+        },
+        {
+          "item": "models/props_vehicles/mining_cart_supplies002"
+        },
+        {
+          "item": "models/props_vehicles/pickup03"
+        },
+        {
+          "item": "models/props_vehicles/train_boxcar"
+        },
+        {
+          "item": "models/props_vehicles/train_boxcar_noladder"
+        },
+        {
+          "item": "models/props_vehicles/train_caboose"
+        },
+        {
+          "item": "models/props_vehicles/train_engine"
+        },
+        {
+          "item": "models/props_vehicles/train_enginecar"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar_bed"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar_container"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar_container_01b"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar_container_01c"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar_container_doorl"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar_container_doorr"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar_leveltop"
+        },
+        {
+          "item": "models/props_vehicles/train_orecar"
+        },
+        {
+          "item": "models/props_vehicles/train_rockets"
+        },
+        {
+          "item": "models/props_vehicles/train_tankcar"
+        },
+        {
+          "item": "models/props_viaduct_event/skull_island01"
+        },
+        {
+          "item": "models/props_well/computer_cart01"
+        },
+        {
+          "item": "models/props_well/computer_cart02"
+        }
+      ]
+    }
+  ]
+}

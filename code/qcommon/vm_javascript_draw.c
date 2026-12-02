@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
 
 #include "vm_javascript.h"
+#include <math.h>
 
 float color_empty[4] = {0.00f, 0.00f, 0.00f, 0.00f};
 float color_black[4] = {0.00f, 0.00f, 0.00f, 1.00f};
@@ -128,6 +129,7 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 	int codepoint, bytesRead;
 	int fontIndex = 0, currentIndex = 0;
 	float currentDrawChar = 0.00;
+	float maxLineWidth = 0.00;
 	float glyphsPerRow = 4096.0 / 256.0;
 	float glyphTexSize = 256.0 / 4096.0;
 	const char* formatStyle = "Regular";
@@ -215,7 +217,6 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 			continue;
 		}
 
-		if(style & FONTSTYLE_ACCENT) currentColor = cgui.colors[JSC_ENABLED];
 
 		if((*s & 0x80) == 0) {
 			codepoint = *s;
@@ -247,6 +248,24 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 		} else {
 			codepoint = '?';
 			bytesRead = 1;
+		}
+
+		if(codepoint == '\r' && (style & FONTSTYLE_WRAP)) {
+			s += bytesRead;
+			currentIndex += bytesRead;
+			continue;
+		}
+
+		/* FONTSTYLE_WRAP makes maxChars a per-line limit; newline advances the line.
+		 * drawString() keeps its original signature and delegates here as before. */
+		if(codepoint == '\n' && (style & FONTSTYLE_WRAP)) {
+			if((ax - x) > maxLineWidth) maxLineWidth = ax - x;
+			ax = x;
+			ay += ah * 1.10f;
+			currentDrawChar = 0.00f;
+			s += bytesRead;
+			currentIndex += bytesRead;
+			continue;
 		}
 
 		if(codepoint >= 0xD800 && codepoint <= 0xDBFF) {
@@ -305,10 +324,10 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 				if(style & FONTSTYLE_DROPSHADOW) drawSymbol(ax + xoff + (2 * fontScale), ay + yoff + (2 * fontScale), aw * FONT_WIDTH, ah, fcol + 0.015625, frow, (fcol + glyphTexSize) - 0.015625, frow + glyphTexSize, fontIndex);
 				trap_R_SetColor(currentColor);
 				drawSymbol(ax + xoff, ay + yoff, aw * FONT_WIDTH, ah, fcol + 0.015625, frow, (fcol + glyphTexSize) - 0.015625, frow + glyphTexSize, fontIndex);
-				if(formatUnderline) drawRoundedRect(ax, y + (ah * 0.925), aw * FONT_WIDTH, ah * 0.10, 0.00, currentColor, 0);
-				if(formatStrikethrough) drawRoundedRect(ax, y + (ah * 0.50), aw * FONT_WIDTH, ah * 0.10, 0.00, currentColor, 0);
+				if(formatUnderline) drawRoundedRect(ax, ay + (ah * 0.925), aw * FONT_WIDTH, ah * 0.10, 0.00, currentColor, 0);
+				if(formatStrikethrough) drawRoundedRect(ax, ay + (ah * 0.50), aw * FONT_WIDTH, ah * 0.10, 0.00, currentColor, 0);
 				if(position != -1 && currentIndex >= position && drawCursor) {
-					drawRoundedRect(ax, y, aw * 0.05, ah, 0.00, currentColor, 9);
+					drawRoundedRect(ax, ay, aw * 0.05, ah, 0.00, currentColor, 9);
 					drawCursor = false;
 				}
 			} else if((isEmojiPage(codepoint / 256) && !(style & FONTSTYLE_LOCKEMOJI)) || !isEmojiPage(codepoint / 256)) {
@@ -319,10 +338,10 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 				else
 					trap_R_SetColor(currentColor);
 				drawSymbol(ax + xoff, ay + yoff, ah, ah, fcol, frow, fcol + glyphTexSize, frow + glyphTexSize, fontIndex);
-				if(formatUnderline) drawRoundedRect(ax, y + (ah * 0.925), aw, ah * 0.10, 0.00, formatColor, 0);
-				if(formatStrikethrough) drawRoundedRect(ax, y + (ah * 0.50), aw, ah * 0.10, 0.00, formatColor, 0);
+				if(formatUnderline) drawRoundedRect(ax, ay + (ah * 0.925), aw, ah * 0.10, 0.00, formatColor, 0);
+				if(formatStrikethrough) drawRoundedRect(ax, ay + (ah * 0.50), aw, ah * 0.10, 0.00, formatColor, 0);
 				if(position != -1 && currentIndex >= position && drawCursor) {
-					drawRoundedRect(ax, y, aw * 0.05, ah, 0.00, formatColor, 0);
+					drawRoundedRect(ax, ay, aw * 0.05, ah, 0.00, formatColor, 0);
 					drawCursor = false;
 				}
 			}
@@ -341,16 +360,25 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 		s += bytesRead;
 		currentIndex += bytesRead;
 		if(currentDrawChar >= maxChars) {
-			trap_R_SetColor(NULL);
-			return ax - x;
+			if((ax - x) > maxLineWidth) maxLineWidth = ax - x;
+			if(style & FONTSTYLE_WRAP) {
+				/* maxChars is a per-line safety limit when wrapping is enabled. */
+				ax = x;
+				ay += ah * 1.10f;
+				currentDrawChar = 0.00f;
+			} else {
+				trap_R_SetColor(NULL);
+				return maxLineWidth;
+			}
 		}
 	}
 
+	if((ax - x) > maxLineWidth) maxLineWidth = ax - x;
 	trap_R_SetColor(NULL);
 
 	// if(!returnWidth) drawRoundedRect(x, y, stringWidth(str, fontScale, style), FONT_SIZE * fontScale, 0.00, debugColor, 0);
 
-	return ax - x;
+	return maxLineWidth;
 }
 
 float stringWidth(const char* str, float fontScale, int style, int maxChars) { return drawChars(0, 0, str, cgui.colors[0], fontScale, style, maxChars, true, -1); }
@@ -358,8 +386,13 @@ float stringWidth(const char* str, float fontScale, int style, int maxChars) { r
 void drawModelHandle(float x, float y, float w, float h, qhandle_t modelHandle, const char* model, float scale) {
 	refdef_t refdef;
 	refEntity_t ent;
-	vec3_t origin;
+	vec3_t mins, maxs, center, halfSize;
+	vec3_t rotatedCenter, target, origin;
 	vec3_t angles;
+	float radius, aspect, fovY, fovX, halfFov, distance;
+	float margin = 1.12f;
+	const float degToRad = 0.01745329251994329577f;
+	int i;
 
 	memset(&refdef, 0, sizeof(refdef));
 	refdef.rdflags = RDF_NOWORLDMODEL;
@@ -370,23 +403,20 @@ void drawModelHandle(float x, float y, float w, float h, qhandle_t modelHandle, 
 	refdef.width = w;
 	refdef.height = h;
 
-	refdef.fov_x = 90;
-	refdef.fov_y = 90;
-
+	/* Keep a portrait-friendly vertical FOV and derive horizontal FOV from the viewport. */
+	fovY = 45.0f;
+	aspect = (h > 0.0f) ? (w / h) : 1.0f;
+	if(aspect < 0.01f) aspect = 1.0f;
+	fovX = 2.0f * atan(tan(fovY * 0.5f * degToRad) * aspect) / degToRad;
+	refdef.fov_x = fovX;
+	refdef.fov_y = fovY;
 	refdef.time = trap_Milliseconds();
 
-	origin[0] = scale;
-	origin[1] = 0;
-	origin[2] = 0;
-
-	angles[0] = 0;
-	angles[1] = (trap_Milliseconds() & 8191) * 360 / 8192.0;
-	angles[2] = 0;
-
-	trap_R_ClearScene();
+	angles[0] = 0.0f;
+	angles[1] = (refdef.time & 8191) * 360.0f / 8192.0f;
+	angles[2] = 0.0f;
 
 	memset(&ent, 0, sizeof(ent));
-
 	AnglesToAxis(angles, ent.axis);
 	ent.nonNormalizedAxes = false;
 	ent.hModel = modelHandle;
@@ -394,12 +424,50 @@ void drawModelHandle(float x, float y, float w, float h, qhandle_t modelHandle, 
 	ent.shaderRGBA[1] = 128;
 	ent.shaderRGBA[2] = 128;
 	ent.shaderRGBA[3] = 255;
+
+	/* Ask the renderer for the visual model AABB. */
+	trap_R_ModelBounds(modelHandle, mins, maxs);
+
+	for(i = 0; i < 3; i++) {
+		if(maxs[i] < mins[i]) {
+			VectorClear(mins);
+			VectorClear(maxs);
+			break;
+		}
+	}
+
+	VectorAdd(mins, maxs, center);
+	VectorScale(center, 0.5f, center);
+	VectorSubtract(maxs, mins, halfSize);
+	VectorScale(halfSize, 0.5f, halfSize);
+	radius = sqrt(DotProduct(halfSize, halfSize));
+
+	/* Fall back to the legacy distance if the renderer returned empty bounds. */
+	if(radius < 0.001f) {
+		VectorClear(center);
+		distance = (scale > 0.0f) ? scale : 100.0f;
+	} else {
+		/* A bounding sphere stays fully framed at every point of the rotation. */
+		halfFov = (fovX < fovY ? fovX : fovY) * 0.5f * degToRad;
+		if(halfFov < 0.01f) halfFov = 0.01f;
+		distance = (radius / sin(halfFov)) * margin;
+	}
+
+	/* Move the entity so its AABB center, not its model origin, sits on the view axis. */
+	for(i = 0; i < 3; i++) {
+		rotatedCenter[i] = ent.axis[0][i] * center[0]
+			+ ent.axis[1][i] * center[1]
+			+ ent.axis[2][i] * center[2];
+	}
+	VectorSet(target, distance, 0.0f, 0.0f);
+	VectorSubtract(target, rotatedCenter, origin);
 	VectorCopy(origin, ent.origin);
-	VectorCopy(vec3_origin, ent.lightingOrigin);
+	VectorCopy(target, ent.lightingOrigin);
 	ent.renderfx = RF_LIGHTING_ORIGIN;
 	VectorCopy(ent.origin, ent.oldorigin);
 	ent.customSkin = trap_R_RegisterSkin(va("mtr/%s/%i.skin", model, 0));
 
+	trap_R_ClearScene();
 	trap_R_AddRefEntityToScene(&ent);
 	trap_R_RenderScene(&refdef);
 }

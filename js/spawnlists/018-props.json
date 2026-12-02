@@ -1,0 +1,1920 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "props",
+      "name": "Props",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/props_interiors/furniture_cabinetdrawer01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_cabinetdrawer02a"
+        },
+        {
+          "item": "models/props_interiors/furniture_shelf01a"
+        },
+        {
+          "item": "models/props_c17/shelfunit01a"
+        },
+        {
+          "item": "models/props_c17/furniturecupboard001a"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer001a"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer003a"
+        },
+        {
+          "item": "models/props_c17/furnituredresser001a"
+        },
+        {
+          "item": "models/props_c17/furnitureshelf001a"
+        },
+        {
+          "item": "models/props_c17/furnitureshelf001b"
+        },
+        {
+          "item": "models/props_c17/furnitureshelf002a"
+        },
+        {
+          "item": "models/props_wasteland/prison_shelf002a"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_fridge001a"
+        },
+        {
+          "item": "models/props_c17/furniturestove001a"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_stove001a"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_stove002a"
+        },
+        {
+          "item": "models/props_wasteland/laundry_washer003"
+        },
+        {
+          "item": "models/props_wasteland/laundry_washer001a"
+        },
+        {
+          "item": "models/props_wasteland/laundry_dryer002"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_filecabinet001a"
+        },
+        {
+          "item": "models/props_lab/filecabinet02"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_filecabinet002a"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_storagecloset001a"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_storagecloset001b"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_shelf001a"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_shelf002a"
+        },
+        {
+          "item": "models/props_wasteland/laundry_dryer001"
+        },
+        {
+          "item": "models/props_interiors/sinkkitchen01a"
+        },
+        {
+          "item": "models/props_wasteland/prison_sink001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_sink001b"
+        },
+        {
+          "item": "models/props_wasteland/prison_toilet01"
+        },
+        {
+          "item": "models/props_c17/furnituresink001a"
+        },
+        {
+          "item": "models/props_c17/furnituretoilet001a"
+        },
+        {
+          "item": "models/props_interiors/bathtub01a"
+        },
+        {
+          "item": "models/props_c17/furniturebathtub001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_heater002a"
+        },
+        {
+          "item": "models/props_interiors/radiator01a"
+        },
+        {
+          "item": "models/props_c17/furnitureradiator001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_heater001a"
+        },
+        {
+          "item": "models/props_c17/furniturefridge001a"
+        },
+        {
+          "item": "models/props_interiors/refrigerator01a"
+        },
+        {
+          "item": "models/props_interiors/refrigeratordoor01a"
+        },
+        {
+          "item": "models/props_interiors/refrigeratordoor02a"
+        },
+        {
+          "item": "models/props_c17/display_cooler01a"
+        },
+        {
+          "item": "models/props_interiors/vendingmachinesoda01a"
+        },
+        {
+          "item": "models/props_c17/furniturewashingmachine001a"
+        },
+        {
+          "item": "models/props_c17/furnitureboiler001a"
+        },
+        {
+          "item": "models/props_c17/furniturefireplace001a"
+        },
+        {
+          "item": "models/props_c17/lockers001a"
+        },
+        {
+          "item": "models/props_lab/lockers"
+        },
+        {
+          "item": "models/props_lab/lockerdoorleft"
+        },
+        {
+          "item": "models/props_lab/lockerdoorright"
+        },
+        {
+          "item": "models/props_lab/lockerdoorsingle"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_desk001a"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_desk001b"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_table001a"
+        },
+        {
+          "item": "models/props_c17/furnituredrawer002a"
+        },
+        {
+          "item": "models/props_c17/furnituretable001a"
+        },
+        {
+          "item": "models/props_c17/furnituretable002a"
+        },
+        {
+          "item": "models/props_c17/furnituretable003a"
+        },
+        {
+          "item": "models/props_interiors/furniture_desk01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_vanity01a"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_counter001a"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_counter001b"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_counter001c"
+        },
+        {
+          "item": "models/props_wasteland/kitchen_counter001d"
+        },
+        {
+          "item": "models/props_combine/breendesk"
+        },
+        {
+          "item": "models/props_c17/chair_kleiner03a"
+        },
+        {
+          "item": "models/props_c17/chair02a"
+        },
+        {
+          "item": "models/props_c17/chair_office01a"
+        },
+        {
+          "item": "models/props_c17/chair_stool01a"
+        },
+        {
+          "item": "models/props_c17/furniturechair001a"
+        },
+        {
+          "item": "models/props_interiors/furniture_chair01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_chair03a"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_chair001a"
+        },
+        {
+          "item": "models/props_combine/breenchair"
+        },
+        {
+          "item": "models/props_c17/furniturecouch001a"
+        },
+        {
+          "item": "models/props_c17/furniturecouch002a"
+        },
+        {
+          "item": "models/props_interiors/furniture_couch01a"
+        },
+        {
+          "item": "models/props_interiors/furniture_couch02a"
+        },
+        {
+          "item": "models/props_c17/furniturearmchair001a"
+        },
+        {
+          "item": "models/props_c17/bench01a"
+        },
+        {
+          "item": "models/props_trainstation/bench_indoor001a"
+        },
+        {
+          "item": "models/props_trainstation/traincar_seats001"
+        },
+        {
+          "item": "models/props_trainstation/benchoutdoor01a"
+        },
+        {
+          "item": "models/props_wasteland/cafeteria_bench001a"
+        },
+        {
+          "item": "models/props_c17/furniturebed001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_bedframe001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_bedframe001b"
+        },
+        {
+          "item": "models/props_c17/furnituremattress001a"
+        },
+        {
+          "item": "models/props_lab/servers"
+        },
+        {
+          "item": "models/props_lab/securitybank"
+        },
+        {
+          "item": "models/props_lab/workspace003"
+        },
+        {
+          "item": "models/props_lab/workspace001"
+        },
+        {
+          "item": "models/props_lab/workspace002"
+        },
+        {
+          "item": "models/props_lab/workspace004"
+        },
+        {
+          "item": "models/props_lab/cornerunit2"
+        },
+        {
+          "item": "models/props_lab/generatorconsole"
+        },
+        {
+          "item": "models/props_lab/hev_case"
+        },
+        {
+          "item": "models/props_lab/hev_machine"
+        },
+        {
+          "item": "models/props_lab/cornerunit"
+        },
+        {
+          "item": "models/props_lab/crystalbulk"
+        },
+        {
+          "item": "models/props_lab/teleportbulk"
+        },
+        {
+          "item": "models/props_lab/teleportbulkeli"
+        },
+        {
+          "item": "models/props_lab/teleportframe"
+        },
+        {
+          "item": "models/props_lab/teleplatform"
+        },
+        {
+          "item": "models/props_lab/labturret"
+        },
+        {
+          "item": "models/props_lab/miniteleport"
+        },
+        {
+          "item": "models/props_lab/generator"
+        },
+        {
+          "item": "models/props_combine/breenglobe"
+        },
+        {
+          "item": "models/props_combine/breenbust"
+        },
+        {
+          "item": "models/props_borealis/door_wheel001a"
+        },
+        {
+          "item": "models/props_borealis/mooring_cleat01"
+        },
+        {
+          "item": "models/props_junk/propanecanister001a"
+        },
+        {
+          "item": "models/props_junk/plasticbucket001a"
+        },
+        {
+          "item": "models/props_junk/metal_paintcan001a"
+        },
+        {
+          "item": "models/props_junk/metal_paintcan001b"
+        },
+        {
+          "item": "models/props_junk/metalgascan"
+        },
+        {
+          "item": "models/props_junk/gascan001a"
+        },
+        {
+          "item": "models/props_c17/canister01a"
+        },
+        {
+          "item": "models/props_c17/canister02a"
+        },
+        {
+          "item": "models/props_junk/propane_tank001a"
+        },
+        {
+          "item": "models/props_c17/oildrum001"
+        },
+        {
+          "item": "models/props_c17/oildrum001_explosive"
+        },
+        {
+          "item": "models/props_c17/canister_propane01a"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_propanecanister01a"
+        },
+        {
+          "item": "models/props_borealis/bluebarrel001"
+        },
+        {
+          "item": "models/props_borealis/bluebarrel002"
+        },
+        {
+          "item": "models/props_borealis/bluebarrel001_chunk01"
+        },
+        {
+          "item": "models/props_c17/concrete_barrier001a"
+        },
+        {
+          "item": "models/props_c17/doll01"
+        },
+        {
+          "item": "models/props_c17/grinderclamp01a"
+        },
+        {
+          "item": "models/props_c17/metalpot001a"
+        },
+        {
+          "item": "models/props_c17/metalpot002a"
+        },
+        {
+          "item": "models/props_interiors/pot02a"
+        },
+        {
+          "item": "models/props_interiors/pot01a"
+        },
+        {
+          "item": "models/props_lab/cleaver"
+        },
+        {
+          "item": "models/props_lab/ladel"
+        },
+        {
+          "item": "models/props_c17/tools_pliers01a"
+        },
+        {
+          "item": "models/props_c17/tools_wrench01a"
+        },
+        {
+          "item": "models/props_wasteland/prison_pipefaucet001a"
+        },
+        {
+          "item": "models/props_junk/shovel01a"
+        },
+        {
+          "item": "models/props_c17/pushbroom"
+        },
+        {
+          "item": "models/props_c17/briefcase001a"
+        },
+        {
+          "item": "models/props_c17/suitcase001a"
+        },
+        {
+          "item": "models/props_c17/suitcase_passenger_physics"
+        },
+        {
+          "item": "models/weapons/w_suitcase_passenger"
+        },
+        {
+          "item": "models/weapons/w_package"
+        },
+        {
+          "item": "models/props_junk/terracotta01"
+        },
+        {
+          "item": "models/props_junk/watermelon01"
+        },
+        {
+          "item": "models/props_junk/cinderblock01a"
+        },
+        {
+          "item": "models/props_debris/concrete_cynderblock001"
+        },
+        {
+          "item": "models/props_junk/garbage_coffeemug001a"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle001a"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle002a"
+        },
+        {
+          "item": "models/props_junk/garbage_glassbottle003a"
+        },
+        {
+          "item": "models/props_junk/glassbottle01a"
+        },
+        {
+          "item": "models/props_junk/glassjug01"
+        },
+        {
+          "item": "models/props_junk/popcan01a"
+        },
+        {
+          "item": "models/props_junk/garbage_metalcan001a"
+        },
+        {
+          "item": "models/props_junk/garbage_metalcan002a"
+        },
+        {
+          "item": "models/props_junk/garbage_milkcarton001a"
+        },
+        {
+          "item": "models/props_junk/garbage_milkcarton002a"
+        },
+        {
+          "item": "models/props_junk/garbage_plasticbottle001a"
+        },
+        {
+          "item": "models/props_junk/garbage_plasticbottle002a"
+        },
+        {
+          "item": "models/props_junk/garbage_plasticbottle003a"
+        },
+        {
+          "item": "models/props_junk/garbage_takeoutcarton001a"
+        },
+        {
+          "item": "models/props_junk/garbage_bag001a"
+        },
+        {
+          "item": "models/props_junk/shoe001a"
+        },
+        {
+          "item": "models/props_junk/plasticcrate01a"
+        },
+        {
+          "item": "models/props_junk/metalbucket01a"
+        },
+        {
+          "item": "models/props_junk/metalbucket02a"
+        },
+        {
+          "item": "models/props_wasteland/laundry_basket001"
+        },
+        {
+          "item": "models/props_wasteland/laundry_basket002"
+        },
+        {
+          "item": "models/props_lab/kennel"
+        },
+        {
+          "item": "models/props_lab/kennel_physics"
+        },
+        {
+          "item": "models/props_wasteland/laundry_cart001"
+        },
+        {
+          "item": "models/props_wasteland/laundry_cart002"
+        },
+        {
+          "item": "models/props_junk/trashdumpster01a"
+        },
+        {
+          "item": "models/props_trainstation/trashcan_indoor001a"
+        },
+        {
+          "item": "models/props_trainstation/trashcan_indoor001b"
+        },
+        {
+          "item": "models/props_junk/trashbin01a"
+        },
+        {
+          "item": "models/props_wasteland/gaspump001a"
+        },
+        {
+          "item": "models/props_junk/pushcart01a"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_damaged"
+        },
+        {
+          "item": "models/props_lab/dogobject_wood_crate001a_damagedmax"
+        },
+        {
+          "item": "models/props_junk/wood_crate001a_damagedmax"
+        },
+        {
+          "item": "models/props_junk/wood_crate002a"
+        },
+        {
+          "item": "models/props_junk/cardboard_box001a"
+        },
+        {
+          "item": "models/props_junk/cardboard_box001a_gib01"
+        },
+        {
+          "item": "models/props_junk/cardboard_box001b"
+        },
+        {
+          "item": "models/props_junk/cardboard_box002a"
+        },
+        {
+          "item": "models/props_junk/cardboard_box002a_gib01"
+        },
+        {
+          "item": "models/props_junk/cardboard_box002b"
+        },
+        {
+          "item": "models/props_junk/cardboard_box003a"
+        },
+        {
+          "item": "models/props_junk/cardboard_box003a_gib01"
+        },
+        {
+          "item": "models/props_junk/cardboard_box003b"
+        },
+        {
+          "item": "models/props_junk/cardboard_box003b_gib01"
+        },
+        {
+          "item": "models/props_lab/box01a"
+        },
+        {
+          "item": "models/props_lab/box01b"
+        },
+        {
+          "item": "models/props_junk/cardboard_box004a"
+        },
+        {
+          "item": "models/props_junk/cardboard_box004a_gib01"
+        },
+        {
+          "item": "models/props_lab/binderblue"
+        },
+        {
+          "item": "models/props_lab/binderbluelabel"
+        },
+        {
+          "item": "models/props_lab/bindergraylabel01a"
+        },
+        {
+          "item": "models/props_lab/bindergraylabel01b"
+        },
+        {
+          "item": "models/props_lab/bindergreen"
+        },
+        {
+          "item": "models/props_lab/bindergreenlabel"
+        },
+        {
+          "item": "models/props_lab/binderredlabel"
+        },
+        {
+          "item": "models/props_lab/partsbin01"
+        },
+        {
+          "item": "models/props_c17/cashregister01a"
+        },
+        {
+          "item": "models/props_lab/keypad"
+        },
+        {
+          "item": "models/props_lab/citizenradio"
+        },
+        {
+          "item": "models/props_c17/consolebox01a"
+        },
+        {
+          "item": "models/props_c17/consolebox03a"
+        },
+        {
+          "item": "models/props_c17/consolebox05a"
+        },
+        {
+          "item": "models/props_c17/light_magnifyinglamp02"
+        },
+        {
+          "item": "models/props_c17/utilityconnecter002"
+        },
+        {
+          "item": "models/props_c17/utilityconnecter003"
+        },
+        {
+          "item": "models/props_c17/utilityconnecter005"
+        },
+        {
+          "item": "models/props_c17/utilityconnecter006"
+        },
+        {
+          "item": "models/props_c17/utilityconnecter006b"
+        },
+        {
+          "item": "models/props_c17/utilityconnecter006d"
+        },
+        {
+          "item": "models/props_c17/utilityconnecter006c"
+        },
+        {
+          "item": "models/props_lab/powerbox02d"
+        },
+        {
+          "item": "models/props_c17/substation_transformer01d"
+        },
+        {
+          "item": "models/props_c17/utilityconducter001"
+        },
+        {
+          "item": "models/items/car_battery01"
+        },
+        {
+          "item": "models/props_lab/powerbox03a"
+        },
+        {
+          "item": "models/props_lab/reciever01a"
+        },
+        {
+          "item": "models/props_lab/reciever01b"
+        },
+        {
+          "item": "models/props_lab/reciever01c"
+        },
+        {
+          "item": "models/props_lab/reciever01d"
+        },
+        {
+          "item": "models/props_lab/reciever_cart"
+        },
+        {
+          "item": "models/props_lab/plotter"
+        },
+        {
+          "item": "models/props_lab/crematorcase"
+        },
+        {
+          "item": "models/props_lab/tpplug"
+        },
+        {
+          "item": "models/props_lab/tpplugholder"
+        },
+        {
+          "item": "models/props_lab/tpplugholder_single"
+        },
+        {
+          "item": "models/props_lab/tpswitch"
+        },
+        {
+          "item": "models/props_trainstation/payphone001a"
+        },
+        {
+          "item": "models/props_trainstation/payphone_reciever001a"
+        },
+        {
+          "item": "models/props_lab/monitor01b"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_monitor001a"
+        },
+        {
+          "item": "models/props_wasteland/controlroom_monitor001b"
+        },
+        {
+          "item": "models/props_c17/tv_monitor01"
+        },
+        {
+          "item": "models/props_c17/tv_monitor01_screen"
+        },
+        {
+          "item": "models/props_lab/monitor01a"
+        },
+        {
+          "item": "models/props_lab/monitor02"
+        },
+        {
+          "item": "models/props_lab/harddrive02"
+        },
+        {
+          "item": "models/props_lab/harddrive01"
+        },
+        {
+          "item": "models/props_c17/computer01_keyboard"
+        },
+        {
+          "item": "models/props_lab/powerbox01a"
+        },
+        {
+          "item": "models/props_lab/powerbox02a"
+        },
+        {
+          "item": "models/props_lab/powerbox02b"
+        },
+        {
+          "item": "models/props_lab/powerbox02c"
+        },
+        {
+          "item": "models/props_wasteland/speakercluster01a"
+        },
+        {
+          "item": "models/tools/camera/camera"
+        },
+        {
+          "item": "models/props_rooftop/roof_dish001"
+        },
+        {
+          "item": "models/props_rooftop/satellitedish02"
+        },
+        {
+          "item": "models/props_lab/teleportgate"
+        },
+        {
+          "item": "models/props_lab/teleportring"
+        },
+        {
+          "item": "models/props_lab/miniteleportarc"
+        },
+        {
+          "item": "models/props_lab/labpart"
+        },
+        {
+          "item": "models/props_lab/clipboard"
+        },
+        {
+          "item": "models/props_junk/garbage_newspaper001a"
+        },
+        {
+          "item": "models/props_c17/paper01"
+        },
+        {
+          "item": "models/props_c17/frame002a"
+        },
+        {
+          "item": "models/props_lab/frame001a"
+        },
+        {
+          "item": "models/props_lab/frame002a"
+        },
+        {
+          "item": "models/props_lab/hevplate"
+        },
+        {
+          "item": "models/props_lab/huladoll"
+        },
+        {
+          "item": "models/props_lab/jar01b"
+        },
+        {
+          "item": "models/props_lab/jar01a"
+        },
+        {
+          "item": "models/props_lab/cactus"
+        },
+        {
+          "item": "models/extras/info_speech"
+        },
+        {
+          "item": "models/props_trainstation/clock01"
+        },
+        {
+          "item": "models/props_combine/breenclock"
+        },
+        {
+          "item": "models/props_c17/clock01"
+        },
+        {
+          "item": "models/props_trainstation/trainstation_clock001"
+        },
+        {
+          "item": "models/props_lab/bewaredog"
+        },
+        {
+          "item": "models/props_trainstation/tracksign01"
+        },
+        {
+          "item": "models/props_trainstation/tracksign02"
+        },
+        {
+          "item": "models/props_docks/channelmarker02b_chunk01a"
+        },
+        {
+          "item": "models/props_trainstation/tracksign03"
+        },
+        {
+          "item": "models/props_docks/channelmarker01a"
+        },
+        {
+          "item": "models/props_docks/channelmarker_gib02"
+        },
+        {
+          "item": "models/props_docks/channelmarker01b"
+        },
+        {
+          "item": "models/props_docks/channelmarker_gib03"
+        },
+        {
+          "item": "models/props_docks/channelmarker01c"
+        },
+        {
+          "item": "models/props_docks/channelmarker_gib04"
+        },
+        {
+          "item": "models/props_docks/channelmarker02a"
+        },
+        {
+          "item": "models/props_trainstation/tracksign07"
+        },
+        {
+          "item": "models/props_trainstation/tracksign08"
+        },
+        {
+          "item": "models/props_trainstation/tracksign09"
+        },
+        {
+          "item": "models/props_trainstation/tracksign10"
+        },
+        {
+          "item": "models/props_c17/signpole001"
+        },
+        {
+          "item": "models/props_junk/ravenholmsign"
+        },
+        {
+          "item": "models/props_c17/streetsign001c"
+        },
+        {
+          "item": "models/props_c17/streetsign002b"
+        },
+        {
+          "item": "models/props_c17/streetsign003b"
+        },
+        {
+          "item": "models/props_c17/streetsign004e"
+        },
+        {
+          "item": "models/props_c17/streetsign004f"
+        },
+        {
+          "item": "models/props_c17/streetsign005b"
+        },
+        {
+          "item": "models/props_c17/streetsign005c"
+        },
+        {
+          "item": "models/props_c17/streetsign005d"
+        },
+        {
+          "item": "models/props_wasteland/barricade001a"
+        },
+        {
+          "item": "models/props_wasteland/barricade002a"
+        },
+        {
+          "item": "models/props_junk/vent001"
+        },
+        {
+          "item": "models/props_trainstation/handrail_64decoration001a"
+        },
+        {
+          "item": "models/props_lab/handrail01_long_stairwell01"
+        },
+        {
+          "item": "models/props_wasteland/cranemagnet01a"
+        },
+        {
+          "item": "models/props_wasteland/light_spotlight01_base"
+        },
+        {
+          "item": "models/props_wasteland/light_spotlight02_base"
+        },
+        {
+          "item": "models/props_wasteland/prison_padlock001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_padlock001b"
+        },
+        {
+          "item": "models/props_junk/sawblade001a"
+        },
+        {
+          "item": "models/props_junk/trafficcone001a"
+        },
+        {
+          "item": "models/props_junk/wood_pallet001a"
+        },
+        {
+          "item": "models/props_junk/trashdumpster02b"
+        },
+        {
+          "item": "models/props_debris/metal_panel01a"
+        },
+        {
+          "item": "models/props_debris/metal_panel02a"
+        },
+        {
+          "item": "models/props_debris/wood_board01a"
+        },
+        {
+          "item": "models/props_debris/wood_board02a"
+        },
+        {
+          "item": "models/props_debris/wood_board03a"
+        },
+        {
+          "item": "models/props_debris/wood_board04a"
+        },
+        {
+          "item": "models/props_debris/wood_board05a"
+        },
+        {
+          "item": "models/props_debris/wood_board06a"
+        },
+        {
+          "item": "models/props_debris/wood_board07a"
+        },
+        {
+          "item": "models/props_wasteland/dockplank01a"
+        },
+        {
+          "item": "models/props_wasteland/dockplank01b"
+        },
+        {
+          "item": "models/props_junk/harpoon002a"
+        },
+        {
+          "item": "models/props_junk/ibeam01a"
+        },
+        {
+          "item": "models/props_junk/ibeam01a_cluster01"
+        },
+        {
+          "item": "models/props_junk/meathook001a"
+        },
+        {
+          "item": "models/props_c17/lampshade001a"
+        },
+        {
+          "item": "models/props_c17/playground_swingset_seat01a"
+        },
+        {
+          "item": "models/props_c17/playground_teetertoter_seat"
+        },
+        {
+          "item": "models/props_c17/playground_teetertoter_stan"
+        },
+        {
+          "item": "models/props_c17/playgroundtick-tack-toe_block01a"
+        },
+        {
+          "item": "models/props_c17/playgroundtick-tack-toe_post01"
+        },
+        {
+          "item": "models/props_c17/playground_carousel01"
+        },
+        {
+          "item": "models/props_c17/pulleyhook01"
+        },
+        {
+          "item": "models/props_c17/gravestone004a"
+        },
+        {
+          "item": "models/props_c17/gravestone003a"
+        },
+        {
+          "item": "models/props_c17/gravestone001a"
+        },
+        {
+          "item": "models/props_c17/gravestone002a"
+        },
+        {
+          "item": "models/props_c17/gravestone_cross001a"
+        },
+        {
+          "item": "models/props_c17/gravestone_cross001b"
+        },
+        {
+          "item": "models/props_c17/gravestone_statue001a"
+        },
+        {
+          "item": "models/props_c17/gravestone_coffinpiece001a"
+        },
+        {
+          "item": "models/props_c17/gravestone_coffinpiece002a"
+        },
+        {
+          "item": "models/props_c17/trappropeller_blade"
+        },
+        {
+          "item": "models/props_c17/trappropeller_engine"
+        },
+        {
+          "item": "models/props_c17/trappropeller_lever"
+        },
+        {
+          "item": "models/props_wasteland/tram_lever01"
+        },
+        {
+          "item": "models/props_wasteland/tram_leverbase01"
+        },
+        {
+          "item": "models/props_wasteland/prison_throwswitchlever001"
+        },
+        {
+          "item": "models/props_wasteland/prison_throwswitchbase001"
+        },
+        {
+          "item": "models/props_wasteland/panel_leverhandle001a"
+        },
+        {
+          "item": "models/props_wasteland/panel_leverbase001a"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_button01a"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_buttonpad"
+        },
+        {
+          "item": "models/props_trainstation/trainstation_post001"
+        },
+        {
+          "item": "models/props_wasteland/buoy01"
+        },
+        {
+          "item": "models/props_trainstation/traincar_rack001"
+        },
+        {
+          "item": "models/props_wasteland/prison_shelf001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_metalbed001a"
+        },
+        {
+          "item": "models/props_c17/utilitypolemount01a"
+        },
+        {
+          "item": "models/props_docks/dock01_cleat01a"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter02_e002"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter02_rus1002"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter02_k002"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter02_rus2002"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter_f001b"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter_u001b"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter_m001"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter_h001"
+        },
+        {
+          "item": "models/props_rooftop/sign_letter_t001"
+        },
+        {
+          "item": "models/props_c17/pipe_cap003"
+        },
+        {
+          "item": "models/props_c17/pipe_cap005"
+        },
+        {
+          "item": "models/props_c17/pipe_cap005c"
+        },
+        {
+          "item": "models/props_trainstation/trainstation_ornament002"
+        },
+        {
+          "item": "models/props_citizen_tech/till001a_base01"
+        },
+        {
+          "item": "models/props_citizen_tech/till001a_safetyarm01"
+        },
+        {
+          "item": "models/props_trainstation/mount_connection001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_bracket001a"
+        },
+        {
+          "item": "models/props_c17/metalladder001"
+        },
+        {
+          "item": "models/props_c17/metalladder002"
+        },
+        {
+          "item": "models/props_c17/metalladder003"
+        },
+        {
+          "item": "models/props_c17/metalladder002b"
+        },
+        {
+          "item": "models/props_lab/generatortube"
+        },
+        {
+          "item": "models/props_lab/freightelevatorbutton"
+        },
+        {
+          "item": "models/props_lab/soupprep"
+        },
+        {
+          "item": "models/props_lab/headcrabprep"
+        },
+        {
+          "item": "models/props_lab/chess"
+        },
+        {
+          "item": "models/props_lab/corkboard001"
+        },
+        {
+          "item": "models/props_lab/corkboard002"
+        },
+        {
+          "item": "models/props_canal/canalmap001"
+        },
+        {
+          "item": "models/props_lab/eyescanner"
+        },
+        {
+          "item": "models/props_lab/airlockscanner"
+        },
+        {
+          "item": "models/props_lab/crystalholder_bars"
+        },
+        {
+          "item": "models/props_lab/rotato"
+        },
+        {
+          "item": "models/props_wasteland/prison_doortrack001a"
+        },
+        {
+          "item": "models/props_wasteland/tram_bracket01"
+        },
+        {
+          "item": "models/props_wasteland/plasterwall029c_window01a"
+        },
+        {
+          "item": "models/props_wasteland/plasterwall029c_window01a_bars"
+        },
+        {
+          "item": "models/props_wasteland/plasterwall029g_window01a"
+        },
+        {
+          "item": "models/props_wasteland/plasterwall029g_window01a_bars"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window01a"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window01a_bars"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window02a"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window02a_bars"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window03a"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window03a_bars"
+        },
+        {
+          "item": "models/props_building_details/building_tem002_window01"
+        },
+        {
+          "item": "models/props_building_details/building_tem002_window01_bars"
+        },
+        {
+          "item": "models/props_building_details/courtyard_template002_window"
+        },
+        {
+          "item": "models/props_lab/blastwindow"
+        },
+        {
+          "item": "models/props_canal/winch02"
+        },
+        {
+          "item": "models/props_canal/winch01b"
+        },
+        {
+          "item": "models/props_canal/winch02b"
+        },
+        {
+          "item": "models/props_canal/winch02c"
+        },
+        {
+          "item": "models/props_canal/winch02d"
+        },
+        {
+          "item": "models/barneyhelmet"
+        },
+        {
+          "item": "models/barneyhelmet_faceplate"
+        },
+        {
+          "item": "models/chefhat"
+        },
+        {
+          "item": "models/props_wasteland/light_spotlight01_lamp"
+        },
+        {
+          "item": "models/props_wasteland/light_spotlight01_lamp"
+        },
+        {
+          "item": "models/props_wasteland/light_spotlight02_lamp"
+        },
+        {
+          "item": "models/props_wasteland/light_spotlight02_lamp"
+        },
+        {
+          "item": "models/props_c17/light_industrialbell01_on"
+        },
+        {
+          "item": "models/props_interiors/lights_florescent01a"
+        },
+        {
+          "item": "models/props_wasteland/prison_flourescentlight001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_flourescentlight001c"
+        },
+        {
+          "item": "models/props_wasteland/prison_flourescentlight001b"
+        },
+        {
+          "item": "models/props_lab/lab_flourescentlight001a"
+        },
+        {
+          "item": "models/props_lab/lab_flourescentlight001b"
+        },
+        {
+          "item": "models/props_wasteland/prison_flourescentlight002b"
+        },
+        {
+          "item": "models/props_lab/lab_flourescentlight002b"
+        },
+        {
+          "item": "models/props_wasteland/prison_lamp001c"
+        },
+        {
+          "item": "models/props_wasteland/prison_lamp001c"
+        },
+        {
+          "item": "models/props_wasteland/prison_lamp001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_lamp001b"
+        },
+        {
+          "item": "models/props_c17/lamp_bell_on"
+        },
+        {
+          "item": "models/props_c17/lamp_standard_off01"
+        },
+        {
+          "item": "models/props_c17/light_domelight01_off"
+        },
+        {
+          "item": "models/props_c17/light_domelight02_off"
+        },
+        {
+          "item": "models/props_c17/light_domelight02_on"
+        },
+        {
+          "item": "models/props_wasteland/prison_cagedlight001a"
+        },
+        {
+          "item": "models/props_c17/light_cagelight01_off"
+        },
+        {
+          "item": "models/props_c17/light_cagelight01_on"
+        },
+        {
+          "item": "models/props_c17/light_cagelight02_off"
+        },
+        {
+          "item": "models/props_c17/light_cagelight02_on"
+        },
+        {
+          "item": "models/props_c17/light_decklight01_off"
+        },
+        {
+          "item": "models/props_c17/light_decklight01_on"
+        },
+        {
+          "item": "models/props_lab/walllight001a"
+        },
+        {
+          "item": "models/props_interiors/lightbulb01a"
+        },
+        {
+          "item": "models/props_interiors/lightbulb03a"
+        },
+        {
+          "item": "models/props_interiors/lightsconce01"
+        },
+        {
+          "item": "models/props_c17/lamp001a"
+        },
+        {
+          "item": "models/props_c17/traffic_light001a"
+        },
+        {
+          "item": "models/props_trainstation/light_signal002a"
+        },
+        {
+          "item": "models/props_trainstation/tracklight01"
+        },
+        {
+          "item": "models/props_trainstation/lighttowercluster01"
+        },
+        {
+          "item": "models/props_lab/desklamp01"
+        },
+        {
+          "item": "models/props_c17/light_floodlight02_off"
+        },
+        {
+          "item": "models/props_interiors/furniture_lamp01a"
+        },
+        {
+          "item": "models/props_c17/lampfixture01a"
+        },
+        {
+          "item": "models/props_trainstation/column_light001a"
+        },
+        {
+          "item": "models/props_trainstation/column_light001b"
+        },
+        {
+          "item": "models/props_trainstation/light_128wallmounted001a"
+        },
+        {
+          "item": "models/props_borealis/borealis_door001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_heavydoor001a"
+        },
+        {
+          "item": "models/props_c17/door01_left"
+        },
+        {
+          "item": "models/props_c17/door02_double"
+        },
+        {
+          "item": "models/props_interiors/vendingmachinesoda01a_door"
+        },
+        {
+          "item": "models/props_doors/door01_dynamic"
+        },
+        {
+          "item": "models/props_doors/door03_slotted_left"
+        },
+        {
+          "item": "models/props_doors/doorklab01"
+        },
+        {
+          "item": "models/props_lab/elevatordoor"
+        },
+        {
+          "item": "models/props_building_details/storefront_template001a_bars"
+        },
+        {
+          "item": "models/props_c17/gate_door01a"
+        },
+        {
+          "item": "models/props_interiors/elevatorshaft_door01a"
+        },
+        {
+          "item": "models/props_c17/gate_door02a"
+        },
+        {
+          "item": "models/props_building_details/courtyard_template001c_bars"
+        },
+        {
+          "item": "models/props_building_details/courtyard_template002c_bars"
+        },
+        {
+          "item": "models/props_lab/blastdoor001a"
+        },
+        {
+          "item": "models/props_lab/blastdoor001b"
+        },
+        {
+          "item": "models/props_lab/blastdoor001c"
+        },
+        {
+          "item": "models/props_c17/fence01b"
+        },
+        {
+          "item": "models/props_c17/fence02b"
+        },
+        {
+          "item": "models/props_c17/fence01a"
+        },
+        {
+          "item": "models/props_c17/fence02a"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence003a"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence002a"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence002b"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence003d"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence002c"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence003b"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence002d"
+        },
+        {
+          "item": "models/props_c17/fence03a"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence001a"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence002f"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence003f"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence001g"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence003b"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence002e"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence003e"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence004a"
+        },
+        {
+          "item": "models/props_c17/fence04a"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence004b"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence002a"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence002b"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence003a"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence002c"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence002d"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence001b"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence002e"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence001a"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence001b"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence001e"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence001c"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence001d"
+        },
+        {
+          "item": "models/props_wasteland/prison_cellwindow002a"
+        },
+        {
+          "item": "models/props_wasteland/prison_celldoor001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_celldoor001b"
+        },
+        {
+          "item": "models/props_wasteland/prison_slidingdoor001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_gate001b"
+        },
+        {
+          "item": "models/props_wasteland/prison_gate001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_gate001c"
+        },
+        {
+          "item": "models/props_wasteland/prison_archgate002b"
+        },
+        {
+          "item": "models/props_wasteland/prison_archgate002a"
+        },
+        {
+          "item": "models/props_wasteland/prison_archgate002c"
+        },
+        {
+          "item": "models/props_wasteland/prison_archwindow001"
+        },
+        {
+          "item": "models/props_wasteland/prison_archgate001"
+        },
+        {
+          "item": "models/props_canal/canal_bars001"
+        },
+        {
+          "item": "models/props_canal/canal_bars001b"
+        },
+        {
+          "item": "models/props_canal/canal_bars001c"
+        },
+        {
+          "item": "models/props_canal/canal_bars003"
+        },
+        {
+          "item": "models/props_canal/canal_bars002"
+        },
+        {
+          "item": "models/props_canal/canal_bars002b"
+        },
+        {
+          "item": "models/props_canal/canal_bars004"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence01a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence01b"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board10a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence01c"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a"
+        },
+        {
+          "item": "models/props_wasteland/wood_fence02a_board01a"
+        },
+        {
+          "item": "models/props_wasteland/cargo_container01"
+        },
+        {
+          "item": "models/props_wasteland/cargo_container01b"
+        },
+        {
+          "item": "models/props_wasteland/cargo_container01c"
+        },
+        {
+          "item": "models/props_canal/boxcar_door"
+        },
+        {
+          "item": "models/props_junk/trashdumpster02"
+        },
+        {
+          "item": "models/props_lab/freightelevator"
+        },
+        {
+          "item": "models/props_c17/playground_jungle_gym01a"
+        },
+        {
+          "item": "models/props_c17/playground_jungle_gym01b"
+        },
+        {
+          "item": "models/props_c17/playground_swingset01"
+        },
+        {
+          "item": "models/props_c17/playgroundslide01"
+        },
+        {
+          "item": "models/props_c17/awning001a"
+        },
+        {
+          "item": "models/props_c17/awning002a"
+        },
+        {
+          "item": "models/props_wasteland/horizontalcoolingtank04"
+        },
+        {
+          "item": "models/props_canal/generator01"
+        },
+        {
+          "item": "models/props_canal/generator02"
+        },
+        {
+          "item": "models/props_c17/substation_transformer01c"
+        },
+        {
+          "item": "models/props_c17/substation_transformer01e"
+        },
+        {
+          "item": "models/props_c17/substation_circuitbreaker01a"
+        },
+        {
+          "item": "models/props_c17/substation_stripebox01a"
+        },
+        {
+          "item": "models/props_c17/substation_transformer01a"
+        },
+        {
+          "item": "models/props_c17/substation_transformer01b"
+        },
+        {
+          "item": "models/props_wasteland/prison_conduit001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_switchbox001a"
+        },
+        {
+          "item": "models/props_trainstation/trackswitch01"
+        },
+        {
+          "item": "models/props_citizen_tech/guillotine001a_base01"
+        },
+        {
+          "item": "models/props_citizen_tech/steamengine001a"
+        },
+        {
+          "item": "models/props_citizen_tech/windmill_blade002a"
+        },
+        {
+          "item": "models/props_citizen_tech/windmill_blade004a"
+        },
+        {
+          "item": "models/cranes/crane_body_lod"
+        },
+        {
+          "item": "models/cranes/crane_docks"
+        },
+        {
+          "item": "models/cranes/crane_frame"
+        },
+        {
+          "item": "models/cranes/crane_frame_interior"
+        },
+        {
+          "item": "models/props_c17/trap_crush01a"
+        },
+        {
+          "item": "models/props_wasteland/antlionhill"
+        },
+        {
+          "item": "models/props_buildings/watertower_001a"
+        },
+        {
+          "item": "models/props_buildings/watertower_001c"
+        },
+        {
+          "item": "models/props_buildings/watertower_002a"
+        },
+        {
+          "item": "models/props_wasteland/coolingtank01"
+        },
+        {
+          "item": "models/props_wasteland/coolingtank02"
+        },
+        {
+          "item": "models/props_animated_breakable/smokestack"
+        },
+        {
+          "item": "models/props_c17/column02a"
+        },
+        {
+          "item": "models/props_trainstation/trainstation_column001"
+        },
+        {
+          "item": "models/props_c17/fountain_01"
+        },
+        {
+          "item": "models/props_c17/statue_horse"
+        },
+        {
+          "item": "models/props_c17/utilitypole01a"
+        },
+        {
+          "item": "models/props_c17/utilitypole01b"
+        },
+        {
+          "item": "models/props_c17/utilitypole01d"
+        },
+        {
+          "item": "models/props_c17/utilitypole02b"
+        },
+        {
+          "item": "models/props_c17/utilitypole03a"
+        },
+        {
+          "item": "models/props_c17/lamppost03a_off"
+        },
+        {
+          "item": "models/props_c17/lamppost03a_off_dynamic"
+        },
+        {
+          "item": "models/props_c17/lamppost03a_on"
+        },
+        {
+          "item": "models/props_canal/canal_bridge_railing_lamps"
+        },
+        {
+          "item": "models/props_trainstation/pole_384connection001a"
+        },
+        {
+          "item": "models/props_trainstation/pole_384connection001b"
+        },
+        {
+          "item": "models/props_trainstation/pole_448connection001a"
+        },
+        {
+          "item": "models/props_wasteland/powertower01"
+        },
+        {
+          "item": "models/props_wasteland/lights_industrialcluster01a"
+        },
+        {
+          "item": "models/props_trainstation/light_256ceilingmounted001a"
+        },
+        {
+          "item": "models/props_canal/canal_cap001"
+        },
+        {
+          "item": "models/props_pipes/concrete_pipe001a"
+        },
+        {
+          "item": "models/props_pipes/concrete_pipe001b"
+        },
+        {
+          "item": "models/props_pipes/concrete_pipe001c"
+        },
+        {
+          "item": "models/props_pipes/concrete_pipe001d"
+        },
+        {
+          "item": "models/props_canal/locks_large"
+        },
+        {
+          "item": "models/props_canal/locks_large_b"
+        },
+        {
+          "item": "models/props_canal/locks_small"
+        },
+        {
+          "item": "models/props_canal/locks_small_b"
+        },
+        {
+          "item": "models/props_c17/truss02h"
+        },
+        {
+          "item": "models/props_c17/truss02g"
+        },
+        {
+          "item": "models/props_c17/truss02f"
+        },
+        {
+          "item": "models/props_c17/truss02e"
+        },
+        {
+          "item": "models/props_c17/truss02d"
+        },
+        {
+          "item": "models/props_c17/truss02c"
+        },
+        {
+          "item": "models/props_c17/truss03b"
+        },
+        {
+          "item": "models/props_c17/truss02a"
+        },
+        {
+          "item": "models/props_c17/truss03a"
+        },
+        {
+          "item": "models/props_trainstation/ceiling_arch001a"
+        },
+        {
+          "item": "models/props_trainstation/column_arch001a"
+        },
+        {
+          "item": "models/props_trainstation/ceiling_truss001a"
+        },
+        {
+          "item": "models/props_trainstation/light_signal001a"
+        },
+        {
+          "item": "models/props_trainstation/light_signal001b"
+        },
+        {
+          "item": "models/props_trainstation/pole_448connection002b"
+        },
+        {
+          "item": "models/props_trainstation/pole_448connection002a"
+        },
+        {
+          "item": "models/props_trainstation/trainstation_ornament001"
+        },
+        {
+          "item": "models/props_trainstation/trainstation_arch001"
+        }
+      ]
+    }
+  ]
+}

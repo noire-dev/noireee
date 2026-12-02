@@ -1,0 +1,366 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "robotics",
+      "name": "Robotics",
+      "icon": "textures/icon16/page_gear",
+      "items": [
+        {
+          "item": "models/mechanics/robotics/a1"
+        },
+        {
+          "item": "models/mechanics/robotics/a2"
+        },
+        {
+          "item": "models/mechanics/robotics/a3"
+        },
+        {
+          "item": "models/mechanics/robotics/a4"
+        },
+        {
+          "item": "models/mechanics/robotics/b1"
+        },
+        {
+          "item": "models/mechanics/robotics/b2"
+        },
+        {
+          "item": "models/mechanics/robotics/b3"
+        },
+        {
+          "item": "models/mechanics/robotics/b4"
+        },
+        {
+          "item": "models/mechanics/robotics/c1"
+        },
+        {
+          "item": "models/mechanics/robotics/c2"
+        },
+        {
+          "item": "models/mechanics/robotics/c3"
+        },
+        {
+          "item": "models/mechanics/robotics/c4"
+        },
+        {
+          "item": "models/mechanics/robotics/d1"
+        },
+        {
+          "item": "models/mechanics/robotics/d2"
+        },
+        {
+          "item": "models/mechanics/robotics/d3"
+        },
+        {
+          "item": "models/mechanics/robotics/d4"
+        },
+        {
+          "item": "models/mechanics/robotics/e1"
+        },
+        {
+          "item": "models/mechanics/robotics/e2"
+        },
+        {
+          "item": "models/mechanics/robotics/e3"
+        },
+        {
+          "item": "models/mechanics/robotics/e4"
+        },
+        {
+          "item": "models/mechanics/robotics/f1"
+        },
+        {
+          "item": "models/mechanics/robotics/f2"
+        },
+        {
+          "item": "models/mechanics/robotics/f3"
+        },
+        {
+          "item": "models/mechanics/robotics/g1"
+        },
+        {
+          "item": "models/mechanics/robotics/g2"
+        },
+        {
+          "item": "models/mechanics/robotics/g3"
+        },
+        {
+          "item": "models/mechanics/robotics/g4"
+        },
+        {
+          "item": "models/mechanics/robotics/h1"
+        },
+        {
+          "item": "models/mechanics/robotics/h2"
+        },
+        {
+          "item": "models/mechanics/robotics/h3"
+        },
+        {
+          "item": "models/mechanics/robotics/h4"
+        },
+        {
+          "item": "models/mechanics/robotics/i1"
+        },
+        {
+          "item": "models/mechanics/robotics/i2"
+        },
+        {
+          "item": "models/mechanics/robotics/i3"
+        },
+        {
+          "item": "models/mechanics/robotics/i4"
+        },
+        {
+          "item": "models/mechanics/robotics/j1"
+        },
+        {
+          "item": "models/mechanics/robotics/j2"
+        },
+        {
+          "item": "models/mechanics/robotics/j3"
+        },
+        {
+          "item": "models/mechanics/robotics/j4"
+        },
+        {
+          "item": "models/mechanics/robotics/k1"
+        },
+        {
+          "item": "models/mechanics/robotics/k2"
+        },
+        {
+          "item": "models/mechanics/robotics/k3"
+        },
+        {
+          "item": "models/mechanics/robotics/k4"
+        },
+        {
+          "item": "models/mechanics/robotics/l1"
+        },
+        {
+          "item": "models/mechanics/robotics/l2"
+        },
+        {
+          "item": "models/mechanics/robotics/l3"
+        },
+        {
+          "item": "models/mechanics/robotics/l4"
+        },
+        {
+          "item": "models/mechanics/robotics/m3"
+        },
+        {
+          "item": "models/mechanics/robotics/m4"
+        },
+        {
+          "item": "models/mechanics/robotics/xfoot"
+        },
+        {
+          "item": "models/mechanics/robotics/claw"
+        },
+        {
+          "item": "models/mechanics/robotics/claw2"
+        },
+        {
+          "item": "models/mechanics/robotics/claw_guide2"
+        },
+        {
+          "item": "models/mechanics/robotics/claw_guide2a"
+        },
+        {
+          "item": "models/mechanics/robotics/claw_guide"
+        },
+        {
+          "item": "models/mechanics/robotics/stand"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/claw_hub_8"
+        },
+        {
+          "item": "models/mechanics/articulating/foot_s"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/a1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/a2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/a3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/a4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/b1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/b2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/b3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/b4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/c1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/c2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/c3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/c4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/d1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/d2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/d3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/d4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/e1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/e2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/e3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/e4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/f1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/f2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/f3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/g1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/g2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/g3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/g4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/h1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/h2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/h3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/h4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/i1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/i2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/i3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/i4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/j1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/j2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/j3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/j4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/k1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/k2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/k3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/k4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/l1"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/l2"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/l3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/l4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/m3"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/m4"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/xfoot"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/clawl"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/claw2l"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/claw_guide2l"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/claw_guide2la"
+        },
+        {
+          "item": "models/mechanics/articulating/stand"
+        },
+        {
+          "item": "models/mechanics/roboticslarge/claw_hub_8l"
+        },
+        {
+          "item": "models/mechanics/robotics/foot"
+        },
+        {
+          "item": "models/mechanics/articulating/arm_base_b"
+        },
+        {
+          "item": "models/mechanics/articulating/arm2x20d"
+        },
+        {
+          "item": "models/mechanics/articulating/arm2x20d2"
+        }
+      ]
+    }
+  ]
+}

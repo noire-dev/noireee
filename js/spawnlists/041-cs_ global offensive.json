@@ -1,0 +1,11 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "cs-global-offensive",
+      "name": "CS: Global Offensive",
+      "icon": "textures/games/16/csgo",
+      "items": []
+    }
+  ]
+}

@@ -38,9 +38,20 @@ function SpawnProp(args) {
     entity.spawn(x, y, z, 0.0, 0.0, 0.0, "props/" + args[2]);
 }
 
+function SpawnModel(args) {
+    var model = args[2];
+    if (!model) return;
+
+    var x = player.crosshairPoint(args[0], 1024, 0);
+    var y = player.crosshairPoint(args[0], 1024, 1);
+    var z = player.crosshairPoint(args[0], 1024, 2);
+    entity.spawn(x, y, z, 0.0, 0.0, 0.0, model);
+}
+
 command.register("testCmdJS", TestCmd);
 command.register("addmoney", MoneyAdd);
 command.register("moneycheck", MoneyWhat);
 command.register("additem", ADDITEM);
 command.register("spawntestprop", TESTPROP);
 command.register("spawnprop", SpawnProp);
+command.register("spawnmodel", SpawnModel);

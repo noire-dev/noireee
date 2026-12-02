@@ -1,0 +1,93 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "pickups",
+      "name": "Pickups",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/items/ammopack_large"
+        },
+        {
+          "item": "models/items/ammopack_large_bday"
+        },
+        {
+          "item": "models/items/ammopack_medium"
+        },
+        {
+          "item": "models/items/ammopack_medium_bday"
+        },
+        {
+          "item": "models/items/ammopack_small"
+        },
+        {
+          "item": "models/items/ammopack_small_bday"
+        },
+        {
+          "item": "models/items/medkit_large"
+        },
+        {
+          "item": "models/items/plate"
+        },
+        {
+          "item": "models/items/plate_steak"
+        },
+        {
+          "item": "models/flag/briefcase"
+        },
+        {
+          "item": "models/flag/briefcase"
+        },
+        {
+          "item": "models/flag/briefcase"
+        },
+        {
+          "item": "models/props_doomsday/australium_container"
+        },
+        {
+          "item": "models/items/medkit_large_bday"
+        },
+        {
+          "item": "models/items/medkit_medium"
+        },
+        {
+          "item": "models/items/medkit_medium_bday"
+        },
+        {
+          "item": "models/items/medkit_small"
+        },
+        {
+          "item": "models/items/medkit_small_bday"
+        },
+        {
+          "item": "models/items/tf_gift"
+        },
+        {
+          "item": "models/props_halloween/halloween_gift"
+        },
+        {
+          "item": "models/props_halloween/halloween_medkit_large"
+        },
+        {
+          "item": "models/props_halloween/halloween_medkit_medium"
+        },
+        {
+          "item": "models/props_halloween/halloween_medkit_small"
+        },
+        {
+          "item": "models/items/plate_robo_sandwich"
+        },
+        {
+          "item": "models/items/currencypack_large"
+        },
+        {
+          "item": "models/items/currencypack_medium"
+        },
+        {
+          "item": "models/items/currencypack_small"
+        }
+      ]
+    }
+  ]
+}

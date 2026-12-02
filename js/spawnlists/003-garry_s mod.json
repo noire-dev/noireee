@@ -1,0 +1,183 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "garry-s-mod",
+      "name": "Garry's Mod",
+      "icon": "textures/games/16/garrysmod",
+      "items": [
+        {
+          "item": "models/balloons/balloon_classicheart"
+        },
+        {
+          "item": "models/balloons/balloon_dog"
+        },
+        {
+          "item": "models/balloons/balloon_star"
+        },
+        {
+          "item": "models/dav0r/camera"
+        },
+        {
+          "item": "models/dav0r/hoverball"
+        },
+        {
+          "item": "models/dav0r/thruster"
+        },
+        {
+          "item": "models/dav0r/buttons/button"
+        },
+        {
+          "item": "models/dav0r/buttons/switch"
+        },
+        {
+          "item": "models/dav0r/tnt/tnt"
+        },
+        {
+          "item": "models/dav0r/tnt/tnttimed"
+        },
+        {
+          "item": "models/dynamite/dynamite"
+        },
+        {
+          "item": "models/lamps/torch"
+        },
+        {
+          "item": "models/maxofs2d/balloon_classic"
+        },
+        {
+          "item": "models/maxofs2d/balloon_gman"
+        },
+        {
+          "item": "models/maxofs2d/balloon_mossman"
+        },
+        {
+          "item": "models/maxofs2d/button_01"
+        },
+        {
+          "item": "models/maxofs2d/button_02"
+        },
+        {
+          "item": "models/maxofs2d/button_03"
+        },
+        {
+          "item": "models/maxofs2d/button_04"
+        },
+        {
+          "item": "models/maxofs2d/button_05"
+        },
+        {
+          "item": "models/maxofs2d/button_06"
+        },
+        {
+          "item": "models/maxofs2d/button_slider"
+        },
+        {
+          "item": "models/maxofs2d/thruster_projector"
+        },
+        {
+          "item": "models/maxofs2d/lamp_projector"
+        },
+        {
+          "item": "models/maxofs2d/light_tubular"
+        },
+        {
+          "item": "models/maxofs2d/thruster_propeller"
+        },
+        {
+          "item": "models/thrusters/jetpack"
+        },
+        {
+          "item": "models/maxofs2d/hover_plate"
+        },
+        {
+          "item": "models/maxofs2d/hover_propeller"
+        },
+        {
+          "item": "models/maxofs2d/lamp_flashlight"
+        },
+        {
+          "item": "models/maxofs2d/hover_basic"
+        },
+        {
+          "item": "models/maxofs2d/hover_classic"
+        },
+        {
+          "item": "models/maxofs2d/hover_rings"
+        },
+        {
+          "item": "models/balloons/hot_airballoon"
+        },
+        {
+          "item": "models/balloons/hot_airballoon_basket"
+        },
+        {
+          "item": "models/chairs/armchair"
+        },
+        {
+          "item": "models/food/burger"
+        },
+        {
+          "item": "models/food/hotdog"
+        },
+        {
+          "item": "models/maxofs2d/camera"
+        },
+        {
+          "item": "models/weapons/w_toolgun"
+        },
+        {
+          "item": "models/maxofs2d/companion_doll"
+        },
+        {
+          "item": "models/maxofs2d/cube_tool"
+        },
+        {
+          "item": "models/maxofs2d/gm_painting"
+        },
+        {
+          "item": "models/maxofs2d/logo_gmod_b"
+        },
+        {
+          "item": "models/maxofs2d/motion_sensor"
+        },
+        {
+          "item": "models/maxofs2d/construct_sign"
+        },
+        {
+          "item": "models/nova/airboat_seat"
+        },
+        {
+          "item": "models/nova/jalopy_seat"
+        },
+        {
+          "item": "models/nova/jeep_seat"
+        },
+        {
+          "item": "models/nova/chair_office01"
+        },
+        {
+          "item": "models/nova/chair_office02"
+        },
+        {
+          "item": "models/nova/chair_plastic01"
+        },
+        {
+          "item": "models/nova/chair_wood01"
+        },
+        {
+          "item": "models/nova/w_headcrab"
+        },
+        {
+          "item": "models/nova/w_headgear"
+        },
+        {
+          "item": "models/player/items/humans/graduation_cap"
+        },
+        {
+          "item": "models/player/items/humans/top_hat"
+        }
+      ]
+    }
+  ]
+}

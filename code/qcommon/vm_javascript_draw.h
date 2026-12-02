@@ -292,6 +292,8 @@ extern float color_background[4];
 #define JSC_DEBUG1 11
 #define JSC_DEBUG2 12
 #define JSC_LOADINGISLAND 13
+#define JSC_SCROLLBARBG 15
+#define JSC_SCROLLBAR 16
 #define JSC_ACCENT3 597
 
 typedef struct {
@@ -321,7 +323,7 @@ extern glconfig_t glconfig;
 #define FONTSTYLE_LOCKEFFECTS 512
 #define FONTSTYLE_LOCKCOLOR 1024
 #define FONTSTYLE_LOCKEMOJI 2048
-#define FONTSTYLE_ACCENT 4096
+#define FONTSTYLE_WRAP 4096
 #define FONTSTYLE_DROPSHADOW 8192
 // Other
 #define NO_TOP_LEFT 16384

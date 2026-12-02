@@ -1,0 +1,1008 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "buildings-and-outdoors",
+      "name": "Buildings and Outdoors",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/props_buildings/building_002a"
+        },
+        {
+          "item": "models/props_buildings/buildingskybox_002a"
+        },
+        {
+          "item": "models/props_buildings/project_building01"
+        },
+        {
+          "item": "models/props_buildings/project_building01_skybox"
+        },
+        {
+          "item": "models/props_buildings/project_building03"
+        },
+        {
+          "item": "models/props_buildings/project_building03_skybox"
+        },
+        {
+          "item": "models/props_buildings/project_destroyedbuildings01"
+        },
+        {
+          "item": "models/props_buildings/project_destroyedbuildings01_skybox"
+        },
+        {
+          "item": "models/props_buildings/project_destroyedbuildings03_skybox"
+        },
+        {
+          "item": "models/props_buildings/project_destroyedbuildings04_skybox"
+        },
+        {
+          "item": "models/props_buildings/short_building001a"
+        },
+        {
+          "item": "models/props_buildings/long_building001a"
+        },
+        {
+          "item": "models/props_buildings/collapsedbuilding01a"
+        },
+        {
+          "item": "models/props_buildings/collapsedbuilding02a"
+        },
+        {
+          "item": "models/props_buildings/collapsedbuilding02b"
+        },
+        {
+          "item": "models/props_buildings/collapsedbuilding02c"
+        },
+        {
+          "item": "models/props_buildings/destroyed_cityblock01a"
+        },
+        {
+          "item": "models/props_buildings/destroyed_cityblock01b"
+        },
+        {
+          "item": "models/props_buildings/destroyed_cityblock01d"
+        },
+        {
+          "item": "models/props_buildings/destroyed_cityblock01e"
+        },
+        {
+          "item": "models/props_buildings/row_hill_cluster"
+        },
+        {
+          "item": "models/props_buildings/destroyed_cityblock01f"
+        },
+        {
+          "item": "models/props_buildings/destroyed_cityblock01g"
+        },
+        {
+          "item": "models/props_buildings/destroyed_cityblock01h"
+        },
+        {
+          "item": "models/props_buildings/project_building02_skybox"
+        },
+        {
+          "item": "models/props_buildings/row_corner_1"
+        },
+        {
+          "item": "models/props_buildings/row_corner_2"
+        },
+        {
+          "item": "models/props_buildings/row_res_1_ascend"
+        },
+        {
+          "item": "models/props_buildings/row_res_1"
+        },
+        {
+          "item": "models/props_buildings/row_res_2"
+        },
+        {
+          "item": "models/props_buildings/row_res_2_ascend"
+        },
+        {
+          "item": "models/props_buildings/row_upscale"
+        },
+        {
+          "item": "models/props_canal/refinery_01_skybox"
+        },
+        {
+          "item": "models/props_canal/refinery_02_skybox"
+        },
+        {
+          "item": "models/props_canal/refinery_03_skybox"
+        },
+        {
+          "item": "models/props_canal/refinery_05_skybox"
+        },
+        {
+          "item": "models/props_buildings/row_industrial_cluster"
+        },
+        {
+          "item": "models/props_buildings/project_building02"
+        },
+        {
+          "item": "models/props_buildings/row_corner_1_fullscale"
+        },
+        {
+          "item": "models/props_buildings/row_res_1_fullscale"
+        },
+        {
+          "item": "models/props_buildings/row_church_fullscale"
+        },
+        {
+          "item": "models/props_buildings/row_res_2_ascend_fullscale"
+        },
+        {
+          "item": "models/props_buildings/row_res_2_fullscale"
+        },
+        {
+          "item": "models/props_skybox/coast01"
+        },
+        {
+          "item": "models/props_rooftop/rooftop_set01b"
+        },
+        {
+          "item": "models/props_combine/prison01"
+        },
+        {
+          "item": "models/props_combine/prison01b"
+        },
+        {
+          "item": "models/props_combine/prison01c"
+        },
+        {
+          "item": "models/props_canal/refinery_03"
+        },
+        {
+          "item": "models/props_canal/refinery_04"
+        },
+        {
+          "item": "models/props_canal/refinery_05"
+        },
+        {
+          "item": "models/props_buildings/factory_skybox001a"
+        },
+        {
+          "item": "models/props_wasteland/depot"
+        },
+        {
+          "item": "models/props_rooftop/dome_copper"
+        },
+        {
+          "item": "models/props_rooftop/dome_terminal_01"
+        },
+        {
+          "item": "models/props_rooftop/dome_terminal_02"
+        },
+        {
+          "item": "models/props_rooftop/end_parliament_dome"
+        },
+        {
+          "item": "models/props_rooftop/small_parliament_dome"
+        },
+        {
+          "item": "models/props_rooftop/large_parliament_dome"
+        },
+        {
+          "item": "models/props_rooftop/parliament_dome_destroyed_exterior"
+        },
+        {
+          "item": "models/props_rooftop/parliament_dome_destroyed_interior"
+        },
+        {
+          "item": "models/props_rooftop/dome004"
+        },
+        {
+          "item": "models/props_rooftop/dome005"
+        },
+        {
+          "item": "models/props_rooftop/attic_window"
+        },
+        {
+          "item": "models/props_wasteland/medbridge_arch01"
+        },
+        {
+          "item": "models/props_wasteland/medbridge_base01"
+        },
+        {
+          "item": "models/props_wasteland/medbridge_post01"
+        },
+        {
+          "item": "models/props_wasteland/medbridge_strut01"
+        },
+        {
+          "item": "models/props_c17/support01"
+        },
+        {
+          "item": "models/props_canal/bridge_pillar02"
+        },
+        {
+          "item": "models/props_c17/overpass_001a"
+        },
+        {
+          "item": "models/props_c17/overpass_001b"
+        },
+        {
+          "item": "models/props_canal/canal_bridge01"
+        },
+        {
+          "item": "models/props_canal/canal_bridge01b"
+        },
+        {
+          "item": "models/props_canal/canal_bridge02"
+        },
+        {
+          "item": "models/props_canal/canal_bridge03a"
+        },
+        {
+          "item": "models/props_canal/canal_bridge03b"
+        },
+        {
+          "item": "models/props_canal/canal_bridge03c"
+        },
+        {
+          "item": "models/props_canal/canal_bridge04"
+        },
+        {
+          "item": "models/props_trainstation/trackends01"
+        },
+        {
+          "item": "models/props_trainstation/trackmarkers01"
+        },
+        {
+          "item": "models/props_canal/canal_bridge_railing01"
+        },
+        {
+          "item": "models/props_canal/canal_bridge_railing02"
+        },
+        {
+          "item": "models/props_wasteland/bridge_internals01"
+        },
+        {
+          "item": "models/props_wasteland/bridge_internals02"
+        },
+        {
+          "item": "models/props_wasteland/bridge_internals03"
+        },
+        {
+          "item": "models/props_wasteland/bridge_low_res"
+        },
+        {
+          "item": "models/props_wasteland/bridge_middle"
+        },
+        {
+          "item": "models/props_wasteland/bridge_railing"
+        },
+        {
+          "item": "models/props_trainstation/cable_1152connection001b"
+        },
+        {
+          "item": "models/props_wasteland/bridge_side01-other"
+        },
+        {
+          "item": "models/props_wasteland/bridge_side01"
+        },
+        {
+          "item": "models/props_wasteland/bridge_side02-other"
+        },
+        {
+          "item": "models/props_wasteland/bridge_side02"
+        },
+        {
+          "item": "models/props_wasteland/bridge_side03-other"
+        },
+        {
+          "item": "models/props_wasteland/bridge_side03"
+        },
+        {
+          "item": "models/props_wasteland/grainelevator01"
+        },
+        {
+          "item": "models/props_wasteland/lighthouse_fresnel_light"
+        },
+        {
+          "item": "models/props_wasteland/lighthouse_fresnel_light_base"
+        },
+        {
+          "item": "models/props_interiors/attic_beam001a"
+        },
+        {
+          "item": "models/props_interiors/attic_beam001b"
+        },
+        {
+          "item": "models/props_trainstation/traintrack001c"
+        },
+        {
+          "item": "models/props_trainstation/traintrack006b"
+        },
+        {
+          "item": "models/props_trainstation/traintrack006c"
+        },
+        {
+          "item": "models/props_rooftop/antenna01a"
+        },
+        {
+          "item": "models/props_rooftop/antenna02a"
+        },
+        {
+          "item": "models/props_rooftop/antenna03a"
+        },
+        {
+          "item": "models/props_rooftop/antenna04a"
+        },
+        {
+          "item": "models/props_rooftop/antennaclusters01a"
+        },
+        {
+          "item": "models/props_rooftop/chimneypipe01a"
+        },
+        {
+          "item": "models/props_rooftop/chimneypipe01b"
+        },
+        {
+          "item": "models/props_rooftop/chimneypipe01c"
+        },
+        {
+          "item": "models/props_rooftop/chimneypipe_cluster02a"
+        },
+        {
+          "item": "models/props_rooftop/chimneysmokestack_cluster01a"
+        },
+        {
+          "item": "models/props_rooftop/chimneytoppipe_cluster01c"
+        },
+        {
+          "item": "models/props_rooftop/chimneytoppipe_cluster02a"
+        },
+        {
+          "item": "models/props_wasteland/chimneypipe01a"
+        },
+        {
+          "item": "models/props_wasteland/chimneypipe01b"
+        },
+        {
+          "item": "models/props_wasteland/chimneypipe02a"
+        },
+        {
+          "item": "models/props_wasteland/chimneypipe02b"
+        },
+        {
+          "item": "models/props_rooftop/roof_vent001"
+        },
+        {
+          "item": "models/props_rooftop/roof_vent002"
+        },
+        {
+          "item": "models/props_rooftop/roof_vent003"
+        },
+        {
+          "item": "models/props_rooftop/roof_vent004"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser01a"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser02a"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser06a"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser07a"
+        },
+        {
+          "item": "models/props_rooftop/rooftopcluser09a"
+        },
+        {
+          "item": "models/props_rooftop/scaffolding01a"
+        },
+        {
+          "item": "models/props_docks/canal_dock01a"
+        },
+        {
+          "item": "models/props_docks/canal_dock02a"
+        },
+        {
+          "item": "models/props_docks/canal_dock03a"
+        },
+        {
+          "item": "models/props_docks/dock_broken01a"
+        },
+        {
+          "item": "models/props_docks/dock_broken01a_256"
+        },
+        {
+          "item": "models/props_docks/dock_broken01b_256"
+        },
+        {
+          "item": "models/props_docks/dock01_crossbeam01a"
+        },
+        {
+          "item": "models/props_docks/dock01_crossbeam01b"
+        },
+        {
+          "item": "models/props_docks/dock01_pole01a_128"
+        },
+        {
+          "item": "models/props_docks/dock01_pole01a_256"
+        },
+        {
+          "item": "models/props_docks/dock03_pole01a"
+        },
+        {
+          "item": "models/props_docks/dock03_pole01a_256"
+        },
+        {
+          "item": "models/props_docks/dock02_pole02a"
+        },
+        {
+          "item": "models/props_docks/dock02_pole02a_256"
+        },
+        {
+          "item": "models/props_docks/dockpole01a"
+        },
+        {
+          "item": "models/props_docks/dockpole02a"
+        },
+        {
+          "item": "models/props_docks/piling_cluster01a"
+        },
+        {
+          "item": "models/props_docks/dock02_polecluster01a"
+        },
+        {
+          "item": "models/props_docks/dock01_polecluster01c_256"
+        },
+        {
+          "item": "models/props_docks/dock01_polecluster01c"
+        },
+        {
+          "item": "models/props_docks/dock01_polecluster01b_256"
+        },
+        {
+          "item": "models/props_docks/dock01_polecluster01d_256"
+        },
+        {
+          "item": "models/props_docks/dock01_polecluster01b"
+        },
+        {
+          "item": "models/props_docks/dock01_polecluster01a"
+        },
+        {
+          "item": "models/props_docks/dock01_polecluster01d"
+        },
+        {
+          "item": "models/props_docks/dock_bumper01b_256"
+        },
+        {
+          "item": "models/props_docks/dock_bumper01a"
+        },
+        {
+          "item": "models/props_docks/dock_bumper01b"
+        },
+        {
+          "item": "models/props_docks/dock_bumper02a"
+        },
+        {
+          "item": "models/props_docks/dock_bumper02a_256"
+        },
+        {
+          "item": "models/props_docks/dock_bumper02b"
+        },
+        {
+          "item": "models/props_docks/dock_bumper03a"
+        },
+        {
+          "item": "models/props_docks/dock_bumper04a"
+        },
+        {
+          "item": "models/props_docks/prefab_piling01a"
+        },
+        {
+          "item": "models/props_docks/dock03_detail01a"
+        },
+        {
+          "item": "models/props_pipes/pipe01_45degree01"
+        },
+        {
+          "item": "models/props_pipes/pipe01_90degree01"
+        },
+        {
+          "item": "models/props_pipes/pipe01_connector01"
+        },
+        {
+          "item": "models/props_pipes/pipe01_lcurve01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe01_scurve01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe01_straight01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe01_straight01_short"
+        },
+        {
+          "item": "models/props_pipes/pipe02_45degree01"
+        },
+        {
+          "item": "models/props_pipes/pipe02_90degree01"
+        },
+        {
+          "item": "models/props_pipes/pipe02_connector01"
+        },
+        {
+          "item": "models/props_pipes/pipe02_lcurve01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe02_lcurve02_short"
+        },
+        {
+          "item": "models/props_pipes/pipe02_scurve01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe02_straight01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe02_straight01_short"
+        },
+        {
+          "item": "models/props_pipes/pipe02_tjoint01"
+        },
+        {
+          "item": "models/props_pipes/pipe02_yjoint01"
+        },
+        {
+          "item": "models/props_pipes/pipe02_yjoint02"
+        },
+        {
+          "item": "models/props_pipes/pipe03_45degree01"
+        },
+        {
+          "item": "models/props_pipes/pipe03_90degree01"
+        },
+        {
+          "item": "models/props_pipes/pipe03_connector01"
+        },
+        {
+          "item": "models/props_pipes/pipe03_lcurve01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe03_lcurve01_short"
+        },
+        {
+          "item": "models/props_pipes/pipe03_lcurve02_long"
+        },
+        {
+          "item": "models/props_pipes/pipe03_lcurve02_short"
+        },
+        {
+          "item": "models/props_pipes/pipe03_scurve02_long"
+        },
+        {
+          "item": "models/props_pipes/pipe03_straight01_long"
+        },
+        {
+          "item": "models/props_pipes/pipe03_straight01_short"
+        },
+        {
+          "item": "models/props_pipes/pipe03_tjoint01"
+        },
+        {
+          "item": "models/props_pipes/valve001"
+        },
+        {
+          "item": "models/props_pipes/valve002"
+        },
+        {
+          "item": "models/props_pipes/valve003"
+        },
+        {
+          "item": "models/props_pipes/valvewheel002"
+        },
+        {
+          "item": "models/props_pipes/valvewheel002a"
+        },
+        {
+          "item": "models/props_pipes/valvewheel001"
+        },
+        {
+          "item": "models/props_lab/pipesystem02e"
+        },
+        {
+          "item": "models/props_lab/pipesystem01a"
+        },
+        {
+          "item": "models/props_lab/pipesystem01b"
+        },
+        {
+          "item": "models/props_lab/pipesystem02a"
+        },
+        {
+          "item": "models/props_lab/pipesystem02b"
+        },
+        {
+          "item": "models/props_lab/pipesystem02c"
+        },
+        {
+          "item": "models/props_lab/pipesystem02d"
+        },
+        {
+          "item": "models/props_lab/pipesystem03d"
+        },
+        {
+          "item": "models/props_lab/pipesystem03a"
+        },
+        {
+          "item": "models/props_lab/pipesystem03b"
+        },
+        {
+          "item": "models/props_lab/pipesystem03c"
+        },
+        {
+          "item": "models/props_rooftop/gutter_drain001"
+        },
+        {
+          "item": "models/props_rooftop/gutter_pipe_128"
+        },
+        {
+          "item": "models/props_rooftop/gutter_pipe_256"
+        },
+        {
+          "item": "models/props_pipes/gutter_256_001a"
+        },
+        {
+          "item": "models/props_pipes/gutter_256_002a"
+        },
+        {
+          "item": "models/props_pipes/gutter_320_001a"
+        },
+        {
+          "item": "models/props_pipes/gutter_320_002a"
+        },
+        {
+          "item": "models/props_pipes/gutter_384_001a"
+        },
+        {
+          "item": "models/props_pipes/gutter_384_002a"
+        },
+        {
+          "item": "models/props_pipes/gutter_448_001a"
+        },
+        {
+          "item": "models/props_pipes/gutter_448_002a"
+        },
+        {
+          "item": "models/props_pipes/gutter_512_001a"
+        },
+        {
+          "item": "models/props_pipes/gutter_512_002a"
+        },
+        {
+          "item": "models/props_pipes/gutter_576_001a"
+        },
+        {
+          "item": "models/props_pipes/gutter_704_001a"
+        },
+        {
+          "item": "models/props_pipes/gutterlarge_512_001a"
+        },
+        {
+          "item": "models/props_pipes/gutterlarge_640_001a"
+        },
+        {
+          "item": "models/props_pipes/destroyedpipes01a"
+        },
+        {
+          "item": "models/props_pipes/destroyedpipes01b"
+        },
+        {
+          "item": "models/props_pipes/destroyedpipes01c"
+        },
+        {
+          "item": "models/props_pipes/destroyedpipes01d"
+        },
+        {
+          "item": "models/props_pipes/interiorpipecluster01a"
+        },
+        {
+          "item": "models/props_pipes/interiorpipecluster02a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster04d_001a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster04d_002a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_001a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_002a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_003a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_004a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_005a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_006a"
+        },
+        {
+          "item": "models/props_wasteland/pipecluster002a"
+        },
+        {
+          "item": "models/props_wasteland/pipecluster001a"
+        },
+        {
+          "item": "models/props_wasteland/pipecluster001c"
+        },
+        {
+          "item": "models/props_wasteland/pipecluster003a_small"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_extender128"
+        },
+        {
+          "item": "models/props_pipes/pipecluster08d_extender64"
+        },
+        {
+          "item": "models/props_pipes/pipecluster16d_001a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster16d_002a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster16d_003a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster32d_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset02d_128_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset02d_128_001b"
+        },
+        {
+          "item": "models/props_pipes/pipeset02d_512_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset02d_64_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset02d_corner128l_001a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster32d_002a"
+        },
+        {
+          "item": "models/props_pipes/pipecluster32d_003a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_128_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_256_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_512_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_64_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_corner128d_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_corner128l_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_corner128r_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset08d_corner128u_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset32d_corner128r_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset32d_128_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset32d_256_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset32d_512_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset32d_bend256d_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset32d_bend256u_001a"
+        },
+        {
+          "item": "models/props_pipes/pipeset32d_corner128d_001a"
+        },
+        {
+          "item": "models/props_c17/gasmeter001a"
+        },
+        {
+          "item": "models/props_c17/gasmeter002a"
+        },
+        {
+          "item": "models/props_c17/gasmeter003a"
+        },
+        {
+          "item": "models/props_c17/furniturepipecluster001a"
+        },
+        {
+          "item": "models/props_c17/gasmeterpipes001a"
+        },
+        {
+          "item": "models/props_c17/gasmeterpipes002a"
+        },
+        {
+          "item": "models/props_c17/gaspipes001a"
+        },
+        {
+          "item": "models/props_c17/gaspipes002a"
+        },
+        {
+          "item": "models/props_c17/gaspipes003a"
+        },
+        {
+          "item": "models/props_c17/gaspipes004a"
+        },
+        {
+          "item": "models/props_c17/gaspipes005a"
+        },
+        {
+          "item": "models/props_c17/gaspipes006a"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_gashose01a"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_gashose01b"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_gashose01c"
+        },
+        {
+          "item": "models/props_wasteland/prison_pipes001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_pipes002a"
+        },
+        {
+          "item": "models/props_wasteland/prison_sprinkler001a"
+        },
+        {
+          "item": "models/props_wasteland/prison_sprinkler001b"
+        },
+        {
+          "item": "models/props_wasteland/shower_system001a"
+        },
+        {
+          "item": "models/props_trainstation/traincar_bars001"
+        },
+        {
+          "item": "models/props_trainstation/traincar_bars002"
+        },
+        {
+          "item": "models/props_trainstation/traincar_bars003"
+        },
+        {
+          "item": "models/props_canal/pipe_bracket001"
+        },
+        {
+          "item": "models/props_vents/vent_large_straight002"
+        },
+        {
+          "item": "models/props_vents/vent_small_straight002"
+        },
+        {
+          "item": "models/props_vents/vent_large_straight001"
+        },
+        {
+          "item": "models/props_vents/vent_medium_straight001"
+        },
+        {
+          "item": "models/props_vents/vent_large_corner001"
+        },
+        {
+          "item": "models/props_vents/vent_large_corner002"
+        },
+        {
+          "item": "models/props_vents/vent_small_corner002"
+        },
+        {
+          "item": "models/props_vents/vent_medium_grill001"
+        },
+        {
+          "item": "models/props_vents/vent_large_grill001"
+        },
+        {
+          "item": "models/props_vents/vent_medium_grill002"
+        },
+        {
+          "item": "models/props_vents/vent_cluster001"
+        },
+        {
+          "item": "models/props_vents/vent_cluster003"
+        },
+        {
+          "item": "models/props_vents/vent_cluster006"
+        },
+        {
+          "item": "models/props_vents/vent_cluster007"
+        },
+        {
+          "item": "models/props_vents/vent_large_blower002"
+        },
+        {
+          "item": "models/props_c17/handrail04_end"
+        },
+        {
+          "item": "models/props_c17/handrail04_cap"
+        },
+        {
+          "item": "models/props_c17/handrail04_short"
+        },
+        {
+          "item": "models/props_c17/handrail04_corner"
+        },
+        {
+          "item": "models/props_c17/handrail04_brokencorner"
+        },
+        {
+          "item": "models/props_c17/handrail04_medium"
+        },
+        {
+          "item": "models/props_c17/handrail04_long"
+        },
+        {
+          "item": "models/props_c17/handrail04_brokenlong"
+        },
+        {
+          "item": "models/props_c17/handrail04_doublerise"
+        },
+        {
+          "item": "models/props_c17/handrail04_brokensinglerise"
+        },
+        {
+          "item": "models/props_c17/handrail04_singlerise"
+        },
+        {
+          "item": "models/props_interiors/handrailcluster01a"
+        },
+        {
+          "item": "models/props_interiors/handrailcluster01b"
+        },
+        {
+          "item": "models/props_interiors/handrailcluster01b_corner"
+        },
+        {
+          "item": "models/props_interiors/handrailcluster02a"
+        },
+        {
+          "item": "models/props_interiors/handrailcluster02b"
+        },
+        {
+          "item": "models/props_interiors/handrailcluster03a"
+        },
+        {
+          "item": "models/props_wasteland/lighthouse_stairs"
+        },
+        {
+          "item": "models/props_wasteland/lighthouse_stairs0b"
+        }
+      ]
+    }
+  ]
+}

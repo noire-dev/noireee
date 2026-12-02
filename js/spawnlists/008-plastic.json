@@ -1,0 +1,1428 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "plastic",
+      "name": "Plastic",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/hunter/blocks/cube025x025x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x05x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x075x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x125x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x150x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x1x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x2x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x3x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x4x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x5x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x7x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube025x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x05x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x075x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x1x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x2x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x3x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x4x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x5x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x7x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x05x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x1x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x105x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x2x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x3x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x4x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x5x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x6x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x7x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube05x8x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x075x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x1x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x2x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x3x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x4x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x075x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x1x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x2x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x3x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x4x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x5x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x6x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x7x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x8x075"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x1x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x2x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube075x3x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x1x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x1x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x1x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x150x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x2x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x2x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x2x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x3x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x3x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x4x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x4x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x4x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x5x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x6x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x6x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x7x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x8x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube1x8x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube125x125x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube150x150x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x2x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x2x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x2x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x2x2"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x3x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x4x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x4x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x4x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x6x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x6x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x8x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube2x8x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube3x3x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube3x3x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube3x4x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube3x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube3x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x4x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x4x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x4x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x4x2"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x4x4"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x6x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x6x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x6x2"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x6x4"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x6x6"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x8x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube4x8x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x6x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x6x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x6x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x6x2"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x6x6"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x8x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x8x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube6x8x2"
+        },
+        {
+          "item": "models/hunter/blocks/cube8x8x025"
+        },
+        {
+          "item": "models/hunter/blocks/cube8x8x05"
+        },
+        {
+          "item": "models/hunter/blocks/cube8x8x1"
+        },
+        {
+          "item": "models/hunter/blocks/cube8x8x2"
+        },
+        {
+          "item": "models/hunter/blocks/cube8x8x4"
+        },
+        {
+          "item": "models/hunter/blocks/cube8x8x8"
+        },
+        {
+          "item": "models/hunter/plates/plate"
+        },
+        {
+          "item": "models/hunter/plates/plate025"
+        },
+        {
+          "item": "models/hunter/plates/plate05"
+        },
+        {
+          "item": "models/hunter/plates/plate075"
+        },
+        {
+          "item": "models/hunter/plates/plate1"
+        },
+        {
+          "item": "models/hunter/plates/plate125"
+        },
+        {
+          "item": "models/hunter/plates/plate150"
+        },
+        {
+          "item": "models/hunter/plates/plate175"
+        },
+        {
+          "item": "models/hunter/plates/plate2"
+        },
+        {
+          "item": "models/hunter/plates/plate3"
+        },
+        {
+          "item": "models/hunter/plates/plate16"
+        },
+        {
+          "item": "models/hunter/plates/plate4"
+        },
+        {
+          "item": "models/hunter/plates/plate5"
+        },
+        {
+          "item": "models/hunter/plates/plate6"
+        },
+        {
+          "item": "models/hunter/plates/plate7"
+        },
+        {
+          "item": "models/hunter/plates/plate8"
+        },
+        {
+          "item": "models/hunter/plates/plate025x025"
+        },
+        {
+          "item": "models/hunter/plates/plate025x05"
+        },
+        {
+          "item": "models/hunter/plates/plate025x075"
+        },
+        {
+          "item": "models/hunter/plates/plate025x1"
+        },
+        {
+          "item": "models/hunter/plates/plate025x125"
+        },
+        {
+          "item": "models/hunter/plates/plate025x150"
+        },
+        {
+          "item": "models/hunter/plates/plate025x175"
+        },
+        {
+          "item": "models/hunter/plates/plate025x2"
+        },
+        {
+          "item": "models/hunter/plates/plate025x3"
+        },
+        {
+          "item": "models/hunter/plates/plate025x4"
+        },
+        {
+          "item": "models/hunter/plates/plate025x5"
+        },
+        {
+          "item": "models/hunter/plates/plate025x6"
+        },
+        {
+          "item": "models/hunter/plates/plate025x7"
+        },
+        {
+          "item": "models/hunter/plates/plate025x8"
+        },
+        {
+          "item": "models/hunter/plates/plate025x16"
+        },
+        {
+          "item": "models/hunter/plates/plate025x24"
+        },
+        {
+          "item": "models/hunter/plates/plate025x32"
+        },
+        {
+          "item": "models/hunter/plates/plate05x05"
+        },
+        {
+          "item": "models/hunter/plates/plate05x05_rounded"
+        },
+        {
+          "item": "models/hunter/plates/plate05x075"
+        },
+        {
+          "item": "models/hunter/plates/plate05x1"
+        },
+        {
+          "item": "models/hunter/plates/plate05x2"
+        },
+        {
+          "item": "models/hunter/plates/plate05x3"
+        },
+        {
+          "item": "models/hunter/plates/plate05x4"
+        },
+        {
+          "item": "models/hunter/plates/plate05x5"
+        },
+        {
+          "item": "models/hunter/plates/plate05x6"
+        },
+        {
+          "item": "models/hunter/plates/plate05x7"
+        },
+        {
+          "item": "models/hunter/plates/plate05x8"
+        },
+        {
+          "item": "models/hunter/plates/plate05x16"
+        },
+        {
+          "item": "models/hunter/plates/plate05x24"
+        },
+        {
+          "item": "models/hunter/plates/plate05x32"
+        },
+        {
+          "item": "models/hunter/plates/plate075x075"
+        },
+        {
+          "item": "models/hunter/plates/plate075x1"
+        },
+        {
+          "item": "models/hunter/plates/plate075x105"
+        },
+        {
+          "item": "models/hunter/plates/plate075x2"
+        },
+        {
+          "item": "models/hunter/plates/plate075x3"
+        },
+        {
+          "item": "models/hunter/plates/plate075x4"
+        },
+        {
+          "item": "models/hunter/plates/plate075x5"
+        },
+        {
+          "item": "models/hunter/plates/plate075x6"
+        },
+        {
+          "item": "models/hunter/plates/plate075x7"
+        },
+        {
+          "item": "models/hunter/plates/plate075x8"
+        },
+        {
+          "item": "models/hunter/plates/plate075x16"
+        },
+        {
+          "item": "models/hunter/plates/plate075x24"
+        },
+        {
+          "item": "models/hunter/plates/plate075x32"
+        },
+        {
+          "item": "models/hunter/plates/plate1x1"
+        },
+        {
+          "item": "models/hunter/plates/plate1x2"
+        },
+        {
+          "item": "models/hunter/plates/plate1x3"
+        },
+        {
+          "item": "models/hunter/plates/plate1x4"
+        },
+        {
+          "item": "models/hunter/plates/plate1x5"
+        },
+        {
+          "item": "models/hunter/plates/plate1x6"
+        },
+        {
+          "item": "models/hunter/plates/plate1x7"
+        },
+        {
+          "item": "models/hunter/plates/plate1x8"
+        },
+        {
+          "item": "models/hunter/plates/plate1x16"
+        },
+        {
+          "item": "models/hunter/plates/plate1x24"
+        },
+        {
+          "item": "models/hunter/plates/plate1x32"
+        },
+        {
+          "item": "models/hunter/plates/plate2x2"
+        },
+        {
+          "item": "models/hunter/plates/plate2x3"
+        },
+        {
+          "item": "models/hunter/plates/plate2x4"
+        },
+        {
+          "item": "models/hunter/plates/plate2x5"
+        },
+        {
+          "item": "models/hunter/plates/plate2x6"
+        },
+        {
+          "item": "models/hunter/plates/plate2x7"
+        },
+        {
+          "item": "models/hunter/plates/plate2x8"
+        },
+        {
+          "item": "models/hunter/plates/plate2x16"
+        },
+        {
+          "item": "models/hunter/plates/plate2x24"
+        },
+        {
+          "item": "models/hunter/plates/plate2x32"
+        },
+        {
+          "item": "models/hunter/plates/plate3x3"
+        },
+        {
+          "item": "models/hunter/plates/plate3x4"
+        },
+        {
+          "item": "models/hunter/plates/plate3x5"
+        },
+        {
+          "item": "models/hunter/plates/plate3x6"
+        },
+        {
+          "item": "models/hunter/plates/plate3x7"
+        },
+        {
+          "item": "models/hunter/plates/plate3x8"
+        },
+        {
+          "item": "models/hunter/plates/plate3x16"
+        },
+        {
+          "item": "models/hunter/plates/plate3x24"
+        },
+        {
+          "item": "models/hunter/plates/plate3x32"
+        },
+        {
+          "item": "models/hunter/plates/plate4x4"
+        },
+        {
+          "item": "models/hunter/plates/plate4x5"
+        },
+        {
+          "item": "models/hunter/plates/plate4x6"
+        },
+        {
+          "item": "models/hunter/plates/plate4x7"
+        },
+        {
+          "item": "models/hunter/plates/plate4x8"
+        },
+        {
+          "item": "models/hunter/plates/plate4x16"
+        },
+        {
+          "item": "models/hunter/plates/plate4x24"
+        },
+        {
+          "item": "models/hunter/plates/plate4x32"
+        },
+        {
+          "item": "models/hunter/plates/plate5x5"
+        },
+        {
+          "item": "models/hunter/plates/plate5x6"
+        },
+        {
+          "item": "models/hunter/plates/plate5x7"
+        },
+        {
+          "item": "models/hunter/plates/plate5x8"
+        },
+        {
+          "item": "models/hunter/plates/plate5x16"
+        },
+        {
+          "item": "models/hunter/plates/plate5x24"
+        },
+        {
+          "item": "models/hunter/plates/plate5x32"
+        },
+        {
+          "item": "models/hunter/plates/plate6x6"
+        },
+        {
+          "item": "models/hunter/plates/plate6x7"
+        },
+        {
+          "item": "models/hunter/plates/plate6x8"
+        },
+        {
+          "item": "models/hunter/plates/plate6x16"
+        },
+        {
+          "item": "models/hunter/plates/plate6x24"
+        },
+        {
+          "item": "models/hunter/plates/plate6x32"
+        },
+        {
+          "item": "models/hunter/plates/plate7x7"
+        },
+        {
+          "item": "models/hunter/plates/plate7x8"
+        },
+        {
+          "item": "models/hunter/plates/plate7x16"
+        },
+        {
+          "item": "models/hunter/plates/plate7x24"
+        },
+        {
+          "item": "models/hunter/plates/plate7x32"
+        },
+        {
+          "item": "models/hunter/plates/plate8x8"
+        },
+        {
+          "item": "models/hunter/plates/plate8x16"
+        },
+        {
+          "item": "models/hunter/plates/plate8x24"
+        },
+        {
+          "item": "models/hunter/plates/plate8x32"
+        },
+        {
+          "item": "models/hunter/plates/plate16x16"
+        },
+        {
+          "item": "models/hunter/plates/plate16x24"
+        },
+        {
+          "item": "models/hunter/plates/plate16x32"
+        },
+        {
+          "item": "models/hunter/plates/plate24x24"
+        },
+        {
+          "item": "models/hunter/plates/plate24x32"
+        },
+        {
+          "item": "models/hunter/plates/plate32x32"
+        },
+        {
+          "item": "models/hunter/triangles/025x025"
+        },
+        {
+          "item": "models/hunter/triangles/025x025mirrored"
+        },
+        {
+          "item": "models/hunter/triangles/05x05"
+        },
+        {
+          "item": "models/hunter/triangles/05x05mirrored"
+        },
+        {
+          "item": "models/hunter/triangles/075x075"
+        },
+        {
+          "item": "models/hunter/triangles/075x075mirrored"
+        },
+        {
+          "item": "models/hunter/triangles/1x1"
+        },
+        {
+          "item": "models/hunter/plates/tri1x1"
+        },
+        {
+          "item": "models/hunter/triangles/1x1mirrored"
+        },
+        {
+          "item": "models/hunter/geometric/tri1x1eq"
+        },
+        {
+          "item": "models/hunter/plates/tri2x1"
+        },
+        {
+          "item": "models/hunter/plates/tri3x1"
+        },
+        {
+          "item": "models/hunter/triangles/2x2"
+        },
+        {
+          "item": "models/hunter/triangles/2x2mirrored"
+        },
+        {
+          "item": "models/hunter/triangles/3x3"
+        },
+        {
+          "item": "models/hunter/triangles/3x3mirrored"
+        },
+        {
+          "item": "models/hunter/triangles/4x4"
+        },
+        {
+          "item": "models/hunter/triangles/4x4mirrored"
+        },
+        {
+          "item": "models/hunter/triangles/5x5"
+        },
+        {
+          "item": "models/hunter/triangles/6x6"
+        },
+        {
+          "item": "models/hunter/triangles/7x7"
+        },
+        {
+          "item": "models/hunter/triangles/8x8"
+        },
+        {
+          "item": "models/hunter/triangles/trapezium"
+        },
+        {
+          "item": "models/hunter/plates/plate1x3x1trap"
+        },
+        {
+          "item": "models/hunter/plates/plate1x4x2trap"
+        },
+        {
+          "item": "models/hunter/plates/plate1x4x2trap1"
+        },
+        {
+          "item": "models/hunter/triangles/05x05x05"
+        },
+        {
+          "item": "models/hunter/triangles/1x05x05"
+        },
+        {
+          "item": "models/hunter/triangles/1x05x1"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x1"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x2"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x3"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x4"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x5"
+        },
+        {
+          "item": "models/hunter/triangles/2x1x1"
+        },
+        {
+          "item": "models/hunter/triangles/2x2x1"
+        },
+        {
+          "item": "models/hunter/triangles/2x2x2"
+        },
+        {
+          "item": "models/hunter/triangles/3x2x2"
+        },
+        {
+          "item": "models/hunter/triangles/3x3x2"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x1carved"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x1carved025"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x2carved"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x2carved025"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x4carved"
+        },
+        {
+          "item": "models/hunter/triangles/1x1x4carved025"
+        },
+        {
+          "item": "models/hunter/triangles/2x1x1carved"
+        },
+        {
+          "item": "models/hunter/triangles/2x1x2carved"
+        },
+        {
+          "item": "models/hunter/triangles/2x2x1carved"
+        },
+        {
+          "item": "models/hunter/triangles/2x2x2carved"
+        },
+        {
+          "item": "models/hunter/triangles/2x2x4carved"
+        },
+        {
+          "item": "models/hunter/triangles/trapezium3x3x1"
+        },
+        {
+          "item": "models/hunter/triangles/trapezium3x3x1a"
+        },
+        {
+          "item": "models/hunter/triangles/trapezium3x3x1b"
+        },
+        {
+          "item": "models/hunter/triangles/trapezium3x3x1c"
+        },
+        {
+          "item": "models/hunter/misc/squarecap1x1x1"
+        },
+        {
+          "item": "models/hunter/misc/squarecap2x1x1"
+        },
+        {
+          "item": "models/hunter/misc/squarecap2x1x2"
+        },
+        {
+          "item": "models/hunter/misc/squarecap2x2x2"
+        },
+        {
+          "item": "models/hunter/misc/platehole1x1a"
+        },
+        {
+          "item": "models/hunter/misc/platehole1x1b"
+        },
+        {
+          "item": "models/hunter/misc/platehole1x1c"
+        },
+        {
+          "item": "models/hunter/misc/platehole1x1d"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x1"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x1b"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x1c"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x1d"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x2"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x2b"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x2c"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x2d"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x3"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x3b"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x3c"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x3d"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x4"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x4b"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x4c"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x4d"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x5"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x5b"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x5c"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x5d"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x6"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x6b"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x6c"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x6d"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x8"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x8b"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x8c"
+        },
+        {
+          "item": "models/hunter/tubes/tube1x1x8d"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend1x1x90"
+        },
+        {
+          "item": "models/hunter/plates/platehole2x2"
+        },
+        {
+          "item": "models/hunter/plates/platehole3"
+        },
+        {
+          "item": "models/hunter/plates/platehole1x2"
+        },
+        {
+          "item": "models/hunter/plates/platehole1x1"
+        },
+        {
+          "item": "models/hunter/tubes/circle2x2"
+        },
+        {
+          "item": "models/hunter/tubes/circle2x2b"
+        },
+        {
+          "item": "models/hunter/tubes/circle2x2c"
+        },
+        {
+          "item": "models/hunter/tubes/circle2x2d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x025"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x025b"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x025c"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x025d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x05"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x05b"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x05c"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x05d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x1"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x1b"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x1c"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x1d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x2"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x2b"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x2c"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x2d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x4"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x4b"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x4c"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x4d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x8"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x8b"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x8c"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x8d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x+"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2xt"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2xta"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2x16d"
+        },
+        {
+          "item": "models/hunter/tubes/tube2x2xtb"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend1x2x90"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend1x2x90a"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend1x2x90b"
+        },
+        {
+          "item": "models/hunter/tubes/tubebendinsidesquare"
+        },
+        {
+          "item": "models/hunter/tubes/tubebendinsidesquare2"
+        },
+        {
+          "item": "models/hunter/tubes/tubebendoutsidesquare"
+        },
+        {
+          "item": "models/hunter/tubes/tubebendoutsidesquare2"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend2x2x90"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend2x2x90outer"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend2x2x90square"
+        },
+        {
+          "item": "models/hunter/misc/platehole4x4"
+        },
+        {
+          "item": "models/hunter/misc/platehole4x4b"
+        },
+        {
+          "item": "models/hunter/misc/platehole4x4c"
+        },
+        {
+          "item": "models/hunter/misc/platehole4x4d"
+        },
+        {
+          "item": "models/hunter/tubes/circle4x4"
+        },
+        {
+          "item": "models/hunter/tubes/circle4x4b"
+        },
+        {
+          "item": "models/hunter/tubes/circle4x4c"
+        },
+        {
+          "item": "models/hunter/tubes/circle4x4d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x025"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x025b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x025c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x025d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x05"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x05b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x05c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x05d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x1"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x1b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x1c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x1d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x2"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x2b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x2c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x2d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x3"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x3b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x3c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x3d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x4"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x4b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x4c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x4d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x5"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x5b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x5c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x5d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x6"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x6b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x6c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x6d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x8"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x8b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x8c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x8d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x16"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x16b"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x16c"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x16d"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x2to2x2"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x4x1to2x2"
+        },
+        {
+          "item": "models/hunter/tubes/tubebend4x4x90"
+        },
+        {
+          "item": "models/hunter/tubes/tube4x2x2"
+        },
+        {
+          "item": "models/hunter/misc/cone1x05"
+        },
+        {
+          "item": "models/hunter/misc/cone1x1"
+        },
+        {
+          "item": "models/hunter/misc/cone2x05"
+        },
+        {
+          "item": "models/hunter/misc/cone2x1"
+        },
+        {
+          "item": "models/hunter/misc/cone2x2"
+        },
+        {
+          "item": "models/hunter/misc/cone4x1"
+        },
+        {
+          "item": "models/hunter/misc/cone4x2"
+        },
+        {
+          "item": "models/hunter/misc/cone4x2mirrored"
+        },
+        {
+          "item": "models/hunter/misc/roundthing2"
+        },
+        {
+          "item": "models/hunter/misc/roundthing3"
+        },
+        {
+          "item": "models/hunter/misc/roundthing4"
+        },
+        {
+          "item": "models/hunter/misc/roundthing1"
+        },
+        {
+          "item": "models/hunter/misc/sphere025x025"
+        },
+        {
+          "item": "models/hunter/misc/sphere075x075"
+        },
+        {
+          "item": "models/hunter/misc/sphere1x1"
+        },
+        {
+          "item": "models/hunter/misc/sphere175x175"
+        },
+        {
+          "item": "models/hunter/misc/shell2x2"
+        },
+        {
+          "item": "models/hunter/misc/sphere2x2"
+        },
+        {
+          "item": "models/hunter/misc/shell2x2a"
+        },
+        {
+          "item": "models/hunter/misc/shell2x2b"
+        },
+        {
+          "item": "models/hunter/misc/shell2x2c"
+        },
+        {
+          "item": "models/hunter/misc/shell2x2d"
+        },
+        {
+          "item": "models/hunter/misc/shell2x2e"
+        },
+        {
+          "item": "models/hunter/misc/shell2x2x45"
+        },
+        {
+          "item": "models/hunter/misc/sphere375x375"
+        },
+        {
+          "item": "models/hunter/misc/lift2x2"
+        },
+        {
+          "item": "models/hunter/misc/stair1x1"
+        },
+        {
+          "item": "models/hunter/misc/stair1x1inside"
+        },
+        {
+          "item": "models/hunter/misc/stair1x1outside"
+        },
+        {
+          "item": "models/hunter/geometric/para1x1"
+        },
+        {
+          "item": "models/hunter/geometric/pent1x1"
+        },
+        {
+          "item": "models/hunter/geometric/hex05x1"
+        },
+        {
+          "item": "models/hunter/geometric/hex1x1"
+        },
+        {
+          "item": "models/hunter/geometric/hex1x05"
+        },
+        {
+          "item": "models/hunter/geometric/hex025x1"
+        }
+      ]
+    }
+  ]
+}

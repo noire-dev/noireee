@@ -1,0 +1,11 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "team-fortress-2",
+      "name": "Team Fortress 2",
+      "icon": "textures/games/16/tf",
+      "items": []
+    }
+  ]
+}

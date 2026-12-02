@@ -1,0 +1,249 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "foliage-and-rocks",
+      "name": "Foliage and Rocks",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/props_foliage/bramble001a"
+        },
+        {
+          "item": "models/props_foliage/cattails"
+        },
+        {
+          "item": "models/props_foliage/driftwood_01a"
+        },
+        {
+          "item": "models/props_foliage/driftwood_02a"
+        },
+        {
+          "item": "models/props_foliage/driftwood_03a"
+        },
+        {
+          "item": "models/props_foliage/driftwood_clump_01a"
+        },
+        {
+          "item": "models/props_foliage/driftwood_clump_02a"
+        },
+        {
+          "item": "models/props_foliage/driftwood_clump_03a"
+        },
+        {
+          "item": "models/props_foliage/ivy_01"
+        },
+        {
+          "item": "models/props_foliage/oak_tree01"
+        },
+        {
+          "item": "models/props_foliage/shrub_01a"
+        },
+        {
+          "item": "models/props_foliage/tree_cliff_01a"
+        },
+        {
+          "item": "models/props_foliage/tree_cliff_02a"
+        },
+        {
+          "item": "models/props_foliage/tree_deciduous_01a-lod"
+        },
+        {
+          "item": "models/props_foliage/tree_deciduous_01a"
+        },
+        {
+          "item": "models/props_foliage/tree_deciduous_02a"
+        },
+        {
+          "item": "models/props_foliage/tree_deciduous_03a"
+        },
+        {
+          "item": "models/props_foliage/tree_deciduous_03b"
+        },
+        {
+          "item": "models/props_foliage/tree_poplar_01"
+        },
+        {
+          "item": "models/props_foliage/tree_deciduous_card_01"
+        },
+        {
+          "item": "models/props_foliage/tree_deciduous_card_01_skybox"
+        },
+        {
+          "item": "models/perftest/grass_tuft_001"
+        },
+        {
+          "item": "models/perftest/grass_tuft_001a"
+        },
+        {
+          "item": "models/perftest/grass_tuft_001b"
+        },
+        {
+          "item": "models/perftest/grass_tuft_003a"
+        },
+        {
+          "item": "models/perftest/grass_tuft_004a"
+        },
+        {
+          "item": "models/perftest/grass_tuft_004b"
+        },
+        {
+          "item": "models/perftest/grass_tuft_004c"
+        },
+        {
+          "item": "models/perftest/grass_tuft_004d"
+        },
+        {
+          "item": "models/perftest/rocksground01a"
+        },
+        {
+          "item": "models/perftest/rocksground01b"
+        },
+        {
+          "item": "models/props_junk/rock001a"
+        },
+        {
+          "item": "models/props_lab/bigrock"
+        },
+        {
+          "item": "models/perftest/rocksground01c"
+        },
+        {
+          "item": "models/perftest/rocksground01d"
+        },
+        {
+          "item": "models/perftest/rocksground01e"
+        },
+        {
+          "item": "models/perftest/rocksground02a"
+        },
+        {
+          "item": "models/perftest/rocksground02b"
+        },
+        {
+          "item": "models/perftest/rocksground02c"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff01b"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff01c"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff01e"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff01f"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff01g"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff01j"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff01k"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff05a"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff05b"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff05e"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff05f"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff06d"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff06i"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff07b"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster01b"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster02a"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster02b"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster02c"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster03a"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster03b"
+        },
+        {
+          "item": "models/props_wasteland/rockcliff_cluster03c"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite01a"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite01b"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite01c"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite02a"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite02b"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite02c"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite03a"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite03b"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite03c"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite04a"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite04b"
+        },
+        {
+          "item": "models/props_wasteland/rockgranite04c"
+        },
+        {
+          "item": "models/props_canal/rock_riverbed01a"
+        },
+        {
+          "item": "models/props_canal/rock_riverbed01b"
+        },
+        {
+          "item": "models/props_canal/rock_riverbed01c"
+        },
+        {
+          "item": "models/props_canal/rock_riverbed01d"
+        },
+        {
+          "item": "models/props_canal/rock_riverbed02a"
+        },
+        {
+          "item": "models/props_canal/rock_riverbed02b"
+        },
+        {
+          "item": "models/props_canal/rock_riverbed02c"
+        }
+      ]
+    }
+  ]
+}

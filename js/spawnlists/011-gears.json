@@ -1,0 +1,267 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "gears",
+      "name": "Gears",
+      "icon": "textures/icon16/page_gear",
+      "items": [
+        {
+          "item": "models/props_phx/gears/bevel9"
+        },
+        {
+          "item": "models/props_phx/gears/bevel12"
+        },
+        {
+          "item": "models/props_phx/gears/bevel24"
+        },
+        {
+          "item": "models/props_phx/gears/bevel36"
+        },
+        {
+          "item": "models/props_phx/gears/bevel90_24"
+        },
+        {
+          "item": "models/mechanics/gears2/bevel_12t1"
+        },
+        {
+          "item": "models/mechanics/gears2/bevel_18t1"
+        },
+        {
+          "item": "models/mechanics/gears2/bevel_24t1"
+        },
+        {
+          "item": "models/mechanics/gears2/bevel_36t1"
+        },
+        {
+          "item": "models/mechanics/gears2/bevel_48t1"
+        },
+        {
+          "item": "models/mechanics/gears2/bevel_60t1"
+        },
+        {
+          "item": "models/props_phx/gears/spur9"
+        },
+        {
+          "item": "models/props_phx/gears/spur12"
+        },
+        {
+          "item": "models/props_phx/gears/spur24"
+        },
+        {
+          "item": "models/props_phx/gears/spur36"
+        },
+        {
+          "item": "models/props_phx/mechanics/medgear"
+        },
+        {
+          "item": "models/props_phx/mechanics/biggear"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x12_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x12"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x12_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x24_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x24"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x24_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x6_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x6"
+        },
+        {
+          "item": "models/mechanics/gears/gear12x6_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x12_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x12"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x12_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x24_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x24"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x24_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x6_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x6"
+        },
+        {
+          "item": "models/mechanics/gears/gear16x6_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x12_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x12"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x12_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x24_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x24"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x24_large"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x6_small"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x6"
+        },
+        {
+          "item": "models/mechanics/gears/gear24x6_large"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_12t1"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_12t2"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_12t3"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_18t1"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_18t2"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_18t3"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_24t1"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_24t2"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_24t3"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_36t1"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_36t2"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_36t3"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_48t1"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_48t2"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_48t3"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_60t1"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_60t2"
+        },
+        {
+          "item": "models/mechanics/gears2/gear_60t3"
+        },
+        {
+          "item": "models/mechanics/gears2/vert_12t1"
+        },
+        {
+          "item": "models/mechanics/gears2/vert_18t1"
+        },
+        {
+          "item": "models/mechanics/gears2/vert_24t1"
+        },
+        {
+          "item": "models/mechanics/gears2/vert_36t1"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_20t1"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_20t2"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_20t3"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_40"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_40t1"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_40t2"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_40t3"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_80t1"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_80t2"
+        },
+        {
+          "item": "models/mechanics/gears2/pinion_80t3"
+        },
+        {
+          "item": "models/props_phx/gears/rack9"
+        },
+        {
+          "item": "models/props_phx/gears/rack18"
+        },
+        {
+          "item": "models/props_phx/gears/rack36"
+        },
+        {
+          "item": "models/props_phx/gears/rack70"
+        },
+        {
+          "item": "models/props_phx/mechanics/slider1"
+        },
+        {
+          "item": "models/props_phx/mechanics/slider2"
+        },
+        {
+          "item": "models/props_phx/mechanics/mech1"
+        },
+        {
+          "item": "models/props_phx/mechanics/mech2"
+        },
+        {
+          "item": "models/props_phx/mechanics/mech3"
+        }
+      ]
+    }
+  ]
+}

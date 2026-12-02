@@ -1,0 +1,489 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "combine",
+      "name": "Combine",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/props_combine/combine_light001a"
+        },
+        {
+          "item": "models/props_combine/combine_light001b"
+        },
+        {
+          "item": "models/props_combine/combine_light002a"
+        },
+        {
+          "item": "models/props_combine/combine_lock01"
+        },
+        {
+          "item": "models/props_combine/combinebutton"
+        },
+        {
+          "item": "models/combine_helicopter/helicopter_bomb01"
+        },
+        {
+          "item": "models/props_combine/combine_mine01"
+        },
+        {
+          "item": "models/props_combine/breenlight"
+        },
+        {
+          "item": "models/vehicles/inner_pod_arm"
+        },
+        {
+          "item": "models/vehicles/inner_pod_rotator"
+        },
+        {
+          "item": "models/props_combine/combinecrane002"
+        },
+        {
+          "item": "models/props_combine/combinethumper001a"
+        },
+        {
+          "item": "models/props_combine/combinethumper002"
+        },
+        {
+          "item": "models/props_combine/combinetower001"
+        },
+        {
+          "item": "models/props_combine/combine_window001"
+        },
+        {
+          "item": "models/props_combine/bunker_gun01"
+        },
+        {
+          "item": "models/props_combine/breenpod"
+        },
+        {
+          "item": "models/props_combine/eli_pod"
+        },
+        {
+          "item": "models/vehicles/prisoner_pod"
+        },
+        {
+          "item": "models/vehicles/prisoner_pod_inner"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_bracket01a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_bracket01b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_bracket02a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_bracket02b"
+        },
+        {
+          "item": "models/combine_gate_citizen"
+        },
+        {
+          "item": "models/combine_gate_vehicle"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_med01a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_med01b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_med02a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_med02b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_med02c"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_med03b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_med04b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_short01a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_short02a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_short03a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_tall01a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_tall01b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_tall02b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_tall03a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_tall03b"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_tall04a"
+        },
+        {
+          "item": "models/props_combine/combine_barricade_tall04b"
+        },
+        {
+          "item": "models/props_combine/combine_booth_med01a"
+        },
+        {
+          "item": "models/props_combine/combinebuttress"
+        },
+        {
+          "item": "models/props_combine/combine_booth_short01a"
+        },
+        {
+          "item": "models/props_combine/combine_bridge"
+        },
+        {
+          "item": "models/props_combine/combine_bridge_b"
+        },
+        {
+          "item": "models/props_combine/combine_dispenser"
+        },
+        {
+          "item": "models/props_combine/combine_door01"
+        },
+        {
+          "item": "models/props_combine/combine_emitter01"
+        },
+        {
+          "item": "models/props_combine/combine_binocular01"
+        },
+        {
+          "item": "models/props_combine/combine_fence01a"
+        },
+        {
+          "item": "models/props_combine/combine_fence01b"
+        },
+        {
+          "item": "models/props_combine/combine_generator01"
+        },
+        {
+          "item": "models/props_combine/breenconsole"
+        },
+        {
+          "item": "models/props_combine/combine_interface001"
+        },
+        {
+          "item": "models/props_combine/combine_interface002"
+        },
+        {
+          "item": "models/props_combine/combine_interface003"
+        },
+        {
+          "item": "models/props_combine/masterinterface"
+        },
+        {
+          "item": "models/props_combine/masterinterface_dyn"
+        },
+        {
+          "item": "models/props_combine/combine_intmonitor001"
+        },
+        {
+          "item": "models/props_combine/combine_intmonitor003"
+        },
+        {
+          "item": "models/props_combine/combine_monitorbay"
+        },
+        {
+          "item": "models/props_combine/tpcontrollerback"
+        },
+        {
+          "item": "models/props_combine/tpcontroller"
+        },
+        {
+          "item": "models/props_combine/tpcontrollerscreens"
+        },
+        {
+          "item": "models/props_combine/combine_smallmonitor001"
+        },
+        {
+          "item": "models/props_combine/combine_intwallunit"
+        },
+        {
+          "item": "models/combine_room/combine_monitor001temp"
+        },
+        {
+          "item": "models/props_combine/plazafallingmonitor"
+        },
+        {
+          "item": "models/combine_room/combine_monitor002"
+        },
+        {
+          "item": "models/combine_room/combine_monitor003a"
+        },
+        {
+          "item": "models/props_combine/combine_mortar01a"
+        },
+        {
+          "item": "models/props_combine/combine_mortar01b"
+        },
+        {
+          "item": "models/props_combine/combine_teleportplatform"
+        },
+        {
+          "item": "models/props_combine/combine_tptimer"
+        },
+        {
+          "item": "models/props_combine/tprotato1"
+        },
+        {
+          "item": "models/props_combine/tprotato2"
+        },
+        {
+          "item": "models/props_combine/weaponstripper"
+        },
+        {
+          "item": "models/props_combine/headcrabcannister01a"
+        },
+        {
+          "item": "models/props_combine/headcrabcannister01b"
+        },
+        {
+          "item": "models/props_combine/headcrabcannister01a_skybox"
+        },
+        {
+          "item": "models/combine_dropship_container"
+        },
+        {
+          "item": "models/combine_turrets/ground_turret"
+        },
+        {
+          "item": "models/combine_camera/combine_camera"
+        },
+        {
+          "item": "models/combine_turrets/ceiling_turret"
+        },
+        {
+          "item": "models/combine_turrets/floor_turret"
+        },
+        {
+          "item": "models/combine_helicopter"
+        },
+        {
+          "item": "models/combine_apc_wheelcollision"
+        },
+        {
+          "item": "models/combine_apc_destroyed_gib01"
+        },
+        {
+          "item": "models/props_combine/combine_train02a"
+        },
+        {
+          "item": "models/props_combine/combine_train02b"
+        },
+        {
+          "item": "models/props_combine/combinetrain01a"
+        },
+        {
+          "item": "models/props_combine/health_charger001"
+        },
+        {
+          "item": "models/props_combine/suit_charger001"
+        },
+        {
+          "item": "models/props_combine/podframe"
+        },
+        {
+          "item": "models/props_combine/portalspire"
+        },
+        {
+          "item": "models/props_combine/stasisfield"
+        },
+        {
+          "item": "models/combine_room/combine_wire001"
+        },
+        {
+          "item": "models/combine_room/combine_wire002"
+        },
+        {
+          "item": "models/props_combine/combine_teleport_2"
+        },
+        {
+          "item": "models/props_combine/breen_tube"
+        },
+        {
+          "item": "models/props_combine/breentp_rings"
+        },
+        {
+          "item": "models/props_combine/breenwindow"
+        },
+        {
+          "item": "models/props_combine/combinecamera001"
+        },
+        {
+          "item": "models/props_combine/introomarea"
+        },
+        {
+          "item": "models/props_combine/cell_01_rigging"
+        },
+        {
+          "item": "models/props_combine/breen_arm"
+        },
+        {
+          "item": "models/props_combine/combine_tptrack"
+        },
+        {
+          "item": "models/props_combine/bustedarm"
+        },
+        {
+          "item": "models/props_combine/citadel_pods"
+        },
+        {
+          "item": "models/props_combine/combine_bunker01"
+        },
+        {
+          "item": "models/props_combine/combine_bunker_shield01a"
+        },
+        {
+          "item": "models/props_combine/combine_bunker_shield01b"
+        },
+        {
+          "item": "models/props_combine/combine_citadel001"
+        },
+        {
+          "item": "models/props_combine/combine_citadel001_open"
+        },
+        {
+          "item": "models/props_combine/combine_citadel001b"
+        },
+        {
+          "item": "models/props_combine/combine_citadel001b_open"
+        },
+        {
+          "item": "models/props_combine/combine_citadel_animated"
+        },
+        {
+          "item": "models/props_combine/cell_01_supports"
+        },
+        {
+          "item": "models/props_combine/cell_01_supportsb"
+        },
+        {
+          "item": "models/props_combine/strut_array_01"
+        },
+        {
+          "item": "models/props_combine/cell_array_01"
+        },
+        {
+          "item": "models/props_combine/cell_array_01_extended"
+        },
+        {
+          "item": "models/props_combine/cell_array_02"
+        },
+        {
+          "item": "models/props_combine/cell_array_03"
+        },
+        {
+          "item": "models/props_combine/combineinnerwall001c"
+        },
+        {
+          "item": "models/props_combine/combineinnerwall001a"
+        },
+        {
+          "item": "models/combine_wall"
+        },
+        {
+          "item": "models/props_combine/combineinnerwallcluster1024_001a"
+        },
+        {
+          "item": "models/props_combine/combineinnerwallcluster1024_002a"
+        },
+        {
+          "item": "models/props_combine/combineinnerwallcluster1024_003a"
+        },
+        {
+          "item": "models/props_combine/railing_128"
+        },
+        {
+          "item": "models/props_combine/railing_256"
+        },
+        {
+          "item": "models/props_combine/railing_512"
+        },
+        {
+          "item": "models/props_combine/railing_corner_inside"
+        },
+        {
+          "item": "models/props_combine/railing_corner_outside"
+        },
+        {
+          "item": "models/props_combine/pipes03_single01a"
+        },
+        {
+          "item": "models/props_combine/pipes03_single01b"
+        },
+        {
+          "item": "models/props_combine/pipes03_single01c"
+        },
+        {
+          "item": "models/props_combine/pipes03_single02a"
+        },
+        {
+          "item": "models/props_combine/pipes03_single02b"
+        },
+        {
+          "item": "models/props_combine/pipes03_single02c"
+        },
+        {
+          "item": "models/props_combine/pipes03_single03a"
+        },
+        {
+          "item": "models/props_combine/pipes03_single03b"
+        },
+        {
+          "item": "models/props_combine/pipes03_single03c"
+        },
+        {
+          "item": "models/props_combine/pipes01_single01a"
+        },
+        {
+          "item": "models/props_combine/pipes01_single01b"
+        },
+        {
+          "item": "models/props_combine/pipes01_single01c"
+        },
+        {
+          "item": "models/props_combine/pipes01_single02a"
+        },
+        {
+          "item": "models/props_combine/pipes01_single02b"
+        },
+        {
+          "item": "models/props_combine/pipes01_single02c"
+        },
+        {
+          "item": "models/props_combine/pipes02_single01a"
+        },
+        {
+          "item": "models/props_combine/pipes02_single01b"
+        },
+        {
+          "item": "models/props_combine/pipes02_single01c"
+        },
+        {
+          "item": "models/props_combine/pipes01_cluster02a"
+        },
+        {
+          "item": "models/props_combine/pipes01_cluster02b"
+        },
+        {
+          "item": "models/props_combine/pipes01_cluster02c"
+        }
+      ]
+    }
+  ]
+}

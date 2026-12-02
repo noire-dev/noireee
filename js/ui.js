@@ -151,9 +151,10 @@ const LIST_FILETYPE = {
 };
 
 const LIST_PREVIEW = {
-    NONE: 0,
-    IMAGE: 1,
-    MODEL: 2,
+    AUTO: 0,
+    MODEL: 1,
+    IMAGE: 2,
+    NONE: 3,
 };
 
 ui.func = function (windowID, elementID, func) {
@@ -244,7 +245,7 @@ ui.list = function (windowID, elementID, x, y, w, h, scale, col, row, listStyle,
 }
 
 ui.listAddFiles = function (windowID, listID, folder, extension, iconDir, previewType) {
-    return qvm.call(vm.listAddFiles, qvm.ui, windowID, listID, folder, extension, iconDir || "", previewType || LIST_PREVIEW.NONE);
+    return qvm.call(vm.listAddFiles, qvm.ui, windowID, listID, folder, extension, iconDir || "", previewType === undefined || previewType === null ? LIST_PREVIEW.AUTO : previewType);
 }
 
 ui.listClear = function (windowID, listID) {
@@ -266,6 +267,7 @@ ui.listGet = function (windowID, listID, index, field) {
         previewType: "listEntryPreviewType",
         previewHandle: "listEntryPreviewHandle",
         isHidden: "listEntryIsHidden",
+        selected: "listEntrySelected",
     };
     if (fields[field] === undefined || index < 0 || index >= ui.listCount(windowID, listID)) return undefined;
     return api.window(windowID, fields[field], undefined, listID, index);
@@ -281,15 +283,21 @@ ui.listAddItem = function (windowID, listID, item) {
     api.window(windowID, "listEntryPath", item.path || "", listID, index);
     api.window(windowID, "listEntryIconPath", item.iconPath || "", listID, index);
     api.window(windowID, "listEntryExtension", item.extension || "", listID, index);
-    api.window(windowID, "listEntryPreviewType", item.previewType === undefined ? LIST_PREVIEW.NONE : item.previewType, listID, index);
+    api.window(windowID, "listEntryPreviewType", item.previewType === undefined ? LIST_PREVIEW.AUTO : item.previewType, listID, index);
     api.window(windowID, "listEntryPreviewHandle", item.previewHandle || 0, listID, index);
-    api.window(windowID, "listEntryIsHidden", item.isHidden === true, listID, index);
+    // Increase count after writing entry metadata; previews are prepared lazily when visible.
     api.window(windowID, "listCount", index + 1, listID);
+    api.window(windowID, "listEntryIsHidden", item.isHidden === true, listID, index);
+    api.window(windowID, "listEntrySelected", item.selected === true, listID, index);
     return index;
 }
 
 ui.setMargin = function (windowID, elementID, x, y, w, h) {
     return qvm.call(vm.setMargin, qvm.ui, windowID, elementID, x, y, w, h);
+}
+
+ui.getTextWidth = function (windowID, elementID) {
+    return qvm.call(vm.getElementTextWidth, qvm.ui, windowID, elementID);
 }
 
 var Animation = {

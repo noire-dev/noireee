@@ -1,0 +1,11 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "day-of-defeat",
+      "name": "Day Of Defeat",
+      "icon": "textures/games/16/dod",
+      "items": []
+    }
+  ]
+}

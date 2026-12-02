@@ -1,0 +1,438 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "airplane-props",
+      "name": "Airplane Props",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/xqm/jetbody3"
+        },
+        {
+          "item": "models/xqm/jetbody3_s2"
+        },
+        {
+          "item": "models/xqm/jetbody3_s3"
+        },
+        {
+          "item": "models/xqm/jetbody3_s4"
+        },
+        {
+          "item": "models/xqm/jetbody3_s5"
+        },
+        {
+          "item": "models/xqm/jetbody1"
+        },
+        {
+          "item": "models/xqm/jetbody1medium"
+        },
+        {
+          "item": "models/xqm/jetbody1big"
+        },
+        {
+          "item": "models/xqm/jetbody1huge"
+        },
+        {
+          "item": "models/xqm/jetbody2"
+        },
+        {
+          "item": "models/xqm/jetbody2medium"
+        },
+        {
+          "item": "models/xqm/jetbody2big"
+        },
+        {
+          "item": "models/xqm/jetbody2huge"
+        },
+        {
+          "item": "models/xqm/jetbody2large"
+        },
+        {
+          "item": "models/xqm/jetbody2cockpit"
+        },
+        {
+          "item": "models/xqm/jetbody2cockpitmedium"
+        },
+        {
+          "item": "models/xqm/jetbody2cockpitbig"
+        },
+        {
+          "item": "models/xqm/jetbody2cockpithuge"
+        },
+        {
+          "item": "models/xqm/jetbody2cockpitlarge"
+        },
+        {
+          "item": "models/xqm/jetbody2fuselage"
+        },
+        {
+          "item": "models/xqm/jetbody2fuselagemedium"
+        },
+        {
+          "item": "models/xqm/jetbody2fuselagebig"
+        },
+        {
+          "item": "models/xqm/jetbody2fuselagehuge"
+        },
+        {
+          "item": "models/xqm/jetbody2fuselagelarge"
+        },
+        {
+          "item": "models/xqm/jetbody2tailpiece"
+        },
+        {
+          "item": "models/xqm/jetbody2tailpiecemedium"
+        },
+        {
+          "item": "models/xqm/jetbody2tailpiecebig"
+        },
+        {
+          "item": "models/xqm/jetbody2tailpiecehuge"
+        },
+        {
+          "item": "models/xqm/jetbody2tailpiecelarge"
+        },
+        {
+          "item": "models/xqm/jetbody2wingrootb"
+        },
+        {
+          "item": "models/xqm/jetbody2wingrootbmedium"
+        },
+        {
+          "item": "models/xqm/jetbody2wingrootbbig"
+        },
+        {
+          "item": "models/xqm/jetbody2wingrootbhuge"
+        },
+        {
+          "item": "models/xqm/jetbody2wingrootblarge"
+        },
+        {
+          "item": "models/xqm/jettailpiece1"
+        },
+        {
+          "item": "models/xqm/jettailpiece1medium"
+        },
+        {
+          "item": "models/xqm/jettailpiece1big"
+        },
+        {
+          "item": "models/xqm/jettailpiece1huge"
+        },
+        {
+          "item": "models/xqm/jettailpiece1large"
+        },
+        {
+          "item": "models/xqm/wingtip1"
+        },
+        {
+          "item": "models/xqm/wingpiece1"
+        },
+        {
+          "item": "models/xqm/wingpiece2"
+        },
+        {
+          "item": "models/xqm/wingpiece3"
+        },
+        {
+          "item": "models/xqm/jetwing2"
+        },
+        {
+          "item": "models/xqm/jetwing2medium"
+        },
+        {
+          "item": "models/xqm/jetwing2big"
+        },
+        {
+          "item": "models/xqm/jetwing2huge"
+        },
+        {
+          "item": "models/xqm/jetwing2large"
+        },
+        {
+          "item": "models/xqm/jetwing2sizable"
+        },
+        {
+          "item": "models/xqm/afterburner1"
+        },
+        {
+          "item": "models/xqm/afterburner1medium"
+        },
+        {
+          "item": "models/xqm/afterburner1big"
+        },
+        {
+          "item": "models/xqm/afterburner1huge"
+        },
+        {
+          "item": "models/xqm/afterburner1large"
+        },
+        {
+          "item": "models/xqm/helicopterrotor"
+        },
+        {
+          "item": "models/xqm/helicopterrotormedium"
+        },
+        {
+          "item": "models/xqm/helicopterrotorbig"
+        },
+        {
+          "item": "models/xqm/helicopterrotorhuge"
+        },
+        {
+          "item": "models/xqm/helicopterrotorlarge"
+        },
+        {
+          "item": "models/props_phx/misc/propeller2x_small"
+        },
+        {
+          "item": "models/props_phx/misc/propeller3x_small"
+        },
+        {
+          "item": "models/xqm/jetengine"
+        },
+        {
+          "item": "models/xqm/jetenginemedium"
+        },
+        {
+          "item": "models/xqm/jetenginebig"
+        },
+        {
+          "item": "models/xqm/jetenginehuge"
+        },
+        {
+          "item": "models/xqm/jetenginelarge"
+        },
+        {
+          "item": "models/xqm/jetenginepropeller"
+        },
+        {
+          "item": "models/xqm/jetenginepropellermedium"
+        },
+        {
+          "item": "models/xqm/jetenginepropellerbig"
+        },
+        {
+          "item": "models/xqm/jetenginepropellerhuge"
+        },
+        {
+          "item": "models/xqm/jetenginepropellerlarge"
+        },
+        {
+          "item": "models/xqm/pistontype1"
+        },
+        {
+          "item": "models/xqm/pistontype1medium"
+        },
+        {
+          "item": "models/xqm/pistontype1big"
+        },
+        {
+          "item": "models/xqm/pistontype1huge"
+        },
+        {
+          "item": "models/xqm/pistontype1large"
+        },
+        {
+          "item": "models/xqm/propeller1"
+        },
+        {
+          "item": "models/xqm/propeller1medium"
+        },
+        {
+          "item": "models/xqm/propeller1big"
+        },
+        {
+          "item": "models/xqm/propeller1huge"
+        },
+        {
+          "item": "models/xqm/propeller1large"
+        },
+        {
+          "item": "models/props_phx/misc/paddle_small"
+        },
+        {
+          "item": "models/props_phx/misc/paddle_small2"
+        },
+        {
+          "item": "models/xqm/cylinderx1"
+        },
+        {
+          "item": "models/xqm/cylinderx1medium"
+        },
+        {
+          "item": "models/xqm/cylinderx1big"
+        },
+        {
+          "item": "models/xqm/cylinderx1huge"
+        },
+        {
+          "item": "models/xqm/cylinderx1large"
+        },
+        {
+          "item": "models/xqm/cylinderx2"
+        },
+        {
+          "item": "models/xqm/cylinderx2medium"
+        },
+        {
+          "item": "models/xqm/cylinderx2big"
+        },
+        {
+          "item": "models/xqm/cylinderx2huge"
+        },
+        {
+          "item": "models/xqm/cylinderx2large"
+        },
+        {
+          "item": "models/xqm/deg360single"
+        },
+        {
+          "item": "models/xqm/deg180single"
+        },
+        {
+          "item": "models/xqm/deg90single"
+        },
+        {
+          "item": "models/xqm/deg45single"
+        },
+        {
+          "item": "models/xqm/deg360"
+        },
+        {
+          "item": "models/xqm/deg180"
+        },
+        {
+          "item": "models/xqm/deg90"
+        },
+        {
+          "item": "models/xqm/deg45"
+        },
+        {
+          "item": "models/xqm/panel1x1"
+        },
+        {
+          "item": "models/xqm/panel1x2"
+        },
+        {
+          "item": "models/xqm/panel1x3"
+        },
+        {
+          "item": "models/xqm/panel1x4"
+        },
+        {
+          "item": "models/xqm/panel2x2"
+        },
+        {
+          "item": "models/xqm/panel2x3"
+        },
+        {
+          "item": "models/xqm/panel2x4"
+        },
+        {
+          "item": "models/xqm/panel3x4"
+        },
+        {
+          "item": "models/xqm/panel4x4"
+        },
+        {
+          "item": "models/xqm/box2s"
+        },
+        {
+          "item": "models/xqm/box3s"
+        },
+        {
+          "item": "models/xqm/boxtri"
+        },
+        {
+          "item": "models/xqm/box4s"
+        },
+        {
+          "item": "models/xqm/box4shollow"
+        },
+        {
+          "item": "models/xqm/box5s"
+        },
+        {
+          "item": "models/xqm/boxfull"
+        },
+        {
+          "item": "models/xqm/box4shollowx2"
+        },
+        {
+          "item": "models/xqm/panel360"
+        },
+        {
+          "item": "models/xqm/panel180"
+        },
+        {
+          "item": "models/xqm/panel90"
+        },
+        {
+          "item": "models/xqm/panel45"
+        },
+        {
+          "item": "models/xqm/polex1"
+        },
+        {
+          "item": "models/xqm/polex2"
+        },
+        {
+          "item": "models/xqm/polex3"
+        },
+        {
+          "item": "models/xqm/polex4"
+        },
+        {
+          "item": "models/xqm/quad1"
+        },
+        {
+          "item": "models/xqm/quad2"
+        },
+        {
+          "item": "models/xqm/quad3"
+        },
+        {
+          "item": "models/xqm/rhombus1"
+        },
+        {
+          "item": "models/xqm/rhombus2"
+        },
+        {
+          "item": "models/xqm/rhombus3"
+        },
+        {
+          "item": "models/xqm/triangle1x1"
+        },
+        {
+          "item": "models/xqm/triangle1x2"
+        },
+        {
+          "item": "models/xqm/triangle2x2"
+        },
+        {
+          "item": "models/xqm/triangle2x4"
+        },
+        {
+          "item": "models/xqm/triangle4x4"
+        },
+        {
+          "item": "models/xqm/triangle4x6"
+        },
+        {
+          "item": "models/xqm/trianglelong4"
+        },
+        {
+          "item": "models/xqm/trianglelong1"
+        },
+        {
+          "item": "models/xqm/trianglelong2"
+        },
+        {
+          "item": "models/xqm/trianglelong3"
+        }
+      ]
+    }
+  ]
+}

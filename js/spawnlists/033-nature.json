@@ -1,0 +1,588 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "nature",
+      "name": "Nature",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/props_forest/shrub_03_cluster"
+        },
+        {
+          "item": "models/props_forest/shrub_03b"
+        },
+        {
+          "item": "models/props_forest/shrub_03c"
+        },
+        {
+          "item": "models/props_foliage/bramble001a"
+        },
+        {
+          "item": "models/props_foliage/bramble001a_skybox"
+        },
+        {
+          "item": "models/props_foliage/cactus01"
+        },
+        {
+          "item": "models/props_foliage/corn_plant01"
+        },
+        {
+          "item": "models/props_foliage/deadtree01"
+        },
+        {
+          "item": "models/props_foliage/deadtree01_skybox"
+        },
+        {
+          "item": "models/props_foliage/grass_01"
+        },
+        {
+          "item": "models/props_foliage/grass_02"
+        },
+        {
+          "item": "models/props_foliage/grass_02_cluster01"
+        },
+        {
+          "item": "models/props_foliage/grass_02_cluster02"
+        },
+        {
+          "item": "models/props_foliage/grass_02_detailmodel"
+        },
+        {
+          "item": "models/props_foliage/joshuatree01"
+        },
+        {
+          "item": "models/props_foliage/joshuatree01_skybox"
+        },
+        {
+          "item": "models/props_foliage/joshuatree02"
+        },
+        {
+          "item": "models/props_foliage/joshuatree02_skybox"
+        },
+        {
+          "item": "models/props_foliage/shrub_01a"
+        },
+        {
+          "item": "models/props_foliage/shrub_02a"
+        },
+        {
+          "item": "models/props_foliage/shrub_03_card"
+        },
+        {
+          "item": "models/props_foliage/shrub_03_card_skybox"
+        },
+        {
+          "item": "models/props_foliage/shrub_03_cluster"
+        },
+        {
+          "item": "models/props_foliage/shrub_03_cluster02"
+        },
+        {
+          "item": "models/props_foliage/shrub_03_cluster_skybox"
+        },
+        {
+          "item": "models/props_foliage/shrub_03a"
+        },
+        {
+          "item": "models/props_foliage/shrub_03b"
+        },
+        {
+          "item": "models/props_foliage/shrub_03c"
+        },
+        {
+          "item": "models/props_foliage/shrub_04a"
+        },
+        {
+          "item": "models/props_foliage/shrub_04b"
+        },
+        {
+          "item": "models/props_foliage/spikeplant01"
+        },
+        {
+          "item": "models/props_foliage/tree01"
+        },
+        {
+          "item": "models/props_foliage/tree02"
+        },
+        {
+          "item": "models/props_foliage/tree_pine01"
+        },
+        {
+          "item": "models/props_foliage/tree_pine01_4cluster"
+        },
+        {
+          "item": "models/props_foliage/tree_pine01_8cluster"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_extrasmall"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_extrasmall_snow"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_huge"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_huge_snow"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_small"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_small_snow"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_01"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_01_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02a"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02a_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02b"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02b_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02c"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_02c_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_05"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_05_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_06"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_06_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_07"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_07_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_08"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_08_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09a"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09a_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09b"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09b_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09c"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_09c_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_10"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_10_mirrored"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_10a"
+        },
+        {
+          "item": "models/props_forest/cliff_wall_10a_mirrored"
+        },
+        {
+          "item": "models/props_forest/rock001"
+        },
+        {
+          "item": "models/props_forest/rock002"
+        },
+        {
+          "item": "models/props_forest/rock003"
+        },
+        {
+          "item": "models/props_forest/rock004"
+        },
+        {
+          "item": "models/props_forest/rock006"
+        },
+        {
+          "item": "models/props_forest/rock006b"
+        },
+        {
+          "item": "models/props_forest/rock006c"
+        },
+        {
+          "item": "models/props_forest/rock_waterfall"
+        },
+        {
+          "item": "models/props_forest/tree_pine_singlelog"
+        },
+        {
+          "item": "models/props_forest/tree_pine_stackedlogs"
+        },
+        {
+          "item": "models/props_forest/tree_pine_stump01"
+        },
+        {
+          "item": "models/props_forest/tree_pine_stump02"
+        },
+        {
+          "item": "models/props_forest/waterfall001"
+        },
+        {
+          "item": "models/props_manor/oak_01"
+        },
+        {
+          "item": "models/props_manor/oak_01a"
+        },
+        {
+          "item": "models/props_manor/oak_01b"
+        },
+        {
+          "item": "models/props_manor/oak_01c"
+        },
+        {
+          "item": "models/props_manor/oak_01d"
+        },
+        {
+          "item": "models/props_manor/oak_01e"
+        },
+        {
+          "item": "models/props_manor/oak_02"
+        },
+        {
+          "item": "models/props_manor/oak_02a"
+        },
+        {
+          "item": "models/props_manor/oak_02b"
+        },
+        {
+          "item": "models/props_manor/oak_02c"
+        },
+        {
+          "item": "models/props_mining/rock001"
+        },
+        {
+          "item": "models/props_mining/rock002"
+        },
+        {
+          "item": "models/props_mining/rock003"
+        },
+        {
+          "item": "models/props_mining/rock004"
+        },
+        {
+          "item": "models/props_mining/rock005"
+        },
+        {
+          "item": "models/props_mining/rock006"
+        },
+        {
+          "item": "models/props_mining/rock006b"
+        },
+        {
+          "item": "models/props_mining/rock006c"
+        },
+        {
+          "item": "models/props_mining/rock007"
+        },
+        {
+          "item": "models/props_nature/rock_worn001"
+        },
+        {
+          "item": "models/props_nature/rock_worn_cluster001"
+        },
+        {
+          "item": "models/props_nature/rock_worn_cluster002"
+        },
+        {
+          "item": "models/props_swamp/buttress_tree_nohole"
+        },
+        {
+          "item": "models/props_swamp/buttress_tree_ref"
+        },
+        {
+          "item": "models/props_swamp/buttress_tree_skybox"
+        },
+        {
+          "item": "models/props_swamp/buttress_tree_small_ref"
+        },
+        {
+          "item": "models/props_swamp/buttress_tree_stump_ref"
+        },
+        {
+          "item": "models/props_swamp/buttress_tree_stump_small_ref"
+        },
+        {
+          "item": "models/props_swamp/buttress_tree_stump_tiny_ref"
+        },
+        {
+          "item": "models/props_swamp/cattails_ref01"
+        },
+        {
+          "item": "models/props_swamp/cattails_ref02"
+        },
+        {
+          "item": "models/props_swamp/cattails_ref03"
+        },
+        {
+          "item": "models/props_swamp/cliff_wall_01"
+        },
+        {
+          "item": "models/props_swamp/fern_01"
+        },
+        {
+          "item": "models/props_swamp/fern_02"
+        },
+        {
+          "item": "models/props_swamp/fern_03"
+        },
+        {
+          "item": "models/props_swamp/fern_04"
+        },
+        {
+          "item": "models/props_swamp/fern_05"
+        },
+        {
+          "item": "models/props_swamp/fern_06"
+        },
+        {
+          "item": "models/props_swamp/karst_cliff_01"
+        },
+        {
+          "item": "models/props_swamp/karst_cliff_01_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_cliff_02"
+        },
+        {
+          "item": "models/props_swamp/karst_cliff_02_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_cliff_03"
+        },
+        {
+          "item": "models/props_swamp/karst_cliff_03_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_01"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_01_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_02"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_02_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_03"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_03_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_04"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_04_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_05"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_05_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_06"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_06_skybox"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_07"
+        },
+        {
+          "item": "models/props_swamp/karst_rock_07_skybox"
+        },
+        {
+          "item": "models/props_swamp/lilypad"
+        },
+        {
+          "item": "models/props_swamp/lilypad_large"
+        },
+        {
+          "item": "models/props_swamp/lilypad_medium"
+        },
+        {
+          "item": "models/props_swamp/reeds"
+        },
+        {
+          "item": "models/props_swamp/rock001_skybox_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock001_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock002_skybox_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock002_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock003_skybox_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock003_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock004_skybox_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock004_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock004_swamp_skybox"
+        },
+        {
+          "item": "models/props_swamp/rock005_skybox_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock005_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock006_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock006b_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock006c_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock007_skybox_swamp"
+        },
+        {
+          "item": "models/props_swamp/rock007_swamp"
+        },
+        {
+          "item": "models/props_swamp/rootstump01"
+        },
+        {
+          "item": "models/props_swamp/rootstump02"
+        },
+        {
+          "item": "models/props_swamp/shroom_ref_01"
+        },
+        {
+          "item": "models/props_swamp/shroom_ref_01_cluster"
+        },
+        {
+          "item": "models/props_swamp/shrub_03_cluster"
+        },
+        {
+          "item": "models/props_swamp/shrub_03b"
+        },
+        {
+          "item": "models/props_swamp/shrub_03c"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_01"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_02"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_03"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_04"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_05"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_06"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_07"
+        },
+        {
+          "item": "models/props_swamp/tallgrass_08"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_01"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_01_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_02"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_02_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_03"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_03_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_cluster4_01_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_cluster4_02_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_cluster4_03_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_cluster6_01_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_cluster6_02_skybox"
+        },
+        {
+          "item": "models/props_swamp/tree_swamp_cluster6_03_skybox"
+        },
+        {
+          "item": "models/props_woods/woods_tree_01"
+        }
+      ]
+    }
+  ]
+}

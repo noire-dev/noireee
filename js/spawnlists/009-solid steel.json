@@ -1,0 +1,285 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "solid-steel",
+      "name": "Solid Steel",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/mechanics/solid_steel/box_beam_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/box_beam_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/box_beam_12"
+        },
+        {
+          "item": "models/mechanics/solid_steel/box_beam_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/box_beam_24"
+        },
+        {
+          "item": "models/mechanics/solid_steel/box_beam_32"
+        },
+        {
+          "item": "models/mechanics/solid_steel/box_beam_48"
+        },
+        {
+          "item": "models/mechanics/solid_steel/crossbeam_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/crossbeam_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/crossbeam_12"
+        },
+        {
+          "item": "models/mechanics/solid_steel/crossbeam_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_32"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_48"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_64"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_96"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_16_2d"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_16_3d"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam2_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam2_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam2_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam2_32"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam2_48"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam2_60"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam2_96"
+        },
+        {
+          "item": "models/mechanics/solid_steel/l_beam_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/i_beam_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/l-beam__16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/l-beam__24"
+        },
+        {
+          "item": "models/mechanics/solid_steel/l-beam__32"
+        },
+        {
+          "item": "models/mechanics/solid_steel/l-beam__48"
+        },
+        {
+          "item": "models/mechanics/solid_steel/u_beam_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/u_beam_12"
+        },
+        {
+          "item": "models/mechanics/solid_steel/u_beam_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/u_beam_24"
+        },
+        {
+          "item": "models/mechanics/solid_steel/u_beam_32"
+        },
+        {
+          "item": "models/mechanics/solid_steel/u_beam_48"
+        },
+        {
+          "item": "models/props_phx/misc/iron_beam1"
+        },
+        {
+          "item": "models/props_phx/misc/iron_beam2"
+        },
+        {
+          "item": "models/props_phx/misc/iron_beam3"
+        },
+        {
+          "item": "models/props_phx/misc/iron_beam4"
+        },
+        {
+          "item": "models/xeon133/slider/slider_12x12x12"
+        },
+        {
+          "item": "models/xeon133/slider/slider_12x12x24"
+        },
+        {
+          "item": "models/xeon133/slider/slider_12x12x48"
+        },
+        {
+          "item": "models/xeon133/slider/slider_12x12x96"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x96"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x144"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x192"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x240"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x288"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x336"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x384"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x768"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x1152"
+        },
+        {
+          "item": "models/xeon133/slider/slider_bar_10x10x1536"
+        },
+        {
+          "item": "models/xeon133/slider/slider_stand_12x12x24"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam45_3"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam45_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam45_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam45_12"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam45_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam_12"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_beam_24"
+        },
+        {
+          "item": "models/mechanics/solid_steel/step_beam_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/step_beam_32"
+        },
+        {
+          "item": "models/mechanics/solid_steel/step_beam_48"
+        },
+        {
+          "item": "models/mechanics/solid_steel/step_beam_64"
+        },
+        {
+          "item": "models/mechanics/solid_steel/step_beam_96"
+        },
+        {
+          "item": "models/mechanics/solid_steel/steel_support_24_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/truss_48"
+        },
+        {
+          "item": "models/mechanics/solid_steel/truss_96"
+        },
+        {
+          "item": "models/mechanics/solid_steel/truss_144"
+        },
+        {
+          "item": "models/mechanics/solid_steel/plank_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/plank_8"
+        },
+        {
+          "item": "models/mechanics/solid_steel/plank_16"
+        },
+        {
+          "item": "models/mechanics/solid_steel/plank_24"
+        },
+        {
+          "item": "models/mechanics/solid_steel/plank_48"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_90_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_box_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_box90_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_h90_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_h_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_i_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_plus_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_plusb_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_t_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_u_4"
+        },
+        {
+          "item": "models/mechanics/solid_steel/sheetmetal_y_8"
+        }
+      ]
+    }
+  ]
+}

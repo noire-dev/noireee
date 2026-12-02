@@ -73,6 +73,8 @@ function NoireMusic_SwitchPage(id) {
             ui.listAddFiles(id, 0, "music/", "/", "music/", LIST_PREVIEW.IMAGE);
             api.element(id, ctx[id].musicList, "scroll", ctx[id].albumFolderScroll);
             api.element(id, ctx[id].musicList, "style", UI.DROPSHADOW | UI.BOLD);
+            api.element(id, ctx[id].musicList, "selectColor", -1);
+            api.element(id, ctx[id].musicList, "selectTextColor", color.accent3);
         } else {
             if (cvar.int("noire.musicplayer.coverBGinPlaylist")) {
                 if (cvar.int("noire.musicplayer.accentCoverBG")) ctx[id].bgCover = ui.picture(id, ctx[id].tabEndID += 1, 0, 0, 512 + 20, 512 + 20, "music/" + ctx[id].currentFolder + "/" + cvar.string("noire.musicplayer.artwork"), 0, color.accent3);
@@ -84,12 +86,13 @@ function NoireMusic_SwitchPage(id) {
             ctx[id].albumName = ui.button(id, ctx[id].tabEndID += 1, 10 + 108, 10, 512 - 128, 108, ctx[id].currentFolder, UI.BOLD | UI.DROPSHADOW, color.empty, 0.80);
             api.element(id, ctx[id].albumName, "hoverStyle", 0);
             ctx[id].addToPlaylist = ui.button(id, ctx[id].tabEndID += 1, 108, 108, 18, 18, "+", UI.CENTER, color.dark4, 1.00);
-            api.element(id, ctx[id].addToPlaylist, "hoverStyle", UI.ACCENT);
             api.element(id, ctx[id].addToPlaylist, "baseCorner", 999999);
             ctx[id].musicList = ui.list(id, ctx[id].tabEndID += 1, 10, 10 + 128, 512, 20, 0.50, 1, 19, LSTYLE.LIST, 0);
             ui.listClear(id, 0);
             ui.listAddFiles(id, 0, "music/" + ctx[id].currentFolder + "/", ".mp3", "", LIST_PREVIEW.NONE);
             api.element(id, ctx[id].musicList, "style", UI.DROPSHADOW | UI.BOLD);
+            api.element(id, ctx[id].musicList, "selectColor", -1);
+            api.element(id, ctx[id].musicList, "selectTextColor", color.accent3);
         }
     }
     if (ctx[id].playerPage == 1) {
@@ -113,6 +116,11 @@ function NoireMusic_SwitchPage(id) {
         ctx[id].albumName = ui.button(id, ctx[id].tabEndID += 1, 10, 10, 512 - 128, 108, ctx[id].currentPlayingFolder, UI.BOLD | UI.DROPSHADOW, color.empty, 0.80);
         ctx[id].trackName = ui.button(id, ctx[id].tabEndID += 1, 10, 10, 512 - 128, 188, ctx[id].currentMusic, UI.BOLD | UI.DROPSHADOW, color.empty, 0.60);
     }
+
+    for (var i = ctx[id].tabStartID; i <= ctx[id].tabEndID; i++) {
+        api.element(id, i, "hoverColor", -1);
+        api.element(id, i, "hoverTextColor", color.accent3);
+    }
 }
 
 function NoireMusic_SwitchBottom(id) {
@@ -124,14 +132,24 @@ function NoireMusic_SwitchBottom(id) {
     ctx[id].trackName = ui.button(id, 12, 10 + 44, y + 20 + 10, 380, 44, ctx[id].currentMusic, UI.BOLD, color.empty, 0.50);
     ctx[id].playMode = ui.button(id, 14, 532 - 130, y + 30 + 10, 24, 24, "", UI.BOLD | UI.CENTER, color.empty, 0.80);
     api.element(id, ctx[id].playMode, "hoverStyle", 0);
+    api.element(id, ctx[id].playMode, "hoverColor", -1);
+    api.element(id, ctx[id].playMode, "hoverTextColor", color.accent3);
     ctx[id].prevTrack = ui.button(id, 15, 532 - 130 + 24, y + 30 + 10, 24, 24, "\u23EE", UI.BOLD | UI.CENTER, color.empty, 0.80);
     api.element(id, ctx[id].prevTrack, "hoverStyle", 0);
+    api.element(id, ctx[id].prevTrack, "hoverColor", -1);
+    api.element(id, ctx[id].prevTrack, "hoverTextColor", color.accent3);
     ctx[id].pauseTrack = ui.button(id, 16, 532 - 130 + 48, y + 30 + 10, 24, 24, "", UI.BOLD | UI.CENTER, color.empty, 0.80);
     api.element(id, ctx[id].pauseTrack, "hoverStyle", 0);
+    api.element(id, ctx[id].pauseTrack, "hoverColor", -1);
+    api.element(id, ctx[id].pauseTrack, "hoverTextColor", color.accent3);
     ctx[id].nextTrack = ui.button(id, 17, 532 - 130 + 72, y + 30 + 10, 24, 24, "\u23ED", UI.BOLD | UI.CENTER, color.empty, 0.80);
     api.element(id, ctx[id].nextTrack, "hoverStyle", 0);
+    api.element(id, ctx[id].nextTrack, "hoverColor", -1);
+    api.element(id, ctx[id].nextTrack, "hoverTextColor", color.accent3);
     ctx[id].settingsBtn = ui.button(id, 18, 532 - 130 + 96, y + 30 + 10, 24, 24, "&e\u2699", UI.BOLD | UI.CENTER, color.empty, 0.80);
     api.element(id, ctx[id].settingsBtn, "hoverStyle", 0);
+    api.element(id, ctx[id].settingsBtn, "hoverColor", -1);
+    api.element(id, ctx[id].settingsBtn, "hoverTextColor", color.accent3);
     ctx[id].playerVolume = ui.slider(id, 19, 532 - 130 - 112, y + 30 + 36, 120 * 2, 12, "", UI.BOLD, color.empty, 0.36, "s_musicVolume", 0, 1.5, EMODE.FLOAT);
     api.element(id, ctx[id].playerVolume, "hoverStyle", 0);
 }
@@ -356,22 +374,22 @@ function NoireMusic_Minimize(id) {
 }
 
 function NoireMusic_Pin(id) {
-    if (api.window(id, "pinned")) api.window(id, "pinned", 0);
-    else api.window(id, "pinned", 1);
+    if (api.window(id, "pinned")) api.window(id, "pinned", false);
+    else api.window(id, "pinned", true);
 }
 
 function NoireMusic_Link(id) {
     if (api.window(id, "linked")) {
-        api.window(id, "linked", 0);
+        api.window(id, "linked", false);
     } else {
         ui.teleportWindowToPlayer(id, 128);
-        api.window(id, "linked", 1);
+        api.window(id, "linked", true);
     }
 }
 
 function NoireMusic_Keyboard(id) {
-    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", 0);
-    else api.window(id, "keyboardCapture", 1);
+    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", false);
+    else api.window(id, "keyboardCapture", true);
 }
 
 function NoireMusic_SavePlaylist(id) {

@@ -1,6 +1,7 @@
 // game.vm
 cvar.register("gamename", "Noire's Mod", 0);
 cvar.register("gamedate", new Date().toISOString().slice(0, 10), 0);
+cvar.register("g_gametype", "0", CVAR.SYSTEMINFO);
 // cgame.vm
 cvar.register("physR", "128", CVAR.USERINFO | CVAR.ARCHIVE);
 cvar.register("physG", "225", CVAR.USERINFO | CVAR.ARCHIVE);

@@ -1,0 +1,633 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "rails-and-tracks",
+      "name": "Rails and Tracks",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/quarterlife/fsd-overrun-toy"
+        },
+        {
+          "item": "models/props_phx/trains/fsd-overrun"
+        },
+        {
+          "item": "models/props_phx/trains/fsd-overrun2"
+        },
+        {
+          "item": "models/xqm/coastertrain1seat"
+        },
+        {
+          "item": "models/xqm/coastertrain2seat"
+        },
+        {
+          "item": "models/xqm/coastertrain1"
+        },
+        {
+          "item": "models/xqm/coastertrack/train_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/train_car_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/train_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/track_guide"
+        },
+        {
+          "item": "models/props_phx/trains/wheel_base"
+        },
+        {
+          "item": "models/props_phx/trains/medium_wheel_2"
+        },
+        {
+          "item": "models/props_phx/trains/wheel_medium"
+        },
+        {
+          "item": "models/props_phx/trains/double_wheels_base"
+        },
+        {
+          "item": "models/props_phx/trains/double_wheels"
+        },
+        {
+          "item": "models/props_phx/trains/double_wheels2"
+        },
+        {
+          "item": "models/props_phx/trains/trackslides_outer"
+        },
+        {
+          "item": "models/props_phx/trains/trackslides_inner"
+        },
+        {
+          "item": "models/props_phx/trains/trackslides_both"
+        },
+        {
+          "item": "models/props_phx/trains/monorail1"
+        },
+        {
+          "item": "models/props_phx/trains/monorail2"
+        },
+        {
+          "item": "models/props_phx/trains/monorail3"
+        },
+        {
+          "item": "models/props_phx/trains/monorail4"
+        },
+        {
+          "item": "models/props_phx/trains/monorail_curve"
+        },
+        {
+          "item": "models/props_phx/trains/monorail_curve2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_station"
+        },
+        {
+          "item": "models/xqm/coastertrack/straight_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/straight_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/straight_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/straight_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_sturn_left_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_sturn_left_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_sturn_left_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_sturn_right_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_sturn_right_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_sturn_right_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_45_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_45_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_45_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_45_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_180_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_180_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_180_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_180_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_tight_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_tight_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_tight_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_90_tight_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_180_tight_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_180_tight_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_180_tight_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_loop_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_loop_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_left_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_left_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_left_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_left_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_right_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_right_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_right_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_start_right_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_45_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_45_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_45_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_45_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_90_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_90_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_90_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_90_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_180_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_180_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_180_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/bank_turn_180_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_down_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_down_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_down_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_225_down_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_down_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_down_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_down_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_45_down_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_down_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_down_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_down_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/slope_90_down_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_left_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_left_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_left_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_left_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_right_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_right_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_right_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_full_corkscrew_right_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_left_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_left_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_left_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_left_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_right_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_right_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_right_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_half_corkscrew_right_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_helix_middle_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_helix_middle_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_helix_middle_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_helix_middle_full_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_helix_middle_full_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/special_helix_middle_full_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_45_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_45_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_45_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_45_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_90_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_90_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_90_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_90_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_180_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_180_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_180_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_180_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_45_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_45_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_45_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_45_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_90_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_90_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_90_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_90_4"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_180_1"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_180_2"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_180_3"
+        },
+        {
+          "item": "models/xqm/coastertrack/turn_slope_down_180_4"
+        },
+        {
+          "item": "models/xqm/rails/gumball_1"
+        },
+        {
+          "item": "models/xqm/rails/trackball_1"
+        },
+        {
+          "item": "models/xqm/rails/cap"
+        },
+        {
+          "item": "models/xqm/rails/funnel"
+        },
+        {
+          "item": "models/xqm/rails/tunnel_1"
+        },
+        {
+          "item": "models/xqm/rails/tunnel_2"
+        },
+        {
+          "item": "models/xqm/rails/tunnel_4"
+        },
+        {
+          "item": "models/xqm/rails/tunnel_8"
+        },
+        {
+          "item": "models/xqm/rails/tunnel_16"
+        },
+        {
+          "item": "models/xqm/rails/twist_45_left"
+        },
+        {
+          "item": "models/xqm/rails/twist_45_right"
+        },
+        {
+          "item": "models/xqm/rails/twist_90_right"
+        },
+        {
+          "item": "models/xqm/rails/twist_90_left"
+        },
+        {
+          "item": "models/xqm/rails/loop_left"
+        },
+        {
+          "item": "models/xqm/rails/loop_right"
+        },
+        {
+          "item": "models/xqm/rails/straight_1"
+        },
+        {
+          "item": "models/xqm/rails/straight_2"
+        },
+        {
+          "item": "models/xqm/rails/straight_4"
+        },
+        {
+          "item": "models/xqm/rails/straight_8"
+        },
+        {
+          "item": "models/xqm/rails/straight_16"
+        },
+        {
+          "item": "models/xqm/rails/slope_down_15"
+        },
+        {
+          "item": "models/xqm/rails/slope_down_30"
+        },
+        {
+          "item": "models/xqm/rails/slope_down_45"
+        },
+        {
+          "item": "models/xqm/rails/slope_down_90"
+        },
+        {
+          "item": "models/xqm/rails/slope_up_15"
+        },
+        {
+          "item": "models/xqm/rails/slope_up_30"
+        },
+        {
+          "item": "models/xqm/rails/slope_up_45"
+        },
+        {
+          "item": "models/xqm/rails/slope_up_90"
+        },
+        {
+          "item": "models/xqm/rails/turn_15"
+        },
+        {
+          "item": "models/xqm/rails/turn_30"
+        },
+        {
+          "item": "models/xqm/rails/turn_45"
+        },
+        {
+          "item": "models/xqm/rails/turn_90"
+        },
+        {
+          "item": "models/xqm/rails/turn_180"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_crossing"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_pass"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_single"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_1x"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_2x"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_4x"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_8x"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_16x"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_225_down"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_45_down"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_225_up"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_45_up"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_x"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_switch"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_switch2"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_switcher"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_switcher2"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_turn45"
+        },
+        {
+          "item": "models/props_phx/trains/tracks/track_turn90"
+        },
+        {
+          "item": "models/props_phx/trains/track_32"
+        },
+        {
+          "item": "models/props_phx/trains/track_64"
+        },
+        {
+          "item": "models/props_phx/trains/track_128"
+        },
+        {
+          "item": "models/props_phx/trains/track_256"
+        },
+        {
+          "item": "models/props_phx/trains/track_512"
+        },
+        {
+          "item": "models/props_phx/trains/track_1024"
+        },
+        {
+          "item": "models/props_phx/trains/track_2048"
+        },
+        {
+          "item": "models/props_phx/trains/track_4096"
+        }
+      ]
+    }
+  ]
+}

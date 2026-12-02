@@ -61,27 +61,27 @@ function NoireMapBrowser_Exit(id) {
 }
 
 function NoireMapBrowser_Minimize(id) {
-    if (api.window(id, "minimized")) api.window(id, "minimized", 0);
-    else api.window(id, "minimized", 1);
+    if (api.window(id, "minimized")) api.window(id, "minimized", false);
+    else api.window(id, "minimized", true);
 }
 
 function NoireMapBrowser_Pin(id) {
-    if (api.window(id, "pinned")) api.window(id, "pinned", 0);
-    else api.window(id, "pinned", 1);
+    if (api.window(id, "pinned")) api.window(id, "pinned", false);
+    else api.window(id, "pinned", true);
 }
 
 function NoireMapBrowser_Link(id) {
     if (api.window(id, "linked")) {
-        api.window(id, "linked", 0);
+        api.window(id, "linked", false);
     } else {
         ui.teleportWindowToPlayer(id, 128);
-        api.window(id, "linked", 1);
+        api.window(id, "linked", true);
     }
 }
 
 function NoireMapBrowser_Keyboard(id) {
-    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", 0);
-    else api.window(id, "keyboardCapture", 1);
+    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", false);
+    else api.window(id, "keyboardCapture", true);
 }
 
 app.register("noire.mapbrowser", "Maps", NoireMapBrowser_Init, NoireMapBrowser_Key, NoireMapBrowser_Call, NoireMapBrowser_Update, NoireMapBrowser_BackgroundUpdate, NoireMapBrowser_Shutdown);

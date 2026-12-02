@@ -467,6 +467,29 @@ static void API_GLConfig(int fieldID, int i1, int i2, int i3, int i4) {
 #endif
 
 #ifdef UI
+static void API_ListSyncSelection(int windowID, int listID) {
+	uiList_s* list = &shell.window[windowID].lists[listID];
+	int i;
+	for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
+		element_s* element = &shell.window[windowID].element[i];
+		if(!element->created || element->type != ETYPE_LIST || element->listID != listID) continue;
+		element->value = list->selectedItem >= 0 ? list->selectedItem : 0;
+		if(list->selectedItem >= 0 && list->selectedItem < list->count)
+			StringCopy(element->field, list->entry[list->selectedItem].name, MAX_JS_STRINGSIZE);
+		else
+			element->field[0] = '\0';
+	}
+}
+
+static void API_ListSetSelection(int windowID, int listID, int selectedIndex) {
+	uiList_s* list = &shell.window[windowID].lists[listID];
+	int i;
+	if(selectedIndex < 0 || selectedIndex >= list->count || list->entry[selectedIndex].isHidden) selectedIndex = -1;
+	for(i = 0; i < list->count; i++) list->entry[i].selected = (i == selectedIndex);
+	list->selectedItem = selectedIndex;
+	API_ListSyncSelection(windowID, listID);
+}
+
 static void API_Shell(int fieldID, int i1, int i2, int i3, int i4) {
 	api_foundEntry = false;
 	api_valueIndex = 1;
@@ -474,18 +497,18 @@ static void API_Shell(int fieldID, int i1, int i2, int i3, int i4) {
 
 	API_FIELD(JSE_Int(&shell.cursorX))
 	API_FIELD(JSE_Int(&shell.cursorY))
-	API_FIELD(JSE_Int((int*)&shell.cursorIsDragging))
-	API_FIELD(JSE_Int((int*)&shell.cursorIsMovingDesktop))
-	API_FIELD(JSE_Int((int*)&shell.rendered))
+	API_FIELD(JSE_Bool(&shell.cursorIsDragging))
+	API_FIELD(JSE_Bool(&shell.cursorIsMovingDesktop))
+	API_FIELD(JSE_Bool(&shell.rendered))
 	API_FIELD(JSE_Int((int*)&shell.debug))
-	API_FIELD(JSE_Int((int*)&shell.onMap))
+	API_FIELD(JSE_Bool(&shell.onMap))
 	API_FIELD(JSE_Int(&shell.focusedWindow))
 	API_FIELD(JSE_Int(&shell.activeWindow))
 	API_FIELD(bounds(i1, SHELL_MAX_WINDOWS, "API_Shell -> zOrder"); JSE_Int(&shell.zOrder[i1]))
 	API_FIELD(JSE_Float(&shell.scale))
 	API_FIELD(JSE_Int(&shell.windowCorner))
-	API_FIELD(JSE_Int((int*)&shell.windowOutline))
-	API_FIELD(JSE_Int((int*)&shell.windowColoredOutline))
+	API_FIELD(JSE_Bool(&shell.windowOutline))
+	API_FIELD(JSE_Bool(&shell.windowColoredOutline))
 }
 
 static void API_Window(int windowID, int fieldID, int i1, int i2, int i3, int i4) {
@@ -495,11 +518,11 @@ static void API_Window(int windowID, int fieldID, int i1, int i2, int i3, int i4
 
 	bounds(windowID, SHELL_MAX_WINDOWS, "API_Window - windowID");
 
-	API_FIELD(JSE_Int((int*)&shell.window[windowID].created))
-	API_FIELD(JSE_Int((int*)&shell.window[windowID].minimized))
-	API_FIELD(JSE_Int((int*)&shell.window[windowID].pinned))
-	API_FIELD(JSE_Int((int*)&shell.window[windowID].linked))
-	API_FIELD(JSE_Int((int*)&shell.window[windowID].keyboardCapture))
+	API_FIELD(JSE_Bool(&shell.window[windowID].created))
+	API_FIELD(JSE_Bool(&shell.window[windowID].minimized))
+	API_FIELD(JSE_Bool(&shell.window[windowID].pinned))
+	API_FIELD(JSE_Bool(&shell.window[windowID].linked))
+	API_FIELD(JSE_Bool(&shell.window[windowID].keyboardCapture))
 	API_FIELD(JSE_Int(&shell.window[windowID].id))
 	API_FIELD(JSE_String(shell.window[windowID].nameID, MAX_JS_STRINGSIZE))
 	API_FIELD(JSE_String(shell.window[windowID].name, MAX_JS_STRINGSIZE))
@@ -521,14 +544,10 @@ static void API_Window(int windowID, int fieldID, int i1, int i2, int i3, int i4
 	API_FIELD(JSE_Float(&shell.window[windowID].worldY))
 	API_FIELD(JSE_Float(&shell.window[windowID].worldZ))
 	API_FIELD(JSE_Float(&shell.window[windowID].worldScale))
-	API_FIELD(JSE_Int((int*)&shell.window[windowID].worldDisable))
+	API_FIELD(JSE_Bool(&shell.window[windowID].worldDisable))
 	API_FIELD(JSE_Float(&shell.window[windowID].worldCursorScale))
 	API_FIELD(JSE_Float(&shell.window[windowID].worldMoveDist))
-	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> lists");
-		api_foundEntry = true;
-		if(vmargs.t[api_valueIndex] != JS_TYPE_NONE)
-			UI_ListSetCount(windowID, i1, vmargs.v[api_valueIndex].i);
-		vmresult.t = JS_TYPE_INT; vmresult.v.i = shell.window[windowID].lists[i1].count)
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> lists"); api_foundEntry = true; if(vmargs.t[api_valueIndex] != JS_TYPE_NONE) UI_ListSetCount(windowID, i1, vmargs.v[api_valueIndex].i); vmresult.t = JS_TYPE_INT; vmresult.v.i = shell.window[windowID].lists[i1].count)
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_String(shell.window[windowID].lists[i1].entry[i2].name, MAX_JS_STRINGSIZE))
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].type))
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].fileType))
@@ -537,7 +556,22 @@ static void API_Window(int windowID, int fieldID, int i1, int i2, int i3, int i4
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_String(shell.window[windowID].lists[i1].entry[i2].extension, LIST_MAX_EXTENSION))
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].previewType))
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].previewHandle))
-	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Bool(&shell.window[windowID].lists[i1].entry[i2].isHidden))
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Bool(&shell.window[windowID].lists[i1].entry[i2].isHidden); if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && shell.window[windowID].lists[i1].entry[i2].isHidden && shell.window[windowID].lists[i1].selectedItem == i2) API_ListSetSelection(windowID, i1, -1);)
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Bool(&shell.window[windowID].lists[i1].entry[i2].selected); if(vmargs.t[api_valueIndex] != JS_TYPE_NONE) {
+		uiList_s* list = &shell.window[windowID].lists[i1];
+		if(i2 >= list->count) {
+			list->entry[i2].selected = false;
+		} else if(list->entry[i2].selected) {
+			API_ListSetSelection(windowID, i1, i2);
+		} else if(list->selectedItem == i2) {
+			API_ListSetSelection(windowID, i1, -1);
+		}
+	})
+	API_FIELD(uiList_s * list; bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list selectedItem"); list = &shell.window[windowID].lists[i1]; api_foundEntry = true; if(vmargs.t[api_valueIndex] != JS_TYPE_NONE) {
+		int selectedIndex = vmargs.v[api_valueIndex].i;
+		API_ListSetSelection(windowID, i1, selectedIndex);
+	} vmresult.t = JS_TYPE_INT;
+	          vmresult.v.i = list->selectedItem;)
 }
 
 static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2, int i3, int i4) {
@@ -549,7 +583,7 @@ static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2
 	bounds(elementID, WINDOW_MAX_ELEMENTS, "API_Element - elementID");
 
 	API_FIELD(JSE_Int(&((window_s*)shell.window[windowID].element[elementID].parentWindow)->id))
-	API_FIELD(JSE_Int((int*)&shell.window[windowID].element[elementID].created))
+	API_FIELD(JSE_Bool(&shell.window[windowID].element[elementID].created))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].type))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].id))
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].baseX))
@@ -563,6 +597,10 @@ static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2
 	API_FIELD(JSE_String(shell.window[windowID].element[elementID].text, MAX_JS_STRINGSIZE))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].style))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].hoverStyle))
+	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].hoverColor))
+	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].selectColor))
+	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].hoverTextColor))
+	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].selectTextColor))
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].baseScale))
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].scale))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].colorText))
@@ -588,7 +626,11 @@ static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].itemH))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].col))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].row))
+	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].textY))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].listID))
+	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].selectedStyle))
+	API_FIELD(int oldPreviewType = shell.window[windowID].element[elementID].previewType; JSE_Int(&shell.window[windowID].element[elementID].previewType); if(oldPreviewType != shell.window[windowID].element[elementID].previewType) UI_ListRefreshPreview(windowID, elementID);)
+	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].baseScrollBarGutter))
 }
 #endif
 
@@ -724,6 +766,10 @@ void VMCall(int func_id) {
 			vmresult.t = JS_TYPE_INT;
 			break;
 		case VM_SETMARGIN: UI_SetMargin(vmargs.v[0].i, vmargs.v[1].i, vmargs.v[2].f, vmargs.v[3].f, vmargs.v[4].f, vmargs.v[5].f); break;
+		case VM_GETELEMENTTEXTWIDTH:
+			vmresult.v.f = UI_ElementTextWidth(vmargs.v[0].i, vmargs.v[1].i);
+			vmresult.t = JS_TYPE_FLOAT;
+			break;
 #endif
 	}
 }

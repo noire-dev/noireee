@@ -1,0 +1,876 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "map-props",
+      "name": "Map Props",
+      "icon": "textures/icon16/page",
+      "items": [
+        {
+          "item": "models/props_vehicles/truck_low_flatbed"
+        },
+        {
+          "item": "models/props_bank/bank_drive_thru_window"
+        },
+        {
+          "item": "models/props_bank/bank_sign_no_guns"
+        },
+        {
+          "item": "models/props_bank/construction_lift_cs"
+        },
+        {
+          "item": "models/props_bank/cs15_model_exterior_sign_bank"
+        },
+        {
+          "item": "models/props_bank/prop_bank_counter"
+        },
+        {
+          "item": "models/props_bank/prop_bank_teller"
+        },
+        {
+          "item": "models/props_bank/prop_roof_drain_dbl_03"
+        },
+        {
+          "item": "models/props_bank/roof_ladder"
+        },
+        {
+          "item": "models/props_bank/sign"
+        },
+        {
+          "item": "models/props_bank/vault"
+        },
+        {
+          "item": "models/props_downtown/atm"
+        },
+        {
+          "item": "models/props_downtown/bedding_pile_02"
+        },
+        {
+          "item": "models/props_downtown/booth01"
+        },
+        {
+          "item": "models/props_downtown/booth02"
+        },
+        {
+          "item": "models/props_downtown/booth_table"
+        },
+        {
+          "item": "models/props_downtown/cigarettemachine"
+        },
+        {
+          "item": "models/props_downtown/door_interior_112_01"
+        },
+        {
+          "item": "models/props_downtown/metal_door_112"
+        },
+        {
+          "item": "models/props_downtown/window_interior01"
+        },
+        {
+          "item": "models/props_downtown/side_table"
+        },
+        {
+          "item": "models/props_downtown/sign_stop"
+        },
+        {
+          "item": "models/props_equipment/cargo_container01"
+        },
+        {
+          "item": "models/props_equipment/diesel_pump"
+        },
+        {
+          "item": "models/props_equipment/firepipe02"
+        },
+        {
+          "item": "models/props_equipment/fountain_drinks"
+        },
+        {
+          "item": "models/props_equipment/gas_pump"
+        },
+        {
+          "item": "models/props_equipment/light_floodlight"
+        },
+        {
+          "item": "models/props_equipment/metalladder002"
+        },
+        {
+          "item": "models/props_equipment/phone_booth"
+        },
+        {
+          "item": "models/props_fairgrounds/fairgrounds_flagpole01"
+        },
+        {
+          "item": "models/props_street/flagpole"
+        },
+        {
+          "item": "models/props_fairgrounds/traffic_barrel"
+        },
+        {
+          "item": "models/props_fairgrounds/trailermessageboard"
+        },
+        {
+          "item": "models/props_interiors/ac_wallunit"
+        },
+        {
+          "item": "models/props_interiors/alarm_clock"
+        },
+        {
+          "item": "models/props_interiors/bathtub01"
+        },
+        {
+          "item": "models/props_interiors/bbq_grill"
+        },
+        {
+          "item": "models/props_interiors/bed"
+        },
+        {
+          "item": "models/props_interiors/bench_subway"
+        },
+        {
+          "item": "models/props_interiors/bookcasehutch01"
+        },
+        {
+          "item": "models/props_interiors/books01"
+        },
+        {
+          "item": "models/props_interiors/books02"
+        },
+        {
+          "item": "models/props_interiors/bucket_tools02"
+        },
+        {
+          "item": "models/props_interiors/cashregister01"
+        },
+        {
+          "item": "models/props_interiors/chair_cafeteria"
+        },
+        {
+          "item": "models/props_interiors/chair_office2"
+        },
+        {
+          "item": "models/props_interiors/chairlobby01"
+        },
+        {
+          "item": "models/props_interiors/clipboard01"
+        },
+        {
+          "item": "models/props_interiors/clipboardholder01"
+        },
+        {
+          "item": "models/props_interiors/closet_clothes"
+        },
+        {
+          "item": "models/props_interiors/clothing_pile1"
+        },
+        {
+          "item": "models/props_interiors/clothing_pile2"
+        },
+        {
+          "item": "models/props_interiors/clothing_pile3"
+        },
+        {
+          "item": "models/props_interiors/coffee_maker"
+        },
+        {
+          "item": "models/props_interiors/coffee_table_rectangular"
+        },
+        {
+          "item": "models/props_interiors/copymachine01"
+        },
+        {
+          "item": "models/props_interiors/corkboardverticle01"
+        },
+        {
+          "item": "models/props_interiors/couch"
+        },
+        {
+          "item": "models/props_interiors/desk_metal"
+        },
+        {
+          "item": "models/props_interiors/dish_soap"
+        },
+        {
+          "item": "models/props_interiors/dresser_short"
+        },
+        {
+          "item": "models/props_interiors/drinking_fountain"
+        },
+        {
+          "item": "models/props_interiors/file_cabinet1_group"
+        },
+        {
+          "item": "models/props_interiors/furniture_chair03a"
+        },
+        {
+          "item": "models/props_interiors/furniture_lamp01a_static"
+        },
+        {
+          "item": "models/props_interiors/lamp_floor"
+        },
+        {
+          "item": "models/props_interiors/lamp_floor_gib1"
+        },
+        {
+          "item": "models/props_urban/porch_light002_02"
+        },
+        {
+          "item": "models/props_interiors/lamp_table02"
+        },
+        {
+          "item": "models/props_urban/plastic_chair001"
+        },
+        {
+          "item": "models/props_interiors/lightsconce02"
+        },
+        {
+          "item": "models/props_vehicles/train_flatcar"
+        },
+        {
+          "item": "models/props_interiors/luggagescale"
+        },
+        {
+          "item": "models/props_interiors/medicinecabinet01_mirror"
+        },
+        {
+          "item": "models/props_interiors/painting_landscape01"
+        },
+        {
+          "item": "models/props_interiors/painting_portrait01"
+        },
+        {
+          "item": "models/props_interiors/paper_towel_dispenser"
+        },
+        {
+          "item": "models/props_interiors/paper_tray"
+        },
+        {
+          "item": "models/props_interiors/pedestal_sink"
+        },
+        {
+          "item": "models/props_interiors/power_outlet_campground"
+        },
+        {
+          "item": "models/props_interiors/printer"
+        },
+        {
+          "item": "models/props_interiors/refrigerator01a"
+        },
+        {
+          "item": "models/props_interiors/refrigerator02_freezerdoor"
+        },
+        {
+          "item": "models/props_interiors/refrigerator02_lowerdoor"
+        },
+        {
+          "item": "models/props_interiors/refrigerator02_main"
+        },
+        {
+          "item": "models/props_interiors/refrigerator03"
+        },
+        {
+          "item": "models/props_interiors/refrigeratordoor01a"
+        },
+        {
+          "item": "models/props_interiors/refrigeratordoor02a"
+        },
+        {
+          "item": "models/props_interiors/shelvinggrocery01"
+        },
+        {
+          "item": "models/props_interiors/shelvingstore01"
+        },
+        {
+          "item": "models/props_interiors/side_table_square"
+        },
+        {
+          "item": "models/props_interiors/sink_industrial01"
+        },
+        {
+          "item": "models/props_interiors/sink_kitchen"
+        },
+        {
+          "item": "models/props_interiors/sinkkitchen01a"
+        },
+        {
+          "item": "models/props_interiors/soap_dispenser"
+        },
+        {
+          "item": "models/props_interiors/sofa01"
+        },
+        {
+          "item": "models/props_interiors/sofa02"
+        },
+        {
+          "item": "models/props_interiors/sofa_chair02"
+        },
+        {
+          "item": "models/props_interiors/stove02"
+        },
+        {
+          "item": "models/props_interiors/stove03_industrial"
+        },
+        {
+          "item": "models/props_interiors/stove04_industrial"
+        },
+        {
+          "item": "models/props_interiors/styrofoam_cups"
+        },
+        {
+          "item": "models/props_interiors/styrofoam_cups_p1"
+        },
+        {
+          "item": "models/props_interiors/styrofoam_cups_p2"
+        },
+        {
+          "item": "models/props_interiors/styrofoam_cups_p3"
+        },
+        {
+          "item": "models/props_interiors/styrofoam_cups_p4"
+        },
+        {
+          "item": "models/props_interiors/table_bedside"
+        },
+        {
+          "item": "models/props_interiors/table_cafeteria"
+        },
+        {
+          "item": "models/props_interiors/table_console"
+        },
+        {
+          "item": "models/props_interiors/table_end"
+        },
+        {
+          "item": "models/props_interiors/table_folding"
+        },
+        {
+          "item": "models/props_interiors/table_kitchen"
+        },
+        {
+          "item": "models/props_interiors/table_picnic"
+        },
+        {
+          "item": "models/props_interiors/toaster"
+        },
+        {
+          "item": "models/props_interiors/toilet"
+        },
+        {
+          "item": "models/props_interiors/toilet_b"
+        },
+        {
+          "item": "models/props_interiors/toiletpaperdispenser_residential"
+        },
+        {
+          "item": "models/props_interiors/towel_rack"
+        },
+        {
+          "item": "models/props_interiors/trashcan01"
+        },
+        {
+          "item": "models/props_interiors/trashcankitchen01"
+        },
+        {
+          "item": "models/props_interiors/tv"
+        },
+        {
+          "item": "models/props_interiors/tv_cabinet"
+        },
+        {
+          "item": "models/props_interiors/water_cooler"
+        },
+        {
+          "item": "models/props_interiors/waterheater"
+        },
+        {
+          "item": "models/props_mall/cash_register"
+        },
+        {
+          "item": "models/props_mall/mall_bench"
+        },
+        {
+          "item": "models/props_mall/mall_bench2"
+        },
+        {
+          "item": "models/props_misc/military_sign02"
+        },
+        {
+          "item": "models/props_misc/pan-2"
+        },
+        {
+          "item": "models/props_misc/pot-1"
+        },
+        {
+          "item": "models/props_misc/pot-2_static"
+        },
+        {
+          "item": "models/props_misc/tea_pot-1"
+        },
+        {
+          "item": "models/props_office/computer_monitor_01"
+        },
+        {
+          "item": "models/props_office/desk_01"
+        },
+        {
+          "item": "models/props_office/file_cabinet_03"
+        },
+        {
+          "item": "models/props_fortifications/barricade_razorwire001_128_reference"
+        },
+        {
+          "item": "models/props_fortifications/concrete_barrier001_128_reference"
+        },
+        {
+          "item": "models/props_fortifications/concrete_barrier001_96_reference"
+        },
+        {
+          "item": "models/props_fortifications/concrete_block001_128_reference"
+        },
+        {
+          "item": "models/props_fortifications/concrete_wall001_140_reference"
+        },
+        {
+          "item": "models/props_fortifications/concrete_wall001_96_reference"
+        },
+        {
+          "item": "models/props_fortifications/orange_cone001_reference"
+        },
+        {
+          "item": "models/props_fortifications/police_barrier001_128_reference"
+        },
+        {
+          "item": "models/props_fortifications/traffic_barrier001"
+        },
+        {
+          "item": "models/props_furniture/cafe_barstool1"
+        },
+        {
+          "item": "models/props_furniture/cupboard1"
+        },
+        {
+          "item": "models/props_furniture/desk1"
+        },
+        {
+          "item": "models/props_furniture/drawer1"
+        },
+        {
+          "item": "models/props_furniture/dresser1"
+        },
+        {
+          "item": "models/props_furniture/hotel_chair"
+        },
+        {
+          "item": "models/props_furniture/kitchen_countertop1"
+        },
+        {
+          "item": "models/props_furniture/kitchen_shelf1"
+        },
+        {
+          "item": "models/props_furniture/kitchen_vent1"
+        },
+        {
+          "item": "models/props_furniture/picture_frame9"
+        },
+        {
+          "item": "models/props_industrial/pallet_stack_96"
+        },
+        {
+          "item": "models/props_industrial/wire_spool_01"
+        },
+        {
+          "item": "models/props_industrial/wire_spool_02"
+        },
+        {
+          "item": "models/props_street/awning_long"
+        },
+        {
+          "item": "models/props_street/awning_short"
+        },
+        {
+          "item": "models/props_street/concertinawire128"
+        },
+        {
+          "item": "models/props_street/concertinawire64"
+        },
+        {
+          "item": "models/props_street/electrical_box01"
+        },
+        {
+          "item": "models/props_street/electrical_box02"
+        },
+        {
+          "item": "models/props_street/firehydrant"
+        },
+        {
+          "item": "models/props_street/garbage_can"
+        },
+        {
+          "item": "models/props_street/mail_dropbox"
+        },
+        {
+          "item": "models/props_street/newspaper_dispensers"
+        },
+        {
+          "item": "models/props_street/parking_bumper_01"
+        },
+        {
+          "item": "models/props_street/sign_parking_off"
+        },
+        {
+          "item": "models/props_street/trashbin01"
+        },
+        {
+          "item": "models/props_street/warehouse_vent_pipe01"
+        },
+        {
+          "item": "models/props_street/warehouse_vent_pipe02"
+        },
+        {
+          "item": "models/props_street/warehouse_vent_pipe03"
+        },
+        {
+          "item": "models/props_street/watertower01"
+        },
+        {
+          "item": "models/props_unique/atm01"
+        },
+        {
+          "item": "models/props_unique/coffeemachine01"
+        },
+        {
+          "item": "models/props_unique/escalatortall"
+        },
+        {
+          "item": "models/props_unique/grocerystorechiller01"
+        },
+        {
+          "item": "models/props_unique/guncabinet01_ldoor"
+        },
+        {
+          "item": "models/props_unique/guncabinet01_main"
+        },
+        {
+          "item": "models/props_unique/guncabinet01_rdoor"
+        },
+        {
+          "item": "models/props_unique/jukebox01"
+        },
+        {
+          "item": "models/props_unique/jukebox01_body"
+        },
+        {
+          "item": "models/props_unique/jukebox01_menu"
+        },
+        {
+          "item": "models/props_unique/luggagecart01"
+        },
+        {
+          "item": "models/props_unique/mopbucket01"
+        },
+        {
+          "item": "models/props_unique/processor_tank"
+        },
+        {
+          "item": "models/props_unique/skylight_broken_large"
+        },
+        {
+          "item": "models/props_unique/subwaycar_all_onetexture"
+        },
+        {
+          "item": "models/props_unique/subwaycar_all_onetexture_enddoor"
+        },
+        {
+          "item": "models/props_unique/subwaycar_all_onetexture_sidedoor"
+        },
+        {
+          "item": "models/props_unique/wooden_barricade"
+        },
+        {
+          "item": "models/props_unique/airport/airport_monitors"
+        },
+        {
+          "item": "models/props_unique/airport/line_post"
+        },
+        {
+          "item": "models/props_unique/airport/luggage1"
+        },
+        {
+          "item": "models/props_unique/airport/luggage2"
+        },
+        {
+          "item": "models/props_unique/airport/luggage3"
+        },
+        {
+          "item": "models/props_unique/airport/luggage4"
+        },
+        {
+          "item": "models/props_unique/airport/luggage_pile1"
+        },
+        {
+          "item": "models/props_unique/airport/phone_booth_airport"
+        },
+        {
+          "item": "models/props_urban/air_conditioner001"
+        },
+        {
+          "item": "models/props_urban/ashtray_stand001"
+        },
+        {
+          "item": "models/props_urban/bench001"
+        },
+        {
+          "item": "models/props_urban/big_wheel001"
+        },
+        {
+          "item": "models/props_urban/boat002"
+        },
+        {
+          "item": "models/props_urban/dumpster001"
+        },
+        {
+          "item": "models/props_urban/fence001_128"
+        },
+        {
+          "item": "models/props_urban/fence001_64"
+        },
+        {
+          "item": "models/props_urban/fence001_256"
+        },
+        {
+          "item": "models/props_urban/fence002_256"
+        },
+        {
+          "item": "models/props_urban/wood_fence001_128"
+        },
+        {
+          "item": "models/props_urban/fence_gate002_256"
+        },
+        {
+          "item": "models/props_urban/fence_gate_post001"
+        },
+        {
+          "item": "models/props_urban/fence_gate_post003"
+        },
+        {
+          "item": "models/props_urban/wood_fence001_256"
+        },
+        {
+          "item": "models/props_urban/diving_board001"
+        },
+        {
+          "item": "models/props_urban/chimney001"
+        },
+        {
+          "item": "models/props_urban/chimney002"
+        },
+        {
+          "item": "models/props_urban/chimney004_02"
+        },
+        {
+          "item": "models/props_urban/chimney006_02"
+        },
+        {
+          "item": "models/props_urban/chimney007"
+        },
+        {
+          "item": "models/props_vehicles/tractor01"
+        },
+        {
+          "item": "models/props_urban/pontoon_drum001"
+        },
+        {
+          "item": "models/props_urban/porch_light001"
+        },
+        {
+          "item": "models/props_urban/plastic_bucket001"
+        },
+        {
+          "item": "models/props_urban/exit_sign001"
+        },
+        {
+          "item": "models/props_urban/plastic_icechest_lid001"
+        },
+        {
+          "item": "models/props_urban/plastic_water_jug001"
+        },
+        {
+          "item": "models/props_urban/emergency_light001"
+        },
+        {
+          "item": "models/props_urban/pool_ladder001"
+        },
+        {
+          "item": "models/props_urban/plastic_icechest001"
+        },
+        {
+          "item": "models/props_urban/fence_cover001_128"
+        },
+        {
+          "item": "models/props_urban/fence_cover001_256"
+        },
+        {
+          "item": "models/props_urban/fence_cover001_64"
+        },
+        {
+          "item": "models/props_vehicles/train_box_euro"
+        },
+        {
+          "item": "models/props_vehicles/train_box"
+        },
+        {
+          "item": "models/props_vehicles/tire_pile"
+        },
+        {
+          "item": "models/props_urban/fence_post001"
+        },
+        {
+          "item": "models/props_urban/fence_post002"
+        },
+        {
+          "item": "models/props_urban/fire_escape_lower"
+        },
+        {
+          "item": "models/props_urban/fire_escape_upper"
+        },
+        {
+          "item": "models/props_urban/fridge002"
+        },
+        {
+          "item": "models/props_urban/fridge_door003"
+        },
+        {
+          "item": "models/props_urban/garbage_can001"
+        },
+        {
+          "item": "models/props_urban/garbage_can002"
+        },
+        {
+          "item": "models/props_urban/garden_hose001"
+        },
+        {
+          "item": "models/props_urban/gas_meter"
+        },
+        {
+          "item": "models/props_urban/gate_wall_gate001_64"
+        },
+        {
+          "item": "models/props_urban/gate_wall_gate002_64"
+        },
+        {
+          "item": "models/props_urban/highway_barrel001"
+        },
+        {
+          "item": "models/props_urban/hotel_bathroom_light001"
+        },
+        {
+          "item": "models/props_urban/hotel_bathroom_mirror001"
+        },
+        {
+          "item": "models/props_urban/hotel_ceiling_firealarm001"
+        },
+        {
+          "item": "models/props_urban/hotel_chair001"
+        },
+        {
+          "item": "models/props_urban/hotel_halfmoon_table001"
+        },
+        {
+          "item": "models/props_urban/hotel_sconce001"
+        },
+        {
+          "item": "models/props_urban/hotel_stairs002"
+        },
+        {
+          "item": "models/props_urban/ice_machine001"
+        },
+        {
+          "item": "models/props_urban/life_ring001"
+        },
+        {
+          "item": "models/props_urban/metal_pole001"
+        },
+        {
+          "item": "models/props_urban/oil_drum001"
+        },
+        {
+          "item": "models/props_urban/outhouse002"
+        },
+        {
+          "item": "models/props_urban/outhouse_door001"
+        },
+        {
+          "item": "models/props_urban/parkinglot_light001"
+        },
+        {
+          "item": "models/props_urban/tire001"
+        },
+        {
+          "item": "models/props_vehicles/airport_catering_truck"
+        },
+        {
+          "item": "models/props_vehicles/carparts_tire01a"
+        },
+        {
+          "item": "models/props_vehicles/flatnose_truck_wrecked_propercollision"
+        },
+        {
+          "item": "models/props_vehicles/floodlight_generator_nolight_static"
+        },
+        {
+          "item": "models/props_vehicles/hmmwv"
+        },
+        {
+          "item": "models/props_vehicles/pickup_truck_2004"
+        },
+        {
+          "item": "models/props_vehicles/police_car_city"
+        },
+        {
+          "item": "models/props_vehicles/semi_trailer_freestanding"
+        },
+        {
+          "item": "models/props_vehicles/taxi_city"
+        },
+        {
+          "item": "models/props_vehicles/humvee"
+        },
+        {
+          "item": "models/props_vehicles/semi_trailer"
+        },
+        {
+          "item": "models/props_vehicles/train_ladder_short"
+        },
+        {
+          "item": "models/props_vehicles/train_tank_euro"
+        },
+        {
+          "item": "models/props_vehicles/cara_82hatchback"
+        },
+        {
+          "item": "models/props_vehicles/floodlight_generator_nolight"
+        },
+        {
+          "item": "models/props_vehicles/train_ladder"
+        },
+        {
+          "item": "models/props_vehicles/airport_baggage_cart2"
+        },
+        {
+          "item": "models/props_vehicles/floodlight_generator_pose02_static"
+        },
+        {
+          "item": "models/props_vehicles/suv_2001"
+        },
+        {
+          "item": "models/props_vehicles/trailer002a"
+        },
+        {
+          "item": "models/props_vehicles/flatnose_truck_wrecked"
+        },
+        {
+          "item": "models/props_vehicles/pickup_truck_78"
+        }
+      ]
+    }
+  ]
+}

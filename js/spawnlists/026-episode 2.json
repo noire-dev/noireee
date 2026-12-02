@@ -1,0 +1,1800 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "episode-2",
+      "name": "Episode 2",
+      "icon": "textures/games/16/ep2",
+      "items": [
+        {
+          "item": "models/alyx_ep2"
+        },
+        {
+          "item": "models/alyx_interior"
+        },
+        {
+          "item": "models/hunter"
+        },
+        {
+          "item": "models/magnusson"
+        },
+        {
+          "item": "models/vortigaunt_blue"
+        },
+        {
+          "item": "models/vortigaunt_doctor"
+        },
+        {
+          "item": "models/antlion_guard"
+        },
+        {
+          "item": "models/antlion_worker"
+        },
+        {
+          "item": "models/combine_strider_vsdog"
+        },
+        {
+          "item": "models/antlion_grub"
+        },
+        {
+          "item": "models/antlion_grub_squashed"
+        },
+        {
+          "item": "models/zombie/zombie_soldier"
+        },
+        {
+          "item": "models/zombie/zombie_soldier_legs"
+        },
+        {
+          "item": "models/zombie/zombie_soldier_torso"
+        },
+        {
+          "item": "models/gantry_crane/crane_controlbox"
+        },
+        {
+          "item": "models/gantry_crane/crane_lever"
+        },
+        {
+          "item": "models/gantry_crane/crane_pulleys"
+        },
+        {
+          "item": "models/gantry_crane/crane_rotator"
+        },
+        {
+          "item": "models/gantry_crane/crane_trolley"
+        },
+        {
+          "item": "models/gantry_crane/crane_wheel"
+        },
+        {
+          "item": "models/items/ammocrate_buckshot"
+        },
+        {
+          "item": "models/items/ammocrate_pistol"
+        },
+        {
+          "item": "models/items/ammocrate_smg2"
+        },
+        {
+          "item": "models/items/item_beacon_crate"
+        },
+        {
+          "item": "models/props_citizen_tech/transponder"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_propanecanister01b"
+        },
+        {
+          "item": "models/props_c17/oildrum_crush"
+        },
+        {
+          "item": "models/props_c17/powerbox_damaged"
+        },
+        {
+          "item": "models/props_c17/powerboxcover_damaged"
+        },
+        {
+          "item": "models/props_c17/substation_stripebox01b"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can02"
+        },
+        {
+          "item": "models/props_forest/bunkbed"
+        },
+        {
+          "item": "models/props_forest/bunkbed2"
+        },
+        {
+          "item": "models/props_forest/circularsaw01"
+        },
+        {
+          "item": "models/props_forest/axe"
+        },
+        {
+          "item": "models/props_mining/pickaxe01"
+        },
+        {
+          "item": "models/props_forest/dog_gate"
+        },
+        {
+          "item": "models/props_forest/footlocker01_closed"
+        },
+        {
+          "item": "models/props_forest/footlocker01_open"
+        },
+        {
+          "item": "models/props_forest/furnace01"
+        },
+        {
+          "item": "models/props_forest/utilitypole01b"
+        },
+        {
+          "item": "models/props_forest/furniture_shelf01a"
+        },
+        {
+          "item": "models/props_forest/floodlight"
+        },
+        {
+          "item": "models/props_forest/light_outdoor_glass"
+        },
+        {
+          "item": "models/props_forest/light_outdoor"
+        },
+        {
+          "item": "models/props_forest/light_security"
+        },
+        {
+          "item": "models/props_silo/wall_light"
+        },
+        {
+          "item": "models/props_silo/wall_light_off"
+        },
+        {
+          "item": "models/props_silo/lighthanging"
+        },
+        {
+          "item": "models/props_forest/lightfixture01"
+        },
+        {
+          "item": "models/props_silo/industriallight01"
+        },
+        {
+          "item": "models/props_silo/light_red1"
+        },
+        {
+          "item": "models/props_silo/light_red2"
+        },
+        {
+          "item": "models/props_silo/light_security"
+        },
+        {
+          "item": "models/props_forest/spotlight"
+        },
+        {
+          "item": "models/props_forest/lightfixture01_base"
+        },
+        {
+          "item": "models/props_forest/railing_endcap"
+        },
+        {
+          "item": "models/props_forest/refrigerator01"
+        },
+        {
+          "item": "models/props_forest/sawhorse"
+        },
+        {
+          "item": "models/props_forest/sawmill_boiler"
+        },
+        {
+          "item": "models/props_forest/sawmill_engine"
+        },
+        {
+          "item": "models/props_forest/sawmill_logs"
+        },
+        {
+          "item": "models/props_forest/forest_log01"
+        },
+        {
+          "item": "models/props_forest/log"
+        },
+        {
+          "item": "models/props_forest/sheetrock_leaning"
+        },
+        {
+          "item": "models/props_forest/shelves"
+        },
+        {
+          "item": "models/props_forest/shelves_wood"
+        },
+        {
+          "item": "models/props_forest/stove01"
+        },
+        {
+          "item": "models/props_forest/table_shed"
+        },
+        {
+          "item": "models/props_forest/urine_trough"
+        },
+        {
+          "item": "models/props_forest/whiteforestinn_sign"
+        },
+        {
+          "item": "models/props_forest/whiteforestsign"
+        },
+        {
+          "item": "models/props_forest/whiteforestsignleft"
+        },
+        {
+          "item": "models/props_forest/whiteforestsignright"
+        },
+        {
+          "item": "models/props_junk/gnome"
+        },
+        {
+          "item": "models/props_junk/ibeam01b_cluster01"
+        },
+        {
+          "item": "models/props_junk/wood_spool01"
+        },
+        {
+          "item": "models/props_lab/incubatorplug"
+        },
+        {
+          "item": "models/props_lab/power_cable001"
+        },
+        {
+          "item": "models/props_lab/power_cable001a"
+        },
+        {
+          "item": "models/props_lab/power_cable002"
+        },
+        {
+          "item": "models/props_lab/power_cable002a"
+        },
+        {
+          "item": "models/props_citizen_tech/firetrap_gashose01d"
+        },
+        {
+          "item": "models/props_forest/furnace01pipes"
+        },
+        {
+          "item": "models/props_forest/furnace01pipes02"
+        },
+        {
+          "item": "models/props_lab/tpplugholder_light"
+        },
+        {
+          "item": "models/props_outland/chandelier"
+        },
+        {
+          "item": "models/props_outland/forklift_body"
+        },
+        {
+          "item": "models/props_outland/forklift_fork"
+        },
+        {
+          "item": "models/props_outland/generator_static01a"
+        },
+        {
+          "item": "models/props_outland/pumpkin01"
+        },
+        {
+          "item": "models/props_outland/trough_farm01"
+        },
+        {
+          "item": "models/props_silo/acunit01"
+        },
+        {
+          "item": "models/props_silo/acunit02"
+        },
+        {
+          "item": "models/props_silo/barrelwarning"
+        },
+        {
+          "item": "models/props_silo/consolepanelloadingbay"
+        },
+        {
+          "item": "models/props_silo/desk_console1b"
+        },
+        {
+          "item": "models/props_silo/desk_console1"
+        },
+        {
+          "item": "models/props_silo/desk_console1a"
+        },
+        {
+          "item": "models/props_silo/desk_console2"
+        },
+        {
+          "item": "models/props_silo/desk_console3"
+        },
+        {
+          "item": "models/props_silo/equipment1"
+        },
+        {
+          "item": "models/props_silo/processor"
+        },
+        {
+          "item": "models/props_silo/processor_nobase"
+        },
+        {
+          "item": "models/props_silo/silo_launchroom_monitor"
+        },
+        {
+          "item": "models/props_silo/transformer"
+        },
+        {
+          "item": "models/props_silo/turret"
+        },
+        {
+          "item": "models/props_silo/ventilationduct01"
+        },
+        {
+          "item": "models/props_silo/ventilationduct02"
+        },
+        {
+          "item": "models/props_silo/ventilationduct02large"
+        },
+        {
+          "item": "models/props_silo/wall_console1"
+        },
+        {
+          "item": "models/props_silo/wall_console2"
+        },
+        {
+          "item": "models/props_silo/wall_console3"
+        },
+        {
+          "item": "models/props_silo/wall_vent"
+        },
+        {
+          "item": "models/props_silo/welding_helmet"
+        },
+        {
+          "item": "models/props_silo/welding_torch"
+        },
+        {
+          "item": "models/props_outland/haybale"
+        },
+        {
+          "item": "models/props_mining/antlion_detector"
+        },
+        {
+          "item": "models/props_mining/antlion_detector_lights_base"
+        },
+        {
+          "item": "models/props_mining/antlion_detector_lights_lamp"
+        },
+        {
+          "item": "models/props_mining/bucket_mining01"
+        },
+        {
+          "item": "models/props_mining/control_lever01"
+        },
+        {
+          "item": "models/props_mining/diesel_generator"
+        },
+        {
+          "item": "models/props_mining/diesel_generator_crank"
+        },
+        {
+          "item": "models/props_mining/elevator_winch_cog"
+        },
+        {
+          "item": "models/props_mining/flatbed_cart01"
+        },
+        {
+          "item": "models/props_mining/flatbed_cart02"
+        },
+        {
+          "item": "models/props_mining/flatbed_cart03"
+        },
+        {
+          "item": "models/props_mining/freightelevatorbutton01"
+        },
+        {
+          "item": "models/props_mining/freightelevatorbutton02"
+        },
+        {
+          "item": "models/props_mining/indicator_updown01"
+        },
+        {
+          "item": "models/props_mining/oiltank01"
+        },
+        {
+          "item": "models/props_mining/pickaxe01_head"
+        },
+        {
+          "item": "models/props_mining/railroad_spike01"
+        },
+        {
+          "item": "models/props_mining/switch01"
+        },
+        {
+          "item": "models/props_mining/switch_updown01"
+        },
+        {
+          "item": "models/props_silo/camera"
+        },
+        {
+          "item": "models/props_silo/eli_weapon"
+        },
+        {
+          "item": "models/props_silo/eli_weapon_phys"
+        },
+        {
+          "item": "models/props_silo/fanhousing"
+        },
+        {
+          "item": "models/props_silo/fanoff"
+        },
+        {
+          "item": "models/props_silo/fan"
+        },
+        {
+          "item": "models/props_silo/floodlight"
+        },
+        {
+          "item": "models/props_silo/floodlight01"
+        },
+        {
+          "item": "models/props_silo/floodlight02"
+        },
+        {
+          "item": "models/props_silo/floodlights_01"
+        },
+        {
+          "item": "models/props_silo/fuel_cask"
+        },
+        {
+          "item": "models/props_silo/handtruck"
+        },
+        {
+          "item": "models/props_silo/launch_button"
+        },
+        {
+          "item": "models/props_silo/nucleartestcabinet"
+        },
+        {
+          "item": "models/props_silo/rocket"
+        },
+        {
+          "item": "models/props_silo/rocket_low"
+        },
+        {
+          "item": "models/props_silo/rocket_stage1"
+        },
+        {
+          "item": "models/props_silo/rocket_stage2"
+        },
+        {
+          "item": "models/props_silo/rocket_stage3"
+        },
+        {
+          "item": "models/props_silo/rocket_engine"
+        },
+        {
+          "item": "models/props_silo/signalbox_01"
+        },
+        {
+          "item": "models/props_silo/silo_elevator"
+        },
+        {
+          "item": "models/props_silo/silo_hatch"
+        },
+        {
+          "item": "models/props_silo/tire1"
+        },
+        {
+          "item": "models/props_silo/tire2"
+        },
+        {
+          "item": "models/props_silo/tirestack"
+        },
+        {
+          "item": "models/props_silo/tirestack2"
+        },
+        {
+          "item": "models/props_silo/tirestack3"
+        },
+        {
+          "item": "models/props_silo/pushcart"
+        },
+        {
+          "item": "models/props_wasteland/plasterwall029c_window01b"
+        },
+        {
+          "item": "models/props_wasteland/plasterwall029g_window01b"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window01b"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window02b"
+        },
+        {
+          "item": "models/props_wasteland/woodwall030b_window03b"
+        },
+        {
+          "item": "models/grub_nugget_large"
+        },
+        {
+          "item": "models/grub_nugget_medium"
+        },
+        {
+          "item": "models/grub_nugget_small"
+        },
+        {
+          "item": "models/weapons/hunter_flechette"
+        },
+        {
+          "item": "models/weapons/w_combine_sniper"
+        },
+        {
+          "item": "models/weapons/w_grenade"
+        },
+        {
+          "item": "models/weapons/w_magnade"
+        },
+        {
+          "item": "models/magnusson_device"
+        },
+        {
+          "item": "models/magnusson_teleporter"
+        },
+        {
+          "item": "models/magnusson_teleporter_off"
+        },
+        {
+          "item": "models/props_hive/egg"
+        },
+        {
+          "item": "models/props_hive/egg_phy"
+        },
+        {
+          "item": "models/props_hive/larval_essence"
+        },
+        {
+          "item": "models/props_hive/nest_extract"
+        },
+        {
+          "item": "models/props_hive/nest_lrg_flat"
+        },
+        {
+          "item": "models/props_hive/nest_med_flat"
+        },
+        {
+          "item": "models/props_hive/nest_sm_flat"
+        },
+        {
+          "item": "models/props_outland/combine_podholder"
+        },
+        {
+          "item": "models/props_outland/forklift_lever"
+        },
+        {
+          "item": "models/props_outland/strider_sign"
+        },
+        {
+          "item": "models/props_radiostation/radio_antenna01_pylon"
+        },
+        {
+          "item": "models/props_mining/rollup_doortoppart128"
+        },
+        {
+          "item": "models/props_mining/rollup_doortoppart256"
+        },
+        {
+          "item": "models/props_mining/rollup_doortoppart72"
+        },
+        {
+          "item": "models/props_mining/elevator01_cage"
+        },
+        {
+          "item": "models/props_mining/elevator02_cage"
+        },
+        {
+          "item": "models/props_silo/silo_server_a"
+        },
+        {
+          "item": "models/props_silo/silo_server_b"
+        },
+        {
+          "item": "models/props_silo/silo_server_c"
+        },
+        {
+          "item": "models/props_silo/silo_server_d"
+        },
+        {
+          "item": "models/props_silo/silo_workspace1"
+        },
+        {
+          "item": "models/props_mining/ceiling_winch01"
+        },
+        {
+          "item": "models/props_mining/elevator_winch_empty"
+        },
+        {
+          "item": "models/props_mining/elevator_winch_shaft"
+        },
+        {
+          "item": "models/props_mining/arches_u"
+        },
+        {
+          "item": "models/props_mining/brace_mining01"
+        },
+        {
+          "item": "models/props_mining/fanbase01"
+        },
+        {
+          "item": "models/props_mining/fanblade01"
+        },
+        {
+          "item": "models/props_mining/flatbed_flap01"
+        },
+        {
+          "item": "models/props_mining/flatbed_flap02"
+        },
+        {
+          "item": "models/props_mining/mesh_ceiling01"
+        },
+        {
+          "item": "models/props_mining/mesh_ceiling02"
+        },
+        {
+          "item": "models/props_mining/mesh_ceiling03"
+        },
+        {
+          "item": "models/props_mining/mesh_ceiling04"
+        },
+        {
+          "item": "models/props_silo/chimneycluster01"
+        },
+        {
+          "item": "models/props_silo/duct"
+        },
+        {
+          "item": "models/props_silo/pylon"
+        },
+        {
+          "item": "models/props_silo/wall_wires2"
+        },
+        {
+          "item": "models/props_silo/winch"
+        },
+        {
+          "item": "models/props_silo/wirepipe"
+        },
+        {
+          "item": "models/props_silo/wirespout"
+        },
+        {
+          "item": "models/props_silo/electricalbox01"
+        },
+        {
+          "item": "models/props_silo/electricalbox02"
+        },
+        {
+          "item": "models/props_silo/missile_doors"
+        },
+        {
+          "item": "models/props_forest/ladderwood"
+        },
+        {
+          "item": "models/props_c17/metalladder002d"
+        },
+        {
+          "item": "models/props_c17/metalladder002c_damaged"
+        },
+        {
+          "item": "models/props_silo/ladderrung"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence_nohandle"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence_notbarbed002a"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence_notbarbed002b"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence_notbarbed002c"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence_notbarbed002d"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence_notbarbed002e"
+        },
+        {
+          "item": "models/props_wasteland/exterior_fence_notbarbed002f"
+        },
+        {
+          "item": "models/props_wasteland/interior_fence004c"
+        },
+        {
+          "item": "models/props_c17/gate_door03"
+        },
+        {
+          "item": "models/props_forest/fence_border_128"
+        },
+        {
+          "item": "models/props_forest/fence_border_256"
+        },
+        {
+          "item": "models/props_forest/fence_border_512"
+        },
+        {
+          "item": "models/props_forest/railing_large"
+        },
+        {
+          "item": "models/props_forest/railing_small"
+        },
+        {
+          "item": "models/props_forest/fence_trail_128"
+        },
+        {
+          "item": "models/props_forest/fence_trail_256"
+        },
+        {
+          "item": "models/props_forest/fence_trail_512"
+        },
+        {
+          "item": "models/props_forest/fence_barb_256"
+        },
+        {
+          "item": "models/props_forest/fence_barb_512"
+        },
+        {
+          "item": "models/props_forest/fencebarbedwire01"
+        },
+        {
+          "item": "models/props_c17/door_fence01"
+        },
+        {
+          "item": "models/props_interiors/elevatorshaft_door01b"
+        },
+        {
+          "item": "models/props_mining/rollup_door01"
+        },
+        {
+          "item": "models/props_mining/rollup_door02"
+        },
+        {
+          "item": "models/props_mining/techgate01"
+        },
+        {
+          "item": "models/props_mining/techgate01_outland03"
+        },
+        {
+          "item": "models/props_outland/basementdoor01a"
+        },
+        {
+          "item": "models/props_outland/basementdoor01a_damaged"
+        },
+        {
+          "item": "models/map10_doors/singledoor"
+        },
+        {
+          "item": "models/map10_doors/doubledoor"
+        },
+        {
+          "item": "models/props_silo/silo_door01"
+        },
+        {
+          "item": "models/props_silo/silo_door01_static"
+        },
+        {
+          "item": "models/props_silo/silo_elevator_door"
+        },
+        {
+          "item": "models/props_radiostation/radio_metaldoor01"
+        },
+        {
+          "item": "models/props_radiostation/radio_metaldoor01a"
+        },
+        {
+          "item": "models/props_radiostation/radio_metaldoor01b"
+        },
+        {
+          "item": "models/props_radiostation/radio_metaldoor01c"
+        },
+        {
+          "item": "models/props_radiostation/radio_metaldoor02"
+        },
+        {
+          "item": "models/props_radiostation/radio_metaldoor02a"
+        },
+        {
+          "item": "models/props_radiostation/radio_metaldoor02b"
+        },
+        {
+          "item": "models/props_silo/handrail_singlespan_128"
+        },
+        {
+          "item": "models/props_silo/handrail_alley-upperdeck"
+        },
+        {
+          "item": "models/props_silo/handrail_alley-stairs"
+        },
+        {
+          "item": "models/props_silo/handrail_tower-lower"
+        },
+        {
+          "item": "models/props_silo/handrail_tower-upper"
+        },
+        {
+          "item": "models/props_silo/handrail_tspawn-balcony"
+        },
+        {
+          "item": "models/props_silo/handrail_yarda-sniperspot"
+        },
+        {
+          "item": "models/props_silo/handrail_yardb-catwalk"
+        },
+        {
+          "item": "models/props_silo/handrail_yardb-lower"
+        },
+        {
+          "item": "models/props_mining/pipe_ceiling_end"
+        },
+        {
+          "item": "models/props_mining/pipe_ceiling_1024"
+        },
+        {
+          "item": "models/props_mining/pipe_ceiling_1664"
+        },
+        {
+          "item": "models/props_mining/pipe_cluster01"
+        },
+        {
+          "item": "models/props_mining/pipe_goopit01"
+        },
+        {
+          "item": "models/props_mining/pipe_goopit02"
+        },
+        {
+          "item": "models/props_mining/pipe_turretsroom01"
+        },
+        {
+          "item": "models/props_mining/pipe_turretsroom02"
+        },
+        {
+          "item": "models/props_mining/pipe_turretsroom03"
+        },
+        {
+          "item": "models/props_mining/pipe_turretsroom04"
+        },
+        {
+          "item": "models/props_mining/pipe_ceiling_support"
+        },
+        {
+          "item": "models/props_mining/struts01"
+        },
+        {
+          "item": "models/props_mining/struts_ceiling01"
+        },
+        {
+          "item": "models/props_mining/struts_ceiling02"
+        },
+        {
+          "item": "models/props_mining/struts_ceiling03"
+        },
+        {
+          "item": "models/props_mining/struts_single01"
+        },
+        {
+          "item": "models/props_mining/struts_single02"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel192_01"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel192_02"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel192_03"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel320_01"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel320_02"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel320_03"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel320_04"
+        },
+        {
+          "item": "models/props_mining/struts_tunnel320_05"
+        },
+        {
+          "item": "models/props_mining/struts_wall01"
+        },
+        {
+          "item": "models/props_mining/struts_wall02"
+        },
+        {
+          "item": "models/props_mining/struts_wall03"
+        },
+        {
+          "item": "models/props_mining/struts_wall04"
+        },
+        {
+          "item": "models/props_mining/struts_wall05"
+        },
+        {
+          "item": "models/props_mining/struts_cluster02"
+        },
+        {
+          "item": "models/props_mining/struts_cluster03"
+        },
+        {
+          "item": "models/props_mining/struts_cluster01"
+        },
+        {
+          "item": "models/props_mining/struts_room01"
+        },
+        {
+          "item": "models/props_mining/struts_shaft01"
+        },
+        {
+          "item": "models/props_mining/track01"
+        },
+        {
+          "item": "models/props_mining/track02"
+        },
+        {
+          "item": "models/props_mining/track03"
+        },
+        {
+          "item": "models/props_mining/track_1024_01"
+        },
+        {
+          "item": "models/props_mining/track_1664_01"
+        },
+        {
+          "item": "models/props_mining/track_1664_02"
+        },
+        {
+          "item": "models/props_mining/track_512_01"
+        },
+        {
+          "item": "models/props_mining/wood_stack"
+        },
+        {
+          "item": "models/props_silo/silo_tower01"
+        },
+        {
+          "item": "models/props_mining/elevator01_framework"
+        },
+        {
+          "item": "models/props_radiostation/radio_antenna01"
+        },
+        {
+          "item": "models/gantry_crane/crane_beam"
+        },
+        {
+          "item": "models/props_silo/missile_doors_frame"
+        },
+        {
+          "item": "models/props_mining/barrier_cluster"
+        },
+        {
+          "item": "models/effects/vol_light01"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloud001b"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloud001c"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloud001d"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloud002b"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloud003"
+        },
+        {
+          "item": "models/props_combine/combine_citadelcloudcenter"
+        },
+        {
+          "item": "models/props_hive/websackceiling02"
+        },
+        {
+          "item": "models/props_hive/websackceilingbig02"
+        },
+        {
+          "item": "models/props_hive/websackceiling03"
+        },
+        {
+          "item": "models/props_hive/websackceiling04"
+        },
+        {
+          "item": "models/props_hive/websackceiling05"
+        },
+        {
+          "item": "models/props_hive/websackceilingbig05"
+        },
+        {
+          "item": "models/props_hive/grubtunnel_door"
+        },
+        {
+          "item": "models/props_hive/websackceiling01"
+        },
+        {
+          "item": "models/props_hive/websackceilingbig01"
+        },
+        {
+          "item": "models/props_hive/websackhalf"
+        },
+        {
+          "item": "models/props_hive/websackhalf_b"
+        },
+        {
+          "item": "models/props_hive/websackhalf_c"
+        },
+        {
+          "item": "models/spitball_large"
+        },
+        {
+          "item": "models/spitball_medium"
+        },
+        {
+          "item": "models/spitball_small"
+        },
+        {
+          "item": "models/combine_advisor_pod/combine_advisor_pod"
+        },
+        {
+          "item": "models/combine_turrets/combine_cannon"
+        },
+        {
+          "item": "models/combine_turrets/combine_cannon_gun"
+        },
+        {
+          "item": "models/combine_turrets/combine_cannon_powergen"
+        },
+        {
+          "item": "models/combine_turrets/combine_cannon_stand"
+        },
+        {
+          "item": "models/combine_turrets/combine_cannon_stand02"
+        },
+        {
+          "item": "models/advisorpod_crash/advisor_pod_crash"
+        },
+        {
+          "item": "models/combinecannon/cironwall"
+        },
+        {
+          "item": "models/combinecannon/debris"
+        },
+        {
+          "item": "models/combinecannon/remnants"
+        },
+        {
+          "item": "models/props_combine/combine_interface001a"
+        },
+        {
+          "item": "models/props_trainstation/boxcar"
+        },
+        {
+          "item": "models/props_trainstation/boxcar2"
+        },
+        {
+          "item": "models/props_trainstation/boxcar2_damaged1"
+        },
+        {
+          "item": "models/props_trainstation/boxcar2a"
+        },
+        {
+          "item": "models/props_trainstation/diesel"
+        },
+        {
+          "item": "models/props_trainstation/flatcar"
+        },
+        {
+          "item": "models/props_trainstation/passengercar001"
+        },
+        {
+          "item": "models/props_trainstation/passengercar001_dam01a"
+        },
+        {
+          "item": "models/props_trainstation/passengercar001_dam01b"
+        },
+        {
+          "item": "models/props_trainstation/passengercar001_dam01c"
+        },
+        {
+          "item": "models/props_trainstation/tanker"
+        },
+        {
+          "item": "models/props_trainstation/tanker_damaged1"
+        },
+        {
+          "item": "models/props_trainstation/train003_damaged1"
+        },
+        {
+          "item": "models/props_trainstation/train_boxcar"
+        },
+        {
+          "item": "models/props_trainstation/train_boxcar_damaged"
+        },
+        {
+          "item": "models/props_trainstation/train_engine"
+        },
+        {
+          "item": "models/props_trainstation/train_orecar"
+        },
+        {
+          "item": "models/props_trainstation/train_wheels1"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_boxcar_gate"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_boxcar_jump"
+        },
+        {
+          "item": "models/props_trainstation/passengercardoor001"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_door"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_boxcar_gate_door"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_boxcar_panel01"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_boxcar_panel02"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_boxcar_panel03"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_02"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_divider_01"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_divider_02"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_panel_01"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_panel_02"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_panel_03"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_rack_01"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_rack_02"
+        },
+        {
+          "item": "models/props_trainstation/wrecked_train_seat"
+        },
+        {
+          "item": "models/props_vehicles/mining_car"
+        },
+        {
+          "item": "models/props_vehicles/van001a_nodoor"
+        },
+        {
+          "item": "models/props_vehicles/van001a_nodoor_physics"
+        },
+        {
+          "item": "models/tanker/tanker1"
+        },
+        {
+          "item": "models/tanker/tanker2"
+        },
+        {
+          "item": "models/vehicle/helicopter"
+        },
+        {
+          "item": "models/vehicle/vehicle_engine_block"
+        },
+        {
+          "item": "models/vehicle/vehicle_rich"
+        },
+        {
+          "item": "models/vehicle"
+        },
+        {
+          "item": "models/cliffs/rockcluster01"
+        },
+        {
+          "item": "models/cliffs/rockcluster02"
+        },
+        {
+          "item": "models/cliffs/rocks_large01"
+        },
+        {
+          "item": "models/cliffs/rocks_large01_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_large02"
+        },
+        {
+          "item": "models/cliffs/rocks_large02_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_large03"
+        },
+        {
+          "item": "models/cliffs/rocks_large03_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_medium01"
+        },
+        {
+          "item": "models/cliffs/rocks_medium01_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_medium02"
+        },
+        {
+          "item": "models/cliffs/rocks_medium02_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_medium03"
+        },
+        {
+          "item": "models/cliffs/rocks_medium03_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_small01"
+        },
+        {
+          "item": "models/cliffs/rocks_small01_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_small02"
+        },
+        {
+          "item": "models/cliffs/rocks_small02_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_small03"
+        },
+        {
+          "item": "models/cliffs/rocks_small03_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_xlarge01"
+        },
+        {
+          "item": "models/cliffs/rocks_xlarge01_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_xlarge02"
+        },
+        {
+          "item": "models/cliffs/rocks_xlarge02_veg"
+        },
+        {
+          "item": "models/cliffs/rocks_xlarge03"
+        },
+        {
+          "item": "models/cliffs/rocks_xlarge03_veg"
+        },
+        {
+          "item": "models/props_foliage/forestrock_cluster01"
+        },
+        {
+          "item": "models/props_foliage/forestrock_cluster02"
+        },
+        {
+          "item": "models/props_foliage/forestrock_single01"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02a"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02b"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02c"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02d"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02e"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02f"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02g"
+        },
+        {
+          "item": "models/props_foliage/rock_coast02h"
+        },
+        {
+          "item": "models/props_foliage/rock_forest01"
+        },
+        {
+          "item": "models/props_foliage/rock_forest01a"
+        },
+        {
+          "item": "models/props_foliage/rock_forest01b"
+        },
+        {
+          "item": "models/props_foliage/rock_forest01c"
+        },
+        {
+          "item": "models/props_foliage/rock_forest01d"
+        },
+        {
+          "item": "models/props_foliage/rock_forest02"
+        },
+        {
+          "item": "models/props_foliage/rock_forest03"
+        },
+        {
+          "item": "models/props_foliage/rock_forest04"
+        },
+        {
+          "item": "models/props_mining/caverocks_cluster01"
+        },
+        {
+          "item": "models/props_mining/caverocks_cluster02"
+        },
+        {
+          "item": "models/props_mining/rock_caves01"
+        },
+        {
+          "item": "models/props_mining/rock_caves01a"
+        },
+        {
+          "item": "models/props_mining/rock_caves01b"
+        },
+        {
+          "item": "models/props_mining/rock_caves01c"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster01a"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster01b"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster01c"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster01d"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster01e"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster02a"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster02b"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster02c"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster02d"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster03a"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster03b"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster03c"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster03d"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster03e"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster04"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster04a"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster04b"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster04c"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster04d"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster04e"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster01"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster03"
+        },
+        {
+          "item": "models/props_mining/stalactite_cluster02"
+        },
+        {
+          "item": "models/props_mining/stalactite_static01"
+        },
+        {
+          "item": "models/props_mining/stalactite_static02"
+        },
+        {
+          "item": "models/props_mining/stalactite_static03"
+        },
+        {
+          "item": "models/props_mining/stalactite_static04"
+        },
+        {
+          "item": "models/cliffs/cliff01"
+        },
+        {
+          "item": "models/cliffs/cliff_path01"
+        },
+        {
+          "item": "models/cliffs/o5cliff01"
+        },
+        {
+          "item": "models/cliffs/o5cliff02"
+        },
+        {
+          "item": "models/cliffs/o5cliff03"
+        },
+        {
+          "item": "models/cliffs/o5cliff04"
+        },
+        {
+          "item": "models/cliffs/o5cliff05"
+        },
+        {
+          "item": "models/props_foliage/bush2"
+        },
+        {
+          "item": "models/props_foliage/detail_cluster01"
+        },
+        {
+          "item": "models/props_foliage/detail_cluster02"
+        },
+        {
+          "item": "models/props_foliage/detail_cluster03"
+        },
+        {
+          "item": "models/props_foliage/detail_cluster04"
+        },
+        {
+          "item": "models/props_foliage/fallentree01"
+        },
+        {
+          "item": "models/props_foliage/fallentree02"
+        },
+        {
+          "item": "models/props_foliage/fallentree_dry01"
+        },
+        {
+          "item": "models/props_foliage/fallentree_dry02"
+        },
+        {
+          "item": "models/props_foliage/fern01"
+        },
+        {
+          "item": "models/props_foliage/ferns01"
+        },
+        {
+          "item": "models/props_foliage/ferns02"
+        },
+        {
+          "item": "models/props_foliage/ferns03"
+        },
+        {
+          "item": "models/props_foliage/grass3"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster01"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster01a"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster02"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster02a"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster03"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster03a"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster04"
+        },
+        {
+          "item": "models/props_foliage/grass_cluster04a"
+        },
+        {
+          "item": "models/props_foliage/vine_wall1"
+        },
+        {
+          "item": "models/props_foliage/vine_wall2"
+        },
+        {
+          "item": "models/props_foliage/shrub_small"
+        },
+        {
+          "item": "models/props_forest/fern01lg"
+        },
+        {
+          "item": "models/props_forest/fern01"
+        },
+        {
+          "item": "models/props_foliage/small_cattails"
+        },
+        {
+          "item": "models/props_foliage/hedge_128"
+        },
+        {
+          "item": "models/props_foliage/hedge_128_128high"
+        },
+        {
+          "item": "models/props_foliage/hedge_256"
+        },
+        {
+          "item": "models/props_foliage/hedge_256_128high"
+        },
+        {
+          "item": "models/props_foliage/hedge_medium"
+        },
+        {
+          "item": "models/props_foliage/hedge_small"
+        },
+        {
+          "item": "models/props_foliage/tree_dead01"
+        },
+        {
+          "item": "models/props_foliage/tree_dead02"
+        },
+        {
+          "item": "models/props_foliage/tree_dead03"
+        },
+        {
+          "item": "models/props_foliage/tree_dead04"
+        },
+        {
+          "item": "models/props_foliage/tree_dry01"
+        },
+        {
+          "item": "models/props_foliage/tree_dry02"
+        },
+        {
+          "item": "models/props_foliage/tree_pine04"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_large"
+        },
+        {
+          "item": "models/props_foliage/tree_pine05"
+        },
+        {
+          "item": "models/props_foliage/tree_pine06"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_card_cluster_01"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_card_cluster_01_skybox"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_card_cluster_02"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_card_cluster_02_skybox"
+        },
+        {
+          "item": "models/props_foliage/tree_pine_cluster_01"
+        },
+        {
+          "item": "models/props_foliage/tree_slice01"
+        },
+        {
+          "item": "models/props_foliage/tree_slice02"
+        },
+        {
+          "item": "models/props_foliage/tree_slice_chunk01"
+        },
+        {
+          "item": "models/props_foliage/tree_slice_chunk02"
+        },
+        {
+          "item": "models/props_foliage/tree_slice_chunk03"
+        },
+        {
+          "item": "models/props_foliage/tree_stump01"
+        },
+        {
+          "item": "models/props_docks/dock_poles_cluster"
+        },
+        {
+          "item": "models/props_forest/riverlogs"
+        },
+        {
+          "item": "models/gibs/advisorpod_wreckage_front"
+        },
+        {
+          "item": "models/gibs/advisorpod_wreckage_mid_1"
+        },
+        {
+          "item": "models/gibs/advisorpod_wreckage_mid_2"
+        },
+        {
+          "item": "models/gibs/advisorpod_wreckage_mid_3"
+        },
+        {
+          "item": "models/gibs/advisorpod_wreckage_rear"
+        },
+        {
+          "item": "models/gibs/advisorpod_wreckage_wing_l"
+        },
+        {
+          "item": "models/gibs/advisorpod_wreckage_wing_r"
+        },
+        {
+          "item": "models/gibs/antlion_gib_medium_3a"
+        },
+        {
+          "item": "models/gibs/antlion_worker_gibs_backlegl"
+        },
+        {
+          "item": "models/gibs/antlion_worker_gibs_backlegr"
+        },
+        {
+          "item": "models/gibs/antlion_worker_gibs_frontlegl"
+        },
+        {
+          "item": "models/gibs/antlion_worker_gibs_frontlegr"
+        },
+        {
+          "item": "models/gibs/antlion_worker_gibs_head"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can_chunka"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can_chunkc"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can_chunkd"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can_chunke"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can_chunkf"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can_chunkb"
+        },
+        {
+          "item": "models/props_explosive/explosive_butane_can_chunkg"
+        },
+        {
+          "item": "models/combine_turrets/floor_turret_gib1"
+        },
+        {
+          "item": "models/combine_turrets/floor_turret_gib2"
+        },
+        {
+          "item": "models/combine_turrets/floor_turret_gib3"
+        },
+        {
+          "item": "models/combine_turrets/floor_turret_gib4"
+        },
+        {
+          "item": "models/combine_turrets/floor_turret_gib5"
+        },
+        {
+          "item": "models/props_outland/pumpkin01_chunk01a"
+        },
+        {
+          "item": "models/props_outland/pumpkin01_chunk01b"
+        },
+        {
+          "item": "models/props_outland/pumpkin01_chunk02a"
+        },
+        {
+          "item": "models/strider_parts/strider_brain"
+        },
+        {
+          "item": "models/strider_parts/strider_shell"
+        },
+        {
+          "item": "models/skeleton/skeleton_whole_noskins"
+        },
+        {
+          "item": "models/skeleton/skeleton_whole"
+        },
+        {
+          "item": "models/skeleton/skeleton_arm"
+        },
+        {
+          "item": "models/skeleton/skeleton_arm_l"
+        },
+        {
+          "item": "models/skeleton/skeleton_arm_l_noskins"
+        },
+        {
+          "item": "models/skeleton/skeleton_arm_noskins"
+        },
+        {
+          "item": "models/skeleton/skeleton_leg"
+        },
+        {
+          "item": "models/skeleton/skeleton_leg_l"
+        },
+        {
+          "item": "models/skeleton/skeleton_leg_l_noskins"
+        },
+        {
+          "item": "models/skeleton/skeleton_leg_noskins"
+        },
+        {
+          "item": "models/skeleton/skeleton_torso3"
+        },
+        {
+          "item": "models/skeleton/skeleton_torso3_noskins"
+        },
+        {
+          "item": "models/skeleton/skeleton_torso"
+        },
+        {
+          "item": "models/skeleton/skeleton_torso_noskins"
+        },
+        {
+          "item": "models/skeleton/skeleton_torso2"
+        },
+        {
+          "item": "models/skeleton/skeleton_torso2_noskins"
+        },
+        {
+          "item": "models/props_outland/basementdoor01a_shard1"
+        },
+        {
+          "item": "models/props_outland/basementdoor01a_shard2"
+        },
+        {
+          "item": "models/props_outland/basementdoor01a_shard3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "tab": "spawnlists",
+  "sections": [
+    {
+      "id": "portal",
+      "name": "Portal",
+      "icon": "textures/games/16/portal",
+      "items": [
+        {
+          "item": "models/player/chell"
+        },
+        {
+          "item": "models/props/turret_01"
+        },
+        {
+          "item": "models/props_bts/glados_body"
+        },
+        {
+          "item": "models/props/metal_box"
+        },
+        {
+          "item": "models/props/metal_box"
+        },
+        {
+          "item": "models/props/cake/cake"
+        },
+        {
+          "item": "models/props_bts/glados_ball_reference"
+        },
+        {
+          "item": "models/props_bts/glados_ball_reference"
+        },
+        {
+          "item": "models/props_bts/glados_ball_reference"
+        },
+        {
+          "item": "models/props_bts/glados_ball_reference"
+        },
+        {
+          "item": "models/props/switch001"
+        },
+        {
+          "item": "models/props/pedestal_center_reference"
+        },
+        {
+          "item": "models/props/button_base_reference"
+        },
+        {
+          "item": "models/props/button_top_reference"
+        },
+        {
+          "item": "models/props/light_rail_endcap"
+        },
+        {
+          "item": "models/weapons/w_portalgun"
+        },
+        {
+          "item": "models/props/security_camera_prop_reference"
+        },
+        {
+          "item": "models/props/radio_reference"
+        },
+        {
+          "item": "models/props/portal_cleanser_1"
+        },
+        {
+          "item": "models/props/autoportal_frame/autoportal_frame"
+        },
+        {
+          "item": "models/props/lift_platform"
+        },
+        {
+          "item": "models/props/toilet_body_reference"
+        },
+        {
+          "item": "models/props/toilet_lid_reference"
+        },
+        {
+          "item": "models/props/table_reference"
+        },
+        {
+          "item": "models/props/door_01_frame_wide_reference"
+        },
+        {
+          "item": "models/props/door_01_frame_reference"
+        },
+        {
+          "item": "models/props/bed_body_reference"
+        },
+        {
+          "item": "models/props_bts/bts_clipboard"
+        },
+        {
+          "item": "models/props_bts/clear_tube_90deg"
+        },
+        {
+          "item": "models/props_bts/clear_tube_broken"
+        },
+        {
+          "item": "models/props_bts/clear_tube_straight"
+        },
+        {
+          "item": "models/props_bts/clear_tube_tjoint"
+        },
+        {
+          "item": "models/props/box_dropper"
+        },
+        {
+          "item": "models/props_bts/glados_bunker"
+        },
+        {
+          "item": "models/props/glados_stairs"
+        },
+        {
+          "item": "models/props_bts/glados_disc_01"
+        },
+        {
+          "item": "models/props_bts/glados_disc_02"
+        },
+        {
+          "item": "models/props_bts/glados_disc_03"
+        },
+        {
+          "item": "models/props_bts/glados_disc_04"
+        },
+        {
+          "item": "models/props_bts/glados_platform_reference"
+        },
+        {
+          "item": "models/props_bts/glados_screenborder_curve"
+        },
+        {
+          "item": "models/props_bts/phone_body"
+        },
+        {
+          "item": "models/props_bts/phone_reciever"
+        },
+        {
+          "item": "models/props_bts/projector"
+        },
+        {
+          "item": "models/props/water_bottle/water_bottle"
+        },
+        {
+          "item": "models/props_junk/garbage_coffeemug001a_forevergibs"
+        },
+        {
+          "item": "models/props/food_can/food_can"
+        },
+        {
+          "item": "models/props/food_can/food_can_open"
+        },
+        {
+          "item": "models/props/saucepan/saucepan"
+        },
+        {
+          "item": "models/props/pc_case_open/pc_case_open"
+        },
+        {
+          "item": "models/props/pc_case02/pc_case02"
+        },
+        {
+          "item": "models/props/milk_carton/milk_carton"
+        },
+        {
+          "item": "models/props/milk_carton/milk_carton_open"
+        },
+        {
+          "item": "models/props/lab_monitor_pose01/lab_monitor_pose01"
+        },
+        {
+          "item": "models/props/lab_monitor_pose01/lab_monitor_pose02"
+        },
+        {
+          "item": "models/props/lab_monitor_pose01/lab_monitor_pose03"
+        },
+        {
+          "item": "models/props/hospital_ivstand01"
+        },
+        {
+          "item": "models/props/lab_desk05/lab_desk05"
+        },
+        {
+          "item": "models/props/lab_desk03/lab_desk03"
+        },
+        {
+          "item": "models/props/lab_desk04/lab_desk04"
+        },
+        {
+          "item": "models/props/lab_desk01/lab_desk01"
+        },
+        {
+          "item": "models/props/lab_desk02/lab_desk02"
+        },
+        {
+          "item": "models/props_bts/bts_table_static"
+        },
+        {
+          "item": "models/props/lab_chair/lab_chair"
+        },
+        {
+          "item": "models/props_bts/bts_chair"
+        },
+        {
+          "item": "models/props_bts/bts_stool_static"
+        },
+        {
+          "item": "models/props/kb_mouse/keyboard"
+        },
+        {
+          "item": "models/props/kb_mouse/mouse"
+        },
+        {
+          "item": "models/props/bts_bed/bts_bed"
+        },
+        {
+          "item": "models/props/lab_shelf_small/lab_shelf_small"
+        },
+        {
+          "item": "models/props/lab_shelf/lab_shelf"
+        },
+        {
+          "item": "models/props/door_02"
+        },
+        {
+          "item": "models/props/sphere"
+        },
+        {
+          "item": "models/props/sphere"
+        },
+        {
+          "item": "models/props/glados_pillar/glados_pillar"
+        },
+        {
+          "item": "models/props_bts/glados_aperturedoor"
+        },
+        {
+          "item": "models/props_bts/fan01_small"
+        },
+        {
+          "item": "models/props_bts/fan01"
+        },
+        {
+          "item": "models/props/bed_cover_reference"
+        },
+        {
+          "item": "models/props/claw/claw"
+        },
+        {
+          "item": "models/props/claw/claw_body"
+        },
+        {
+          "item": "models/props/claw/claw_pincer01"
+        },
+        {
+          "item": "models/props/claw/claw_pincer02"
+        },
+        {
+          "item": "models/props_bts/cage_light"
+        },
+        {
+          "item": "models/props_bts/bts_turret"
+        },
+        {
+          "item": "models/props_bts/metal_block"
+        },
+        {
+          "item": "models/props_bts/ladder_01"
+        },
+        {
+          "item": "models/props/box_dropper_cover"
+        },
+        {
+          "item": "models/props/box_dropper_cover_broken"
+        },
+        {
+          "item": "models/props/box_dropper_cover_broken_cover"
+        },
+        {
+          "item": "models/props/clock"
+        },
+        {
+          "item": "models/props/combine_ball_catcher"
+        },
+        {
+          "item": "models/props/combine_ball_launcher"
+        },
+        {
+          "item": "models/props/door_01_lftdoor_reference"
+        },
+        {
+          "item": "models/props/door_01_rtdoor_reference"
+        },
+        {
+          "item": "models/props/gladosroom_shelves"
+        },
+        {
+          "item": "models/props/gladosroom_spherecenter"
+        },
+        {
+          "item": "models/props/gladosroom_spheremid"
+        },
+        {
+          "item": "models/props/round_elevator_doors"
+        },
+        {
+          "item": "models/props/light_rail_corner"
+        },
+        {
+          "item": "models/props/light_rail_platform"
+        },
+        {
+          "item": "models/props/light_rail_platform_02"
+        },
+        {
+          "item": "models/props/pedestal_base_reference"
+        },
+        {
+          "item": "models/props/128_fuse_set01/128_fuse_set01"
+        },
+        {
+          "item": "models/props/128_fuse_set02/128_fuse_set02"
+        },
+        {
+          "item": "models/props/128_fuse_set03/128_fuse_set03"
+        },
+        {
+          "item": "models/props/128_fuse_set04/128_fuse_set04"
+        },
+        {
+          "item": "models/props/128_fuse_set05/128_fuse_set05"
+        },
+        {
+          "item": "models/props/128_fuse_set06/128_fuse_set06"
+        },
+        {
+          "item": "models/props/128_fuse_set07/128_fuse_set07"
+        },
+        {
+          "item": "models/props/128_fuse_set08/128_fuse_set08"
+        },
+        {
+          "item": "models/props/128_fuse_set09/128_fuse_set09"
+        },
+        {
+          "item": "models/props/128_fuse_set10/128_fuse_set10"
+        },
+        {
+          "item": "models/props/elevatorshaft_wall/elevatorshaft_wall"
+        },
+        {
+          "item": "models/props/elevator_caps/elevator_caps"
+        },
+        {
+          "item": "models/props/round_elevator_body"
+        },
+        {
+          "item": "models/props_bts/mini_piston_body"
+        },
+        {
+          "item": "models/props_bts/mini_piston_inside"
+        },
+        {
+          "item": "models/props_bts/horizontal_piston_base"
+        },
+        {
+          "item": "models/props_bts/horizontal_piston_body"
+        },
+        {
+          "item": "models/props_bts/vertical_large_piston_base"
+        },
+        {
+          "item": "models/props_bts/vertical_large_piston_body"
+        },
+        {
+          "item": "models/props_bts/vertical_med_piston_base"
+        },
+        {
+          "item": "models/props_bts/vertical_med_piston_body"
+        },
+        {
+          "item": "models/props_bts/vertical_small_piston_base"
+        },
+        {
+          "item": "models/props_bts/vertical_small_piston_body"
+        },
+        {
+          "item": "models/props/glados_ceiling_light/glados_ceiling_light"
+        },
+        {
+          "item": "models/props_bts/glados_floorlight"
+        },
+        {
+          "item": "models/props_bts/lab_floorlight"
+        },
+        {
+          "item": "models/props/light_rail_wall_emitter"
+        },
+        {
+          "item": "models/props_bts/glados_generator"
+        },
+        {
+          "item": "models/props/shelf128/shelf128_group01"
+        },
+        {
+          "item": "models/props/server_wall/server_wall"
+        },
+        {
+          "item": "models/props/shelf128/shelf128"
+        },
+        {
+          "item": "models/props/rot_door/rot_door_frame"
+        },
+        {
+          "item": "models/props/rot_door/rot_door_hinges"
+        },
+        {
+          "item": "models/props/shelf128/shelf128_group02"
+        },
+        {
+          "item": "models/props/shelf128/shelf128_group03"
+        },
+        {
+          "item": "models/props/sign_frame01/sign_frame01"
+        },
+        {
+          "item": "models/props/sign_frame02/sign_frame02"
+        },
+        {
+          "item": "models/props/speaker_system01/speaker_system01"
+        },
+        {
+          "item": "models/props/speaker_system01/speaker_system02"
+        },
+        {
+          "item": "models/props/vert_door/vert_door_frame"
+        },
+        {
+          "item": "models/props/vert_door/vert_door_lower"
+        },
+        {
+          "item": "models/props/vert_door/vert_door_upper"
+        },
+        {
+          "item": "models/props/wall_pipes_corner02/wall_pipes_corner02"
+        },
+        {
+          "item": "models/props/wall_pipes_bend01/wall_pipes_bend01"
+        },
+        {
+          "item": "models/props/wall_pipes_bend01/wall_pipes_bend01_flipped"
+        },
+        {
+          "item": "models/props/wall_pipes_bend02/wall_pipes_bend02"
+        },
+        {
+          "item": "models/props/wall_pipes_bend03/wall_pipes_bend03"
+        },
+        {
+          "item": "models/props/wall_pipes_corner/wall_pipes_corner"
+        },
+        {
+          "item": "models/props/wall_pipes_horiz/wall_pipes_horiz"
+        },
+        {
+          "item": "models/props/wall_pipes_terminate01/wall_pipes_terminate01"
+        },
+        {
+          "item": "models/props/wall_pipes_tjunc01/wall_pipes_tjunc01"
+        },
+        {
+          "item": "models/props/wall_pipes_wave/wall_pipes_wave"
+        },
+        {
+          "item": "models/props/wall_pipes_wave/wall_pipes_wave_flipped"
+        },
+        {
+          "item": "models/props_bts/rocket_sentry"
+        },
+        {
+          "item": "models/props_bts/rocket"
+        },
+        {
+          "item": "models/props_animsigns/signage_num00"
+        },
+        {
+          "item": "models/props_animsigns/signage_num01"
+        },
+        {
+          "item": "models/props_animsigns/signage_num02"
+        },
+        {
+          "item": "models/props_animsigns/signage_num03"
+        },
+        {
+          "item": "models/props_animsigns/signage_num04"
+        },
+        {
+          "item": "models/props_animsigns/signage_num05"
+        },
+        {
+          "item": "models/props_animsigns/signage_num06"
+        },
+        {
+          "item": "models/props_animsigns/signage_num07"
+        },
+        {
+          "item": "models/props_animsigns/signage_num08"
+        },
+        {
+          "item": "models/props_animsigns/signage_num09"
+        },
+        {
+          "item": "models/props_animsigns/signage_num10"
+        },
+        {
+          "item": "models/props_animsigns/signage_num11"
+        },
+        {
+          "item": "models/props_animsigns/signage_num12"
+        },
+        {
+          "item": "models/props_animsigns/signage_num13"
+        },
+        {
+          "item": "models/props_animsigns/signage_num14"
+        },
+        {
+          "item": "models/props_animsigns/signage_num15"
+        },
+        {
+          "item": "models/props_animsigns/signage_num16"
+        },
+        {
+          "item": "models/props_animsigns/signage_num17"
+        },
+        {
+          "item": "models/props_animsigns/signage_num18"
+        },
+        {
+          "item": "models/props_animsigns/signage_num19"
+        }
+      ]
+    }
+  ]
+}

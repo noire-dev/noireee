@@ -1,8 +1,6 @@
 const api = {};
 const apiFields = {};
-const apiField = -1;
-
-apiField = -1;
+var apiField = -1;
 apiFields.item = {
     "classname": apiField += 1,
     "pickup_sound": apiField += 1,
@@ -34,8 +32,8 @@ apiFields.weapon = {
     "speedRandom": apiField += 1,
     "spread": apiField += 1,
     "timeout": apiField += 1,
-    "gravity": apiField += 1,
-    "bounce": apiField += 1,
+    "gravity": [apiField += 1, true],
+    "bounce": [apiField += 1, true],
     "bounceModifier": apiField += 1,
     "zOffset": apiField += 1,
 
@@ -47,7 +45,7 @@ apiField = -1;
 apiFields.weaponFx = {
     "weaponSection": apiField += 1,
     "sectionOrder": apiField += 1,
-    "colorizeItemIcon": apiField += 1,
+    "colorizeItemIcon": [apiField += 1, true],
 
     "hitLightColor": apiField += 1, // [3]
     "hitLightRadius": apiField += 1,
@@ -61,8 +59,8 @@ apiFields.weaponFx = {
     "hitParticleLifetime": apiField += 1,
     "hitParticleShader": apiField += 1,
 
-    "continuousFire": apiField += 1,
-    "suppressRepeatFire": apiField += 1,
+    "continuousFire": [apiField += 1, true],
+    "suppressRepeatFire": [apiField += 1, true],
     "fireLightColor": apiField += 1, // [3]
     "fireLightRadius": apiField += 1,
     "fireLightTime": apiField += 1,
@@ -100,10 +98,10 @@ apiFields.weaponFx = {
     "tracerParticleLifetime": apiField += 1,
     "tracerSound": apiField += 1,
 
-    "isBeam": apiField += 1,
+    "isBeam": [apiField += 1, true],
     "beamShader": apiField += 1,
     "beamColor": apiField += 1, // [4]
-    "beamColorizeByClient": apiField += 1,
+    "beamColorizeByClient": [apiField += 1, true],
     "beamStartOffset": apiField += 1, // [3]
     "beamEndOffset": apiField += 1, // [3]
 
@@ -120,7 +118,7 @@ apiFields.weaponFx = {
 
     "modelColorSource": apiField += 1,
     "modelColor": apiField += 1, // [3]
-    "explodeOnFleshHit": apiField += 1,
+    "explodeOnFleshHit": [apiField += 1, true],
 
     "flashModel": apiField += 1,
     "muzzleBone": apiField += 1,
@@ -172,34 +170,35 @@ apiField = -1;
 apiFields.glconfig = {
     "width": apiField += 1,
     "height": apiField += 1,
-    "isFullscreen": apiField += 1,
+    "isFullscreen": [apiField += 1, true],
 };
 
 apiField = -1;
 apiFields.shell = {
     "cursorX": apiField += 1,
     "cursorY": apiField += 1,
-    "cursorIsDragging": apiField += 1,
-    "cursorIsMovingDesktop": apiField += 1,
-    "rendered": apiField += 1,
+    "cursorIsDragging": [apiField += 1, true],
+    "cursorIsMovingDesktop": [apiField += 1, true],
+    "rendered": [apiField += 1, true],
     "debug": apiField += 1,
-    "onMap": apiField += 1,
+    "onMap": [apiField += 1, true],
     "focusedWindow": apiField += 1,
     "activeWindow": apiField += 1,
     "zOrder": apiField += 1, // [16]
     "scale": apiField += 1,
     "windowCorner": apiField += 1,
-    "windowOutline": apiField += 1,
-    "windowColoredOutline": apiField += 1,
+    "windowOutline": [apiField += 1, true],
+    "windowColoredOutline": [apiField += 1, true],
 };
 
 apiField = -1;
 apiFields.window = {
-    "created": apiField += 1,
-    "minimized": apiField += 1,
-    "pinned": apiField += 1,
-    "linked": apiField += 1,
-    "keyboardCapture": apiField += 1,
+    // [VM field index, isBoolean]
+    "created": [apiField += 1, true],
+    "minimized": [apiField += 1, true],
+    "pinned": [apiField += 1, true],
+    "linked": [apiField += 1, true],
+    "keyboardCapture": [apiField += 1, true],
     "id": apiField += 1,
     "nameID": apiField += 1,
     "name": apiField += 1,
@@ -221,7 +220,7 @@ apiFields.window = {
     "worldY": apiField += 1,
     "worldZ": apiField += 1,
     "worldScale": apiField += 1,
-    "worldDisable": apiField += 1,
+    "worldDisable": [apiField += 1, true],
     "worldCursorScale": apiField += 1,
     "worldMoveDist": apiField += 1,
     "listCount": apiField += 1, // [listID]
@@ -233,13 +232,15 @@ apiFields.window = {
     "listEntryExtension": apiField += 1,
     "listEntryPreviewType": apiField += 1,
     "listEntryPreviewHandle": apiField += 1,
-    "listEntryIsHidden": apiField += 1, // [listID, itemIndex]
+    "listEntryIsHidden": [apiField += 1, true], // [listID, itemIndex], boolean
+    "listEntrySelected": [apiField += 1, true], // [listID, itemIndex], boolean
+    "listSelectedItem": apiField += 1, // [listID], -1 if no selection
 };
 
 apiField = -1;
 apiFields.element = {
     "parentWindow": apiField += 1,
-    "created": apiField += 1,
+    "created": [apiField += 1, true],
     "type": apiField += 1,
     "id": apiField += 1,
     "baseX": apiField += 1,
@@ -253,6 +254,10 @@ apiFields.element = {
     "text": apiField += 1,
     "style": apiField += 1,
     "hoverStyle": apiField += 1,
+    "hoverColor": apiField += 1, // -1 disables hover color; 0 is color.empty.
+    "selectColor": apiField += 1, // -1 disables selection color; 0 is color.empty.
+    "hoverTextColor": apiField += 1, // -1 keeps colorText; 0 is color.empty.
+    "selectTextColor": apiField += 1, // -1 keeps colorText; 0 is color.empty.
     "baseScale": apiField += 1,
     "scale": apiField += 1,
     "colorText": apiField += 1,
@@ -278,108 +283,92 @@ apiFields.element = {
     "itemH": apiField += 1,
     "col": apiField += 1,
     "row": apiField += 1,
+    "textY": apiField += 1,
     "listID": apiField += 1,
+    "selectedStyle": apiField += 1,
+    "previewType": apiField += 1,
+    "baseScrollBarGutter": apiField += 1,
+};
+
+// Field declarations may be a numeric VM index or [VM index, true] for booleans.
+// This keeps the JS type contract in apiFields and shared by every API group.
+api._resolveField = function (groupName, fieldName, value) {
+    var group = apiFields[groupName];
+    if (!group || group[fieldName] === undefined) return null;
+
+    var declaration = group[fieldName];
+    var isBoolean = Array.isArray(declaration) && declaration[1] === true;
+    return {
+        id: isBoolean ? declaration[0] : declaration,
+        value: isBoolean && value !== undefined ? (value ? 1 : 0) : value,
+        isBoolean: isBoolean
+    };
+};
+
+api._resolveResult = function (field, result) {
+    return field.isBoolean ? !!result : result;
 };
 
 api.item = function (vmIndex, itemID, fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.item[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.item: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiItem, vmIndex, itemID, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("item", fieldName, value);
+    if (!field) { console.log("#ff5api.item: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiItem, vmIndex, itemID, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.weapon = function (vmIndex, weaponID, fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.weapon[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.weapon: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiWeapon, vmIndex, weaponID, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("weapon", fieldName, value);
+    if (!field) { console.log("#ff5api.weapon: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiWeapon, vmIndex, weaponID, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.weaponFx = function (weaponID, fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.weaponFx[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.weaponFx: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiWeaponFx, qvm.cgame, weaponID, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("weaponFx", fieldName, value);
+    if (!field) { console.log("#ff5api.weaponFx: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiWeaponFx, qvm.cgame, weaponID, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.hud = function (fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.hud[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.hud: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiHUD, qvm.cgame, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("hud", fieldName, value);
+    if (!field) { console.log("#ff5api.hud: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiHUD, qvm.cgame, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.clientPlayer = function (fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.clientPlayer[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.clientPlayer: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiClientPlayer, qvm.cgame, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("clientPlayer", fieldName, value);
+    if (!field) { console.log("#ff5api.clientPlayer: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiClientPlayer, qvm.cgame, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.cgui = function (vmIndex, fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.cgui[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.cgui: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiCGUI, vmIndex, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("cgui", fieldName, value);
+    if (!field) { console.log("#ff5api.cgui: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiCGUI, vmIndex, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.glconfig = function (vmIndex, fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.glconfig[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.glconfig: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiGLConfig, vmIndex, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("glconfig", fieldName, value);
+    if (!field) { console.log("#ff5api.glconfig: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiGLConfig, vmIndex, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.shell = function (fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.shell[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.shell: invalid field '" + fieldName + "'");
-        return false;
-    }
-    return qvm.call(vm.apiShell, qvm.ui, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("shell", fieldName, value);
+    if (!field) { console.log("#ff5api.shell: invalid field '" + fieldName + "'"); return false; }
+    return api._resolveResult(field, qvm.call(vm.apiShell, qvm.ui, field.id, field.value, i1, i2, i3, i4));
+};
 
 api.window = function (windowID, fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.window[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.window: invalid field '" + fieldName + "'");
-        return false;
-    }
-    if (fieldName === "name") newValue = translation.get(value);
-    return qvm.call(vm.apiWindow, qvm.ui, windowID, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("window", fieldName, value);
+    if (!field) { console.log("#ff5api.window: invalid field '" + fieldName + "'"); return false; }
+    if (fieldName === "name") field.value = translation.get(value);
+    var result = qvm.call(vm.apiWindow, qvm.ui, windowID, field.id, field.value, i1, i2, i3, i4);
+    return api._resolveResult(field, result);
+};
 
 api.element = function (windowID, elementID, fieldName, value, i1, i2, i3, i4) {
-    var fieldID = apiFields.element[fieldName];
-    var newValue = value;
-    if (fieldID === undefined) {
-        console.log("#ff5api.element: invalid field '" + fieldName + "'");
-        return false;
-    }
-    if (fieldName === "text") newValue = translation.get(value);
-    if (fieldName === "options") newValue = translation.get(value);
-    return qvm.call(vm.apiElement, qvm.ui, windowID, elementID, fieldID, newValue, i1, i2, i3, i4);
-}
+    var field = api._resolveField("element", fieldName, value);
+    if (!field) { console.log("#ff5api.element: invalid field '" + fieldName + "'"); return false; }
+    if (fieldName === "text" || fieldName === "options") field.value = translation.get(value);
+    var result = qvm.call(vm.apiElement, qvm.ui, windowID, elementID, field.id, field.value, i1, i2, i3, i4);
+    return api._resolveResult(field, result);
+};
