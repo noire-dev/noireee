@@ -582,6 +582,7 @@ void FS_Restart(int checksumFeed);
 // shutdown and restart the filesystem so changes to fs_gamedir can take effect
 
 char** FS_ListFiles(const char* directory, const char* extension, int* numfiles);
+void FS_SortFileList(char** filelist, int numfiles);
 // directory should not have either a leading or trailing /
 // if extension is "/", only subdirectories will be returned
 // the returned files will not include any directories or /
@@ -979,7 +980,6 @@ void CL_StartHunkUsers(bool rendererOnly);
 void CL_Snd_Shutdown(void);
 // Restart sound subsystem
 
-void CL_StartConvertOBJ(const char* name);
 
 void Key_KeynameCompletion(void (*callback)(const char* s));
 // for keyname autocompletion

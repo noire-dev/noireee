@@ -258,7 +258,6 @@ typedef struct vao_s {
 	int vertexesSize;  // amount of memory data allocated for all vertices in bytes
 	vaoAttrib_t attribs[VAO_MAX_ATTRIBS];
 
-	uint32_t frameSize;  // bytes to skip per frame when doing vertex animation
 
 	uint32_t indexesIBO;
 	int indexesSize;  // amount of memory data allocated for all triangles in bytes
@@ -575,12 +574,7 @@ enum {
 	ATTR_INDEX_BONE_INDEXES = 8,
 	ATTR_INDEX_BONE_WEIGHTS = 9,
 
-	// GPU vertex animations
-	ATTR_INDEX_POSITION2 = 10,
-	ATTR_INDEX_TANGENT2 = 11,
-	ATTR_INDEX_NORMAL2 = 12,
-
-	ATTR_INDEX_COUNT = 13
+	ATTR_INDEX_COUNT = 10
 };
 
 enum {
@@ -595,32 +589,25 @@ enum {
 	ATTR_BONE_INDEXES = 1 << ATTR_INDEX_BONE_INDEXES,
 	ATTR_BONE_WEIGHTS = 1 << ATTR_INDEX_BONE_WEIGHTS,
 
-	// for .md3 interpolation
-	ATTR_POSITION2 = 1 << ATTR_INDEX_POSITION2,
-	ATTR_TANGENT2 = 1 << ATTR_INDEX_TANGENT2,
-	ATTR_NORMAL2 = 1 << ATTR_INDEX_NORMAL2,
-
 	ATTR_DEFAULT = ATTR_POSITION,
-	ATTR_BITS = ATTR_POSITION | ATTR_TEXCOORD | ATTR_LIGHTCOORD | ATTR_TANGENT | ATTR_NORMAL | ATTR_COLOR | ATTR_PAINTCOLOR | ATTR_LIGHTDIRECTION | ATTR_BONE_INDEXES | ATTR_BONE_WEIGHTS | ATTR_POSITION2 | ATTR_TANGENT2 | ATTR_NORMAL2
+	ATTR_BITS = ATTR_POSITION | ATTR_TEXCOORD | ATTR_LIGHTCOORD | ATTR_TANGENT | ATTR_NORMAL | ATTR_COLOR | ATTR_PAINTCOLOR | ATTR_LIGHTDIRECTION | ATTR_BONE_INDEXES | ATTR_BONE_WEIGHTS
 };
 
 enum {
 	GENERICDEF_USE_DEFORM_VERTEXES = 0x0001,
 	GENERICDEF_USE_TCGEN_AND_TCMOD = 0x0002,
-	GENERICDEF_USE_VERTEX_ANIMATION = 0x0004,
-	GENERICDEF_USE_FOG = 0x0008,
-	GENERICDEF_USE_RGBAGEN = 0x0010,
-	GENERICDEF_USE_BONE_ANIMATION = 0x0020,
-	GENERICDEF_ALL = 0x003F,
-	GENERICDEF_COUNT = 0x0040,
+	GENERICDEF_USE_FOG = 0x0004,
+	GENERICDEF_USE_RGBAGEN = 0x0008,
+	GENERICDEF_USE_BONE_ANIMATION = 0x0010,
+	GENERICDEF_ALL = 0x001F,
+	GENERICDEF_COUNT = 0x0020,
 };
 
 enum {
 	FOGDEF_USE_DEFORM_VERTEXES = 0x0001,
-	FOGDEF_USE_VERTEX_ANIMATION = 0x0002,
-	FOGDEF_USE_BONE_ANIMATION = 0x0004,
-	FOGDEF_ALL = 0x0007,
-	FOGDEF_COUNT = 0x0008,
+	FOGDEF_USE_BONE_ANIMATION = 0x0002,
+	FOGDEF_ALL = 0x0003,
+	FOGDEF_COUNT = 0x0004,
 };
 
 enum {
@@ -629,9 +616,9 @@ enum {
 	DLIGHTDEF_COUNT = 0x0002,
 };
 
-enum { LIGHTDEF_USE_LIGHTMAP = 0x0001, LIGHTDEF_USE_LIGHT_VECTOR = 0x0002, LIGHTDEF_USE_LIGHT_VERTEX = 0x0003, LIGHTDEF_LIGHTTYPE_MASK = 0x0003, LIGHTDEF_ENTITY_VERTEX_ANIMATION = 0x0004, LIGHTDEF_USE_TCGEN_AND_TCMOD = 0x0008, LIGHTDEF_USE_PARALLAXMAP = 0x0010, LIGHTDEF_USE_SHADOWMAP = 0x0020, LIGHTDEF_ENTITY_BONE_ANIMATION = 0x0040, LIGHTDEF_USE_DLIGHT_PROJECTOR = 0x0080, LIGHTDEF_USE_LINEAR_ATTENUATION = 0x0100, LIGHTDEF_ALL = 0x01FF, LIGHTDEF_COUNT = 0x0200 };
+enum { LIGHTDEF_USE_LIGHTMAP = 0x0001, LIGHTDEF_USE_LIGHT_VECTOR = 0x0002, LIGHTDEF_USE_LIGHT_VERTEX = 0x0003, LIGHTDEF_LIGHTTYPE_MASK = 0x0003, LIGHTDEF_ENTITY_MODEL = 0x0004, LIGHTDEF_USE_TCGEN_AND_TCMOD = 0x0008, LIGHTDEF_USE_PARALLAXMAP = 0x0010, LIGHTDEF_USE_SHADOWMAP = 0x0020, LIGHTDEF_ENTITY_BONE_ANIMATION = 0x0040, LIGHTDEF_USE_DLIGHT_PROJECTOR = 0x0080, LIGHTDEF_USE_LINEAR_ATTENUATION = 0x0100, LIGHTDEF_ALL = 0x01FF, LIGHTDEF_COUNT = 0x0200 };
 
-enum { SHADOWMAPDEF_USE_VERTEX_ANIMATION = 0x0001, SHADOWMAPDEF_USE_BONE_ANIMATION = 0x0002, SHADOWMAPDEF_ALL = 0x0003, SHADOWMAPDEF_COUNT = 0x0004 };
+enum { SHADOWMAPDEF_USE_BONE_ANIMATION = 0x0001, SHADOWMAPDEF_ALL = 0x0001, SHADOWMAPDEF_COUNT = 0x0002 };
 
 enum { GLSL_INT, GLSL_FLOAT, GLSL_FLOAT5, GLSL_VEC2, GLSL_VEC3, GLSL_VEC4, GLSL_MAT16, GLSL_MAT16_BONEMATRIX };
 
@@ -710,7 +697,6 @@ typedef enum {
 	UNIFORM_MODELVIEWPROJECTIONMATRIX,
 
 	UNIFORM_TIME,
-	UNIFORM_VERTEXLERP,
 	UNIFORM_NORMALSCALE,
 	UNIFORM_SPECULARSCALE,
 
@@ -961,10 +947,8 @@ typedef enum {
 	SF_GRID,
 	SF_TRIANGLES,
 	SF_POLY,
-	SF_MDV,
 	SF_IQM,
 	SF_ENTITY,  // beams, rails, lightning, etc that can be determined by entity
-	SF_VAO_MDVMESH,
 	SF_VAO_IQM,
 
 	SF_NUM_SURFACE_TYPES,
@@ -1270,19 +1254,6 @@ typedef struct srfVaoIQModel_s {
 	vao_t* vao;
 } srfVaoIQModel_t;
 
-typedef struct srfVaoMdvMesh_s {
-	surfaceType_t surfaceType;
-
-	struct mdvModel_s* mdvModel;
-	struct mdvSurface_s* mdvSurface;
-
-	// backEnd stats
-	int numIndexes;
-	int numVerts;
-
-	// static render data
-	vao_t* vao;
-} srfVaoMdvMesh_t;
 
 extern void (*rb_surfaceTable[SF_NUM_SURFACE_TYPES])(void*);
 
@@ -1546,74 +1517,9 @@ typedef struct {
 	char* entityParsePoint;
 } world_t;
 
-/*
-==============================================================================
-MDV MODELS - meta format for vertex animation models like .md2, .md3, .mdc
-==============================================================================
-*/
-typedef struct {
-	float bounds[2][3];
-	float localOrigin[3];
-	float radius;
-} mdvFrame_t;
-
-typedef struct {
-	float origin[3];
-	float axis[3][3];
-} mdvTag_t;
-
-typedef struct {
-	char name[MAX_QEXTENDEDPATH];  // tag name
-} mdvTagName_t;
-
-typedef struct {
-	vec3_t xyz;
-	int16_t normal[4];
-	int16_t tangent[4];
-} mdvVertex_t;
-
-typedef struct {
-	float st[2];
-} mdvSt_t;
-
-typedef struct mdvSurface_s {
-	surfaceType_t surfaceType;
-
-	char name[MAX_QEXTENDEDPATH];  // polyset name
-
-	int numShaderIndexes;
-	int* shaderIndexes;
-
-	int numVerts;
-	mdvVertex_t* verts;
-	mdvSt_t* st;
-
-	int numIndexes;
-	glIndex_t* indexes;
-
-	struct mdvModel_s* model;
-} mdvSurface_t;
-
-typedef struct mdvModel_s {
-	int numFrames;
-	mdvFrame_t* frames;
-
-	int numTags;
-	mdvTag_t* tags;
-	mdvTagName_t* tagNames;
-
-	int numSurfaces;
-	mdvSurface_t* surfaces;
-
-	int numVaoSurfaces;
-	srfVaoMdvMesh_t* vaoSurfaces;
-
-	int numSkins;
-} mdvModel_t;
-
 //======================================================================
 
-typedef enum { MOD_BAD, MOD_BRUSH, MOD_MESH, MOD_IQM } modtype_t;
+typedef enum { MOD_BAD, MOD_BRUSH, MOD_IQM } modtype_t;
 
 typedef struct model_s {
 	char name[MAX_QEXTENDEDPATH];
@@ -1622,10 +1528,8 @@ typedef struct model_s {
 
 	int dataSize;                   // just for listing purposes
 	bmodel_t* bmodel;               // only if type == MOD_BRUSH
-	mdvModel_t* mdv[MD3_MAX_LODS];  // only if type == MOD_MESH
 	void* modelData;                // only if type == MOD_IQM
 
-	int numLods;
 } model_t;
 
 #define MAX_MOD_KNOWN 16384
@@ -1680,8 +1584,7 @@ extern int gl_filter_min, gl_filter_max;
 typedef struct {
 	int c_sphere_cull_patch_in, c_sphere_cull_patch_clip, c_sphere_cull_patch_out;
 	int c_box_cull_patch_in, c_box_cull_patch_clip, c_box_cull_patch_out;
-	int c_sphere_cull_md3_in, c_sphere_cull_md3_clip, c_sphere_cull_md3_out;
-	int c_box_cull_md3_in, c_box_cull_md3_clip, c_box_cull_md3_out;
+	int c_box_cull_iqm_in, c_box_cull_iqm_clip, c_box_cull_iqm_out;
 
 	int c_leafs;
 	int c_dlightSurfaces;
@@ -1703,8 +1606,6 @@ typedef struct {
 	int faceCullFront;
 	uint32_t glStateBits;
 	uint32_t storedGlState;
-	float vertexAttribsInterpolation;
-	bool vertexAnimation;
 	int boneAnimation;  // number of bones
 	mat4_t boneMatrix[IQM_MAX_JOINTS];
 	uint32_t vertexAttribsEnabled;  // global if no VAOs, tess only otherwise
@@ -1755,7 +1656,6 @@ typedef struct {
 	bool directStateAccess;
 
 	int maxVertexAttribs;
-	bool gpuVertexAnimation;
 
 	GLenum vaoCacheGlIndexType;  // GL_UNSIGNED_INT or GL_UNSIGNED_SHORT
 	size_t vaoCacheGlIndexSize;  // must be <= sizeof( vaoCacheGlIndex_t )
@@ -2227,7 +2127,6 @@ void R_RenderDlightCubemaps(const refdef_t* fd);
 void R_RenderSunShadowMaps(const refdef_t* fd, int level);
 void R_RenderCubemapSide(int cubemapSide, bool subscene);
 
-void R_AddMD3Surfaces(trRefEntity_t* e);
 void R_AddNullModelSurfaces(trRefEntity_t* e);
 void R_AddBeamSurfaces(trRefEntity_t* e);
 void R_AddRailSurfaces(trRefEntity_t* e, bool isUnderwater);

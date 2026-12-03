@@ -35,7 +35,6 @@ void trap_Key_GetBindingBuf(int keynum, char* buf, int buflen) { syscall(TRAP_KE
 bool trap_Key_IsDown(int keynum) { return syscall(TRAP_KEY_ISDOWN, keynum); }
 int trap_Key_GetCatcher(void) { return syscall(TRAP_KEY_GETCATCHER); }
 int trap_Key_GetKey(const char* binding) { return syscall(TRAP_KEY_GETKEY, binding); }
-void trap_ImportOBJ(const char* filename) { syscall(TRAP_IMPORTOBJ, filename); }
 void trap_R_SetBoneScale(const char* jointName, const vec3_t scale) { syscall(TRAP_R_SETBONESCALE, jointName, scale); }
 void trap_R_SetBoneAngles(const char* jointName, const vec3_t angles) { syscall(TRAP_R_SETBONEANGLES, jointName, angles); }
 int trap_R_GetModelBone(qhandle_t model, int index, char* name, int size) { return syscall(TRAP_R_GETMODELBONE, model, index, name, size); }

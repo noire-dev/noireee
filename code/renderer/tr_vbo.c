@@ -320,8 +320,6 @@ void R_BindVao(vao_t* vao) {
 	if(glState.currentVao != vao) {
 		glState.currentVao = vao;
 
-		glState.vertexAttribsInterpolation = 0;
-		glState.vertexAnimation = false;
 		backEnd.pc.c_vaoBinds++;
 
 		if(glRefConfig.vertexArrayObject) {

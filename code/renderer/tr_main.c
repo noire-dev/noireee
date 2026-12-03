@@ -1619,7 +1619,7 @@ static void R_AddEntitySurface(int entityNum) {
 		case RT_PORTALSURFACE: break;  // legacy surface entities are ignored; portals use func_portal_in/out brushes
 		case RT_SPRITE:
 			// self blood sprites, talk balloons, etc should not be drawn in the primary
-			// view.  We can't just do this check for all entities, because md3
+			// view.  We can't just do this check for all entities, because model
 			// entities may still want to cast shadows from them
 			if((ent->e.renderfx & RF_THIRD_PERSON) && !tr.viewParms.isPortal) {
 				return;
@@ -1637,7 +1637,6 @@ static void R_AddEntitySurface(int entityNum) {
 				R_AddDrawSurf(&entitySurface, tr.defaultShader, 0, 0, 0, vec3_origin, 0.0f);
 			} else {
 				switch(tr.currentModel->type) {
-					case MOD_MESH: R_AddMD3Surfaces(ent); break;
 					case MOD_IQM: R_AddIQMSurfaces(ent); break;
 					case MOD_BRUSH: R_AddBrushModelSurfaces(ent); break;
 					case MOD_BAD:  // null model axis

@@ -617,7 +617,7 @@ void CG_RegisterWeapon(int weaponNum) {
 	// table didn't specify explicit paths.
 	if(!fx->flashModelHandle) {
 		COM_StripExtension(weaponItem->model, path, sizeof(path));
-		Q_strcat(path, sizeof(path), "_flash.md3");
+		Q_strcat(path, sizeof(path), "_flash.iqm");
 		fx->flashModelHandle = trap_R_RegisterModel(path);
 	}
 

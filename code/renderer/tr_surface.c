@@ -424,107 +424,6 @@ static void RB_SurfaceTriangles(srfBspSurface_t* srf) {
 	RB_SurfaceVertsAndIndexes(srf->numVerts, srf->verts, srf->numIndexes, srf->indexes, dlightBits);
 }
 
-static void LerpMeshVertexes(mdvSurface_t* surf, float backlerp) {
-	float* outXyz;
-	int16_t *outNormal, *outTangent;
-	mdvVertex_t* newVerts;
-	int vertNum;
-
-	newVerts = surf->verts + backEnd.currentEntity->e.frame * surf->numVerts;
-
-	outXyz = tess.xyz[tess.numVertexes];
-	outNormal = tess.normal[tess.numVertexes];
-	outTangent = tess.tangent[tess.numVertexes];
-
-	if(backlerp == 0) {
-		//
-		// just copy the vertexes
-		//
-
-		for(vertNum = 0; vertNum < surf->numVerts; vertNum++) {
-			VectorCopy(newVerts->xyz, outXyz);
-			VectorCopy4(newVerts->normal, outNormal);
-			VectorCopy4(newVerts->tangent, outTangent);
-
-			newVerts++;
-			outXyz += 4;
-			outNormal += 4;
-			outTangent += 4;
-		}
-	} else {
-		//
-		// interpolate and copy the vertex and normal
-		//
-
-		mdvVertex_t* oldVerts;
-
-		oldVerts = surf->verts + backEnd.currentEntity->e.oldframe * surf->numVerts;
-
-		for(vertNum = 0; vertNum < surf->numVerts; vertNum++) {
-			VectorLerp(newVerts->xyz, oldVerts->xyz, backlerp, outXyz);
-
-			outNormal[0] = (int16_t)(newVerts->normal[0] * (1.0f - backlerp) + oldVerts->normal[0] * backlerp);
-			outNormal[1] = (int16_t)(newVerts->normal[1] * (1.0f - backlerp) + oldVerts->normal[1] * backlerp);
-			outNormal[2] = (int16_t)(newVerts->normal[2] * (1.0f - backlerp) + oldVerts->normal[2] * backlerp);
-			outNormal[3] = 0;
-
-			outTangent[0] = (int16_t)(newVerts->tangent[0] * (1.0f - backlerp) + oldVerts->tangent[0] * backlerp);
-			outTangent[1] = (int16_t)(newVerts->tangent[1] * (1.0f - backlerp) + oldVerts->tangent[1] * backlerp);
-			outTangent[2] = (int16_t)(newVerts->tangent[2] * (1.0f - backlerp) + oldVerts->tangent[2] * backlerp);
-			outTangent[3] = newVerts->tangent[3];
-
-			newVerts++;
-			oldVerts++;
-			outXyz += 4;
-			outNormal += 4;
-			outTangent += 4;
-		}
-	}
-}
-
-/*
-=============
-RB_SurfaceMesh
-=============
-*/
-static void RB_SurfaceMesh(mdvSurface_t* surface) {
-	int j;
-	float backlerp;
-	mdvSt_t* texCoords;
-	int Bob, Doug;
-	int numVerts;
-
-	if(backEnd.currentEntity->e.oldframe == backEnd.currentEntity->e.frame) {
-		backlerp = 0;
-	} else {
-		backlerp = backEnd.currentEntity->e.backlerp;
-	}
-
-	RB_CheckVao(tess.vao);
-
-	RB_CHECKOVERFLOW(surface->numVerts, surface->numIndexes);
-
-	LerpMeshVertexes(surface, backlerp);
-
-	Bob = tess.numIndexes;
-	Doug = tess.numVertexes;
-	for(j = 0; j < surface->numIndexes; j++) {
-		tess.indexes[Bob + j] = Doug + surface->indexes[j];
-	}
-	tess.numIndexes += surface->numIndexes;
-
-	texCoords = surface->st;
-
-	numVerts = surface->numVerts;
-	for(j = 0; j < numVerts; j++) {
-		tess.texCoords[Doug + j][0] = texCoords[j].st[0];
-		tess.texCoords[Doug + j][1] = texCoords[j].st[1];
-		// FIXME: fill in lightmapST for completeness?
-	}
-
-	tess.numVertexes += surface->numVerts;
-}
-
 /*
 ==============
 RB_SurfaceFace
@@ -791,85 +690,6 @@ static void RB_SurfaceEntity(surfaceType_t* surfType) {
 
 static void RB_SurfaceBad(surfaceType_t* surfType) { ri.Printf(PRINT_ALL, "Bad surface tesselated.\n"); }
 
-void RB_SurfaceVaoMdvMesh(srfVaoMdvMesh_t* surface) {
-	refEntity_t* refEnt;
-
-	if(ShaderRequiresCPUDeforms(tess.shader)) {
-		RB_SurfaceMesh(surface->mdvSurface);
-		return;
-	}
-
-	if(!surface->vao) return;
-
-	// RB_CheckVao(surface->vao);
-	RB_EndSurface();
-	RB_BeginSurface(tess.shader, tess.fogNum, tess.useCubemap, tess.cubemapOrigin, tess.cubemapBound);
-
-	R_BindVao(surface->vao);
-
-	tess.useInternalVao = false;
-
-	tess.numIndexes = surface->numIndexes;
-	tess.numVertexes = surface->numVerts;
-
-	// mdvModel = surface->mdvModel;
-	// mdvSurface = surface->mdvSurface;
-
-	refEnt = &backEnd.currentEntity->e;
-
-	glState.vertexAttribsInterpolation = (refEnt->oldframe == refEnt->frame) ? 0.0f : refEnt->backlerp;
-
-	if(surface->mdvModel->numFrames > 1) {
-		int frameOffset, attribIndex;
-		vaoAttrib_t* vAtb;
-
-		glState.vertexAnimation = true;
-
-		if(glRefConfig.vertexArrayObject) {
-			qglBindBuffer(GL_ARRAY_BUFFER, surface->vao->vertexesVBO);
-		}
-
-		frameOffset = refEnt->frame * surface->vao->frameSize;
-
-		attribIndex = ATTR_INDEX_POSITION;
-		vAtb = &surface->vao->attribs[attribIndex];
-		qglVertexAttribPointer(attribIndex, vAtb->count, vAtb->type, vAtb->normalized, vAtb->stride, BUFFER_OFFSET(vAtb->offset + frameOffset));
-
-		attribIndex = ATTR_INDEX_NORMAL;
-		vAtb = &surface->vao->attribs[attribIndex];
-		qglVertexAttribPointer(attribIndex, vAtb->count, vAtb->type, vAtb->normalized, vAtb->stride, BUFFER_OFFSET(vAtb->offset + frameOffset));
-
-		attribIndex = ATTR_INDEX_TANGENT;
-		vAtb = &surface->vao->attribs[attribIndex];
-		qglVertexAttribPointer(attribIndex, vAtb->count, vAtb->type, vAtb->normalized, vAtb->stride, BUFFER_OFFSET(vAtb->offset + frameOffset));
-
-		frameOffset = refEnt->oldframe * surface->vao->frameSize;
-
-		attribIndex = ATTR_INDEX_POSITION2;
-		vAtb = &surface->vao->attribs[attribIndex];
-		qglVertexAttribPointer(attribIndex, vAtb->count, vAtb->type, vAtb->normalized, vAtb->stride, BUFFER_OFFSET(vAtb->offset + frameOffset));
-
-		attribIndex = ATTR_INDEX_NORMAL2;
-		vAtb = &surface->vao->attribs[attribIndex];
-		qglVertexAttribPointer(attribIndex, vAtb->count, vAtb->type, vAtb->normalized, vAtb->stride, BUFFER_OFFSET(vAtb->offset + frameOffset));
-
-		attribIndex = ATTR_INDEX_TANGENT2;
-		vAtb = &surface->vao->attribs[attribIndex];
-		qglVertexAttribPointer(attribIndex, vAtb->count, vAtb->type, vAtb->normalized, vAtb->stride, BUFFER_OFFSET(vAtb->offset + frameOffset));
-
-		if(!glRefConfig.vertexArrayObject) {
-			attribIndex = ATTR_INDEX_TEXCOORD;
-			vAtb = &surface->vao->attribs[attribIndex];
-			qglVertexAttribPointer(attribIndex, vAtb->count, vAtb->type, vAtb->normalized, vAtb->stride, BUFFER_OFFSET(vAtb->offset));
-		}
-	}
-
-	RB_EndSurface();
-
-	// So we don't lerp surfaces that shouldn't be lerped
-	glState.vertexAnimation = false;
-}
-
 static void RB_SurfaceSkip(void* surf) {}
 
 void (*rb_surfaceTable[SF_NUM_SURFACE_TYPES])(void*) = {
@@ -879,9 +699,7 @@ void (*rb_surfaceTable[SF_NUM_SURFACE_TYPES])(void*) = {
     (void (*)(void*))RB_SurfaceGrid,        // SF_GRID,
     (void (*)(void*))RB_SurfaceTriangles,   // SF_TRIANGLES,
     (void (*)(void*))RB_SurfacePolychain,   // SF_POLY,
-    (void (*)(void*))RB_SurfaceMesh,        // SF_MDV,
     (void (*)(void*))RB_IQMSurfaceAnim,     // SF_IQM,
     (void (*)(void*))RB_SurfaceEntity,      // SF_ENTITY
-    (void (*)(void*))RB_SurfaceVaoMdvMesh,  // SF_VAO_MDVMESH
     (void (*)(void*))RB_IQMSurfaceAnimVao,  // SF_VAO_IQM
 };

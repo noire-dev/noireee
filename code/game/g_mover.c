@@ -774,7 +774,7 @@ TOGGLE		wait in both the start and end states for a trigger event.
 START_OPEN	the door to moves to its destination when spawned, and operate in reverse.  It is used to temporarily or permanently close off an area when
 triggered (not useful for touch or takedamage doors). NOMONSTER	monsters will not trigger this door
 
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "angle"		determines the opening direction
 "targetname" if set, no touch field will be spawned and a remote button or trigger field activates the door.
 "speed"		movement speed (100 default)
@@ -945,7 +945,7 @@ Plats are always drawn in the extended position so they will light correctly.
 "height"	total height of movement, defaults to model height
 "speed"		overrides default 200.
 "dmg"		overrides default 2
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "color"		constantLight color
 "light"		constantLight radius
 */
@@ -1019,7 +1019,7 @@ void Touch_Button(gentity_t* ent, gentity_t* other, trace_t* trace) {
 When a button is touched, it moves some distance in the direction of its angle, triggers all of its targets, waits some time, then returns to its original
 position where it can be triggered again.
 
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "angle"		determines the opening direction
 "target"	all entities with a matching targetname will be used
 "speed"		override the default 40 speed
@@ -1235,7 +1235,7 @@ void SP_path_corner(gentity_t* self) {
 A train is a mover that moves between path_corner target points.
 Trains MUST HAVE AN ORIGIN BRUSH.
 The train spawns at the first target it is pointing at.
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "speed"		default 100
 "dmg"		default	2
 "noise"		looping sound to play when the train is in motion
@@ -1285,7 +1285,7 @@ STATIC
 
 /*QUAKED func_static (0 .5 .8) ?
 A bmodel that just sits there, doing nothing.  Can be used for conditional walls and models.
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "color"		constantLight color
 "light"		constantLight radius
 */
@@ -1309,7 +1309,7 @@ You need to have an origin brush as part of this entity.  The center of that bru
 the point around which it is rotated. It will rotate around the Z axis by default.  You can
 check either the X_AXIS or Y_AXIS box to change that.
 
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "speed"		determines how fast it moves; default value is 100.
 "dmg"		damage to inflict when blocked (2 default)
 "color"		constantLight color
@@ -1354,7 +1354,7 @@ BOBBING
 
 /*QUAKED func_bobbing (0 .5 .8) ? X_AXIS Y_AXIS
 Normally bobs on the Z axis
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "height"	amplitude of bob (32 default)
 "speed"		seconds to complete a bob cycle (4 default)
 "phase"		the 0.0 to 1.0 offset in the cycle to start at
@@ -1403,7 +1403,7 @@ PENDULUM
 You need to have an origin brush as part of this entity.
 Pendulums always swing north / south on unrotated models.  Add an angles field to the model to allow rotation in other directions.
 Pendulum frequency is a physical constant based on the length of the beam and gravity.
-"model2"	.md3 model to also draw
+"model2"	.iqm model to also draw
 "speed"		the number of degrees each way the pendulum swings, (30 default)
 "phase"		the 0.0 to 1.0 offset in the cycle to start at
 "dmg"		damage to inflict when blocked (2 default)

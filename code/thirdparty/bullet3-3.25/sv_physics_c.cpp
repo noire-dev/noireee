@@ -18,7 +18,7 @@ struct btPhysicsWorld_s {
 
 struct btCollisionShape_s {
 	btCollisionShape* m_shape;
-	btVector3 m_centerOffset;  // local AABB center relative to the model origin (MD3/IQM)
+	btVector3 m_centerOffset;  // local AABB center relative to the IQM model origin
 };
 
 struct btRigidBody_s {
@@ -248,50 +248,6 @@ static bool SV_IQMReadPositionComponent(const byte* source, uint32_t format, boo
 	}
 }
 
-static bool SV_ParseMD3Vertices(const byte* file, size_t length, std::vector<btVector3>& points, int& totalVertices, int& totalTriangles) {
-	if(length < sizeof(md3Header_t)) return false;
-	const md3Header_t* header = reinterpret_cast<const md3Header_t*>(file);
-	if(header->ident != MD3_IDENT || header->version != MD3_VERSION) return false;
-	if(header->numFrames <= 0 || header->numFrames > 4096 || header->numSurfaces <= 0 || header->numSurfaces > MD3_MAX_SURFACES) return false;
-	if(header->ofsEnd < (int)sizeof(md3Header_t) || !SV_ValidFileRange(length, 0, (uint32_t)header->ofsEnd) || header->ofsSurfaces < (int)sizeof(md3Header_t) || header->ofsSurfaces >= header->ofsEnd) return false;
-
-	uint64_t surfaceOffset = (uint32_t)header->ofsSurfaces;
-	for(int surfaceIndex = 0; surfaceIndex < header->numSurfaces; ++surfaceIndex) {
-		if(surfaceOffset + sizeof(md3Surface_t) > (uint32_t)header->ofsEnd) return false;
-		const md3Surface_t* surf = reinterpret_cast<const md3Surface_t*>(file + surfaceOffset);
-		if(surf->ident != MD3_IDENT || surf->ofsEnd < (int)sizeof(md3Surface_t) || surf->numFrames <= 0 || surf->numFrames > header->numFrames || surf->numVerts < 0 || surf->numVerts > 1000000 || surf->numTriangles < 0 || surf->numTriangles > 2000000) return false;
-		if(surfaceOffset + (uint32_t)surf->ofsEnd > (uint32_t)header->ofsEnd || !SV_ValidFileRange(length, surfaceOffset, (uint32_t)surf->ofsEnd)) return false;
-		if((uint64_t)totalVertices + (uint32_t)surf->numVerts > 1000000u || (uint64_t)totalTriangles + (uint32_t)surf->numTriangles > 2000000u) return false;
-
-		if(surf->numTriangles > 0) {
-			uint64_t triangleBytes = (uint64_t)surf->numTriangles * sizeof(md3Triangle_t);
-			if(surf->ofsTriangles < (int)sizeof(md3Surface_t) || !SV_ValidFileRange((size_t)surf->ofsEnd, (uint32_t)surf->ofsTriangles, triangleBytes)) return false;
-			const md3Triangle_t* triangles = reinterpret_cast<const md3Triangle_t*>(file + surfaceOffset + (uint32_t)surf->ofsTriangles);
-			for(int tri = 0; tri < surf->numTriangles; ++tri) {
-				for(int corner = 0; corner < 3; ++corner) {
-					if(triangles[tri].indexes[corner] < 0 || triangles[tri].indexes[corner] >= surf->numVerts) return false;
-				}
-			}
-		}
-
-		if(surf->numVerts > 0) {
-			uint64_t vertexCount = (uint64_t)surf->numVerts * (uint32_t)surf->numFrames;
-			uint64_t vertexBytes = vertexCount * sizeof(md3XyzNormal_t);
-			if(surf->ofsXyzNormals < (int)sizeof(md3Surface_t) || !SV_ValidFileRange((size_t)surf->ofsEnd, (uint32_t)surf->ofsXyzNormals, vertexBytes)) return false;
-			const md3XyzNormal_t* verts = reinterpret_cast<const md3XyzNormal_t*>(file + surfaceOffset + (uint32_t)surf->ofsXyzNormals);
-			// Collision uses frame 0; validate the complete animated vertex block above.
-			for(int v = 0; v < surf->numVerts; ++v) {
-				btVector3 point(verts[v].xyz[0] * MD3_XYZ_SCALE, verts[v].xyz[1] * MD3_XYZ_SCALE, verts[v].xyz[2] * MD3_XYZ_SCALE);
-				points.push_back(point);
-			}
-			totalVertices += surf->numVerts;
-		}
-		totalTriangles += surf->numTriangles;
-		surfaceOffset += (uint32_t)surf->ofsEnd;
-	}
-	return totalVertices > 0 && totalTriangles > 0 && !points.empty();
-}
-
 static bool SV_ParseIQMVertices(const byte* file, size_t length, std::vector<btVector3>& points, int& totalVertices, int& totalTriangles) {
 	if(length < sizeof(IQMHeader) || std::memcmp(file, "INTERQUAKEMODEL", 16) != 0) return false;
 	const IQMHeader* header = reinterpret_cast<const IQMHeader*>(file);
@@ -377,15 +333,6 @@ static btCollisionShape* SV_BuildConvexShape(const std::vector<btVector3>& point
 	return rawHull;
 }
 
-static void SV_DeleteShapeAndChildren(btCollisionShape* shape) {
-	if(!shape) return;
-	if(shape->getShapeType() == COMPOUND_SHAPE_PROXYTYPE) {
-		btCompoundShape* compound = static_cast<btCompoundShape*>(shape);
-		for(int i = compound->getNumChildShapes() - 1; i >= 0; --i) delete compound->getChildShape(i);
-	}
-	delete shape;
-}
-
 }  // namespace
 
 bool SV_CreateShape(int modelindex, const char* objPath, bool centerByAABB) {
@@ -403,40 +350,35 @@ bool SV_CreateShape(int modelindex, const char* objPath, bool centerByAABB) {
 	std::vector<btVector3> points;
 	int totalVertices = 0;
 	int totalTriangles = 0;
-	const bool isIQM = length >= 16 && std::memcmp(file, "INTERQUAKEMODEL", 16) == 0;
-	bool parsed = false;
-	if(isIQM) {
-		parsed = SV_ParseIQMVertices(file, (size_t)length, points, totalVertices, totalTriangles);
-	} else {
-		parsed = SV_ParseMD3Vertices(file, (size_t)length, points, totalVertices, totalTriangles);
-	}
+	const bool parsed = SV_ParseIQMVertices(file, (size_t)length, points, totalVertices, totalTriangles);
 	FS_FreeFile(buffer);
 	if(!parsed || points.empty()) {
-		Com_Printf(S_COLOR_YELLOW "SV_CreateShape: invalid or unsupported %s model: %s\n", isIQM ? "IQM" : "MD3", objPath);
+		Com_Printf(S_COLOR_YELLOW "SV_CreateShape: invalid or unsupported IQM model: %s\n", objPath);
 		return false;
 	}
 
 	btVector3 centerOffset(0, 0, 0);
-	btCollisionShape* meshShape = SV_BuildConvexShape(points);
-	if(!meshShape) return false;
-
-	btCollisionShape* finalShape = meshShape;
 	if(centerByAABB) {
-		// Keep all vertices at their original model-space coordinates. The
-		// rigid body's origin is the AABB center of mass; the child transform
-		// compensates locally so the world-space collision stays exactly put.
-		btVector3 aabbMin, aabbMax;
-		meshShape->getAabb(btTransform::getIdentity(), aabbMin, aabbMax);
+		// Shift the source vertices so the ConvexHull itself is centered on
+		// the model's AABB center. This keeps the root shape convex (important
+		// for Bullet CCD) and makes local inertia relative to this new center.
+		btVector3 aabbMin = points[0];
+		btVector3 aabbMax = points[0];
+		for(const btVector3& point : points) {
+			aabbMin.setMin(point);
+			aabbMax.setMax(point);
+		}
 		centerOffset = (aabbMin + aabbMax) * btScalar(0.5f);
-		btCompoundShape* centered = new btCompoundShape(true);
-		btTransform child;
-		child.setIdentity();
-		child.setOrigin(-centerOffset);
-		centered->addChildShape(child, meshShape);
-		finalShape = centered;
+		for(btVector3& point : points) point -= centerOffset;
 	}
 
-	Com_Printf("SV_CreateShape: %s -> %d verts, %d tris (format: %s, mode: ConvexHull, COM: %s)\n", objPath, totalVertices, totalTriangles, isIQM ? "IQM v2" : "MD3", centerByAABB ? "AABB" : "origin");
+	// Build the actual root collision shape from centered vertices. The
+	// body's COM transform is offset by m_centerOffset below, preserving the
+	// model's original world-space position while keeping the hull centered.
+	btCollisionShape* finalShape = SV_BuildConvexShape(points);
+	if(!finalShape) return false;
+
+	Com_Printf("SV_CreateShape: %s -> %d verts, %d tris (format: IQM v2, mode: ConvexHull, COM: %s)\n", objPath, totalVertices, totalTriangles, centerByAABB ? "AABB" : "origin");
 
 	btCollisionShape_t* wrappedShape = new btCollisionShape_t();
 	wrappedShape->m_shape = finalShape;
@@ -484,7 +426,8 @@ void SV_PhysicsCreateModel(int entityID, int modelindex, float x, float y, float
 	// Выбор формы объекта
 	btCollisionShape* shape = shapes[modelindex]->m_shape;
 
-	// Расчёт момента инерции для динамики
+	// The model hull vertices were shifted to the AABB center in
+	// SV_CreateShape, so Bullet calculates local inertia around that frame.
 	btVector3 inertia(0, 0, 0);
 	if(mass > 0.0f) shape->calculateLocalInertia(mass, inertia);
 	bodies_mass[entityID] = mass;
@@ -773,6 +716,8 @@ void SV_PhysicsFreezeObject(int entityID) {
 void SV_PhysicsUnfreezeObject(int entityID) {
 	if(entityID < 0 || entityID >= MAX_GENTITIES || !bodies[entityID]) return;
 
+	// The model shape is already centered in its local frame; recalculate
+	// inertia around that same center when restoring the original mass.
 	btVector3 inertia(0, 0, 0);
 	bodies[entityID]->m_body->getCollisionShape()->calculateLocalInertia(bodies_mass[entityID], inertia);
 	bodies[entityID]->m_body->setMassProps(bodies_mass[entityID], inertia);
@@ -1287,7 +1232,7 @@ void SV_PhysicsShutdown(void) {
 	// Освобождаем модели
 	for(int i = 0; i < MAX_MODELS; i++) {
 		if(shapes[i]) {
-			SV_DeleteShapeAndChildren(shapes[i]->m_shape);
+			delete shapes[i]->m_shape;
 			delete shapes[i];
 			shapes[i] = NULL;
 		}

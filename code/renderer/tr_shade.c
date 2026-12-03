@@ -565,9 +565,9 @@ static void ForwardDlightEnt(shaderStage_t* pStage) {
 				/*
 				 * This flag also enables USE_MODELMATRIX.
 				 * A static entity still needs the model matrix even
-				 * when vertex animation itself is disabled.
+				 * when skeletal animation is not active.
 				 */
-				index |= LIGHTDEF_ENTITY_VERTEX_ANIMATION;
+				index |= LIGHTDEF_ENTITY_MODEL;
 			}
 		}
 
@@ -582,9 +582,6 @@ static void ForwardDlightEnt(shaderStage_t* pStage) {
 		GLSL_SetUniformVec3(sp, UNIFORM_VIEWORIGIN, backEnd.viewParms.or.origin);
 
 		GLSL_SetUniformVec3(sp, UNIFORM_LOCALVIEWORIGIN, backEnd.or.viewOrigin);
-
-		GLSL_SetUniformFloat(sp, UNIFORM_VERTEXLERP, glState.vertexAttribsInterpolation);
-
 		if(glState.boneAnimation) {
 			GLSL_SetUniformMat4BoneMatrix(sp, UNIFORM_BONEMATRIX, glState.boneMatrix, glState.boneAnimation);
 		}
@@ -796,12 +793,12 @@ static void ForwardEntityBspLights(shaderStage_t* pStage) {
 
 		/*
 		 * Entity rendering needs the model transform in the lightall vertex
-		 * shader, including for static entities with no vertex animation.
+		 * shader, including for static entities without skeletal animation.
 		 */
 		if(glState.boneAnimation) {
 			index |= LIGHTDEF_ENTITY_BONE_ANIMATION;
 		} else {
-			index |= LIGHTDEF_ENTITY_VERTEX_ANIMATION;
+			index |= LIGHTDEF_ENTITY_MODEL;
 		}
 
 		sp = &tr.lightallShader[index];
@@ -811,8 +808,6 @@ static void ForwardEntityBspLights(shaderStage_t* pStage) {
 		GLSL_SetUniformMat4(sp, UNIFORM_MODELVIEWPROJECTIONMATRIX, glState.modelviewProjection);
 		GLSL_SetUniformVec3(sp, UNIFORM_VIEWORIGIN, backEnd.viewParms.or.origin);
 		GLSL_SetUniformVec3(sp, UNIFORM_LOCALVIEWORIGIN, backEnd.or.viewOrigin);
-		GLSL_SetUniformFloat(sp, UNIFORM_VERTEXLERP, glState.vertexAttribsInterpolation);
-
 		if(glState.boneAnimation) {
 			GLSL_SetUniformMat4BoneMatrix(sp, UNIFORM_BONEMATRIX, glState.boneMatrix, glState.boneAnimation);
 		}
@@ -924,12 +919,7 @@ static shaderProgram_t* RB_FogSetupShader(int deformGen, vec5_t deformParams) {
 	int index = 0;
 
 	if(deformGen != DGEN_NONE) index |= FOGDEF_USE_DEFORM_VERTEXES;
-
-	if(glState.vertexAnimation)
-		index |= FOGDEF_USE_VERTEX_ANIMATION;
-	else if(glState.boneAnimation)
-		index |= FOGDEF_USE_BONE_ANIMATION;
-
+	if(glState.boneAnimation) index |= FOGDEF_USE_BONE_ANIMATION;
 	sp = &tr.fogShader[index];
 
 	backEnd.pc.c_fogDraws++;
@@ -937,8 +927,6 @@ static shaderProgram_t* RB_FogSetupShader(int deformGen, vec5_t deformParams) {
 	GLSL_BindProgram(sp);
 
 	GLSL_SetUniformMat4(sp, UNIFORM_MODELVIEWPROJECTIONMATRIX, glState.modelviewProjection);
-	GLSL_SetUniformFloat(sp, UNIFORM_VERTEXLERP, glState.vertexAttribsInterpolation);
-
 	if(glState.boneAnimation) {
 		GLSL_SetUniformMat4BoneMatrix(sp, UNIFORM_BONEMATRIX, glState.boneMatrix, glState.boneAnimation);
 	}
@@ -1075,16 +1063,7 @@ void RB_FogPass(void) {
 
 static unsigned int RB_CalcShaderVertexAttribs(shaderCommands_t* input) {
 	unsigned int vertexAttribs = input->shader->vertexAttribs;
-
-	if(glState.vertexAnimation) {
-		vertexAttribs |= ATTR_POSITION2;
-		if(vertexAttribs & ATTR_NORMAL) {
-			vertexAttribs |= ATTR_NORMAL2;
-			vertexAttribs |= ATTR_TANGENT2;
-		}
-	}
-
-	return vertexAttribs;
+return vertexAttribs;
 }
 
 static void RB_IterateStagesGeneric(shaderCommands_t* input) {
@@ -1149,7 +1128,7 @@ static void RB_IterateStagesGeneric(shaderCommands_t* input) {
 					if(glState.boneAnimation) {
 						index |= LIGHTDEF_ENTITY_BONE_ANIMATION;
 					} else {
-						index |= LIGHTDEF_ENTITY_VERTEX_ANIMATION;
+						index |= LIGHTDEF_ENTITY_MODEL;
 					}
 				}
 
@@ -1165,11 +1144,7 @@ static void RB_IterateStagesGeneric(shaderCommands_t* input) {
 					shaderAttribs |= GENERICDEF_USE_DEFORM_VERTEXES;
 				}
 
-				if(glState.vertexAnimation) {
-					shaderAttribs |= GENERICDEF_USE_VERTEX_ANIMATION;
-				} else if(glState.boneAnimation) {
-					shaderAttribs |= GENERICDEF_USE_BONE_ANIMATION;
-				}
+				if(glState.boneAnimation) shaderAttribs |= GENERICDEF_USE_BONE_ANIMATION;
 
 				if(pStage->stateBits & GLS_ATEST_BITS) {
 					shaderAttribs |= GENERICDEF_USE_TCGEN_AND_TCMOD;
@@ -1184,7 +1159,7 @@ static void RB_IterateStagesGeneric(shaderCommands_t* input) {
 				if(glState.boneAnimation) {
 					index |= LIGHTDEF_ENTITY_BONE_ANIMATION;
 				} else {
-					index |= LIGHTDEF_ENTITY_VERTEX_ANIMATION;
+					index |= LIGHTDEF_ENTITY_MODEL;
 				}
 			}
 
@@ -1206,9 +1181,6 @@ static void RB_IterateStagesGeneric(shaderCommands_t* input) {
 		GLSL_SetUniformMat4(sp, UNIFORM_MODELVIEWPROJECTIONMATRIX, glState.modelviewProjection);
 		GLSL_SetUniformVec3(sp, UNIFORM_VIEWORIGIN, backEnd.viewParms.or.origin);
 		GLSL_SetUniformVec3(sp, UNIFORM_LOCALVIEWORIGIN, backEnd.or.viewOrigin);
-
-		GLSL_SetUniformFloat(sp, UNIFORM_VERTEXLERP, glState.vertexAttribsInterpolation);
-
 		if(glState.boneAnimation) {
 			GLSL_SetUniformMat4BoneMatrix(sp, UNIFORM_BONEMATRIX, glState.boneMatrix, glState.boneAnimation);
 		}
@@ -1482,12 +1454,7 @@ static void RB_RenderShadowmap(shaderCommands_t* input) {
 
 	{
 		shaderProgram_t* sp = &tr.shadowmapShader[0];
-
-		if(glState.vertexAnimation) {
-			sp = &tr.shadowmapShader[SHADOWMAPDEF_USE_VERTEX_ANIMATION];
-		} else if(glState.boneAnimation) {
-			sp = &tr.shadowmapShader[SHADOWMAPDEF_USE_BONE_ANIMATION];
-		}
+		if(glState.boneAnimation) sp = &tr.shadowmapShader[SHADOWMAPDEF_USE_BONE_ANIMATION];
 
 		vec4_t vector;
 
@@ -1504,9 +1471,6 @@ static void RB_RenderShadowmap(shaderCommands_t* input) {
 		}
 
 		GLSL_SetUniformMat4(sp, UNIFORM_MODELMATRIX, modelMatrix);
-
-		GLSL_SetUniformFloat(sp, UNIFORM_VERTEXLERP, glState.vertexAttribsInterpolation);
-
 		if(glState.boneAnimation) {
 			GLSL_SetUniformMat4BoneMatrix(sp, UNIFORM_BONEMATRIX, glState.boneMatrix, glState.boneAnimation);
 		}

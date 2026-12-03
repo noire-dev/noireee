@@ -1651,7 +1651,7 @@ static bool UI_IsImageExtension(const char* extension) { return !Q_stricmp(exten
 
 static int UI_ListFileType(const char* extension) {
 	if(UI_IsImageExtension(extension)) return LIST_FILETYPE_IMAGE;
-	if(!Q_stricmp(extension, ".md3") || !Q_stricmp(extension, ".mdc") || !Q_stricmp(extension, ".mdr") || !Q_stricmp(extension, ".glm") || !Q_stricmp(extension, ".iqm")) return LIST_FILETYPE_MODEL;
+	if(!Q_stricmp(extension, ".iqm")) return LIST_FILETYPE_MODEL;
 	if(!Q_stricmp(extension, ".mp3") || !Q_stricmp(extension, ".wav") || !Q_stricmp(extension, ".ogg")) return LIST_FILETYPE_AUDIO;
 	if(!Q_stricmp(extension, ".bsp")) return LIST_FILETYPE_MAP;
 	if(!Q_stricmp(extension, ".cfg")) return LIST_FILETYPE_CONFIG;

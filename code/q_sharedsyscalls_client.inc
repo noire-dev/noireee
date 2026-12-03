@@ -35,7 +35,6 @@ case TRAP_KEY_GETBINDINGBUF: Key_GetBindingBuf(args[1], VMA(2), args[3]); return
 case TRAP_KEY_ISDOWN: return Key_IsDown(args[1]);
 case TRAP_KEY_GETCATCHER: return Key_GetCatcher();
 case TRAP_KEY_GETKEY: return Key_GetKey(VMA(1));
-case TRAP_IMPORTOBJ: CL_StartConvertOBJ(VMA(1)); return 0;
 case TRAP_R_SETBONESCALE: re.SetBoneScale(VMA(1), VMA(2)); return 0;
 case TRAP_R_SETBONEANGLES: re.SetBoneAngles(VMA(1), VMA(2)); return 0;
 case TRAP_R_GETMODELBONE: return re.GetModelBone(args[1], args[2], VMA(3), args[4]);

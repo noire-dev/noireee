@@ -69,7 +69,7 @@ R_DlightEntityMask
 
 Return the bit mask of lights whose bounding spheres intersect an entity's
 local-space bounds.  The mask is consumed by the regular additive dlight pass,
-so it is also what enables per-pixel shadows on MD3/IQM entities.
+so it is also what enables per-pixel shadows on IQM entities.
 =================
 */
 dlightMask_t R_DlightEntityMask(const vec3_t bounds[2]) {
@@ -647,9 +647,9 @@ static float R_LinearLightFalloff(float dist, float radius) {
 }
 
 /*
- * Build the entity's world-space AABB from its local model bounds. MD3 bounds
- * include both interpolation frames, brush models use their inline-model
- * bounds, and IQM uses its model-wide bounds. Transforming all eight corners
+ * Build the entity's world-space AABB from its local model bounds. Brush
+ * models use their inline-model bounds, and IQM uses its model-wide bounds.
+ * Transforming all eight corners
  * also handles rotated and non-uniformly scaled entities.
  */
 static bool R_EntityWorldBounds(const trRefEntity_t* ent, vec3_t worldBounds[2]) {
@@ -667,21 +667,6 @@ static bool R_EntityWorldBounds(const trRefEntity_t* ent, vec3_t worldBounds[2])
 			VectorCopy(model->bmodel->bounds[0], localMins);
 			VectorCopy(model->bmodel->bounds[1], localMaxs);
 			break;
-
-		case MOD_MESH: {
-			mdvModel_t* mdv = model->mdv[0];
-			int frame, oldFrame;
-			if(!mdv || !mdv->frames || mdv->numFrames <= 0) return false;
-			frame = ent->e.frame % mdv->numFrames;
-			oldFrame = ent->e.oldframe % mdv->numFrames;
-			if(frame < 0) frame = 0;
-			if(oldFrame < 0) oldFrame = 0;
-			for(axis = 0; axis < 3; axis++) {
-				localMins[axis] = MIN(mdv->frames[frame].bounds[0][axis], mdv->frames[oldFrame].bounds[0][axis]);
-				localMaxs[axis] = MAX(mdv->frames[frame].bounds[1][axis], mdv->frames[oldFrame].bounds[1][axis]);
-			}
-			break;
-		}
 
 		case MOD_IQM: R_ModelBounds(ent->e.hModel, localMins, localMaxs); break;
 

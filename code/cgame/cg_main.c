@@ -151,9 +151,9 @@ void CG_RegisterCvars(void) {
 
 	trap_Cvar_Register(NULL, "model", DEFAULT_MODEL, CVAR_USERINFO | CVAR_ARCHIVE);
 
-	// Global fallback hands model used when a weapon has no <model>_hand.md3.
+	// Global fallback hands model used when a weapon has no <model>_hand.iqm.
 	// Configurable so no per-weapon hardcoded path remains in the C code.
-	trap_Cvar_Register(NULL, "cg_defaultHandsModel", "models/weapons2/shotgun/shotgun_hand.md3", CVAR_ARCHIVE);
+	trap_Cvar_Register(NULL, "cg_defaultHandsModel", "models/weapons2/shotgun/shotgun_hand.iqm", CVAR_ARCHIVE);
 }
 
 /*
@@ -488,22 +488,6 @@ static void CG_RegisterClients(void) {
 	}
 }
 
-static char modelImporterStorage[65536];
-static void CG_ImportModelsOBJ(void) {
-	int numfiles = trap_FS_GetFileList("props", ".obj", modelImporterStorage, sizeof(modelImporterStorage));
-	int i;
-	char* file;
-
-	file = modelImporterStorage;
-	for(i = 0; i < numfiles; i++) {
-		char nameWithoutExt[256];
-		COM_StripExtension(va("props/%s", file), nameWithoutExt, 256);
-		trap_ImportOBJ(nameWithoutExt);
-		CG_LoadingString(va("import OBJ: %s", nameWithoutExt), 0.80);
-		file += strlen(file) + 1;
-	}
-}
-
 /*
 =================
 CG_ConfigString
@@ -618,8 +602,6 @@ void CG_Init(int serverMessageNum, int serverCommandSequence, int clientNum) {
 
 	// Make sure we have update values (scores)
 	CG_SetConfigValues();
-
-	CG_ImportModelsOBJ();
 
 	CG_StartMusic();
 

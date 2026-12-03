@@ -1,10 +1,7 @@
 attribute vec3 attr_Position;
 attribute vec3 attr_Normal;
 
-#if defined(USE_VERTEX_ANIMATION)
-attribute vec3 attr_Position2;
-attribute vec3 attr_Normal2;
-#elif defined(USE_BONE_ANIMATION)
+#if defined(USE_BONE_ANIMATION)
 attribute vec4 attr_BoneIndexes;
 attribute vec4 attr_BoneWeights;
 #endif
@@ -63,9 +60,7 @@ uniform vec3   u_ModelLightDir;
 uniform float  u_PortalRange;
 #endif
 
-#if defined(USE_VERTEX_ANIMATION)
-uniform float  u_VertexLerp;
-#elif defined(USE_BONE_ANIMATION)
+#if defined(USE_BONE_ANIMATION)
 uniform mat4 u_BoneMatrix[MAX_GLSL_BONES];
 #endif
 
@@ -232,10 +227,7 @@ float CalcFog(vec3 position)
 
 void main()
 {
-#if defined(USE_VERTEX_ANIMATION)
-	vec3 position  = mix(attr_Position, attr_Position2, u_VertexLerp);
-	vec3 normal    = mix(attr_Normal,   attr_Normal2,   u_VertexLerp);
-#elif defined(USE_BONE_ANIMATION)
+#if defined(USE_BONE_ANIMATION)
 	mat4 vtxMat  = u_BoneMatrix[int(attr_BoneIndexes.x)] * attr_BoneWeights.x;
 	     vtxMat += u_BoneMatrix[int(attr_BoneIndexes.y)] * attr_BoneWeights.y;
 	     vtxMat += u_BoneMatrix[int(attr_BoneIndexes.z)] * attr_BoneWeights.z;

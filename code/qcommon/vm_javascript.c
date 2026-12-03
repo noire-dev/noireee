@@ -151,40 +151,24 @@ static float GAPI_PlayerCrosshairPoint(gentity_t* player, float distance, int xy
 
 static bool GAPI_SetEntityModel(gentity_t* entity, char* modelName) {
 	char modelPath[MAX_QPATH];
-	char fallbackPath[MAX_QPATH];
 	char* extension;
 	int modelIndex;
-	int len;
 
-	if(!entity || !modelName) return false;
-	len = strlen(modelName);
-	if(!len) return false;
+	if(!entity || !modelName || !modelName[0]) return false;
 
 	Q_strncpyz(modelPath, modelName, sizeof(modelPath));
 	extension = strrchr(modelPath, '.');
 	if(!extension) {
 		if(strlen(modelPath) + 5 >= sizeof(modelPath)) return false;
-		Q_strcat(modelPath, sizeof(modelPath), ".md3");
+		Q_strcat(modelPath, sizeof(modelPath), ".iqm");
 		extension = strrchr(modelPath, '.');
 	}
+	if(!extension || Q_stricmp(extension, ".iqm")) return false;
 
 	modelIndex = G_ModelIndex(modelPath);
-	if(modelIndex > 0 && trap_Phys_CreateShape(modelIndex, modelPath, true)) {
-		entity->s.modelindex = modelIndex;
-	} else {
-		// For MD3 assets, transparently try an IQM sibling. The renderer index
-		// must follow the format that actually supplied the collision shape.
-		if(!extension || Q_stricmp(extension, ".md3")) return false;
-		Q_strncpyz(fallbackPath, modelPath, sizeof(fallbackPath));
-		*strrchr(fallbackPath, '.') = '\0';
-		if(strlen(fallbackPath) + 5 >= sizeof(fallbackPath)) return false;
-		Q_strcat(fallbackPath, sizeof(fallbackPath), ".iqm");
-		modelIndex = G_ModelIndex(fallbackPath);
-		if(modelIndex <= 0 || !trap_Phys_CreateShape(modelIndex, fallbackPath, true)) return false;
-		entity->s.modelindex = modelIndex;
-		Q_strncpyz(modelPath, fallbackPath, sizeof(modelPath));
-	}
+	if(modelIndex <= 0 || !trap_Phys_CreateShape(modelIndex, modelPath, true)) return false;
 
+	entity->s.modelindex = modelIndex;
 	CopyAlloc(entity->model, modelPath);
 	extension = strrchr(entity->model, '.');
 	if(extension) *extension = '\0';

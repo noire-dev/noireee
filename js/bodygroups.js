@@ -52,7 +52,7 @@ function bgModelCfgCandidates(model) {
     if (m === "") return list;
 
     if (m.indexOf("/") >= 0) {
-        var stripped = m.replace(/\.(iqm|md3)$/i, "");
+        var stripped = m.replace(/\.iqm$/i, "");
         list.push(stripped + ".cfg");
     } else {
         list.push("models/players/" + m + "/pmodel.cfg");

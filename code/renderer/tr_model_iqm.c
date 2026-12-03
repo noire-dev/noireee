@@ -705,6 +705,14 @@ static void R_LoadIQMBodygroups(model_t* mod, iqmData_t* iqmData, const char* mo
 			continue;
 		}
 
+		// These properties belong to the game module. The renderer shares the
+		// model config file but deliberately ignores them without warnings.
+		if(!Q_stricmp(token, "mass") || !Q_stricmp(token, "health") || !Q_stricmp(token, "material")) {
+			text_p = strchr(text_p, '\n');
+			if(!text_p) break;
+			continue;
+		}
+
 		if(!Q_stricmp(token, "jiggle")) {
 			int jointIndex, cmdLine, param;
 			char* textSave;
@@ -1818,7 +1826,7 @@ static int R_CullIQM(iqmData_t* data, trRefEntity_t* ent) {
 	nframes = data->anim ? data->anim->num_frames : data->num_frames;
 
 	if(!allBounds) {
-		tr.pc.c_box_cull_md3_clip++;
+		tr.pc.c_box_cull_iqm_clip++;
 		return CULL_CLIP;
 	}
 
@@ -1838,10 +1846,10 @@ static int R_CullIQM(iqmData_t* data, trRefEntity_t* ent) {
 	}
 
 	switch(R_CullLocalBox(bounds)) {
-		case CULL_IN: tr.pc.c_box_cull_md3_in++; return CULL_IN;
-		case CULL_CLIP: tr.pc.c_box_cull_md3_clip++; return CULL_CLIP;
+		case CULL_IN: tr.pc.c_box_cull_iqm_in++; return CULL_IN;
+		case CULL_CLIP: tr.pc.c_box_cull_iqm_clip++; return CULL_CLIP;
 		case CULL_OUT:
-		default: tr.pc.c_box_cull_md3_out++; return CULL_OUT;
+		default: tr.pc.c_box_cull_iqm_out++; return CULL_OUT;
 	}
 }
 
@@ -3137,8 +3145,7 @@ bool R_IQMLerpTag(orientation_t* tag, iqmData_t* data, int startFrame, int endFr
 		return false;
 	}
 
-	/* Clamp frames - callers routinely pass MD3-style frames that are
-	   out of range for an IQM or use -1 for "current". */
+	/* Clamp frame indices supplied by callers; -1 means "current". */
 	nframes = data->anim ? data->anim->num_frames : data->num_frames;
 	if(nframes > 0) {
 		if(startFrame < 0) startFrame = 0;
@@ -3208,7 +3215,7 @@ bool R_IQMLerpTag(orientation_t* tag, iqmData_t* data, int startFrame, int endFr
 
 	ComputeJointMats(data, startFrame, endFrame, frac, jointMats);
 
-	/* Layout mirrors what MD3 code returns through orientation_t:
+	/* Return the joint transform in the renderer orientation_t convention:
 	   axis[i][j] = row i, column j of the model-space rotation,
 	   origin    = model-space translation. */
 	tag->axis[0][0] = jointMats[12 * joint + 0];

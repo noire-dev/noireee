@@ -33,21 +33,25 @@ static void JS_InitCompiler(void) {
 }
 
 void JSLoadScripts(const char* path, const char* name) {
-	char filelist[32000];
-	int numfiles = FS_GetFileList(path, ".js", filelist, sizeof(filelist));
-	char* file;
+	int numfiles = 0;
+	char** filelist = FS_ListFiles(path, ".js", &numfiles);
+
+	// Load scripts in a deterministic, case-insensitive alphabetical order.
+	if(numfiles > 1) {
+		FS_SortFileList(filelist, numfiles);
+	}
 
 	Com_Printf("#5ffLoading %d JS %s scripts...\n", numfiles, name);
 
-	file = filelist;
 	for(int i = 0; i < numfiles; i++) {
 		char fullpath[MAX_QPATH];
-		Com_sprintf(fullpath, sizeof(fullpath), "%s/%s", path, file);
-		Com_Printf("#5ff[%d/%d] %s\n", i + 1, numfiles, file);
+		Com_sprintf(fullpath, sizeof(fullpath), "%s/%s", path, filelist[i]);
+		Com_Printf("#5ff[%d/%d] %s\n", i + 1, numfiles, filelist[i]);
 
 		JSOpenFile(fullpath, false);
-		file += strlen(file) + 1;
 	}
+
+	FS_FreeFileList(filelist);
 }
 
 static void ParseDuktapeResult(duk_context* ctx, js_result_t* result) {

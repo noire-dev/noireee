@@ -15,20 +15,13 @@ static bool G_CreateItemPhysics(gentity_t* ent, const vec3_t origin, const vec3_
 	extension = strrchr(modelPath, '.');
 	if(!extension) {
 		if(strlen(modelPath) + 5 >= sizeof(modelPath)) return false;
-		Q_strcat(modelPath, sizeof(modelPath), ".md3");
+		Q_strcat(modelPath, sizeof(modelPath), ".iqm");
 		extension = strrchr(modelPath, '.');
 	}
+	if(!extension || Q_stricmp(extension, ".iqm")) return false;
 
-	// Prefer the declared model. If an MD3 is missing or malformed, attempt
-	// the IQM sibling before leaving the entity as a non-simulated pickup.
 	modelIndex = G_ModelIndex(modelPath);
 	shapeReady = modelIndex > 0 && trap_Phys_CreateShape(modelIndex, modelPath, true);
-	if(!shapeReady && extension && !Q_stricmp(extension, ".md3")) {
-		*extension = '\0';
-		Q_strcat(modelPath, sizeof(modelPath), ".iqm");
-		modelIndex = G_ModelIndex(modelPath);
-		shapeReady = modelIndex > 0 && trap_Phys_CreateShape(modelIndex, modelPath, true);
-	}
 
 	ent->s.eType = ET_PHYSICS;
 	ent->s.modelindex = modelIndex;
@@ -228,7 +221,7 @@ void FinishSpawningItem(gentity_t* ent) {
 	VectorSet(ent->r.maxs, ITEM_RADIUS, ITEM_RADIUS, ITEM_RADIUS);
 
 	ent->s.eType = ET_PHYSICS;
-	ent->s.modelindex = 0;  // assigned to the registered MD3/IQM model by G_CreateItemPhysics
+	ent->s.modelindex = 0;  // assigned to the registered IQM model by G_CreateItemPhysics
 	ent->s.modelindex2 = ITEM_INDEX(ent->item);
 
 	ent->r.contents = CONTENTS_TRIGGER;

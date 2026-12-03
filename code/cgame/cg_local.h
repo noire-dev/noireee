@@ -231,7 +231,7 @@ typedef struct {
 	char skinName[MAX_QPATH];
 	bool deferred;
 
-	// A single IQM model and one material skin replace lower/upper/head MD3s.
+	// A single IQM model and one material skin provide the complete player model.
 	qhandle_t model;
 	qhandle_t modelSkin;
 	qhandle_t modelIcon;

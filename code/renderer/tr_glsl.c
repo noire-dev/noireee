@@ -153,7 +153,6 @@ static uniformInfo_t uniformsInfo[] = {
     {"u_ModelViewProjectionMatrix", GLSL_MAT16},
 
     {"u_Time", GLSL_FLOAT},
-    {"u_VertexLerp", GLSL_FLOAT},
     {"u_NormalScale", GLSL_VEC4},
     {"u_SpecularScale", GLSL_VEC4},
 
@@ -614,12 +613,6 @@ static int GLSL_InitGPUShader2(shaderProgram_t* program, const char* name, int a
 
 	if(attribs & ATTR_BONE_WEIGHTS) qglBindAttribLocation(program->program, ATTR_INDEX_BONE_WEIGHTS, "attr_BoneWeights");
 
-	if(attribs & ATTR_POSITION2) qglBindAttribLocation(program->program, ATTR_INDEX_POSITION2, "attr_Position2");
-
-	if(attribs & ATTR_NORMAL2) qglBindAttribLocation(program->program, ATTR_INDEX_NORMAL2, "attr_Normal2");
-
-	if(attribs & ATTR_TANGENT2) qglBindAttribLocation(program->program, ATTR_INDEX_TANGENT2, "attr_Tangent2");
-
 	GLSL_LinkProgram(program->program);
 
 	return 1;
@@ -899,18 +892,8 @@ void GLSL_InitGPUShaders(void) {
 
 	startTime = ri.Milliseconds();
 
-	// OpenGL ES may not have enough attributes to fit ones used for vertex animation
-	if(glRefConfig.maxVertexAttribs > ATTR_INDEX_NORMAL2) {
-		ri.Printf(PRINT_ALL, "Using GPU vertex animation\n");
-		glRefConfig.gpuVertexAnimation = true;
-	} else {
-		ri.Printf(PRINT_ALL, "Using CPU vertex animation\n");
-		glRefConfig.gpuVertexAnimation = false;
-	}
 
 	for(i = 0; i < GENERICDEF_COUNT; i++) {
-		if((i & GENERICDEF_USE_VERTEX_ANIMATION) && (i & GENERICDEF_USE_BONE_ANIMATION)) continue;
-
 		if((i & GENERICDEF_USE_BONE_ANIMATION) && !glRefConfig.glslMaxAnimatedBones) continue;
 
 		attribs = ATTR_POSITION | ATTR_TEXCOORD | ATTR_LIGHTCOORD | ATTR_NORMAL | ATTR_COLOR;
@@ -923,12 +906,7 @@ void GLSL_InitGPUShaders(void) {
 			Q_strcat(extradefines, 1024, "#define USE_TCMOD\n");
 		}
 
-		if(i & GENERICDEF_USE_VERTEX_ANIMATION) {
-			if(!glRefConfig.gpuVertexAnimation) continue;
-
-			Q_strcat(extradefines, 1024, "#define USE_VERTEX_ANIMATION\n");
-			attribs |= ATTR_POSITION2 | ATTR_NORMAL2;
-		} else if(i & GENERICDEF_USE_BONE_ANIMATION) {
+		if(i & GENERICDEF_USE_BONE_ANIMATION) {
 			Q_strcat(extradefines, 1024, va("#define USE_BONE_ANIMATION\n#define MAX_GLSL_BONES %d\n", glRefConfig.glslMaxAnimatedBones));
 			attribs |= ATTR_BONE_INDEXES | ATTR_BONE_WEIGHTS;
 		}
@@ -978,10 +956,6 @@ void GLSL_InitGPUShaders(void) {
 	numEtcShaders++;
 
 	for(i = 0; i < FOGDEF_COUNT; i++) {
-		if((i & FOGDEF_USE_VERTEX_ANIMATION) && (i & FOGDEF_USE_BONE_ANIMATION)) continue;
-
-		if((i & FOGDEF_USE_VERTEX_ANIMATION) && !glRefConfig.gpuVertexAnimation) continue;
-
 		if((i & FOGDEF_USE_BONE_ANIMATION) && !glRefConfig.glslMaxAnimatedBones) continue;
 
 		attribs = ATTR_POSITION | ATTR_NORMAL | ATTR_TEXCOORD;
@@ -989,10 +963,7 @@ void GLSL_InitGPUShaders(void) {
 
 		if(i & FOGDEF_USE_DEFORM_VERTEXES) Q_strcat(extradefines, 1024, "#define USE_DEFORM_VERTEXES\n");
 
-		if(i & FOGDEF_USE_VERTEX_ANIMATION) {
-			Q_strcat(extradefines, 1024, "#define USE_VERTEX_ANIMATION\n");
-			attribs |= ATTR_POSITION2 | ATTR_NORMAL2;
-		} else if(i & FOGDEF_USE_BONE_ANIMATION) {
+		if(i & FOGDEF_USE_BONE_ANIMATION) {
 			Q_strcat(extradefines, 1024, va("#define USE_BONE_ANIMATION\n#define MAX_GLSL_BONES %d\n", glRefConfig.glslMaxAnimatedBones));
 			attribs |= ATTR_BONE_INDEXES | ATTR_BONE_WEIGHTS;
 		}
@@ -1015,8 +986,6 @@ void GLSL_InitGPUShaders(void) {
 		if((i & LIGHTDEF_USE_LINEAR_ATTENUATION) && lightType != LIGHTDEF_USE_LIGHT_VECTOR) continue;
 
 		if((i & LIGHTDEF_USE_SHADOWMAP) && (!lightType || !r_shadows->integer)) continue;
-
-		if((i & LIGHTDEF_ENTITY_VERTEX_ANIMATION) && (i & LIGHTDEF_ENTITY_BONE_ANIMATION)) continue;
 
 		if((i & LIGHTDEF_ENTITY_BONE_ANIMATION) && !glRefConfig.glslMaxAnimatedBones) continue;
 
@@ -1057,7 +1026,7 @@ void GLSL_InitGPUShaders(void) {
 
 			attribs |= ATTR_TANGENT;
 
-			if((i & LIGHTDEF_USE_PARALLAXMAP) && !(i & LIGHTDEF_ENTITY_VERTEX_ANIMATION) && !(i & LIGHTDEF_ENTITY_BONE_ANIMATION) && r_parallaxMapping->integer) {
+			if((i & LIGHTDEF_USE_PARALLAXMAP) && !(i & LIGHTDEF_ENTITY_MODEL) && !(i & LIGHTDEF_ENTITY_BONE_ANIMATION) && r_parallaxMapping->integer) {
 				Q_strcat(extradefines, 1024, "#define USE_PARALLAXMAP\n");
 				if(r_parallaxMapping->integer > 1) Q_strcat(extradefines, 1024, "#define USE_RELIEFMAP\n");
 				if(r_parallaxMapShadows->integer) Q_strcat(extradefines, 1024, "#define USE_PARALLAXMAP_SHADOWS\n");
@@ -1085,13 +1054,8 @@ void GLSL_InitGPUShaders(void) {
 			Q_strcat(extradefines, 1024, "#define USE_TCMOD\n");
 		}
 
-		if(i & LIGHTDEF_ENTITY_VERTEX_ANIMATION) {
+		if(i & LIGHTDEF_ENTITY_MODEL) {
 			Q_strcat(extradefines, 1024, "#define USE_MODELMATRIX\n");
-
-			if(glRefConfig.gpuVertexAnimation) {
-				Q_strcat(extradefines, 1024, "#define USE_VERTEX_ANIMATION\n");
-				attribs |= ATTR_POSITION2 | ATTR_NORMAL2 | ATTR_TANGENT2;
-			}
 		} else if(i & LIGHTDEF_ENTITY_BONE_ANIMATION) {
 			Q_strcat(extradefines, 1024, "#define USE_MODELMATRIX\n");
 			Q_strcat(extradefines, 1024, va("#define USE_BONE_ANIMATION\n#define MAX_GLSL_BONES %d\n", glRefConfig.glslMaxAnimatedBones));
@@ -1121,10 +1085,6 @@ void GLSL_InitGPUShaders(void) {
 	}
 
 	for(i = 0; i < SHADOWMAPDEF_COUNT; i++) {
-		if((i & SHADOWMAPDEF_USE_VERTEX_ANIMATION) && (i & SHADOWMAPDEF_USE_BONE_ANIMATION)) continue;
-
-		if((i & SHADOWMAPDEF_USE_VERTEX_ANIMATION) && !glRefConfig.gpuVertexAnimation) continue;
-
 		if((i & SHADOWMAPDEF_USE_BONE_ANIMATION) && !glRefConfig.glslMaxAnimatedBones) continue;
 
 		attribs = ATTR_POSITION | ATTR_NORMAL | ATTR_TEXCOORD;
@@ -1132,11 +1092,6 @@ void GLSL_InitGPUShaders(void) {
 		extradefines[0] = '\0';
 
 		Q_strcat(extradefines, 1024, "#define USE_DEPTH\n");
-
-		if(i & SHADOWMAPDEF_USE_VERTEX_ANIMATION) {
-			Q_strcat(extradefines, 1024, "#define USE_VERTEX_ANIMATION\n");
-			attribs |= ATTR_POSITION2 | ATTR_NORMAL2;
-		}
 
 		if(i & SHADOWMAPDEF_USE_BONE_ANIMATION) {
 			Q_strcat(extradefines, 1024, va("#define USE_BONE_ANIMATION\n#define MAX_GLSL_BONES %d\n", glRefConfig.glslMaxAnimatedBones));
@@ -1396,11 +1351,8 @@ shaderProgram_t* GLSL_GetGenericShaderProgram(int stage) {
 		shaderAttribs |= GENERICDEF_USE_DEFORM_VERTEXES;
 	}
 
-	if(glState.vertexAnimation) {
-		shaderAttribs |= GENERICDEF_USE_VERTEX_ANIMATION;
-	} else if(glState.boneAnimation) {
-		shaderAttribs |= GENERICDEF_USE_BONE_ANIMATION;
-	}
+	if(glState.boneAnimation) shaderAttribs |= GENERICDEF_USE_BONE_ANIMATION;
+
 
 	if(pStage->bundle[0].numTexMods) {
 		shaderAttribs |= GENERICDEF_USE_TCGEN_AND_TCMOD;
