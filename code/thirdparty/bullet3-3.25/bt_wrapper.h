@@ -67,6 +67,7 @@ void SV_PhysicsGetAABB(int entityID, float* mins, float* maxs);
 void SV_PhysicsApplyForceAtPosition(int entityID, float fx, float fy, float fz, float px, float py, float pz);
 void SV_PhysicsGetWaterSamples(int entityID, float* points, float* localMins, float* localMaxs);
 void SV_PhysicsApplyTorque(int entityID, float tx, float ty, float tz);
+void SV_PhysicsSetMass(int entityID, float mass);
 void SV_PhysicsFreezeObject(int entityID);
 void SV_PhysicsUnfreezeObject(int entityID);
 void SV_PhysicsWeld(int entA, int entB, float px, float py, float pz);

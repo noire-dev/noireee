@@ -1,25 +1,6 @@
 // Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
 
-#define MAX_JS_ARGS 16
-#define MAX_JS_STRINGSIZE 256
-
-typedef enum { JS_TYPE_NONE, JS_TYPE_INT, JS_TYPE_FLOAT, JS_TYPE_STRING } js_type_t;
-
-typedef struct {
-	int i;
-	float f;
-	char s[MAX_JS_STRINGSIZE];
-} js_value_t;
-
-typedef struct {
-	js_type_t t[MAX_JS_ARGS];
-	js_value_t v[MAX_JS_ARGS];
-} js_args_t;
-
-typedef struct {
-	js_type_t t;
-	js_value_t v;
-} js_result_t;
+#include "js_types.h"
 
 extern js_args_t* vmargs;
 extern js_result_t* vmresult;

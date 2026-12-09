@@ -143,7 +143,11 @@ struct gentity_s {
 	bool physicsActive;
 	float physicsMass;
 	float physicsBounce;
-	int physicsMaterial;     // game-side material id; Bullet deliberately does not know materials
+	int physicsMaterial;     // legacy non-prop impact material (body/cardboard/etc.)	
+	byte physicsPropMaterial; // 0..14 prop material ID, replicated through s.generic1 + 1
+	char physicsMaterialPreset[MAX_QPATH]; // exact Source $surfaceprop, used for sound preset lookup
+	bool physicsIsProp;
+	bool physicsBreakable;
 	bool physicsItemActive;  // ET_PHYSICS pickup body currently exists; item ID is s.modelindex2
 	int physicsImpactTime;   // game-side impact sound/dust debounce
 
@@ -244,8 +248,8 @@ void Touch_Item(gentity_t* ent, gentity_t* other, trace_t* trace);
 //
 // g_utils.c
 //
-int G_ModelIndex(char* name);
-int G_SoundIndex(char* name);
+int G_ModelIndex(const char* name);
+int G_SoundIndex(const char* name);
 void G_KillBox(gentity_t* ent);
 gentity_t* G_Find(gentity_t* from, int fieldofs, const char* match);
 gentity_t* G_PickTarget(char* targetname);
@@ -298,8 +302,15 @@ void Phys_HoldSetup(gentity_t* player, bool isPhysgun);
 void Phys_HoldFrame_Kinetic(gentity_t* player, bool isPhysgun);
 void G_RunPhysics(gentity_t* ent);
 void G_SetPhysicsMaterial(gentity_t* ent, const char* materialName);
+int G_PropMaterialID(const char* materialName);
+const char* G_PropMaterialName(int materialID);
+float G_PropMaterialDefaultMass(int materialID);
+int G_PropMaterialDefaultHealth(int materialID);
+void G_SetPropMaterial(gentity_t* ent, const char* materialName);
 void G_PhysicsCollision(int entityA, int entityB, float speed, const vec3_t point, const vec3_t normal, float impulse);
 bool G_EntityIsPhysics(int entityNum);
+int G_EntityPhysicsMaterial(int entityNum);
+void G_PropDie(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, int damage, int mod);
 
 //
 // g_trigger.c
@@ -449,6 +460,7 @@ void trap_Phys_GetAABB(int entityID, vec3_t mins, vec3_t maxs);
 void trap_Phys_ApplyForceAtPosition(int entityID, float fx, float fy, float fz, float px, float py, float pz);
 void trap_Phys_GetWaterSamples(int entityID, float* points, vec3_t localMins, vec3_t localMaxs);
 void trap_Phys_ApplyTorque(int entityID, float tx, float ty, float tz);
+void trap_Phys_SetMass(int entityID, float mass);
 void trap_Phys_CreateCapsule(int entityID, const physCapsuleDef_t* def);
 void trap_Phys_CreateConeTwist(const physConeTwistDef_t* def);
 void trap_Phys_IgnoreCollisionGroup(const int* entityIDs, int count);

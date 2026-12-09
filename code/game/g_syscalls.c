@@ -109,6 +109,8 @@ void trap_Phys_GetWaterSamples(int entityID, float* points, vec3_t localMins, ve
 
 void trap_Phys_ApplyTorque(int entityID, float tx, float ty, float tz) { syscall(PHYS_APPLYTORQUE, entityID, PASSFLOAT(tx), PASSFLOAT(ty), PASSFLOAT(tz)); }
 
+void trap_Phys_SetMass(int entityID, float mass) { syscall(PHYS_SETMASS, entityID, PASSFLOAT(mass)); }
+
 void trap_Phys_CreateCapsule(int entityID, const physCapsuleDef_t* def) { syscall(PHYS_CREATECAPSULE, entityID, def); }
 
 void trap_Phys_CreateConeTwist(const physConeTwistDef_t* def) { syscall(PHYS_CREATECONETWIST, def); }

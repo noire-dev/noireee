@@ -391,6 +391,7 @@ intptr_t SV_GameSystemCalls(intptr_t* args) {
 		case PHYS_APPLYFORCEATPOSITION: SV_PhysicsApplyForceAtPosition(args[1], VMF(2), VMF(3), VMF(4), VMF(5), VMF(6), VMF(7)); return 0;
 		case PHYS_GETWATERSAMPLES: SV_PhysicsGetWaterSamples(args[1], (float*)VMA(2), (float*)VMA(3), (float*)VMA(4)); return 0;
 		case PHYS_APPLYTORQUE: SV_PhysicsApplyTorque(args[1], VMF(2), VMF(3), VMF(4)); return 0;
+		case PHYS_SETMASS: SV_PhysicsSetMass(args[1], VMF(2)); return 0;
 		case G_LOCATE_RAGDOLL_DATA: SV_LocateRagdollData(VMA(1), args[2]); return 0;
 		case G_RAGDOLL_LOADSKELETON: return SV_RagdollLoadSkeleton(VMA(1), VMA(2), args[3], VMA(4));
 

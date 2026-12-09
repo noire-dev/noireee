@@ -154,6 +154,8 @@ apiFields.hud = {
 apiField = -1;
 apiFields.clientPlayer = {
     "stats": apiField += 1, // [16]
+    "clientNum": apiField += 1,
+    "viewAngles": apiField += 1,
 };
 
 apiField = -1;

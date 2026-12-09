@@ -2,7 +2,11 @@
 
 #include "q_shared.h"
 #include "qcommon.h"
+#include "vm_javascript.h"
 #include "duktape.h"
+#include <float.h>
+#include <limits.h>
+#include <math.h>
 #include "../server/server.h"
 #ifndef DEDICATED
 #include "../client/client.h"
@@ -18,6 +22,24 @@ static cvar_t* js_error;
 
 static void* JSCall_ref = NULL;
 static bool JSCall_compiled = false;
+
+static bool JS_StoreNumber(js_value_t* value, js_type_t* type, double number) {
+	if(!value || !type || !isfinite(number) || number > (double)FLT_MAX || number < -(double)FLT_MAX) return false;
+
+	// Both fields are populated where representable because legacy VM call sites
+	// read either the integer or floating-point member after checking the type.
+	value->f = (float)number;
+	value->i = 0;
+	if(number >= (double)INT_MIN && number <= (double)INT_MAX) {
+		value->i = (int)number;
+		if(number == (double)value->i) {
+			*type = JS_TYPE_INT;
+			return true;
+		}
+	}
+	*type = JS_TYPE_FLOAT;
+	return true;
+}
 
 void VMContext(js_args_t* args, js_result_t* result) {
 	vmargs = args;
@@ -54,15 +76,60 @@ void JSLoadScripts(const char* path, const char* name) {
 	FS_FreeFileList(filelist);
 }
 
+static bool JS_ReadVector(duk_context* ctx, duk_idx_t index, int dimensions, float* out) {
+	static const char* components[] = {"x", "y", "z", "w"};
+	int marker;
+	duk_idx_t absolute = duk_normalize_index(ctx, index);
+	if(!duk_is_object(ctx, absolute)) return false;
+	if(!duk_get_prop_string(ctx, absolute, "__noireVectorType")) {
+		duk_pop(ctx);
+		return false;
+	}
+	marker = duk_get_int(ctx, -1);
+	duk_pop(ctx);
+	if(marker != dimensions) return false;
+	for(int i = 0; i < dimensions; ++i) {
+		// duk_get_prop_string's return value is the property's truthiness, not
+		// whether it exists. Zero is a valid vector component.
+		duk_get_prop_string(ctx, absolute, components[i]);
+		if(!duk_is_number(ctx, -1)) {
+			duk_pop(ctx);
+			return false;
+		}
+		{
+			double component = duk_get_number(ctx, -1);
+			duk_pop(ctx);
+			if(!isfinite(component) || component > (double)FLT_MAX || component < -(double)FLT_MAX)
+				return false;
+			out[i] = (float)component;
+		}
+	}
+	if(dimensions == 3) out[3] = 0.0f;
+	return true;
+}
+
+static void JS_PushVector(duk_context* ctx, const float* values, int dimensions) {
+	duk_get_global_string(ctx, dimensions == 3 ? "Vector3" : "Vector4");
+	for(int i = 0; i < dimensions; ++i) duk_push_number(ctx, (double)values[i]);
+	duk_new(ctx, dimensions);
+}
+
 static void ParseDuktapeResult(duk_context* ctx, js_result_t* result) {
-	if(duk_is_number(ctx, -1) || duk_is_boolean(ctx, -1)) {
+	float vector[4];
+	if(!result) return;
+	memset(result, 0, sizeof(*result));
+	if(JS_ReadVector(ctx, -1, 3, vector)) {
+		result->t = JS_TYPE_VECTOR3;
+		memcpy(result->v.vector, vector, sizeof(float) * 3);
+	} else if(JS_ReadVector(ctx, -1, 4, vector)) {
+		result->t = JS_TYPE_VECTOR4;
+		memcpy(result->v.vector, vector, sizeof(float) * 4);
+	} else if(duk_is_number(ctx, -1) || duk_is_boolean(ctx, -1)) {
 		double val = duk_get_number(ctx, -1);
-		if(val == (int)val)
-			result->t = JS_TYPE_INT;
-		else
-			result->t = JS_TYPE_FLOAT;
-		result->v.i = (int)val;
-		result->v.f = (float)val;
+		if(!JS_StoreNumber(&result->v, &result->t, val)) {
+			// Leave the result as JS_TYPE_NONE for values outside the ABI range.
+			memset(result, 0, sizeof(*result));
+		}
 	} else if(duk_is_string(ctx, -1)) {
 		result->t = JS_TYPE_STRING;
 		Q_strncpyz(result->v.s, duk_get_string(ctx, -1), MAX_JS_STRINGSIZE);
@@ -273,16 +340,23 @@ static duk_ret_t jsexport_vmcall(duk_context* ctx) {
 
 		if(duk_is_number(ctx, arg_idx)) {
 			double val = duk_get_number(ctx, arg_idx);
-			if(val == (int)val)
-				vmargs->t[i] = JS_TYPE_INT;
-			else
-				vmargs->t[i] = JS_TYPE_FLOAT;
-			vmargs->v[i].i = (int)val;
-			vmargs->v[i].f = (float)val;
+			if(!JS_StoreNumber(&vmargs->v[i], &vmargs->t[i], val)) {
+				qvmcall_using = false;
+				duk_push_error_object(ctx, DUK_ERR_RANGE_ERROR, "JavaScript number is outside the VM numeric range");
+				return duk_throw(ctx);
+			}
 		} else if(duk_is_string(ctx, arg_idx)) {
 			vmargs->t[i] = JS_TYPE_STRING;
 			const char* str = duk_get_string(ctx, arg_idx);
 			Q_strncpyz(vmargs->v[i].s, str, MAX_JS_STRINGSIZE);
+		} else if(duk_is_boolean(ctx, arg_idx)) {
+			vmargs->t[i] = JS_TYPE_INT;
+			vmargs->v[i].i = duk_get_boolean(ctx, arg_idx) ? 1 : 0;
+			vmargs->v[i].f = (float)vmargs->v[i].i;
+		} else if(JS_ReadVector(ctx, arg_idx, 3, vmargs->v[i].vector)) {
+			vmargs->t[i] = JS_TYPE_VECTOR3;
+		} else if(JS_ReadVector(ctx, arg_idx, 4, vmargs->v[i].vector)) {
+			vmargs->t[i] = JS_TYPE_VECTOR4;
 		} else if(duk_is_null_or_undefined(ctx, arg_idx)) {
 			vmargs->t[i] = JS_TYPE_NONE;
 		}
@@ -299,6 +373,8 @@ static duk_ret_t jsexport_vmcall(duk_context* ctx) {
 		case JS_TYPE_INT: duk_push_int(ctx, vmresult->v.i); break;
 		case JS_TYPE_FLOAT: duk_push_number(ctx, (double)vmresult->v.f); break;
 		case JS_TYPE_STRING: duk_push_string(ctx, vmresult->v.s); break;
+		case JS_TYPE_VECTOR3: JS_PushVector(ctx, vmresult->v.vector, 3); break;
+		case JS_TYPE_VECTOR4: JS_PushVector(ctx, vmresult->v.vector, 4); break;
 		default: duk_push_undefined(ctx); break;
 	}
 
@@ -401,6 +477,9 @@ bool JSCall(int func_id, js_args_t* args, js_result_t* result) {
 				case JS_TYPE_INT: duk_push_int(js_ctx, args->v[i].i); break;
 				case JS_TYPE_FLOAT: duk_push_number(js_ctx, args->v[i].f); break;
 				case JS_TYPE_STRING: duk_push_string(js_ctx, args->v[i].s); break;
+				case JS_TYPE_VECTOR3: JS_PushVector(js_ctx, args->v[i].vector, 3); break;
+				case JS_TYPE_VECTOR4: JS_PushVector(js_ctx, args->v[i].vector, 4); break;
+				default: duk_push_undefined(js_ctx); break;
 			}
 			arg_count++;
 		}
@@ -419,6 +498,7 @@ bool JSCall(int func_id, js_args_t* args, js_result_t* result) {
 	duk_set_top(js_ctx, top);
 	return true;
 }
+
 
 void JS_Restart(void) {
 	Com_Printf("#5ffRestarting JavaScript VM...\n");

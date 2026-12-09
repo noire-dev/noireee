@@ -392,6 +392,14 @@ bool G_EntityIsPhysics(int entityNum) {
 	return g_entities[entityNum].inuse && g_entities[entityNum].s.eType == ET_PHYSICS;
 }
 
+int G_EntityPhysicsMaterial(int entityNum) {
+	gentity_t* ent;
+	if(entityNum < 0 || entityNum >= level.num_entities) return -1;
+	ent = &g_entities[entityNum];
+	if(!ent->inuse || ent->s.eType != ET_PHYSICS || !ent->physicsIsProp) return -1;
+	return (int)ent->physicsPropMaterial;
+}
+
 void ClientThink_real(gentity_t* ent) {
 	gclient_t* client;
 	pmove_t pm;
@@ -459,6 +467,7 @@ void ClientThink_real(gentity_t* ent) {
 	pm.trace = trap_Trace;
 	pm.pointcontents = trap_PointContents;
 	pm.entityIsPhysics = G_EntityIsPhysics;
+	pm.entityPhysicsMaterial = G_EntityPhysicsMaterial;
 	// Re-evaluate support on the authoritative server; prediction keeps the
 	// replicated flag until a normal ground trace refreshes it.
 	client->ps.pm_flags &= ~PMF_ON_PHYSICS;

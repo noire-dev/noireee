@@ -24,7 +24,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 #include "g_local.h"
 
-int G_FindConfigstringIndex(char* name, int start, int max, bool create) {
+int G_FindConfigstringIndex(const char* name, int start, int max, bool create) {
 	int i;
 	char s[MAX_STRING_CHARS];
 
@@ -55,9 +55,9 @@ int G_FindConfigstringIndex(char* name, int start, int max, bool create) {
 	return i;
 }
 
-int G_ModelIndex(char* name) { return G_FindConfigstringIndex(name, CS_MODELS, MAX_MODELS, true); }
+int G_ModelIndex(const char* name) { return G_FindConfigstringIndex(name, CS_MODELS, MAX_MODELS, true); }
 
-int G_SoundIndex(char* name) { return G_FindConfigstringIndex(name, CS_SOUNDS, MAX_SOUNDS, true); }
+int G_SoundIndex(const char* name) { return G_FindConfigstringIndex(name, CS_SOUNDS, MAX_SOUNDS, true); }
 
 /*
 =============

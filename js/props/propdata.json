@@ -1,0 +1,4528 @@
+{
+  "version": 2,
+  "default_source": "base",
+  "sources": {
+    "base": {
+      "file": "scripts/propdata/base.txt",
+      "classes": {
+        "Cardboard.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Cardboard.Small": {
+          "base": "Cardboard.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Cardboard.Medium": {
+          "base": "Cardboard.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Cardboard.Large": {
+          "base": "Cardboard.Base",
+          "health": 40,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Cloth.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Cloth.Small": {
+          "base": "Cloth.Base",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Cloth.Medium": {
+          "base": "Cloth.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Cloth.Large": {
+          "base": "Cloth.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": null,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden.Tiny": {
+          "base": "Wooden.Base",
+          "health": 6,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden.Small": {
+          "base": "Wooden.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 2,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden.Medium": {
+          "base": "Wooden.Base",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 4,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden.Large": {
+          "base": "Wooden.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 6,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden.ExtraLarge": {
+          "base": "Wooden.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 8,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden.Huge": {
+          "base": "Wooden.Base",
+          "health": 130,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 10,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Wooden_Unbreakable.Huge": {
+          "base": "Wooden.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 10,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "Stone.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Stone.Small": {
+          "base": "Stone.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Stone.Medium": {
+          "base": "Stone.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Stone.Large": {
+          "base": "Stone.Base",
+          "health": 200,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Stone.Huge": {
+          "base": "Stone.Base",
+          "health": 400,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Glass.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Glass.Small": {
+          "base": "Glass.Base",
+          "health": 5,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "damage_table": "glass"
+          },
+          "source": "base"
+        },
+        "Glass.Window": {
+          "base": "Glass.Base",
+          "health": 15,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "damage_table": "glass"
+          },
+          "source": "base"
+        },
+        "Metal.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Metal.Small": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Metal.Medium": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Metal.Large": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Plastic.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Plastic.Small": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Plastic.Medium": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Plastic.Large": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Plastic.break": {
+          "base": "Plastic.Base",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "damage_table": "glass"
+          },
+          "source": "base"
+        },
+        "Item.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Item.Small": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Item.Medium": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Item.Large": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Pottery.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Pottery.Small": {
+          "base": "Pottery.Base",
+          "health": 5,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "damage_table": "glass"
+          },
+          "source": "base"
+        },
+        "Pottery.Medium": {
+          "base": "Pottery.Base",
+          "health": 40,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Pottery.Large": {
+          "base": "Pottery.Base",
+          "health": 70,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Pottery.Huge": {
+          "base": "Pottery.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Pottery.break": {
+          "base": "Pottery.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "base"
+        },
+        "Flesh.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Flesh.Tiny": {
+          "base": "Flesh.Base",
+          "health": 3,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "Flesh.Small": {
+          "base": "Flesh.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "HL1.CeilingTile": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {},
+          "breakable_model": "CeilingTile",
+          "breakable_count": 4,
+          "breakable_skin": null,
+          "debris": [
+            {
+              "model": "models/ceilinggibs.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "HL1.ComputerGibs": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {},
+          "breakable_model": "ComputerGibs",
+          "breakable_count": 4,
+          "breakable_skin": null,
+          "debris": [
+            {
+              "model": "models/computergibs.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        },
+        "HL1.CinderGibs": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {},
+          "breakable_model": "CinderGibs",
+          "breakable_count": 4,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "base"
+        },
+        "HL1.FleshGibs": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {},
+          "breakable_model": "FleshGibs",
+          "breakable_count": 4,
+          "breakable_skin": null,
+          "debris": [
+            {
+              "model": "models/fleshgibs.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "base"
+        }
+      },
+      "debris_groups": {
+        "WoodChunks": [
+          {
+            "model": "models/gibs/wood_gib01e.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01d.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01c.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01b.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01a.iqm",
+            "weight": 1.0
+          }
+        ],
+        "GlassChunks": [
+          {
+            "model": "models/gibs/glass_shard01.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard02.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard03.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard04.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard05.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard06.iqm",
+            "weight": 1.0
+          }
+        ],
+        "ConcreteChunks": [
+          {
+            "model": "models/props_debris/concrete_chunk08a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk09a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk03a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk07a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk02a.iqm",
+            "weight": 1.0
+          }
+        ],
+        "MetalChunks": [
+          {
+            "model": "models/gibs/metal_gib1.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib2.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib3.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib4.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib5.iqm",
+            "weight": 1.0
+          }
+        ],
+        "ComputerGibs": [
+          {
+            "model": "models/computergibs.iqm",
+            "weight": 1.0
+          }
+        ],
+        "FleshGibs": [
+          {
+            "model": "models/fleshgibs.iqm",
+            "weight": 1.0
+          }
+        ],
+        "CeilingTile": [
+          {
+            "model": "models/ceilinggibs.iqm",
+            "weight": 1.0
+          }
+        ],
+        "WebGibs": [
+          {
+            "model": "models/webgibs.iqm",
+            "weight": 1.0
+          }
+        ],
+        "CinderBlocks": [
+          {
+            "model": "models/cindergibs.iqm",
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    "cs": {
+      "file": "scripts/propdata/cs.txt",
+      "classes": {
+        "Cardboard.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Cardboard.Small": {
+          "base": "Cardboard.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Cardboard.Medium": {
+          "base": "Cardboard.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Cardboard.Large": {
+          "base": "Cardboard.Base",
+          "health": 40,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Cardboard.break": {
+          "base": "Cardboard.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Cardboard.Indestructable": {
+          "base": "Cardboard.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Cardboard.breakclient": {
+          "base": "Cardboard.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Cloth.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Cloth.Small": {
+          "base": "Cloth.Base",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Cloth.Medium": {
+          "base": "Cloth.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Cloth.Large": {
+          "base": "Cloth.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Cloth.Object": {
+          "base": "Cloth.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Wooden.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": null,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "cs"
+        },
+        "Wooden.Tiny": {
+          "base": "Wooden.Base",
+          "health": 6,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Wooden.Small": {
+          "base": "Wooden.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 2,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "cs"
+        },
+        "Wooden.Medium": {
+          "base": "Wooden.Base",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 4,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "cs"
+        },
+        "Wooden.Large": {
+          "base": "Wooden.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 6,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Wooden.Huge": {
+          "base": "Wooden.Base",
+          "health": 130,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 10,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Wooden.sticks": {
+          "base": "Wooden.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Wooden.Barrel": {
+          "base": "Wooden.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Wooden.Small2": {
+          "base": "Wooden.Base",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 2,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Wooden.Barrel2": {
+          "base": "Wooden.Base",
+          "health": 201,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Stone.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Stone.Small": {
+          "base": "Stone.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Stone.Medium": {
+          "base": "Stone.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Stone.Large": {
+          "base": "Stone.Base",
+          "health": 200,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Stone.Huge": {
+          "base": "Stone.Base",
+          "health": 400,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Stone.Gigantic": {
+          "base": "Stone.Base",
+          "health": 600,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Glass.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Glass.Small": {
+          "base": "Glass.Base",
+          "health": 5,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0,
+            "damage_table": "glass"
+          },
+          "source": "cs"
+        },
+        "Glass.Window": {
+          "base": "Glass.Base",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "damage_table": "glass"
+          },
+          "source": "cs"
+        },
+        "Glass.CSWindow": {
+          "base": "Glass.Window",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "damage_table": "glass"
+          },
+          "source": "cs"
+        },
+        "Glass.picture": {
+          "base": "Glass.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Glass.CSWindow2": {
+          "base": "Glass.Window",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "damage_table": "glass"
+          },
+          "source": "cs"
+        },
+        "Metal.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Metal.Small": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Metal.Medium": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Metal.Large": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Metal.break": {
+          "base": "Metal.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Metal.break2": {
+          "base": "Metal.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Metal.MediumClient": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Plastic.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Plastic.Small": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Plastic.Medium": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Plastic.Large": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Plastic.break": {
+          "base": "Plastic.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "PlasticSmall.break": {
+          "base": "Plastic.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Plastic.Small2": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Item.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Item.Small": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Item.Medium": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Item.Large": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Pottery.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Pottery.Small": {
+          "base": "Pottery.Base",
+          "health": 5,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "damage_table": "glass"
+          },
+          "source": "cs"
+        },
+        "Pottery.Medium": {
+          "base": "Pottery.Base",
+          "health": 40,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Pottery.Large": {
+          "base": "Pottery.Base",
+          "health": 70,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Pottery.Huge": {
+          "base": "Pottery.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Pottery.break": {
+          "base": "Pottery.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Pottery.Plant": {
+          "base": "Pottery.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Pottery.break2": {
+          "base": "Pottery.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "cs"
+        },
+        "Pottery.PlantBreak": {
+          "base": "Pottery.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "cs"
+        },
+        "Flesh.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Flesh.Tiny": {
+          "base": "Flesh.Base",
+          "health": 3,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        },
+        "Flesh.Small": {
+          "base": "Flesh.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "cs"
+        }
+      },
+      "debris_groups": {
+        "WoodChunks": [
+          {
+            "model": "models/gibs/wood_gib01e.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01d.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01c.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01b.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01a.iqm",
+            "weight": 1.0
+          }
+        ],
+        "GlassChunks": [
+          {
+            "model": "models/gibs/glass_shard01.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard02.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard03.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard04.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard05.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard06.iqm",
+            "weight": 1.0
+          }
+        ],
+        "ConcreteChunks": [
+          {
+            "model": "models/props_debris/concrete_chunk08a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk09a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk03a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk07a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk02a.iqm",
+            "weight": 1.0
+          }
+        ],
+        "MetalChunks": [
+          {
+            "model": "models/gibs/metal_gib1.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib2.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib3.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib4.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib5.iqm",
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    "l4d": {
+      "file": "scripts/propdata/l4d.txt",
+      "classes": {
+        "Cloth.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Cloth.Small": {
+          "base": "Cloth.Base",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Cloth.Medium": {
+          "base": "Cloth.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Cloth.Large": {
+          "base": "Cloth.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Cloth.Object": {
+          "base": "Cloth.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Cloth.MediumNonBreak": {
+          "base": "Cloth.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 0.75,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Door.Standard": {
+          "base": null,
+          "health": 1000,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Flesh.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Flesh.Tiny": {
+          "base": "Flesh.Base",
+          "health": 3,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Flesh.Small": {
+          "base": "Flesh.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.25,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Glass.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Glass.Small": {
+          "base": "Glass.Base",
+          "health": 5,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0,
+            "damage_table": "glass"
+          },
+          "source": "l4d"
+        },
+        "Glass.Window": {
+          "base": "Glass.Base",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "damage_table": "glass"
+          },
+          "source": "l4d"
+        },
+        "Glass.CSWindow": {
+          "base": "Glass.Window",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "damage_table": "glass"
+          },
+          "source": "l4d"
+        },
+        "Glass.picture": {
+          "base": "Glass.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 0.1
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Glass.CSWindow2": {
+          "base": "Glass.Window",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "damage_table": "glass"
+          },
+          "source": "l4d"
+        },
+        "Item.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Item.Small": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Item.Medium": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Item.Large": {
+          "base": "Item.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Metal.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Metal.Small": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Metal.Medium": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Metal.Large": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Metal.break": {
+          "base": "Metal.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Metal.break2": {
+          "base": "Metal.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Metal.break3": {
+          "base": "Metal.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Metal.MediumClient": {
+          "base": "Metal.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Metal.GasCan": {
+          "base": "Metal.Small",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 0.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "explosion_type": "molotov"
+          },
+          "source": "l4d"
+        },
+        "Metal.PropaneTank": {
+          "base": "Metal.GasCan",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 0.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "explosion_type": "grenade"
+          },
+          "source": "l4d"
+        },
+        "Metal.OxygenTank": {
+          "base": "Metal.GasCan",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 0.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "explosion_type": "grenade",
+            "explosive_damage": 90.0,
+            "explosive_radius": 200.0,
+            "explosion_delay": 2.0,
+            "explosion_buildup": "OxygenTank.Whine"
+          },
+          "source": "l4d"
+        },
+        "Metal.LargeHealth": {
+          "base": "Metal.Base",
+          "health": 200,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Cardboard.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Cardboard.Small": {
+          "base": "Cardboard.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Cardboard.Medium": {
+          "base": "Cardboard.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Cardboard.Large": {
+          "base": "Cardboard.Base",
+          "health": 40,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Cardboard.break": {
+          "base": "Cardboard.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Cardboard.Indestructable": {
+          "base": "Cardboard.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Cardboard.breakclient": {
+          "base": "Cardboard.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Cardboard.physics": {
+          "base": "Cardboard.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.5,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Plastic.Base": {
+          "base": null,
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Plastic.Small": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Plastic.Medium": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Plastic.Large": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Plastic.break": {
+          "base": "Plastic.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "PlasticSmall.break": {
+          "base": "Plastic.Base",
+          "health": 10,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Plastic.Small2": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Plastic.SmallClient": {
+          "base": "Plastic.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Pottery.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Pottery.Small": {
+          "base": "Pottery.Base",
+          "health": 5,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "damage_table": "glass"
+          },
+          "source": "l4d"
+        },
+        "Pottery.Medium": {
+          "base": "Pottery.Base",
+          "health": 40,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Pottery.Large": {
+          "base": "Pottery.Base",
+          "health": 70,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Pottery.Huge": {
+          "base": "Pottery.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Pottery.break": {
+          "base": "Pottery.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Pottery.Plant": {
+          "base": "Pottery.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Pottery.break2": {
+          "base": "Pottery.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Pottery.PlantBreak": {
+          "base": "Pottery.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.25,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Stone.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Stone.Small": {
+          "base": "Stone.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Stone.Medium": {
+          "base": "Stone.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Stone.Large": {
+          "base": "Stone.Base",
+          "health": 200,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Stone.LargeClient": {
+          "base": "Stone.Base",
+          "health": 200,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Stone.Huge": {
+          "base": "Stone.Base",
+          "health": 400,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Stone.Gigantic": {
+          "base": "Stone.Base",
+          "health": 600,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Stone.LargeServerCollision": {
+          "base": "Stone.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "multiplayer_break": "server"
+          },
+          "source": "l4d"
+        },
+        "Stone.LargeBreak": {
+          "base": "Stone.Base",
+          "health": 200,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 1.0,
+            "dmg.club": 1.0,
+            "dmg.explosive": 1.0
+          },
+          "breakable_model": "ConcreteChunks",
+          "breakable_count": 2,
+          "breakable_skin": null,
+          "debris": [
+            {
+              "model": "models/props_debris/concrete_chunk08a.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/props_debris/concrete_chunk09a.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/props_debris/concrete_chunk03a.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/props_debris/concrete_chunk07a.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/props_debris/concrete_chunk02a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Base": {
+          "base": null,
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": null,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Wooden.Tiny": {
+          "base": "Wooden.Base",
+          "health": 6,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Small": {
+          "base": "Wooden.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 2,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Wooden.Small_Client": {
+          "base": "Wooden.Base",
+          "health": 20,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 2,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Chair": {
+          "base": "Wooden.Base",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 4,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Medium": {
+          "base": "Wooden.Base",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 4,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "l4d"
+        },
+        "Wooden.Medium.NoStand": {
+          "base": "Wooden.Medium",
+          "health": 30,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 4,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "AIWalkable": 0.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Large": {
+          "base": "Wooden.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 6,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Huge": {
+          "base": "Wooden.Base",
+          "health": 130,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 10,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.sticks": {
+          "base": "Wooden.Base",
+          "health": null,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 3.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Barrel": {
+          "base": "Wooden.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Small2": {
+          "base": "Wooden.Base",
+          "health": 1,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 2,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Wooden.Barrel2": {
+          "base": "Wooden.Base",
+          "health": 201,
+          "breakable": true,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": 0,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        },
+        "Wood.LargeServerCollision": {
+          "base": "wood.Base",
+          "health": 100,
+          "breakable": true,
+          "damage_modifiers": {},
+          "breakable_model": null,
+          "breakable_count": null,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {
+            "physicsmode": 1.0,
+            "multiplayer_break": "server"
+          },
+          "source": "l4d"
+        },
+        "Wooden.LargeNoBreak": {
+          "base": "Wooden.Base",
+          "health": 0,
+          "breakable": false,
+          "damage_modifiers": {
+            "dmg.bullets": 0.75,
+            "dmg.club": 2.0,
+            "dmg.explosive": 1.5
+          },
+          "breakable_model": "WoodChunks",
+          "breakable_count": null,
+          "breakable_skin": 0,
+          "debris": [
+            {
+              "model": "models/gibs/wood_gib01e.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01d.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01c.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01b.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/wood_gib01a.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {
+            "physicsmode": 1.0
+          },
+          "source": "l4d"
+        }
+      },
+      "debris_groups": {
+        "WoodChunks": [
+          {
+            "model": "models/gibs/wood_gib01e.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01d.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01c.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01b.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/wood_gib01a.iqm",
+            "weight": 1.0
+          }
+        ],
+        "GlassChunks": [
+          {
+            "model": "models/gibs/glass_shard01.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard02.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard03.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard04.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard05.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/glass_shard06.iqm",
+            "weight": 1.0
+          }
+        ],
+        "ConcreteChunks": [
+          {
+            "model": "models/props_debris/concrete_chunk08a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk09a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk03a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk07a.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/props_debris/concrete_chunk02a.iqm",
+            "weight": 1.0
+          }
+        ],
+        "MetalChunks": [
+          {
+            "model": "models/gibs/metal_gib1.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib2.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib3.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib4.iqm",
+            "weight": 1.0
+          },
+          {
+            "model": "models/gibs/metal_gib5.iqm",
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    "phx": {
+      "file": "scripts/propdata/phx.txt",
+      "classes": {
+        "Tire.break": {
+          "base": "Metal.Base",
+          "health": 50,
+          "breakable": true,
+          "damage_modifiers": {},
+          "breakable_model": null,
+          "breakable_count": 3,
+          "breakable_skin": null,
+          "debris": [],
+          "properties": {},
+          "source": "phx"
+        },
+        "Glass.Break": {
+          "base": "Glass.Base",
+          "health": 5,
+          "breakable": true,
+          "damage_modifiers": {},
+          "breakable_model": "GlassChunks",
+          "breakable_count": 5,
+          "breakable_skin": null,
+          "debris": [
+            {
+              "model": "models/gibs/glass_shard01.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/glass_shard02.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/glass_shard03.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/glass_shard04.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/glass_shard05.iqm",
+              "weight": 1.0
+            },
+            {
+              "model": "models/gibs/glass_shard06.iqm",
+              "weight": 1.0
+            }
+          ],
+          "properties": {},
+          "source": "phx"
+        }
+      },
+      "debris_groups": {}
+    }
+  },
+  "debris_groups": {
+    "WoodChunks": [
+      {
+        "model": "models/gibs/wood_gib01e.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/wood_gib01d.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/wood_gib01c.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/wood_gib01b.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/wood_gib01a.iqm",
+        "weight": 1.0
+      }
+    ],
+    "GlassChunks": [
+      {
+        "model": "models/gibs/glass_shard01.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/glass_shard02.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/glass_shard03.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/glass_shard04.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/glass_shard05.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/glass_shard06.iqm",
+        "weight": 1.0
+      }
+    ],
+    "ConcreteChunks": [
+      {
+        "model": "models/props_debris/concrete_chunk08a.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/props_debris/concrete_chunk09a.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/props_debris/concrete_chunk03a.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/props_debris/concrete_chunk07a.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/props_debris/concrete_chunk02a.iqm",
+        "weight": 1.0
+      }
+    ],
+    "MetalChunks": [
+      {
+        "model": "models/gibs/metal_gib1.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/metal_gib2.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/metal_gib3.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/metal_gib4.iqm",
+        "weight": 1.0
+      },
+      {
+        "model": "models/gibs/metal_gib5.iqm",
+        "weight": 1.0
+      }
+    ],
+    "ComputerGibs": [
+      {
+        "model": "models/computergibs.iqm",
+        "weight": 1.0
+      }
+    ],
+    "FleshGibs": [
+      {
+        "model": "models/fleshgibs.iqm",
+        "weight": 1.0
+      }
+    ],
+    "CeilingTile": [
+      {
+        "model": "models/ceilinggibs.iqm",
+        "weight": 1.0
+      }
+    ],
+    "WebGibs": [
+      {
+        "model": "models/webgibs.iqm",
+        "weight": 1.0
+      }
+    ],
+    "CinderBlocks": [
+      {
+        "model": "models/cindergibs.iqm",
+        "weight": 1.0
+      }
+    ]
+  }
+}

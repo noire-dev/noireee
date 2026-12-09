@@ -25,7 +25,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include "../qcommon/qcommon.h"
 #include "../game/g_public.h"
 #include "../game/bg_public.h"
-#include "../bullet3-3.25/bt_wrapper.h"
+#include "../thirdparty/bullet3-3.25/bt_wrapper.h"
 
 //=============================================================================
 

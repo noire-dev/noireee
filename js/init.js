@@ -37,6 +37,33 @@ const vm = {
     gapiSpawnString: vmCount += 1,
     gapiSpawnVector: vmCount += 1,
     gapiNPCSpawn: vmCount += 1,
+    gapiPropSpawn: vmCount += 1,
+    gapiPhysGetPosition: vmCount += 1,
+    gapiPhysSetPosition: vmCount += 1,
+    gapiPhysGetAngles: vmCount += 1,
+    gapiPhysSetAngles: vmCount += 1,
+    gapiPhysGetLinearVelocity: vmCount += 1,
+    gapiPhysSetLinearVelocity: vmCount += 1,
+    gapiPhysGetAngularVelocity: vmCount += 1,
+    gapiPhysSetAngularVelocity: vmCount += 1,
+    gapiPhysApplyCentralForce: vmCount += 1,
+    gapiPhysApplyForceAtPosition: vmCount += 1,
+    gapiPhysApplyTorque: vmCount += 1,
+    gapiPhysFreeze: vmCount += 1,
+    gapiPhysUnfreeze: vmCount += 1,
+    gapiPhysIsSleeping: vmCount += 1,
+    gapiPhysGetAABBMin: vmCount += 1,
+    gapiPhysGetAABBMax: vmCount += 1,
+    gapiPhysWeld: vmCount += 1,
+    gapiPhysSetMass: vmCount += 1,
+    gapiEntitySetHealth: vmCount += 1,
+    gapiPhysCreateShape: vmCount += 1,
+    gapiPhysDeleteObject: vmCount += 1,
+    gapiPhysCreateModel: vmCount += 1,
+    gapiPhysCreateCapsule: vmCount += 1,
+    gapiPhysCreateConeTwist: vmCount += 1,
+    gapiPhysIgnoreCollisionGroup: vmCount += 1,
+    gapiPhysGetWaterSample: vmCount += 1,
 
     // cgame.vm + ui.vm
     apiCGUI: vmCount += 1,
@@ -124,6 +151,7 @@ openjs.file("js/cvar");
 openjs.file("js/gamemode"); // game mode registry; IDs are assigned in registration order
 openjs.folder("js/gamemodes", "gamemodes"); // built-in and add-on game modes
 openjs.file("js/translation");
+openjs.file("js/vectors"); // shared Vector3 / Vector4 value types for all JS APIs
 openjs.file("js/api");
 openjs.file("js/color");
 openjs.file("js/command");
@@ -148,6 +176,7 @@ openjs.file("js/spawn");
 openjs.file("js/cg");
 openjs.file("js/hud/" + cvar.string("hud.module"));
 openjs.file("js/game");
+openjs.file("js/props"); // model CFG, material overrides and debris definitions
 openjs.file("js/gameMain");
 openjs.file("js/spawnlist");
 openjs.folder("js/spawnmenu/tabs", "spawnmenuTabs"); // built-in Spawn Menu tabs, each self-registers

@@ -3,8 +3,9 @@
 #ifndef __JAVASCRIPT_H
 #define __JAVASCRIPT_H
 
-#define MAX_JS_ARGS 16
-#define MAX_JS_STRINGSIZE 256
+#include <stddef.h>
+#include "js_types.h"
+
 #define GETVMCONTEXT 1000
 #define VMCALL 1001
 
@@ -60,6 +61,33 @@ typedef enum {
 	VM_GAPISPAWNSTRING,
 	VM_GAPISPAWNVECTOR,
 	VM_GAPINPCSPAWN,
+	VM_GAPIPROPSPAWN,
+	VM_GAPIPHYSGETPOSITION,
+	VM_GAPIPHYSSETPOSITION,
+	VM_GAPIPHYSGETANGLES,
+	VM_GAPIPHYSSETANGLES,
+	VM_GAPIPHYSGETLINEARVELOCITY,
+	VM_GAPIPHYSSETLINEARVELOCITY,
+	VM_GAPIPHYSGETANGULARVELOCITY,
+	VM_GAPIPHYSSETANGULARVELOCITY,
+	VM_GAPIPHYSCENTRALFORCE,
+	VM_GAPIPHYSFORCEATPOSITION,
+	VM_GAPIPHYSTORQUE,
+	VM_GAPIPHYSFREEZE,
+	VM_GAPIPHYSUNFREEZE,
+	VM_GAPIPHYSISSLEEPING,
+	VM_GAPIPHYSGETAABBMINS,
+	VM_GAPIPHYSGETAABBMAXS,
+	VM_GAPIPHYSWELD,
+	VM_GAPIPHYSSETMASS,
+	VM_GAPIENTITYSETHEALTH,
+	VM_GAPIPHYSCREATESHAPE,
+	VM_GAPIPHYSDELETEOBJECT,
+	VM_GAPIPHYSCREATEMODEL,
+	VM_GAPIPHYSCREATECAPSULE,
+	VM_GAPIPHYSCREATECONETWIST,
+	VM_GAPIPHYSIGNORECOLLISIONGROUP,
+	VM_GAPIPHYSGETWATERSAMPLE,
 
 	// cgame.vm + ui.vm
 	VM_APICGUI,
@@ -103,28 +131,11 @@ typedef enum {
 
 void VMCall(int func_id);
 
-typedef enum { JS_TYPE_NONE, JS_TYPE_INT, JS_TYPE_FLOAT, JS_TYPE_STRING } js_type_t;
-
-typedef struct {
-	int i;
-	float f;
-	char s[MAX_JS_STRINGSIZE];
-} js_value_t;
-
-typedef struct {
-	js_type_t t[MAX_JS_ARGS];
-	js_value_t v[MAX_JS_ARGS];
-} js_args_t;
-
-typedef struct {
-	js_type_t t;
-	js_value_t v;
-} js_result_t;
-
+#if defined(GAME) || defined(CGAME) || defined(UI)
 void JS_StackClean(void);
 void JS_Function(int func_id);
 
-// JS Functions
+// VM-side JS callbacks and shared argument storage.
 void JS_ShellInit(void);
 void JS_ShellDraw(void);
 void JS_ShellKey(int key, int windowID);
@@ -142,8 +153,7 @@ void JS_ItemInit(int vmIndex);
 void JS_WeaponInit(int vmIndex);
 int JS_CommandRun(int clientNum);
 int JS_SpawnUse(char* classname);
-void JS_HookRun(char* hookName, int arg1, int arg2, int arg3);
-
+void JS_HookRun(const char* hookName, const js_type_t* types, const js_value_t* values, size_t count);
 void JS_SystemInit(int vmIndex);
 
 extern js_args_t vmargs;
@@ -151,11 +161,15 @@ extern js_result_t vmresult;
 extern js_args_t jsargs;
 extern js_result_t jsresult;
 
-// Engine Calls
-void VMContext(js_args_t* args, js_result_t* result);
+// VM-side syscall wrappers.
 bool JSOpenFile(const char* filename);
-void JSLoadScripts(const char* path, const char* name);
 bool JSEval(const char* code, js_result_t* result);
+#endif
+
+// Shared engine/QVM bridge declarations. Engine-side variants of JSOpenFile and
+// JSEval are declared by js_local.h and intentionally have different signatures.
+void VMContext(js_args_t* args, js_result_t* result);
+void JSLoadScripts(const char* path, const char* name);
 bool JSCall(int id, js_args_t* args, js_result_t* result);
 
 #endif

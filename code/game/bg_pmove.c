@@ -745,6 +745,13 @@ Returns an event number appropriate for the groundsurface
 ================
 */
 static int PM_FootstepForSurface(void) {
+	// Bullet props do not have BSP surface flags. Their compact material ID is
+	// supplied by the Game/CGame callback and shares the footstep event order.
+	if(pm->entityPhysicsMaterial) {
+		int materialID = pm->entityPhysicsMaterial(pml.groundTrace.entityNum);
+		if(materialID >= 0 && materialID < 15)
+			return EV_FOOTSTEP_CHAINLINK + materialID;
+	}
 	if(pml.groundTrace.surfaceFlags & SURF_CHAINLINK) return EV_FOOTSTEP_CHAINLINK;
 	if(pml.groundTrace.surfaceFlags & SURF_CONCRETE) return EV_FOOTSTEP_CONCRETE;
 	if(pml.groundTrace.surfaceFlags & SURF_DIRT) return EV_FOOTSTEP_DIRT;

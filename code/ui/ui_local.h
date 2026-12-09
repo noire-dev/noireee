@@ -3,9 +3,6 @@
 #ifndef __UI_LOCAL_H__
 #define __UI_LOCAL_H__
 
-#define MAX_JS_ARGS 16
-#define MAX_JS_STRINGSIZE 256
-
 #include "../qcommon/q_shared.h"
 #include "../renderercommon/tr_types.h"
 #include "../qcommon/vm_sharedsyscalls.h"

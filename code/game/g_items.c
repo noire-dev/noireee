@@ -125,7 +125,14 @@ void Touch_Item(gentity_t* ent, gentity_t* other, trace_t* trace) {
 	if(!respawn) return;
 
 	// js hook: itemPickup(player, itemID)
-	JS_HookRun("itemPickup", other->s.number, ITEM_INDEX(ent->item), 0);
+	{
+		js_type_t types[] = { JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT };
+		js_value_t values[3] = {0};
+		values[0].i = other->s.number;
+		values[1].i = ITEM_INDEX(ent->item);
+		values[2].i = 0;
+		JS_HookRun("itemPickup", types, values, 3);
+	}
 
 	G_AddPredictableEvent(other, EV_ITEM_PICKUP, ent->s.modelindex2);
 

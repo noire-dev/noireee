@@ -79,7 +79,14 @@ void player_die(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, int 
 	// attacker is -1 when killed by the world (falling, lava, crush, ...)
 	hookKiller = killer;
 	if(hookKiller >= ENTITYNUM_WORLD) hookKiller = -1;
-	JS_HookRun("playerDeath", self->s.number, hookKiller, meansOfDeath);
+	{
+		js_type_t types[] = { JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT };
+		js_value_t values[3] = {0};
+		values[0].i = self->s.number;
+		values[1].i = hookKiller;
+		values[2].i = meansOfDeath;
+		JS_HookRun("playerDeath", types, values, 3);
+	}
 
 	if(G_RagdollModelOfPlayer(self->s.number, model, sizeof(model))) {
 		vec3_t origin;
@@ -263,7 +270,14 @@ void G_Damage(gentity_t* targ, gentity_t* inflictor, gentity_t* attacker, vec3_t
 		// victim is a player, npc or prop entity number, attacker is -1 for the world
 		hookAttacker = attacker->s.number;
 		if(hookAttacker >= ENTITYNUM_WORLD) hookAttacker = -1;
-		JS_HookRun("damage", targ->s.number, hookAttacker, mod);
+		{
+			js_type_t types[] = { JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT };
+			js_value_t values[3] = {0};
+			values[0].i = targ->s.number;
+			values[1].i = hookAttacker;
+			values[2].i = mod;
+			JS_HookRun("damage", types, values, 3);
+		}
 
 		if(targ->health <= 0) {
 			if(client) targ->flags |= FL_NO_KNOCKBACK;

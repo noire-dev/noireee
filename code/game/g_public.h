@@ -205,7 +205,8 @@ typedef enum {
 	PHYS_GETAABB,              // ( int entityID, vec3_t mins, vec3_t maxs ); world-space bounds
 	PHYS_APPLYFORCEATPOSITION, // ( int entityID, force xyz, world position xyz ); distributed buoyancy
 		PHYS_GETWATERSAMPLES,      // ( int entityID, float *points[225][4], vec3_t localMins, vec3_t localMaxs )
-		PHYS_APPLYTORQUE,          // ( int entityID, torque xyz ); game-side buoyancy/righting torque
+	PHYS_APPLYTORQUE,          // ( int entityID, torque xyz ); game-side buoyancy/righting torque
+	PHYS_SETMASS,              // ( int entityID, float mass ); update Bullet mass and local inertia
 	G_LOCATE_RAGDOLL_DATA,     // ( ragdollState_t *states, int numStates );
 	// the game tells the server where its ragdollState[] array is, so snapshots can send it
 	G_RAGDOLL_LOADSKELETON,    // bool ( const char *modelPath, const char *animPath, int frame, ragdollSkeleton_t *out );

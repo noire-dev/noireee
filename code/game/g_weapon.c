@@ -360,7 +360,14 @@ static void Missile_Fire(gentity_t* ent, int weapon) {
 // Fire Weapon
 void FireWeapon(gentity_t* ent) {
 	// js hook: weaponFire(player, weaponID)
-	JS_HookRun("weaponFire", ent->s.number, ent->s.weapon, 0);
+	{
+		js_type_t types[] = { JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT };
+		js_value_t values[3] = {0};
+		values[0].i = ent->s.number;
+		values[1].i = ent->s.weapon;
+		values[2].i = 0;
+		JS_HookRun("weaponFire", types, values, 3);
+	}
 
 	// set aiming directions
 	AngleVectors(ent->client->ps.viewangles, forward, right, up);

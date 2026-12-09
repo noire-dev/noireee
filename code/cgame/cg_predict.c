@@ -34,6 +34,17 @@ static bool CG_EntityIsPhysics(int entityNum) {
 	return cg_entities[entityNum].currentState.eType == ET_PHYSICS;
 }
 
+static int CG_EntityPhysicsMaterial(int entityNum) {
+	const entityState_t* state;
+	int encoded;
+	if(entityNum < 0 || entityNum >= ENTITYNUM_MAX_NORMAL) return -1;
+	state = &cg_entities[entityNum].currentState;
+	if(state->eType != ET_PHYSICS) return -1;
+	encoded = state->generic1; // 0 = ordinary physics item; 1..15 = prop material ID + 1
+	if(encoded < 1 || encoded > 15) return -1;
+	return encoded - 1;
+}
+
 static int cg_numSolidEntities;
 static centity_t* cg_solidEntities[MAX_ENTITIES_IN_SNAPSHOT];
 static int cg_numTriggerEntities;
@@ -371,6 +382,7 @@ void CG_PredictPlayerState(void) {
 	cg_pmove.trace = CG_Trace;
 	cg_pmove.pointcontents = CG_PointContents;
 	cg_pmove.entityIsPhysics = CG_EntityIsPhysics;
+	cg_pmove.entityPhysicsMaterial = CG_EntityPhysicsMaterial;
 	if(cg_pmove.ps->pm_type == PM_DEAD) {
 		cg_pmove.tracemask = MASK_PLAYERSOLID & ~CONTENTS_BODY;
 	} else {

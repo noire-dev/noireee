@@ -1,0 +1,5439 @@
+{
+  "version": 1,
+  "source": {
+    "surfaceproperties": "scripts/surfaceproperties.txt",
+    "sounds": "scripts/sounds/*.txt + game_sounds*.txt + npc_sounds*.txt"
+  },
+  "surfaceprops": {
+    "default": {
+      "name": "default",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "solidmetal": {
+      "name": "solidmetal",
+      "base": null,
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "metal_box": {
+      "name": "Metal_Box",
+      "base": "solidmetal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Metal_Box.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_box_impact_soft1.wav",
+            "sound/physics/metal/metal_box_impact_soft2.wav",
+            "sound/physics/metal/metal_box_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Metal_Box.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_box_impact_hard1.wav",
+            "sound/physics/metal/metal_box_impact_hard2.wav",
+            "sound/physics/metal/metal_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "metal": {
+      "name": "metal",
+      "base": "solidmetal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "metal_bouncy": {
+      "name": "metal_bouncy",
+      "base": "solidmetal",
+      "material": "metal",
+      "physics": {
+        "density": 10000.0,
+        "elasticity": 1000.0,
+        "friction": 0.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slipperymetal": {
+      "name": "slipperymetal",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.15,
+        "friction": 0.1,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "metalgrate": {
+      "name": "metalgrate",
+      "base": null,
+      "material": "metalgrate",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "G"
+      },
+      "sounds": {
+        "soft": {
+          "event": "MetalGrate.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_grate_impact_soft1.wav",
+            "sound/physics/metal/metal_grate_impact_soft2.wav",
+            "sound/physics/metal/metal_grate_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "MetalGrate.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_grate_impact_hard1.wav",
+            "sound/physics/metal/metal_grate_impact_hard2.wav",
+            "sound/physics/metal/metal_grate_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "metalvent": {
+      "name": "metalvent",
+      "base": "metal_box",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.04,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "V"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Metal_Box.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_box_impact_soft1.wav",
+            "sound/physics/metal/metal_box_impact_soft2.wav",
+            "sound/physics/metal/metal_box_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "MetalVent.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_sheet_impact_hard6.wav",
+            "sound/physics/metal/metal_sheet_impact_hard7.wav",
+            "sound/physics/metal/metal_sheet_impact_hard8.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "metalpanel": {
+      "name": "metalpanel",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "dirt": {
+      "name": "dirt",
+      "base": null,
+      "material": "dirt",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "mud": {
+      "name": "mud",
+      "base": "dirt",
+      "material": "mud",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.01,
+        "friction": 0.6,
+        "dampening": 6.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slipperyslime": {
+      "name": "slipperyslime",
+      "base": "dirt",
+      "material": "mud",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.01,
+        "friction": 0.1,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 0.7,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "grass": {
+      "name": "grass",
+      "base": "dirt",
+      "material": "grass",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "U"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "tile": {
+      "name": "tile",
+      "base": null,
+      "material": "tile",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.3,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.99,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "T"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "wood": {
+      "name": "Wood",
+      "base": null,
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_plank_impact_soft1.wav",
+            "sound/physics/wood/wood_box_impact_soft1.wav",
+            "sound/physics/wood/wood_solid_impact_soft2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_box_impact_hard1.wav",
+            "sound/physics/wood/wood_box_impact_hard2.wav",
+            "sound/physics/wood/wood_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break2.wav",
+            "sound/physics/wood/wood_plank_break3.wav",
+            "sound/physics/wood/wood_plank_break4.wav"
+          ]
+        }
+      }
+    },
+    "wood_lowdensity": {
+      "name": "Wood_lowdensity",
+      "base": "Wood",
+      "material": "wood",
+      "physics": {
+        "density": 300.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_plank_impact_soft1.wav",
+            "sound/physics/wood/wood_box_impact_soft1.wav",
+            "sound/physics/wood/wood_solid_impact_soft2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_box_impact_hard1.wav",
+            "sound/physics/wood/wood_box_impact_hard2.wav",
+            "sound/physics/wood/wood_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break2.wav",
+            "sound/physics/wood/wood_plank_break3.wav",
+            "sound/physics/wood/wood_plank_break4.wav"
+          ]
+        }
+      }
+    },
+    "wood_box": {
+      "name": "Wood_Box",
+      "base": "Wood",
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood_Box.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_box_impact_soft1.wav",
+            "sound/physics/wood/wood_box_impact_soft2.wav",
+            "sound/physics/wood/wood_box_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood_Box.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_box_impact_hard4.wav",
+            "sound/physics/wood/wood_box_impact_hard5.wav",
+            "sound/physics/wood/wood_box_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood_Box.Break",
+          "files": [
+            "sound/physics/wood/wood_box_break1.wav",
+            "sound/physics/wood/wood_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "wood_crate": {
+      "name": "Wood_Crate",
+      "base": "Wood",
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood_Crate.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_crate_impact_soft1.wav",
+            "sound/physics/wood/wood_crate_impact_soft2.wav",
+            "sound/physics/wood/wood_crate_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood_Crate.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_crate_impact_hard4.wav",
+            "sound/physics/wood/wood_crate_impact_hard5.wav",
+            "sound/physics/wood/wood_panel_impact_hard1.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood_Crate.Break",
+          "files": [
+            "sound/physics/wood/wood_crate_break1.wav",
+            "sound/physics/wood/wood_crate_break2.wav",
+            "sound/physics/wood/wood_crate_break3.wav",
+            "sound/physics/wood/wood_crate_break4.wav",
+            "sound/physics/wood/wood_crate_break5.wav"
+          ]
+        }
+      }
+    },
+    "wood_plank": {
+      "name": "Wood_Plank",
+      "base": "Wood_Box",
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood_Plank.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_plank_impact_soft1.wav",
+            "sound/physics/wood/wood_plank_impact_soft2.wav",
+            "sound/physics/wood/wood_plank_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood_Plank.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_plank_impact_hard1.wav",
+            "sound/physics/wood/wood_plank_impact_hard2.wav",
+            "sound/physics/wood/wood_plank_impact_hard3.wav",
+            "sound/physics/wood/wood_plank_impact_hard4.wav",
+            "sound/physics/wood/wood_plank_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood_Plank.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break1.wav",
+            "sound/physics/wood/wood_plank_break2.wav",
+            "sound/physics/wood/wood_plank_break3.wav",
+            "sound/physics/wood/wood_plank_break4.wav"
+          ]
+        }
+      }
+    },
+    "wood_solid": {
+      "name": "Wood_Solid",
+      "base": "Wood",
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood_Solid.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_solid_impact_soft1.wav",
+            "sound/physics/wood/wood_solid_impact_soft2.wav",
+            "sound/physics/wood/wood_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood_Solid.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_solid_impact_hard1.wav",
+            "sound/physics/wood/wood_solid_impact_hard2.wav",
+            "sound/physics/wood/wood_solid_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood_Solid.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break1.wav",
+            "sound/physics/wood/wood_plank_break3.wav"
+          ]
+        }
+      }
+    },
+    "wood_furniture": {
+      "name": "Wood_Furniture",
+      "base": "Wood_Box",
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood_Furniture.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_furniture_impact_soft1.wav",
+            "sound/physics/wood/wood_furniture_impact_soft2.wav",
+            "sound/physics/wood/wood_furniture_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood_Box.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_box_impact_hard4.wav",
+            "sound/physics/wood/wood_box_impact_hard5.wav",
+            "sound/physics/wood/wood_box_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood_Furniture.Break",
+          "files": [
+            "sound/physics/wood/wood_furniture_break1.wav",
+            "sound/physics/wood/wood_furniture_break2.wav"
+          ]
+        }
+      }
+    },
+    "wood_panel": {
+      "name": "Wood_Panel",
+      "base": "Wood_Crate",
+      "material": "woodpanel",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 1.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood_Panel.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_box_impact_soft1.wav",
+            "sound/physics/wood/wood_crate_impact_soft2.wav",
+            "sound/physics/wood/wood_box_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood_Panel.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_crate_impact_hard2.wav",
+            "sound/physics/wood/wood_crate_impact_hard3.wav",
+            "sound/physics/wood/wood_panel_impact_hard1.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood_Panel.Break",
+          "files": [
+            "sound/physics/wood/wood_panel_break1.wav",
+            "sound/physics/wood/wood_box_break1.wav"
+          ]
+        }
+      }
+    },
+    "water": {
+      "name": "water",
+      "base": null,
+      "material": "slosh",
+      "physics": {
+        "density": 1000.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "S"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Water.ImpactSoft",
+          "files": [
+            "sound/physics/surfaces/underwater_impact_bullet1.wav",
+            "sound/physics/surfaces/underwater_impact_bullet2.wav",
+            "sound/physics/surfaces/underwater_impact_bullet3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Water.ImpactHard",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slime": {
+      "name": "slime",
+      "base": null,
+      "material": "slosh",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.1,
+        "friction": 0.9,
+        "dampening": 200.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "S"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "quicksand": {
+      "name": "quicksand",
+      "base": null,
+      "material": "sand",
+      "physics": {
+        "density": 600.0,
+        "elasticity": 2.0,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "N"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "wade": {
+      "name": "wade",
+      "base": "water",
+      "material": "slosh",
+      "physics": {
+        "density": 1000.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "X"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Water.ImpactSoft",
+          "files": [
+            "sound/physics/surfaces/underwater_impact_bullet1.wav",
+            "sound/physics/surfaces/underwater_impact_bullet2.wav",
+            "sound/physics/surfaces/underwater_impact_bullet3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Water.ImpactHard",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "ladder": {
+      "name": "ladder",
+      "base": "metal",
+      "material": "ladder",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 1.0,
+        "gamematerial": "X"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "woodladder": {
+      "name": "woodladder",
+      "base": "wood",
+      "material": "ladder",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 1.0,
+        "gamematerial": "X"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_plank_impact_soft1.wav",
+            "sound/physics/wood/wood_box_impact_soft1.wav",
+            "sound/physics/wood/wood_solid_impact_soft2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_box_impact_hard1.wav",
+            "sound/physics/wood/wood_box_impact_hard2.wav",
+            "sound/physics/wood/wood_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break2.wav",
+            "sound/physics/wood/wood_plank_break3.wav",
+            "sound/physics/wood/wood_plank_break4.wav"
+          ]
+        }
+      }
+    },
+    "glass": {
+      "name": "glass",
+      "base": null,
+      "material": "tile",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.2,
+        "friction": 0.5,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "Y"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Glass.ImpactSoft",
+          "files": [
+            "sound/physics/glass/glass_sheet_impact_soft1.wav",
+            "sound/physics/glass/glass_sheet_impact_soft2.wav",
+            "sound/physics/glass/glass_sheet_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Glass.ImpactHard",
+          "files": [
+            "sound/physics/glass/glass_sheet_impact_hard1.wav",
+            "sound/physics/glass/glass_sheet_impact_hard2.wav",
+            "sound/physics/glass/glass_sheet_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Glass.Break",
+          "files": [
+            "sound/physics/glass/glass_sheet_break1.wav",
+            "sound/physics/glass/glass_sheet_break2.wav",
+            "sound/physics/glass/glass_sheet_break3.wav"
+          ]
+        }
+      }
+    },
+    "computer": {
+      "name": "computer",
+      "base": "metal_box",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "P"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Computer.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_computer_impact_soft1.wav",
+            "sound/physics/metal/metal_computer_impact_soft2.wav",
+            "sound/physics/metal/metal_computer_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Computer.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_computer_impact_hard1.wav",
+            "sound/physics/metal/metal_computer_impact_hard2.wav",
+            "sound/physics/metal/metal_computer_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "concrete": {
+      "name": "concrete",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Concrete.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/concrete_impact_soft1.wav",
+            "sound/physics/concrete/concrete_impact_soft2.wav",
+            "sound/physics/concrete/concrete_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Concrete.ImpactHard",
+          "files": [
+            "sound/physics/concrete/concrete_impact_hard1.wav",
+            "sound/physics/concrete/concrete_impact_hard2.wav",
+            "sound/physics/concrete/concrete_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "rock": {
+      "name": "rock",
+      "base": "concrete",
+      "material": "concrete",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rock.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/rock_impact_soft1.wav",
+            "sound/physics/concrete/rock_impact_soft2.wav",
+            "sound/physics/concrete/rock_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rock.ImpactHard",
+          "files": [
+            "sound/physics/concrete/rock_impact_hard4.wav",
+            "sound/physics/concrete/rock_impact_hard5.wav",
+            "sound/physics/concrete/rock_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "porcelain": {
+      "name": "porcelain",
+      "base": "rock",
+      "material": "concrete",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rock.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/rock_impact_soft1.wav",
+            "sound/physics/concrete/rock_impact_soft2.wav",
+            "sound/physics/concrete/rock_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rock.ImpactHard",
+          "files": [
+            "sound/physics/concrete/rock_impact_hard4.wav",
+            "sound/physics/concrete/rock_impact_hard5.wav",
+            "sound/physics/concrete/rock_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "boulder": {
+      "name": "boulder",
+      "base": "rock",
+      "material": "concrete",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Boulder.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/rock_impact_hard1.wav",
+            "sound/physics/concrete/rock_impact_hard2.wav",
+            "sound/physics/concrete/rock_impact_hard3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Boulder.ImpactHard",
+          "files": [
+            "sound/physics/concrete/boulder_impact_hard1.wav",
+            "sound/physics/concrete/boulder_impact_hard2.wav",
+            "sound/physics/concrete/boulder_impact_hard3.wav",
+            "sound/physics/concrete/boulder_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "gravel": {
+      "name": "gravel",
+      "base": "rock",
+      "material": "gravel",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.6,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rock.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/rock_impact_soft1.wav",
+            "sound/physics/concrete/rock_impact_soft2.wav",
+            "sound/physics/concrete/rock_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rock.ImpactHard",
+          "files": [
+            "sound/physics/concrete/rock_impact_hard4.wav",
+            "sound/physics/concrete/rock_impact_hard5.wav",
+            "sound/physics/concrete/rock_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "brick": {
+      "name": "brick",
+      "base": "rock",
+      "material": "concrete",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rock.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/rock_impact_soft1.wav",
+            "sound/physics/concrete/rock_impact_soft2.wav",
+            "sound/physics/concrete/rock_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rock.ImpactHard",
+          "files": [
+            "sound/physics/concrete/rock_impact_hard4.wav",
+            "sound/physics/concrete/rock_impact_hard5.wav",
+            "sound/physics/concrete/rock_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "concrete_block": {
+      "name": "concrete_block",
+      "base": "concrete",
+      "material": "concrete",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Concrete.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/concrete_impact_soft1.wav",
+            "sound/physics/concrete/concrete_impact_soft2.wav",
+            "sound/physics/concrete/concrete_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Concrete_Block.ImpactHard",
+          "files": [
+            "sound/physics/concrete/concrete_block_impact_hard1.wav",
+            "sound/physics/concrete/concrete_block_impact_hard2.wav",
+            "sound/physics/concrete/concrete_block_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "chainlink": {
+      "name": "chainlink",
+      "base": null,
+      "material": "chainlink",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "G"
+      },
+      "sounds": {
+        "soft": {
+          "event": "ChainLink.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_chainlink_impact_soft1.wav",
+            "sound/physics/metal/metal_chainlink_impact_soft2.wav",
+            "sound/physics/metal/metal_chainlink_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "ChainLink.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_chainlink_impact_hard1.wav",
+            "sound/physics/metal/metal_chainlink_impact_hard2.wav",
+            "sound/physics/metal/metal_chainlink_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "chain": {
+      "name": "chain",
+      "base": "chainlink",
+      "material": "chainlink",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "G"
+      },
+      "sounds": {
+        "soft": {
+          "event": "ChainLink.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_chainlink_impact_soft1.wav",
+            "sound/physics/metal/metal_chainlink_impact_soft2.wav",
+            "sound/physics/metal/metal_chainlink_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "ChainLink.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_chainlink_impact_hard1.wav",
+            "sound/physics/metal/metal_chainlink_impact_hard2.wav",
+            "sound/physics/metal/metal_chainlink_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "flesh": {
+      "name": "flesh",
+      "base": null,
+      "material": "slosh",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "F"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Flesh.ImpactSoft",
+          "files": [
+            "sound/physics/body/body_medium_impact_soft1.wav",
+            "sound/physics/body/body_medium_impact_soft2.wav",
+            "sound/physics/body/body_medium_impact_soft5.wav",
+            "sound/physics/body/body_medium_impact_soft6.wav",
+            "sound/physics/body/body_medium_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Flesh.ImpactHard",
+          "files": [
+            "sound/physics/body/body_medium_impact_hard1.wav",
+            "sound/physics/body/body_medium_impact_hard2.wav",
+            "sound/physics/body/body_medium_impact_hard3.wav",
+            "sound/physics/body/body_medium_impact_hard4.wav",
+            "sound/physics/body/body_medium_impact_hard5.wav",
+            "sound/physics/body/body_medium_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": "Flesh.Break",
+          "files": [
+            "sound/physics/body/body_medium_break2.wav",
+            "sound/physics/body/body_medium_break3.wav",
+            "sound/physics/body/body_medium_break4.wav"
+          ]
+        }
+      }
+    },
+    "bloodyflesh": {
+      "name": "bloodyflesh",
+      "base": "flesh",
+      "material": "slosh",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "B"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Flesh.ImpactSoft",
+          "files": [
+            "sound/physics/body/body_medium_impact_soft1.wav",
+            "sound/physics/body/body_medium_impact_soft2.wav",
+            "sound/physics/body/body_medium_impact_soft5.wav",
+            "sound/physics/body/body_medium_impact_soft6.wav",
+            "sound/physics/body/body_medium_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Flesh_Bloody.ImpactHard",
+          "files": [
+            "sound/physics/flesh/flesh_squishy_impact_hard1.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard2.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard3.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Flesh.Break",
+          "files": [
+            "sound/physics/body/body_medium_break2.wav",
+            "sound/physics/body/body_medium_break3.wav",
+            "sound/physics/body/body_medium_break4.wav"
+          ]
+        }
+      }
+    },
+    "alienflesh": {
+      "name": "alienflesh",
+      "base": "flesh",
+      "material": "slosh",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "H"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Flesh.ImpactSoft",
+          "files": [
+            "sound/physics/body/body_medium_impact_soft1.wav",
+            "sound/physics/body/body_medium_impact_soft2.wav",
+            "sound/physics/body/body_medium_impact_soft5.wav",
+            "sound/physics/body/body_medium_impact_soft6.wav",
+            "sound/physics/body/body_medium_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Flesh.ImpactHard",
+          "files": [
+            "sound/physics/body/body_medium_impact_hard1.wav",
+            "sound/physics/body/body_medium_impact_hard2.wav",
+            "sound/physics/body/body_medium_impact_hard3.wav",
+            "sound/physics/body/body_medium_impact_hard4.wav",
+            "sound/physics/body/body_medium_impact_hard5.wav",
+            "sound/physics/body/body_medium_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": "Flesh.Break",
+          "files": [
+            "sound/physics/body/body_medium_break2.wav",
+            "sound/physics/body/body_medium_break3.wav",
+            "sound/physics/body/body_medium_break4.wav"
+          ]
+        }
+      }
+    },
+    "armorflesh": {
+      "name": "armorflesh",
+      "base": "flesh",
+      "material": "slosh",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Flesh.ImpactSoft",
+          "files": [
+            "sound/physics/body/body_medium_impact_soft1.wav",
+            "sound/physics/body/body_medium_impact_soft2.wav",
+            "sound/physics/body/body_medium_impact_soft5.wav",
+            "sound/physics/body/body_medium_impact_soft6.wav",
+            "sound/physics/body/body_medium_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Flesh.ImpactHard",
+          "files": [
+            "sound/physics/body/body_medium_impact_hard1.wav",
+            "sound/physics/body/body_medium_impact_hard2.wav",
+            "sound/physics/body/body_medium_impact_hard3.wav",
+            "sound/physics/body/body_medium_impact_hard4.wav",
+            "sound/physics/body/body_medium_impact_hard5.wav",
+            "sound/physics/body/body_medium_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": "Flesh.Break",
+          "files": [
+            "sound/physics/body/body_medium_break2.wav",
+            "sound/physics/body/body_medium_break3.wav",
+            "sound/physics/body/body_medium_break4.wav"
+          ]
+        }
+      }
+    },
+    "watermelon": {
+      "name": "watermelon",
+      "base": null,
+      "material": "slosh",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Watermelon.Impact",
+          "files": [
+            "sound/physics/flesh/flesh_squishy_impact_hard1.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard2.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard3.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Watermelon.Impact",
+          "files": [
+            "sound/physics/flesh/flesh_squishy_impact_hard1.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard2.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard3.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "snow": {
+      "name": "snow",
+      "base": "dirt",
+      "material": "sand",
+      "physics": {
+        "density": 800.0,
+        "elasticity": 0.01,
+        "friction": 0.6,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "J"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "ice": {
+      "name": "ice",
+      "base": null,
+      "material": "tile",
+      "physics": {
+        "density": 917.0,
+        "elasticity": 0.1,
+        "friction": 0.1,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "carpet": {
+      "name": "carpet",
+      "base": "dirt",
+      "material": "dirt",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Carpet.Impact",
+          "files": []
+        },
+        "hard": {
+          "event": "Carpet.Impact",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "plaster": {
+      "name": "plaster",
+      "base": "dirt",
+      "material": "dirt",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.5,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "drywall.ImpactSoft",
+          "files": [
+            "sound/physics/plaster/drywall_impact_soft1.wav",
+            "sound/physics/plaster/drywall_impact_soft2.wav",
+            "sound/physics/plaster/drywall_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "drywall.ImpactHard",
+          "files": [
+            "sound/physics/plaster/drywall_impact_hard1.wav",
+            "sound/physics/plaster/drywall_impact_hard2.wav",
+            "sound/physics/plaster/drywall_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Cardboard.Break",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_break1.wav",
+            "sound/physics/cardboard/cardboard_box_break2.wav",
+            "sound/physics/cardboard/cardboard_box_break3.wav"
+          ]
+        }
+      }
+    },
+    "cardboard": {
+      "name": "cardboard",
+      "base": "dirt",
+      "material": "dirt",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Cardboard.ImpactSoft",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_impact_soft1.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft2.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft3.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft4.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft5.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft6.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Cardboard.ImpactHard",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_impact_hard1.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard2.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard3.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard4.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard5.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard6.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard7.wav"
+          ]
+        },
+        "break": {
+          "event": "Cardboard.Break",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_break1.wav",
+            "sound/physics/cardboard/cardboard_box_break2.wav",
+            "sound/physics/cardboard/cardboard_box_break3.wav"
+          ]
+        }
+      }
+    },
+    "plastic_barrel": {
+      "name": "plastic_barrel",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "L"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Plastic_Barrel.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_impact_soft1.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft2.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft3.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft4.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft5.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft6.wav"
+          ]
+        },
+        "hard": {
+          "event": "Plastic_Barrel.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_impact_hard1.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard2.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard3.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Plastic_Barrel.Break",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_break1.wav",
+            "sound/physics/plastic/plastic_barrel_break2.wav"
+          ]
+        }
+      }
+    },
+    "plastic_box": {
+      "name": "Plastic_Box",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "L"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Plastic_Box.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft1.wav",
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Plastic_Box.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav",
+            "sound/physics/plastic/plastic_box_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Plastic_Box.Break",
+          "files": [
+            "sound/physics/plastic/plastic_box_break1.wav",
+            "sound/physics/plastic/plastic_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "plastic": {
+      "name": "plastic",
+      "base": "Plastic_Box",
+      "material": "concrete",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "L"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Plastic_Box.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft1.wav",
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Plastic_Box.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav",
+            "sound/physics/plastic/plastic_box_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Plastic_Box.Break",
+          "files": [
+            "sound/physics/plastic/plastic_box_break1.wav",
+            "sound/physics/plastic/plastic_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "item": {
+      "name": "item",
+      "base": "Plastic_Box",
+      "material": "metal",
+      "physics": {
+        "density": 600.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "L"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Plastic_Box.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft1.wav",
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Plastic_Box.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav",
+            "sound/physics/plastic/plastic_box_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Plastic_Box.Break",
+          "files": [
+            "sound/physics/plastic/plastic_box_break1.wav",
+            "sound/physics/plastic/plastic_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "floatingstandable": {
+      "name": "floatingstandable",
+      "base": "dirt",
+      "material": "dirt",
+      "physics": {
+        "density": 800.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "sand": {
+      "name": "sand",
+      "base": "dirt",
+      "material": "sand",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "N"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "rubber": {
+      "name": "rubber",
+      "base": "dirt",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "rubbertire": {
+      "name": "rubbertire",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 1.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "jeeptire": {
+      "name": "jeeptire",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 1.337,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slidingrubbertire": {
+      "name": "slidingrubbertire",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 0.2,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "brakingrubbertire": {
+      "name": "brakingrubbertire",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 0.6,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slidingrubbertire_front": {
+      "name": "slidingrubbertire_front",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 0.2,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slidingrubbertire_rear": {
+      "name": "slidingrubbertire_rear",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 0.2,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "glassbottle": {
+      "name": "glassbottle",
+      "base": "glass",
+      "material": "tile",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.3,
+        "friction": 0.4,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "Y"
+      },
+      "sounds": {
+        "soft": {
+          "event": "GlassBottle.ImpactSoft",
+          "files": [
+            "sound/physics/glass/glass_impact_soft1.wav",
+            "sound/physics/glass/glass_impact_soft2.wav",
+            "sound/physics/glass/glass_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "GlassBottle.ImpactHard",
+          "files": [
+            "sound/physics/glass/glass_bottle_impact_hard1.wav",
+            "sound/physics/glass/glass_bottle_impact_hard2.wav",
+            "sound/physics/glass/glass_bottle_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "GlassBottle.Break",
+          "files": [
+            "sound/physics/glass/glass_bottle_break1.wav",
+            "sound/physics/glass/glass_bottle_break2.wav"
+          ]
+        }
+      }
+    },
+    "pottery": {
+      "name": "pottery",
+      "base": "glassbottle",
+      "material": "tile",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.3,
+        "friction": 0.4,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "Y"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Pottery.ImpactSoft",
+          "files": [
+            "sound/physics/glass/glass_impact_soft1.wav",
+            "sound/physics/glass/glass_impact_soft2.wav",
+            "sound/physics/glass/glass_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Pottery.ImpactHard",
+          "files": [
+            "sound/physics/glass/glass_impact_hard1.wav",
+            "sound/physics/glass/glass_impact_hard2.wav",
+            "sound/physics/glass/glass_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Pottery.Break",
+          "files": [
+            "sound/physics/glass/glass_pottery_break1.wav",
+            "sound/physics/glass/glass_pottery_break2.wav",
+            "sound/physics/glass/glass_pottery_break3.wav"
+          ]
+        }
+      }
+    },
+    "grenade": {
+      "name": "grenade",
+      "base": "metalpanel",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.01,
+        "friction": 0.9,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.4,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Grenade.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_grenade_impact_soft1.wav",
+            "sound/physics/metal/metal_grenade_impact_soft2.wav",
+            "sound/physics/metal/metal_grenade_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Grenade.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_grenade_impact_hard1.wav",
+            "sound/physics/metal/metal_grenade_impact_hard2.wav",
+            "sound/physics/metal/metal_grenade_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "canister": {
+      "name": "canister",
+      "base": "metalpanel",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Canister.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_canister_impact_soft1.wav",
+            "sound/physics/metal/metal_canister_impact_soft2.wav",
+            "sound/physics/metal/metal_canister_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Canister.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_canister_impact_hard1.wav",
+            "sound/physics/metal/metal_canister_impact_hard2.wav",
+            "sound/physics/metal/metal_canister_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "metal_barrel": {
+      "name": "metal_barrel",
+      "base": "metal_box",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Metal_Barrel.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_soft1.wav",
+            "sound/physics/metal/metal_barrel_impact_soft2.wav",
+            "sound/physics/metal/metal_barrel_impact_soft3.wav",
+            "sound/physics/metal/metal_barrel_impact_hard7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Metal_Barrel.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_hard1.wav",
+            "sound/physics/metal/metal_barrel_impact_hard2.wav",
+            "sound/physics/metal/metal_barrel_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "floating_metal_barrel": {
+      "name": "floating_metal_barrel",
+      "base": "metal_barrel",
+      "material": "metal",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Metal_Barrel.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_soft1.wav",
+            "sound/physics/metal/metal_barrel_impact_soft2.wav",
+            "sound/physics/metal/metal_barrel_impact_soft3.wav",
+            "sound/physics/metal/metal_barrel_impact_hard7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Metal_Barrel.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_hard1.wav",
+            "sound/physics/metal/metal_barrel_impact_hard2.wav",
+            "sound/physics/metal/metal_barrel_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "plastic_barrel_buoyant": {
+      "name": "plastic_barrel_buoyant",
+      "base": "plastic_barrel",
+      "material": "concrete",
+      "physics": {
+        "density": 150.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "L"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Plastic_Barrel.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_impact_soft1.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft2.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft3.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft4.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft5.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft6.wav"
+          ]
+        },
+        "hard": {
+          "event": "Plastic_Barrel.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_impact_hard1.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard2.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard3.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Plastic_Barrel.Break",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_break1.wav",
+            "sound/physics/plastic/plastic_barrel_break2.wav"
+          ]
+        }
+      }
+    },
+    "roller": {
+      "name": "roller",
+      "base": "metalpanel",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.3,
+        "friction": 0.7,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Roller.Impact",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_bullet1.wav",
+            "sound/physics/metal/metal_solid_impact_bullet2.wav",
+            "sound/physics/metal/metal_solid_impact_bullet3.wav",
+            "sound/physics/metal/metal_solid_impact_bullet4.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "popcan": {
+      "name": "popcan",
+      "base": "metal_box",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.99,
+        "friction": 0.3,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Popcan.ImpactSoft",
+          "files": [
+            "sound/physics/metal/soda_can_impact_soft1.wav",
+            "sound/physics/metal/soda_can_impact_soft2.wav",
+            "sound/physics/metal/soda_can_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Popcan.ImpactHard",
+          "files": [
+            "sound/physics/metal/soda_can_impact_hard1.wav",
+            "sound/physics/metal/soda_can_impact_hard2.wav",
+            "sound/physics/metal/soda_can_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "paintcan": {
+      "name": "paintcan",
+      "base": "popcan",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.99,
+        "friction": 0.3,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Paintcan.ImpactSoft",
+          "files": [
+            "sound/physics/metal/paintcan_impact_soft1.wav",
+            "sound/physics/metal/paintcan_impact_soft2.wav",
+            "sound/physics/metal/paintcan_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Paintcan.ImpactHard",
+          "files": [
+            "sound/physics/metal/paintcan_impact_hard1.wav",
+            "sound/physics/metal/paintcan_impact_hard2.wav",
+            "sound/physics/metal/paintcan_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "paper": {
+      "name": "paper",
+      "base": "cardboard",
+      "material": "dirt",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Cardboard.ImpactSoft",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_impact_soft1.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft2.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft3.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft4.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft5.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft6.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Cardboard.ImpactHard",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_impact_hard1.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard2.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard3.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard4.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard5.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard6.wav",
+            "sound/physics/cardboard/cardboard_box_impact_hard7.wav"
+          ]
+        },
+        "break": {
+          "event": "Cardboard.Break",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_break1.wav",
+            "sound/physics/cardboard/cardboard_box_break2.wav",
+            "sound/physics/cardboard/cardboard_box_break3.wav"
+          ]
+        }
+      }
+    },
+    "papercup": {
+      "name": "papercup",
+      "base": "paper",
+      "material": "dirt",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Cardboard.ImpactSoft",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_impact_soft1.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft2.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft3.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft4.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft5.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft6.wav",
+            "sound/physics/cardboard/cardboard_box_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Papercup.Impact",
+          "files": [
+            "sound/physics/cardboard/cardboard_cup_impact_hard1.wav",
+            "sound/physics/cardboard/cardboard_cup_impact_hard2.wav",
+            "sound/physics/cardboard/cardboard_cup_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Cardboard.Break",
+          "files": [
+            "sound/physics/cardboard/cardboard_box_break1.wav",
+            "sound/physics/cardboard/cardboard_box_break2.wav",
+            "sound/physics/cardboard/cardboard_box_break3.wav"
+          ]
+        }
+      }
+    },
+    "ceiling_tile": {
+      "name": "ceiling_tile",
+      "base": "cardboard",
+      "material": "dirt",
+      "physics": {
+        "density": 500.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "ceiling_tile.ImpactSoft",
+          "files": [
+            "sound/physics/plaster/ceiling_tile_impact_soft1.wav",
+            "sound/physics/plaster/ceiling_tile_impact_soft2.wav",
+            "sound/physics/plaster/ceiling_tile_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "ceiling_tile.ImpactHard",
+          "files": [
+            "sound/physics/plaster/ceiling_tile_impact_hard1.wav",
+            "sound/physics/plaster/ceiling_tile_impact_hard2.wav",
+            "sound/physics/plaster/ceiling_tile_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "ceiling_tile.Break",
+          "files": [
+            "sound/physics/plaster/ceilingtile_break1.wav",
+            "sound/physics/plaster/ceilingtile_break2.wav"
+          ]
+        }
+      }
+    },
+    "weapon": {
+      "name": "weapon",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "weapon.ImpactSoft",
+          "files": [
+            "sound/physics/metal/weapon_impact_soft1.wav",
+            "sound/physics/metal/weapon_impact_soft2.wav",
+            "sound/physics/metal/weapon_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "weapon.ImpactHard",
+          "files": [
+            "sound/physics/metal/weapon_impact_hard1.wav",
+            "sound/physics/metal/weapon_impact_hard2.wav",
+            "sound/physics/metal/weapon_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "default_silent": {
+      "name": "default_silent",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "X"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "player": {
+      "name": "player",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 1000.0,
+        "elasticity": 0.001,
+        "friction": 0.5,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "player_control_clip": {
+      "name": "player_control_clip",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "I"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "no_decal": {
+      "name": "no_decal",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "-"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "foliage": {
+      "name": "foliage",
+      "base": "Wood_Solid",
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "O"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood_Solid.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_solid_impact_soft1.wav",
+            "sound/physics/wood/wood_solid_impact_soft2.wav",
+            "sound/physics/wood/wood_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood_Solid.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_solid_impact_hard1.wav",
+            "sound/physics/wood/wood_solid_impact_hard2.wav",
+            "sound/physics/wood/wood_solid_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood_Solid.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break1.wav",
+            "sound/physics/wood/wood_plank_break3.wav"
+          ]
+        }
+      }
+    },
+    "metalvehicle": {
+      "name": "metalvehicle",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "MetalVehicle.ImpactSoft",
+          "files": []
+        },
+        "hard": {
+          "event": "MetalVehicle.ImpactHard",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "crowbar": {
+      "name": "crowbar",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Weapon_Crowbar.Melee_HitWorld",
+          "files": []
+        },
+        "hard": {
+          "event": "Weapon_Crowbar.Melee_HitWorld",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "antlionsand": {
+      "name": "antlionsand",
+      "base": "sand",
+      "material": "sand",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "N"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Dirt.Impact",
+          "files": [
+            "sound/physics/surfaces/sand_impact_bullet2.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "metal_seafloorcar": {
+      "name": "metal_seafloorcar",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "gunship": {
+      "name": "gunship",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.3,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Gunship.Impact",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "strider": {
+      "name": "strider",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Strider.Impact",
+          "files": [
+            "sound/physics/flesh/flesh_strider_impact_bullet1.wav",
+            "sound/physics/flesh/flesh_strider_impact_bullet2.wav",
+            "sound/physics/flesh/flesh_strider_impact_bullet3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "antlion": {
+      "name": "antlion",
+      "base": "alienflesh",
+      "material": "slosh",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "A"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Flesh.ImpactSoft",
+          "files": [
+            "sound/physics/body/body_medium_impact_soft1.wav",
+            "sound/physics/body/body_medium_impact_soft2.wav",
+            "sound/physics/body/body_medium_impact_soft5.wav",
+            "sound/physics/body/body_medium_impact_soft6.wav",
+            "sound/physics/body/body_medium_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Flesh.ImpactHard",
+          "files": [
+            "sound/physics/body/body_medium_impact_hard1.wav",
+            "sound/physics/body/body_medium_impact_hard2.wav",
+            "sound/physics/body/body_medium_impact_hard3.wav",
+            "sound/physics/body/body_medium_impact_hard4.wav",
+            "sound/physics/body/body_medium_impact_hard5.wav",
+            "sound/physics/body/body_medium_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": "Flesh.Break",
+          "files": [
+            "sound/physics/body/body_medium_break2.wav",
+            "sound/physics/body/body_medium_break3.wav",
+            "sound/physics/body/body_medium_break4.wav"
+          ]
+        }
+      }
+    },
+    "combine_metal": {
+      "name": "combine_metal",
+      "base": "solidmetal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "combine_glass": {
+      "name": "combine_glass",
+      "base": "glass",
+      "material": "tile",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.2,
+        "friction": 0.5,
+        "dampening": 0.0,
+        "thickness": 0.5,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "Y"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Glass.ImpactSoft",
+          "files": [
+            "sound/physics/glass/glass_sheet_impact_soft1.wav",
+            "sound/physics/glass/glass_sheet_impact_soft2.wav",
+            "sound/physics/glass/glass_sheet_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Glass.ImpactHard",
+          "files": [
+            "sound/physics/glass/glass_sheet_impact_hard1.wav",
+            "sound/physics/glass/glass_sheet_impact_hard2.wav",
+            "sound/physics/glass/glass_sheet_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Glass.Break",
+          "files": [
+            "sound/physics/glass/glass_sheet_break1.wav",
+            "sound/physics/glass/glass_sheet_break2.wav",
+            "sound/physics/glass/glass_sheet_break3.wav"
+          ]
+        }
+      }
+    },
+    "zombieflesh": {
+      "name": "zombieflesh",
+      "base": "flesh",
+      "material": "slosh",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "F"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Flesh.ImpactSoft",
+          "files": [
+            "sound/physics/body/body_medium_impact_soft1.wav",
+            "sound/physics/body/body_medium_impact_soft2.wav",
+            "sound/physics/body/body_medium_impact_soft5.wav",
+            "sound/physics/body/body_medium_impact_soft6.wav",
+            "sound/physics/body/body_medium_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Flesh_Bloody.ImpactHard",
+          "files": [
+            "sound/physics/flesh/flesh_squishy_impact_hard1.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard2.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard3.wav",
+            "sound/physics/flesh/flesh_squishy_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Flesh.Break",
+          "files": [
+            "sound/physics/body/body_medium_break2.wav",
+            "sound/physics/body/body_medium_break3.wav",
+            "sound/physics/body/body_medium_break4.wav"
+          ]
+        }
+      }
+    },
+    "cavern_rock": {
+      "name": "cavern_rock",
+      "base": "rock",
+      "material": "concrete",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "O"
+      },
+      "sounds": {
+        "soft": {
+          "event": "CavernRock.ImpactSoft",
+          "files": []
+        },
+        "hard": {
+          "event": "CavernRock.ImpactHard",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "hunter": {
+      "name": "hunter",
+      "base": "flesh",
+      "material": "metal",
+      "physics": {
+        "density": 900.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "F"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Flesh.ImpactSoft",
+          "files": [
+            "sound/physics/body/body_medium_impact_soft1.wav",
+            "sound/physics/body/body_medium_impact_soft2.wav",
+            "sound/physics/body/body_medium_impact_soft5.wav",
+            "sound/physics/body/body_medium_impact_soft6.wav",
+            "sound/physics/body/body_medium_impact_soft7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Flesh.ImpactHard",
+          "files": [
+            "sound/physics/body/body_medium_impact_hard1.wav",
+            "sound/physics/body/body_medium_impact_hard2.wav",
+            "sound/physics/body/body_medium_impact_hard3.wav",
+            "sound/physics/body/body_medium_impact_hard4.wav",
+            "sound/physics/body/body_medium_impact_hard5.wav",
+            "sound/physics/body/body_medium_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": "Flesh.Break",
+          "files": [
+            "sound/physics/body/body_medium_break2.wav",
+            "sound/physics/body/body_medium_break3.wav",
+            "sound/physics/body/body_medium_break4.wav"
+          ]
+        }
+      }
+    },
+    "jalopytire": {
+      "name": "jalopytire",
+      "base": "jeeptire",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.1,
+        "friction": 1.337,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slidingrubbertire_jalopyfront": {
+      "name": "slidingrubbertire_jalopyfront",
+      "base": "jalopytire",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.1,
+        "friction": 0.15,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "slidingrubbertire_jalopyrear": {
+      "name": "slidingrubbertire_jalopyrear",
+      "base": "jalopytire",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.1,
+        "friction": 0.15,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "jalopy": {
+      "name": "jalopy",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 2700.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "ATV_impact_medium",
+          "files": []
+        },
+        "hard": {
+          "event": "ATV_impact_medium",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "gmod_ice": {
+      "name": "gmod_ice",
+      "base": null,
+      "material": "tile",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.01,
+        "friction": 0.01,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "gmod_bouncy": {
+      "name": "gmod_bouncy",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 10000.0,
+        "elasticity": 1000.0,
+        "friction": 0.5,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "gmod_silent": {
+      "name": "gmod_silent",
+      "base": null,
+      "material": "concrete",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.0,
+        "scraperoughthreshold": 1.0,
+        "impacthardthreshold": 1.0,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "DoorSound.Null",
+          "files": []
+        },
+        "hard": {
+          "event": "DoorSound.Null",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "stone": {
+      "name": "stone",
+      "base": "rock",
+      "material": "concrete",
+      "physics": {
+        "density": 2400.0,
+        "elasticity": 0.2,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rock.ImpactSoft",
+          "files": [
+            "sound/physics/concrete/rock_impact_soft1.wav",
+            "sound/physics/concrete/rock_impact_soft2.wav",
+            "sound/physics/concrete/rock_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rock.ImpactHard",
+          "files": [
+            "sound/physics/concrete/rock_impact_hard4.wav",
+            "sound/physics/concrete/rock_impact_hard5.wav",
+            "sound/physics/concrete/rock_impact_hard6.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "phx_tire_normal": {
+      "name": "phx_tire_normal",
+      "base": "rubbertire",
+      "material": "concrete",
+      "physics": {
+        "density": 15000.0,
+        "elasticity": 0.0,
+        "friction": 3.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "gm_ps_egg": {
+      "name": "gm_ps_egg",
+      "base": "gmod_silent",
+      "material": "tile",
+      "physics": {
+        "density": 50.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.0,
+        "audioroughnessfactor": 0.0,
+        "scraperoughthreshold": 1.0,
+        "impacthardthreshold": 1.0,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "DoorSound.Null",
+          "files": []
+        },
+        "hard": {
+          "event": "DoorSound.Null",
+          "files": []
+        },
+        "break": {
+          "event": "Egg.Crack",
+          "files": []
+        }
+      }
+    },
+    "phx_explosiveball": {
+      "name": "phx_explosiveball",
+      "base": "solidmetal",
+      "material": "metal",
+      "physics": {
+        "density": 10000.0,
+        "elasticity": 0.5,
+        "friction": 0.5,
+        "dampening": 0.0,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "EpicMetal.ImpactSoft",
+          "files": []
+        },
+        "hard": {
+          "event": "EpicMetal.ImpactHard",
+          "files": []
+        },
+        "break": {
+          "event": "Explo.ww2bomb",
+          "files": []
+        }
+      }
+    },
+    "phx_flakshell": {
+      "name": "phx_flakshell",
+      "base": "solidmetal",
+      "material": "metal",
+      "physics": {
+        "density": 10000.0,
+        "elasticity": 0.5,
+        "friction": 0.6,
+        "dampening": 0.0,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "EpicMetal_Heavy.ImpactSoft",
+          "files": []
+        },
+        "hard": {
+          "event": "EpicMetal_Heavy.ImpactHard",
+          "files": []
+        },
+        "break": {
+          "event": "Explo.ww2bomb",
+          "files": []
+        }
+      }
+    },
+    "phx_ww2bomb": {
+      "name": "phx_ww2bomb",
+      "base": "canister",
+      "material": "metal",
+      "physics": {
+        "density": 10000.0,
+        "elasticity": 0.2,
+        "friction": 0.5,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Canister.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_canister_impact_soft1.wav",
+            "sound/physics/metal/metal_canister_impact_soft2.wav",
+            "sound/physics/metal/metal_canister_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Canister.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_canister_impact_hard1.wav",
+            "sound/physics/metal/metal_canister_impact_hard2.wav",
+            "sound/physics/metal/metal_canister_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Explo.ww2bomb",
+          "files": []
+        }
+      }
+    },
+    "gm_torpedo": {
+      "name": "gm_torpedo",
+      "base": "canister",
+      "material": "metal",
+      "physics": {
+        "density": 600.0,
+        "elasticity": 0.2,
+        "friction": 0.5,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Canister.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_canister_impact_soft1.wav",
+            "sound/physics/metal/metal_canister_impact_soft2.wav",
+            "sound/physics/metal/metal_canister_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Canister.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_canister_impact_hard1.wav",
+            "sound/physics/metal/metal_canister_impact_hard2.wav",
+            "sound/physics/metal/metal_canister_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Explo.ww2bomb",
+          "files": []
+        }
+      }
+    },
+    "gm_ps_woodentire": {
+      "name": "gm_ps_woodentire",
+      "base": "Wood",
+      "material": "wood",
+      "physics": {
+        "density": 550.0,
+        "elasticity": 0.2,
+        "friction": 2.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_plank_impact_soft1.wav",
+            "sound/physics/wood/wood_box_impact_soft1.wav",
+            "sound/physics/wood/wood_solid_impact_soft2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_box_impact_hard1.wav",
+            "sound/physics/wood/wood_box_impact_hard2.wav",
+            "sound/physics/wood/wood_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break2.wav",
+            "sound/physics/wood/wood_plank_break3.wav",
+            "sound/physics/wood/wood_plank_break4.wav"
+          ]
+        }
+      }
+    },
+    "gm_ps_metaltire": {
+      "name": "gm_ps_metaltire",
+      "base": null,
+      "material": "metal",
+      "physics": {
+        "density": 2500.0,
+        "elasticity": 0.1,
+        "friction": 2.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "PhxMetal.ImpactHard",
+          "files": []
+        },
+        "hard": {
+          "event": "PhxMetal.ImpactHard",
+          "files": []
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "gm_ps_soccerball": {
+      "name": "gm_ps_soccerball",
+      "base": "rubbertire",
+      "material": "concrete",
+      "physics": {
+        "density": 4500.0,
+        "elasticity": 80.0,
+        "friction": 0.2,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "phx_rubbertire": {
+      "name": "phx_rubbertire",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 3.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "phx_rubbertire2": {
+      "name": "phx_rubbertire2",
+      "base": "rubber",
+      "material": "concrete",
+      "physics": {
+        "density": 1600.0,
+        "elasticity": 0.2,
+        "friction": 5.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.03,
+        "audiohardnessfactor": 0.2,
+        "audioroughnessfactor": 0.1,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "D"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Rubber_Tire.ImpactSoft",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_soft1.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft2.wav",
+            "sound/physics/rubber/rubber_tire_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "Rubber_Tire.ImpactHard",
+          "files": [
+            "sound/physics/rubber/rubber_tire_impact_hard1.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard2.wav",
+            "sound/physics/rubber/rubber_tire_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "brass_bell_large": {
+      "name": "brass_bell_large",
+      "base": null,
+      "material": "metal",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "brass_bell_medium": {
+      "name": "brass_bell_medium",
+      "base": null,
+      "material": "metal",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "brass_bell_small": {
+      "name": "brass_bell_small",
+      "base": null,
+      "material": "metal",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "brass_bell_smallest": {
+      "name": "brass_bell_smallest",
+      "base": null,
+      "material": "metal",
+      "physics": {
+        "density": 2000.0,
+        "elasticity": 0.25,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "hay": {
+      "name": "hay",
+      "base": "wood",
+      "material": "wood",
+      "physics": {
+        "density": 700.0,
+        "elasticity": 0.1,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "audioreflectivity": 0.33,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "W"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Wood.ImpactSoft",
+          "files": [
+            "sound/physics/wood/wood_plank_impact_soft1.wav",
+            "sound/physics/wood/wood_box_impact_soft1.wav",
+            "sound/physics/wood/wood_solid_impact_soft2.wav"
+          ]
+        },
+        "hard": {
+          "event": "Wood.ImpactHard",
+          "files": [
+            "sound/physics/wood/wood_box_impact_hard1.wav",
+            "sound/physics/wood/wood_box_impact_hard2.wav",
+            "sound/physics/wood/wood_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Wood.Break",
+          "files": [
+            "sound/physics/wood/wood_plank_break2.wav",
+            "sound/physics/wood/wood_plank_break3.wav",
+            "sound/physics/wood/wood_plank_break4.wav"
+          ]
+        }
+      }
+    },
+    "metal_barrellight_hl": {
+      "name": "metal_barrellight_hl",
+      "base": "metal_box",
+      "material": "metal",
+      "physics": {
+        "density": 690.0,
+        "elasticity": 0.5,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Metal_Barrel.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_soft1.wav",
+            "sound/physics/metal/metal_barrel_impact_soft2.wav",
+            "sound/physics/metal/metal_barrel_impact_soft3.wav",
+            "sound/physics/metal/metal_barrel_impact_hard7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Metal_Barrel.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_hard1.wav",
+            "sound/physics/metal/metal_barrel_impact_hard2.wav",
+            "sound/physics/metal/metal_barrel_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "metal_barrel_hl": {
+      "name": "metal_barrel_hl",
+      "base": "metal_box",
+      "material": "metal",
+      "physics": {
+        "density": 940.0,
+        "elasticity": 0.5,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Metal_Barrel.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_soft1.wav",
+            "sound/physics/metal/metal_barrel_impact_soft2.wav",
+            "sound/physics/metal/metal_barrel_impact_soft3.wav",
+            "sound/physics/metal/metal_barrel_impact_hard7.wav"
+          ]
+        },
+        "hard": {
+          "event": "Metal_Barrel.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_barrel_impact_hard1.wav",
+            "sound/physics/metal/metal_barrel_impact_hard2.wav",
+            "sound/physics/metal/metal_barrel_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": "Metal_Box.Break",
+          "files": [
+            "sound/physics/metal/metal_box_break1.wav",
+            "sound/physics/metal/metal_box_break2.wav"
+          ]
+        }
+      }
+    },
+    "plastic_barrel_verybuoyant": {
+      "name": "plastic_barrel_verybuoyant",
+      "base": "plastic_barrel",
+      "material": "concrete",
+      "physics": {
+        "density": 630.0,
+        "elasticity": 0.01,
+        "friction": 0.8,
+        "dampening": 0.0,
+        "thickness": 0.25,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 0.25,
+        "audioroughnessfactor": 0.25,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "L"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Plastic_Barrel.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_impact_soft1.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft2.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft3.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft4.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft5.wav",
+            "sound/physics/plastic/plastic_barrel_impact_soft6.wav"
+          ]
+        },
+        "hard": {
+          "event": "Plastic_Barrel.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_impact_hard1.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard2.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard3.wav",
+            "sound/physics/plastic/plastic_barrel_impact_hard4.wav"
+          ]
+        },
+        "break": {
+          "event": "Plastic_Barrel.Break",
+          "files": [
+            "sound/physics/plastic/plastic_barrel_break1.wav",
+            "sound/physics/plastic/plastic_barrel_break2.wav"
+          ]
+        }
+      }
+    },
+    "friction_00": {
+      "name": "friction_00",
+      "base": null,
+      "material": "tile",
+      "physics": {
+        "density": 917.0,
+        "elasticity": 0.25,
+        "friction": 0.0,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "friction_10": {
+      "name": "friction_10",
+      "base": null,
+      "material": "tile",
+      "physics": {
+        "density": 917.0,
+        "elasticity": 0.25,
+        "friction": 0.1,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "friction_25": {
+      "name": "friction_25",
+      "base": null,
+      "material": "tile",
+      "physics": {
+        "density": 917.0,
+        "elasticity": 0.25,
+        "friction": 0.25,
+        "dampening": 0.0,
+        "audioreflectivity": 0.66,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "C"
+      },
+      "sounds": {
+        "soft": {
+          "event": "Default.ImpactSoft",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_soft2.wav",
+            "sound/physics/plastic/plastic_box_impact_soft3.wav",
+            "sound/physics/plastic/plastic_box_impact_soft4.wav"
+          ]
+        },
+        "hard": {
+          "event": "Default.ImpactHard",
+          "files": [
+            "sound/physics/plastic/plastic_box_impact_hard1.wav",
+            "sound/physics/plastic/plastic_box_impact_hard2.wav",
+            "sound/physics/plastic/plastic_box_impact_hard3.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "frictionm_00": {
+      "name": "frictionM_00",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 917.0,
+        "elasticity": 0.25,
+        "friction": 0.0,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "frictionm_10": {
+      "name": "frictionM_10",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 917.0,
+        "elasticity": 0.25,
+        "friction": 0.1,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    },
+    "frictionm_25": {
+      "name": "frictionM_25",
+      "base": "metal",
+      "material": "metal",
+      "physics": {
+        "density": 917.0,
+        "elasticity": 0.25,
+        "friction": 0.25,
+        "dampening": 0.0,
+        "thickness": 0.1,
+        "audioreflectivity": 0.83,
+        "audiohardnessfactor": 1.0,
+        "audioroughnessfactor": 1.0,
+        "scraperoughthreshold": 0.5,
+        "impacthardthreshold": 0.5,
+        "jumpfactor": 1.0,
+        "maxspeedfactor": 1.0,
+        "climbable": 0.0,
+        "gamematerial": "M"
+      },
+      "sounds": {
+        "soft": {
+          "event": "SolidMetal.ImpactSoft",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_soft1.wav",
+            "sound/physics/metal/metal_solid_impact_soft2.wav",
+            "sound/physics/metal/metal_solid_impact_soft3.wav"
+          ]
+        },
+        "hard": {
+          "event": "SolidMetal.ImpactHard",
+          "files": [
+            "sound/physics/metal/metal_solid_impact_hard1.wav",
+            "sound/physics/metal/metal_solid_impact_hard4.wav",
+            "sound/physics/metal/metal_solid_impact_hard5.wav"
+          ]
+        },
+        "break": {
+          "event": null,
+          "files": []
+        }
+      }
+    }
+  }
+}

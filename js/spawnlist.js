@@ -482,6 +482,16 @@ var spawnlist = {
         if (!ids || !tab.spawnlistState) return;
         if (elementID === ids.sectionsList) {
             spawnlist.selectSection(tab, Math.floor(Number(api.window(tab.windowID, "listSelectedItem", undefined, tab.listStart))));
+            return;
+        }
+        if (elementID === ids.itemGrid && key === KEY.MOUSE1) {
+            var state = tab.spawnlistState;
+            var selected = Math.floor(Number(api.window(tab.windowID, "listSelectedItem", undefined, tab.listStart + 1)));
+            if (!isFinite(selected) || selected < 0 || !state.items || selected >= state.items.length) return;
+            var modelPath = state.items[selected].item;
+            if (!modelPath) return;
+            // Client command is handled by JS_CommandRun on the server and has a real clientNum.
+            qvm.cmd(qvm.ui, EXEC.NOW, 'cmd spawnprop "' + String(modelPath).replace(/[^A-Za-z0-9_./-]/g, '') + '"\n');
         }
     },
 

@@ -32,10 +32,21 @@ function TESTPROP(args) {
 }
 
 function SpawnProp(args) {
-    var x = player.crosshairPoint(args[0], 1024, 0);
-    var y = player.crosshairPoint(args[0], 1024, 1);
-    var z = player.crosshairPoint(args[0], 1024, 2);
-    entity.spawn(x, y, z, 0.0, 0.0, 0.0, "props/" + args[2]);
+    var clientNum = parseInt(args[0], 10);
+    var model = args[2] || args[3] || "";
+    if (!model || !isFinite(clientNum) || clientNum < 0) return -1;
+    var origin = new Vector3(
+        player.crosshairPoint(clientNum, 1024, 0),
+        player.crosshairPoint(clientNum, 1024, 1),
+        player.crosshairPoint(clientNum, 1024, 2)
+    );
+    var entityID = spawn.prop(model, origin, new Vector3(0, 0, 0));
+    if (entityID < 0) return entityID;
+    var bounds = physics.getAABB(entityID);
+    var position = physics.getPosition(entityID);
+    position.z += origin.z - bounds.mins.z;
+    physics.setPosition(entityID, position);
+    return entityID;
 }
 
 function SpawnModel(args) {
@@ -47,6 +58,7 @@ function SpawnModel(args) {
     var z = player.crosshairPoint(args[0], 1024, 2);
     entity.spawn(x, y, z, 0.0, 0.0, 0.0, model);
 }
+
 
 command.register("testCmdJS", TestCmd);
 command.register("addmoney", MoneyAdd);

@@ -620,6 +620,43 @@ void SV_PhysicsApplyCentralForce(int entityID, float fx, float fy, float fz) {
 	bodies[entityID]->m_body->applyCentralForce(btVector3(fx, fy, fz));
 }
 
+void SV_PhysicsSetMass(int entityID, float mass) {
+	btRigidBody* body;
+	btVector3 inertia(0, 0, 0);
+	int collisionFlags;
+	bool wasStaticOrKinematic, willStaticOrKinematic;
+	bool reinsert;
+
+	if(entityID < 0 || entityID >= MAX_GENTITIES || !bodies[entityID]) return;
+	if(!std::isfinite((double)mass) || mass < btScalar(0.0f)) return;
+
+	body = bodies[entityID]->m_body;
+	collisionFlags = body->getCollisionFlags();
+	wasStaticOrKinematic = body->isStaticOrKinematicObject();
+
+	// A zero-mass body must be registered in Bullet's static broadphase group.
+	// Preserve kinematic status if another subsystem has explicitly set it.
+	if(!(collisionFlags & btCollisionObject::CF_KINEMATIC_OBJECT)) {
+		if(mass <= 0.0f) collisionFlags |= btCollisionObject::CF_STATIC_OBJECT;
+		else collisionFlags &= ~btCollisionObject::CF_STATIC_OBJECT;
+	}
+	willStaticOrKinematic = (collisionFlags & (btCollisionObject::CF_STATIC_OBJECT | btCollisionObject::CF_KINEMATIC_OBJECT)) != 0;
+	reinsert = (wasStaticOrKinematic != willStaticOrKinematic);
+
+	// Bullet chooses broadphase filter groups when a body is inserted. Reinsert
+	// only when switching between static and dynamic so mass changes are real.
+	if(reinsert) physWorld->m_world->removeRigidBody(body);
+	body->setCollisionFlags(collisionFlags);
+	if(mass > 0.0f) bodies[entityID]->m_shape->calculateLocalInertia(mass, inertia);
+	body->setMassProps(mass, inertia);
+	body->updateInertiaTensor();
+	if(reinsert) physWorld->m_world->addRigidBody(body);
+	if(mass > 0.0f) body->activate(true);
+
+	bodies_mass[entityID] = mass;
+	SV_PhysicsSetupCCD(entityID);
+}
+
 void SV_PhysicsGetAABB(int entityID, float* mins, float* maxs) {
 	if(!mins || !maxs) return;
 	if(entityID < 0 || entityID >= MAX_GENTITIES || !bodies[entityID]) {

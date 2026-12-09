@@ -152,15 +152,48 @@ int JS_SpawnUse(char* classname) {
 	return jsresult.v.i;
 }
 
-void JS_HookRun(char* hookName, int arg1, int arg2, int arg3) {
+void JS_HookRun(const char* hookName, const js_type_t* types, const js_value_t* values, size_t count) {
+	if(!hookName || (count > 0 && (!types || !values))) return;
+
+	// JSCall uses the shared typed argument block, so HookRun follows the same
+	// QVM -> TRAP_JS_CALL bridge as every other JS callback. One slot is used
+	// by the hook name; the remaining slots carry the caller's typed arguments.
+	if(count > (size_t)(MAX_JS_ARGS - 1)) {
+		trap_Print("#ff5JS_HookRun: argument count truncated to JS argument capacity\n");
+		count = MAX_JS_ARGS - 1;
+	}
+
 	JS_StackClean();
 	jsargs.t[0] = JS_TYPE_STRING;
-	StringCopy(jsargs.v[0].s, hookName, MAX_JS_STRINGSIZE);
-	jsargs.t[1] = JS_TYPE_INT;
-	jsargs.v[1].i = arg1;
-	jsargs.t[2] = JS_TYPE_INT;
-	jsargs.v[2].i = arg2;
-	jsargs.t[3] = JS_TYPE_INT;
-	jsargs.v[3].i = arg3;
+	Q_strncpyz(jsargs.v[0].s, hookName, sizeof(jsargs.v[0].s));
+
+	for(size_t i = 0; i < count; ++i) {
+		int dst = (int)i + 1;
+		switch(types[i]) {
+			case JS_TYPE_INT: jsargs.t[dst] = JS_TYPE_INT; jsargs.v[dst].i = values[i].i; break;
+			case JS_TYPE_FLOAT: jsargs.t[dst] = JS_TYPE_FLOAT; jsargs.v[dst].f = values[i].f; break;
+			case JS_TYPE_STRING:
+				jsargs.t[dst] = JS_TYPE_STRING;
+				Q_strncpyz(jsargs.v[dst].s, values[i].s, sizeof(jsargs.v[dst].s));
+				break;
+			case JS_TYPE_VECTOR3:
+				jsargs.t[dst] = JS_TYPE_VECTOR3;
+				memcpy(jsargs.v[dst].vector, values[i].vector, sizeof(float) * 3);
+				jsargs.v[dst].vector[3] = 0.0f;
+				break;
+			case JS_TYPE_VECTOR4:
+				jsargs.t[dst] = JS_TYPE_VECTOR4;
+				memcpy(jsargs.v[dst].vector, values[i].vector, sizeof(float) * 4);
+				break;
+			case JS_TYPE_NONE:
+				// A NONE value terminates JSCall's positional argument list.
+				trap_Print("#ff5JS_HookRun: JS_TYPE_NONE cannot be used as an interior argument\n");
+				return;
+			default:
+				trap_Print("#ff5JS_HookRun: invalid argument type\n");
+				return;
+		}
+	}
+
 	JS_Function(JS_HOOKRUN);
 }
