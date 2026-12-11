@@ -62,6 +62,7 @@ typedef unsigned int vaoCacheGlIndex_t;
 #define MAX_SHADERS (1 << SHADERNUM_BITS)
 
 #define MAX_FBOS 64
+#define MAX_BLOOM_LEVELS 6
 #define MAX_RENDER_DLIGHTS (MAX_DLIGHTS * 8)  // aggregate backing storage for multiple views per frame
 #define MAX_VAOS 16384
 
@@ -735,9 +736,6 @@ typedef enum {
 	UNIFORM_ZFADELOWEST,
 	UNIFORM_ZFADEHIGHEST,
 
-	UNIFORM_BLOOMTHRESHOLD,
-	UNIFORM_BLOOMKNEE,
-
 	UNIFORM_MOVEMENTBLURSTRENGTH,
 
 	UNIFORM_CAMERABLURDIR,
@@ -746,6 +744,9 @@ typedef enum {
 	UNIFORM_CAMERABLURSRCBOUNDS,
 
 	UNIFORM_LUTMAP,
+
+	UNIFORM_EFFECTPARAMS2,
+	UNIFORM_EFFECTSRCBOUNDS,
 
 	UNIFORM_COUNT
 } uniform_t;
@@ -1754,7 +1755,7 @@ typedef struct {
 	image_t* screenScratchImage;
 	image_t* textureScratchImage[2];
 	image_t* quarterImage[2];
-	image_t* bloomImage[2];
+	image_t* bloomImage[MAX_BLOOM_LEVELS];
 	image_t* movementBlurImage;
 	image_t* lutImage;
 	image_t* calcLevelsImage;
@@ -1772,7 +1773,7 @@ typedef struct {
 	FBO_t* screenScratchFbo;
 	FBO_t* textureScratchFbo[2];
 	FBO_t* quarterFbo[2];
-	FBO_t* bloomFbo[2];
+	FBO_t* bloomFbo[MAX_BLOOM_LEVELS];
 	FBO_t* movementBlurFbo;
 	FBO_t* calcLevelsFbo;
 	FBO_t* targetLevelsFbo;
@@ -1819,6 +1820,7 @@ typedef struct {
 	shaderProgram_t down4xShader;
 	shaderProgram_t bokehShader;
 	shaderProgram_t bloomShader;
+	shaderProgram_t vignetteShader;
 	shaderProgram_t lutShader;
 	shaderProgram_t tonemapShader;
 	shaderProgram_t movementBlurShader;
@@ -1974,6 +1976,9 @@ extern cvar_t* r_sunAngleY;
 extern cvar_t* r_sunLightScale;
 extern cvar_t* r_sunAmbientScale;
 
+extern cvar_t* r_hdr;  // use floating-point HDR render targets when supported
+extern cvar_t* r_toneMapping;  // filmic tone mapping, independent of render-target precision
+
 extern cvar_t* r_autoExposure;
 extern cvar_t* r_autoExposureMin;
 extern cvar_t* r_autoExposureMax;
@@ -2052,9 +2057,11 @@ extern cvar_t* r_skyDuskScale;
 
 extern cvar_t* r_bloom;
 extern cvar_t* r_bloomIntensity;
-extern cvar_t* r_bloomThreshold;
-extern cvar_t* r_bloomKnee;
 extern cvar_t* r_bloomBlur;
+extern cvar_t* r_vignette;
+extern cvar_t* r_vignetteIntensity;
+extern cvar_t* r_vignetteRadius;
+extern cvar_t* r_vignetteSoftness;
 extern cvar_t* r_lutFile;
 
 extern cvar_t* r_movementBlur;
@@ -2409,7 +2416,7 @@ void R_DlightBmodel(bmodel_t* bmodel);
 void R_SetupEntityLighting(const trRefdef_t* refdef, trRefEntity_t* ent);
 void R_UpdateEntityLighting(void);  // round-robin budget per RE_RenderScene
 void R_ResetEntityLighting(void);   // invalidate the cache on R_Init / map load
-void R_BuildEntitySunGrid(world_t* world);
+void R_BuildEntitySunGrid(world_t* world, unsigned int mapChecksum);
 void R_FreeEntitySunGrid(world_t* world);
 float R_BSPLightRadius(const lightEnt_t* light);
 void R_TransformDlights(int count, dlight_t* dl, orientationr_t* or);

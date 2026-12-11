@@ -70,6 +70,9 @@ cvar_t* r_sunAngleY;
 cvar_t* r_sunLightScale;
 cvar_t* r_sunAmbientScale;
 
+cvar_t* r_hdr;
+cvar_t* r_toneMapping;
+
 cvar_t* r_autoExposure;
 cvar_t* r_autoExposureMin;
 cvar_t* r_autoExposureMax;
@@ -144,9 +147,11 @@ cvar_t* r_skyDuskScale;
 
 cvar_t* r_bloom;
 cvar_t* r_bloomIntensity;
-cvar_t* r_bloomThreshold;
-cvar_t* r_bloomKnee;
 cvar_t* r_bloomBlur;
+cvar_t* r_vignette;
+cvar_t* r_vignetteIntensity;
+cvar_t* r_vignetteRadius;
+cvar_t* r_vignetteSoftness;
 
 cvar_t* r_lutFile;
 
@@ -917,6 +922,13 @@ void R_Register(void) {
 	r_sunLightScale = ri.Cvar_Get("r_sunLightScale", "0.50", CVAR_ARCHIVE);
 	r_sunAmbientScale = ri.Cvar_Get("r_sunAmbientScale", "0.32", CVAR_ARCHIVE);
 
+	r_hdr = ri.Cvar_Get("r_hdr", "1", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_hdr, 0, 1, true);
+	ri.Cvar_SetDescription(r_hdr, "Use RGBA16F floating-point render targets when supported (0 = RGBA8)");
+	r_toneMapping = ri.Cvar_Get("r_toneMapping", "1", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_toneMapping, 0, 1, true);
+	ri.Cvar_SetDescription(r_toneMapping, "Enable the filmic tone-mapping pass independently of HDR render-target precision");
+
 	r_autoExposure = ri.Cvar_Get("r_autoExposure", "1", CVAR_ARCHIVE);
 	r_autoExposureMin = ri.Cvar_Get("r_autoExposureMin", "-2.0", CVAR_CHEAT);
 	r_autoExposureMax = ri.Cvar_Get("r_autoExposureMax", "2.00", CVAR_CHEAT);
@@ -990,10 +1002,26 @@ void R_Register(void) {
 	r_skyDuskScale = ri.Cvar_Get("r_skyDuskScale", "18.0", CVAR_ARCHIVE);
 
 	r_bloom = ri.Cvar_Get("r_bloom", "1", CVAR_ARCHIVE);
-	r_bloomIntensity = ri.Cvar_Get("r_bloomIntensity", "2.00", CVAR_ARCHIVE);
-	r_bloomThreshold = ri.Cvar_Get("r_bloomThreshold", "0.86", CVAR_ARCHIVE);
-	r_bloomKnee = ri.Cvar_Get("r_bloomKnee", "0.32", CVAR_ARCHIVE);
-	r_bloomBlur = ri.Cvar_Get("r_bloomBlur", "1", CVAR_ARCHIVE);
+	ri.Cvar_SetDescription(r_bloom, "Enable depth-independent screen-space diffuse approximation (GI-like colour bleeding and softening)");
+	r_bloomIntensity = ri.Cvar_Get("r_bloomIntensity", "0.10", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_bloomIntensity, 0.0f, 1.0f, false);
+	ri.Cvar_SetDescription(r_bloomIntensity, "Blend strength of the screen-space diffuse colour field (0 = off)");
+	r_bloomBlur = ri.Cvar_Get("r_bloomBlur", "2.0", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_bloomBlur, 0.0f, 4.0f, false);
+	ri.Cvar_SetDescription(r_bloomBlur, "Spread of depth-independent screen-space diffuse scattering; higher values mix broader levels");
+
+	r_vignette = ri.Cvar_Get("r_vignette", "1", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_vignette, 0, 1, true);
+	ri.Cvar_SetDescription(r_vignette, "Enable screen-space vignette");
+	r_vignetteIntensity = ri.Cvar_Get("r_vignetteIntensity", "0.15", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_vignetteIntensity, 0.0f, 1.0f, false);
+	ri.Cvar_SetDescription(r_vignetteIntensity, "Vignette darkening strength");
+	r_vignetteRadius = ri.Cvar_Get("r_vignetteRadius", "0.72", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_vignetteRadius, 0.1f, 1.2f, false);
+	ri.Cvar_SetDescription(r_vignetteRadius, "Vignette start radius as a normalized fraction of the screen diagonal");
+	r_vignetteSoftness = ri.Cvar_Get("r_vignetteSoftness", "0.35", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_vignetteSoftness, 0.01f, 1.0f, false);
+	ri.Cvar_SetDescription(r_vignetteSoftness, "Vignette transition softness");
 
 	r_lutFile = ri.Cvar_Get("r_lutFile", "", CVAR_ARCHIVE);
 

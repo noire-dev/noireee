@@ -1382,6 +1382,7 @@ R_CreateBuiltinImages
 */
 void R_CreateBuiltinImages(void) {
 	int x, y;
+	int bloomWidth, bloomHeight;
 	byte data[DEFAULT_SIZE][DEFAULT_SIZE][4];
 
 	R_CreateDefaultImage();
@@ -1420,8 +1421,14 @@ void R_CreateBuiltinImages(void) {
 		width = glConfig.vidWidth;
 		height = glConfig.vidHeight;
 
+		// GL_ARB_texture_float only says that float textures can be sampled.
+		// Keep HDR optional so older drivers can use ordinary 8-bit render targets.
 		hdrFormat = GL_RGBA8;
-		if(glRefConfig.textureFloat) hdrFormat = GL_RGBA16F_ARB;
+		if(r_hdr->integer && glRefConfig.textureFloat) {
+			hdrFormat = GL_RGBA16F_ARB;
+		} else if(r_hdr->integer) {
+			ri.Printf(PRINT_WARNING, "r_hdr requested, but floating-point textures are unavailable; using RGBA8 render targets\n");
+		}
 
 		rgbFormat = GL_RGBA8;
 
@@ -1429,7 +1436,9 @@ void R_CreateBuiltinImages(void) {
 
 		if(r_sunRays->integer) tr.sunRaysImage = R_CreateImage("*sunRays", NULL, width, height, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, rgbFormat);
 
-		tr.screenScratchImage = R_CreateImage("screenScratch", NULL, width, height, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, rgbFormat);
+		// Post-process scratch stays in the scene's precision and is color-only.
+		// Post-process effects write here without sharing the scene depth attachment.
+		tr.screenScratchImage = R_CreateImage("screenScratch", NULL, width, height, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, hdrFormat);
 
 		tr.renderDepthImage = R_CreateImage("*renderdepth", NULL, width, height, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, GL_DEPTH_COMPONENT24);
 		{
@@ -1449,12 +1458,22 @@ void R_CreateBuiltinImages(void) {
 		for(x = 0; x < 2; x++) {
 			tr.textureScratchImage[x] = R_CreateImage(va("*textureScratch%d", x), NULL, 256, 256, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, GL_RGBA8);
 		}
+		// Shared half-resolution post-process buffers retain HDR precision when enabled.
 		for(x = 0; x < 2; x++) {
-			tr.quarterImage[x] = R_CreateImage(va("*quarter%d", x), NULL, width / 2, height / 2, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, GL_RGBA8);
+			tr.quarterImage[x] = R_CreateImage(va("*quarter%d", x), NULL, width / 2, height / 2, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, hdrFormat);
 		}
 
-		for(x = 0; x < 2; x++) {
-			tr.bloomImage[x] = R_CreateImage(va("*bloom%d", x), NULL, width / 2, height / 2, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, GL_RGBA8);
+		/*
+		 * Multi-scale bloom pyramid. Keep the pyramid in the same precision as
+		 * the scene target: RGBA16F is important when HDR is enabled, otherwise
+		 * bright values would be clipped to 1.0 before the glow is composited.
+		 */
+		bloomWidth = width / 2;
+		bloomHeight = height / 2;
+		for(x = 0; x < MAX_BLOOM_LEVELS && bloomWidth >= 8 && bloomHeight >= 8; x++) {
+			tr.bloomImage[x] = R_CreateImage(va("*bloom%d", x), NULL, bloomWidth, bloomHeight, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, hdrFormat);
+			bloomWidth = MAX(1, bloomWidth >> 1);
+			bloomHeight = MAX(1, bloomHeight >> 1);
 		}
 
 		tr.movementBlurImage = R_CreateImage("*movementBlur", NULL, width, height, IMGTYPE_COLORALPHA, IMGFLAG_NO_COMPRESSION | IMGFLAG_CLAMPTOEDGE, rgbFormat);

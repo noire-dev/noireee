@@ -64,7 +64,7 @@ void RB_ToneMap(FBO_t* hdrFbo, ivec4_t hdrBox, FBO_t* ldrFbo, ivec4_t ldrBox, in
 		VectorSet4(srcBox, 0, 0, 0, 0);
 
 		color[0] = color[1] = color[2] = 1.0f;
-		if(glRefConfig.textureFloat)
+		if(r_hdr->integer && glRefConfig.textureFloat)
 			color[3] = 0.03f;
 		else
 			color[3] = 0.1f;
@@ -355,57 +355,6 @@ void RB_SunRays(FBO_t* srcFbo, ivec4_t srcBox, FBO_t* dstFbo, ivec4_t dstBox) {
 	}
 }
 
-static void RB_BlurAxis(FBO_t* srcFbo, FBO_t* dstFbo, float strength, bool horizontal) {
-	float dx, dy;
-	float xmul, ymul;
-	float weights[3] = {
-	    0.227027027f,
-	    0.316216216f,
-	    0.070270270f,
-	};
-	float offsets[3] = {
-	    0.f,
-	    1.3846153846f,
-	    3.2307692308f,
-	};
-
-	xmul = horizontal;
-	ymul = 1.f - xmul;
-
-	xmul *= strength;
-	ymul *= strength;
-
-	{
-		ivec4_t srcBox, dstBox;
-		vec4_t color;
-
-		VectorSet4(color, weights[0], weights[0], weights[0], 1.0f);
-		VectorSet4(srcBox, 0, 0, srcFbo->width, srcFbo->height);
-		VectorSet4(dstBox, 0, 0, dstFbo->width, dstFbo->height);
-		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, 0);
-
-		VectorSet4(color, weights[1], weights[1], weights[1], 1.0f);
-		dx = offsets[1] * xmul;
-		dy = offsets[1] * ymul;
-		VectorSet4(srcBox, dx, dy, srcFbo->width, srcFbo->height);
-		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
-		VectorSet4(srcBox, -dx, -dy, srcFbo->width, srcFbo->height);
-		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
-
-		VectorSet4(color, weights[2], weights[2], weights[2], 1.0f);
-		dx = offsets[2] * xmul;
-		dy = offsets[2] * ymul;
-		VectorSet4(srcBox, dx, dy, srcFbo->width, srcFbo->height);
-		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
-		VectorSet4(srcBox, -dx, -dy, srcFbo->width, srcFbo->height);
-		FBO_Blit(srcFbo, srcBox, NULL, dstFbo, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
-	}
-}
-
-static void RB_HBlur(FBO_t* srcFbo, FBO_t* dstFbo, float strength) { RB_BlurAxis(srcFbo, dstFbo, strength, true); }
-
-static void RB_VBlur(FBO_t* srcFbo, FBO_t* dstFbo, float strength) { RB_BlurAxis(srcFbo, dstFbo, strength, false); }
-
 void RB_Gamma(FBO_t* srcFbo, ivec4_t srcBox, FBO_t* dstFbo, ivec4_t dstBox) {
 	vec4_t color;
 
@@ -419,30 +368,101 @@ void RB_Gamma(FBO_t* srcFbo, ivec4_t srcBox, FBO_t* dstFbo, ivec4_t dstBox) {
 
 void RB_Bloom(FBO_t* src, ivec4_t srcBox, FBO_t* dst, ivec4_t dstBox) {
 	vec4_t color;
-	float blurStrength;
+	float softness;
+	float scatter;
+	int levels;
+	int i;
 
-	if(!r_bloom->integer || !tr.bloomFbo[0] || !tr.bloomFbo[1]) return;
-	if(r_bloomIntensity->value <= 0.0f) return;
+	if(!r_bloom->integer || !tr.bloomFbo[0]) return;
 
-	// 1) Bright-pass: только яркие пиксели, попадают в tr.bloomFbo[0]
-	GLSL_SetUniformFloat(&tr.bloomShader, UNIFORM_BLOOMTHRESHOLD, r_bloomThreshold->value);
-	GLSL_SetUniformFloat(&tr.bloomShader, UNIFORM_BLOOMKNEE, Com_Clamp(0.0001f, 1.0f, r_bloomKnee->value));
+	/*
+	 * Depth-independent screen-space diffuse approximation. The complete scene
+	 * contributes to a low-frequency colour field; no depth or normal texture is
+	 * sampled. A small blend back into the original image gives subtle softness
+	 * and colour bleeding without turning this into a highlight-only bloom.
+	 */
+	softness = Com_Clamp(0.0f, 1.0f, r_bloomIntensity->value);
+	if(softness <= 0.0f) return;
 
+	levels = 0;
+	while(levels < MAX_BLOOM_LEVELS && tr.bloomFbo[levels]) levels++;
+	if(levels <= 0) return;
+
+	/*
+	 * 1) Downsample the complete scene into the first level. The shader applies
+	 * a normalized 3x3 Gaussian prefilter; dark, mid-tone and bright pixels all
+	 * contribute equally according to their surrounding colour.
+	 */
 	VectorSet4(color, 1.0f, 1.0f, 1.0f, 1.0f);
 	FBO_Blit(src, srcBox, NULL, tr.bloomFbo[0], NULL, &tr.bloomShader, color, 0);
 
-	// 2) Разделимый гауссовский блюр: H → bloomFbo[1], V → обратно в bloomFbo[0]
-	blurStrength = Com_Clamp(0.0f, 4.0f, r_bloomBlur->value);
-	if(blurStrength > 0.0f) {
-		RB_HBlur(tr.bloomFbo[0], tr.bloomFbo[1], blurStrength);
-		RB_VBlur(tr.bloomFbo[1], tr.bloomFbo[0], blurStrength);
+	/* 2) Build progressively broader low-frequency versions of the image. */
+	for(i = 1; i < levels; i++) {
+		FBO_FastBlit(tr.bloomFbo[i - 1], NULL, tr.bloomFbo[i], NULL, GL_COLOR_BUFFER_BIT, GL_LINEAR);
 	}
 
-	// 3) Аддитивная композиция обратно в целевую FBO
-	color[0] = color[1] = color[2] = r_bloomIntensity->value;
-	color[3] = 1.0f;
+	/*
+	 * 3) Mix broad levels back into fine levels. FBO_Blit's texture-colour shader
+	 * scales both RGB and alpha, so ONE / ONE_MINUS_SRC_ALPHA performs a true lerp
+	 * while keeping the intermediate alpha at 1.0.
+	 */
+	scatter = Com_Clamp(0.0f, 0.65f, r_bloomBlur->value * 0.15f);
+	if(scatter > 0.0f) {
+		VectorSet4(color, scatter, scatter, scatter, scatter);
+		for(i = levels - 2; i >= 0; i--) {
+			FBO_Blit(tr.bloomFbo[i + 1], NULL, NULL, tr.bloomFbo[i], NULL, NULL, color,
+			         GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
+		}
+	}
 
-	FBO_Blit(tr.bloomFbo[0], NULL, NULL, dst, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE);
+	/*
+	 * 4) Mix the diffuse full-frame image over the original. This is a true lerp,
+	 * not additive highlight glow, so shadows and mid-tones soften as well.
+	 */
+	VectorSet4(color, softness, softness, softness, softness);
+	FBO_Blit(tr.bloomFbo[0], NULL, NULL, dst, dstBox, NULL, color,
+	         GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
+}
+
+/*
+===============================================================================
+Screen-space effects
+
+These passes are deliberately local to post processing. They consume the current
+view color image and do not change the material or lighting pipeline.
+===============================================================================
+*/
+static void RB_GetEffectSourceBounds(FBO_t* src, ivec4_t srcBox, vec4_t bounds) {
+	float invWidth = 1.0f / (float)MAX(src->width, 1);
+	float invHeight = 1.0f / (float)MAX(src->height, 1);
+
+	bounds[0] = srcBox[0] * invWidth;
+	bounds[1] = srcBox[1] * invHeight;
+	bounds[2] = (srcBox[0] + srcBox[2]) * invWidth;
+	bounds[3] = (srcBox[1] + srcBox[3]) * invHeight;
+}
+
+void RB_Vignette(FBO_t* src, ivec4_t srcBox) {
+	vec4_t color, params2, bounds;
+	float aspect;
+	float vignette = (r_vignette && r_vignette->integer) ? r_vignetteIntensity->value : 0.0f;
+
+	if(!src || !tr.screenScratchFbo || !tr.vignetteShader.program) return;
+	if(vignette <= 0.0f) return;
+
+	RB_GetEffectSourceBounds(src, srcBox, bounds);
+	aspect = (float)MAX(srcBox[2], 1) / (float)MAX(srcBox[3], 1);
+	params2[0] = vignette;
+	params2[1] = r_vignetteRadius->value;
+	params2[2] = r_vignetteSoftness->value;
+	params2[3] = aspect;
+
+	GLSL_SetUniformVec4(&tr.vignetteShader, UNIFORM_EFFECTPARAMS2, params2);
+	GLSL_SetUniformVec4(&tr.vignetteShader, UNIFORM_EFFECTSRCBOUNDS, bounds);
+	VectorSet4(color, 1.0f, 1.0f, 1.0f, 1.0f);
+
+	FBO_Blit(src, srcBox, NULL, tr.screenScratchFbo, srcBox, &tr.vignetteShader, color, 0);
+	FBO_FastBlit(tr.screenScratchFbo, srcBox, src, srcBox, GL_COLOR_BUFFER_BIT, GL_NEAREST);
 }
 
 /*

@@ -85,6 +85,27 @@ extern void R_LoadTGA(const char* name, byte** pic, int* width, int* height);
 // FS_ReadFile(path, NULL) performs the canonical VFS existence check.
 static bool R_ExternalLightmapFileExists(const char* path) { return ri.FS_ReadFile(path, NULL) > 0; }
 
+// Allocate only enough lightmap atlas tiles for the map's actual lightmap count.
+// This avoids a fixed 4x4 atlas when a map contains only one or two 4K lightmaps.
+static void R_CalcFatLightmapLayout(int numLightmaps, int maxPerAxis, int* cols, int* rows) {
+	int c = 1, r = 1;
+
+	if(maxPerAxis < 1 || numLightmaps < 1) {
+		*cols = *rows = 0;
+		return;
+	}
+
+	while(c * r < numLightmaps) {
+		if(c < maxPerAxis && (c <= r || r >= maxPerAxis)) c = MIN(c * 2, maxPerAxis);
+		else if(r < maxPerAxis) r = MIN(r * 2, maxPerAxis);
+		else if(c < maxPerAxis) c = MIN(c * 2, maxPerAxis);
+		else break;
+	}
+
+	*cols = c;
+	*rows = r;
+}
+
 static bool R_LoadExternalLightmaps(lump_t* surfs) {
 	char lightmapPath[MAX_QEXTENDEDPATH];
 	byte* pic;
@@ -92,8 +113,7 @@ static bool R_LoadExternalLightmaps(lump_t* surfs) {
 	int i, j, numLightmaps = 0;
 	int width = 0, height = 0;
 	int numLightmapsPerPage;
-	int maxLightmapsPerAxis;
-	int lightmapCols, lightmapRows;
+	int maxLightmapsPerAxis;	int lightmapCols, lightmapRows;
 	int atlasIndex, lightmapOnPage, xoff, yoff;
 
 	// External lightmaps live next to the map in maps/<mapname>/.
@@ -158,18 +178,9 @@ static bool R_LoadExternalLightmaps(lump_t* surfs) {
 	R_IssuePendingRenderCommands();
 
 	maxLightmapsPerAxis = glConfig.maxTextureSize / tr.lightmapSize;
-	lightmapCols = MIN(4, maxLightmapsPerAxis);
-	lightmapRows = MIN(4, maxLightmapsPerAxis);
+	R_CalcFatLightmapLayout(numLightmaps, maxLightmapsPerAxis, &lightmapCols, &lightmapRows);
 	if(lightmapCols < 1 || lightmapRows < 1) {
 		ri.Error(ERR_DROP, "R_LoadLightmaps: no room for external lightmaps at %d pixels", tr.lightmapSize);
-	}
-
-	// Increase width first, then height, matching the BSP lightmap atlas layout.
-	while(lightmapCols * lightmapRows < numLightmaps && lightmapCols < maxLightmapsPerAxis) {
-		lightmapCols = MIN(lightmapCols * 2, maxLightmapsPerAxis);
-	}
-	while(lightmapCols * lightmapRows < numLightmaps && lightmapRows < maxLightmapsPerAxis) {
-		lightmapRows = MIN(lightmapRows * 2, maxLightmapsPerAxis);
 	}
 	if(lightmapCols * lightmapRows < numLightmaps) {
 		ri.Error(ERR_DROP, "R_LoadLightmaps: %d external lightmaps exceed the maximum atlas capacity", numLightmaps);
@@ -220,7 +231,7 @@ static bool R_LoadExternalLightmaps(lump_t* surfs) {
 		ri.Free(pic);
 	}
 
-	ri.Printf(PRINT_ALL, "...loaded %d external lightmap/deluxe pairs from maps/%s\n", numLightmaps, s_worldData.baseName);
+	ri.Printf(PRINT_ALL, "...loaded %d external lightmap/deluxe pairs from maps/%s (atlas %dx%d, tile %dpx)\n", numLightmaps, s_worldData.baseName, tr.fatLightmapCols, tr.fatLightmapRows, tr.lightmapSize);
 	return true;
 }
 
@@ -268,14 +279,13 @@ static void R_LoadLightmaps(lump_t* l, lump_t* surfs) {
 
 	if(tr.worldDeluxeMapping) numLightmaps >>= 1;
 
-	// Use fat lightmaps of an appropriate size.
+	// Use the smallest power-of-two tile grid that can contain this map's lightmaps.
 	int maxLightmapsPerAxis = glConfig.maxTextureSize / tr.lightmapSize;
-	int lightmapCols = 4, lightmapRows = 4;
-
-	// Increase width at first, then height.
-	while(lightmapCols * lightmapRows < numLightmaps && lightmapCols != maxLightmapsPerAxis) lightmapCols <<= 1;
-
-	while(lightmapCols * lightmapRows < numLightmaps && lightmapRows != maxLightmapsPerAxis) lightmapRows <<= 1;
+	int lightmapCols, lightmapRows;
+	R_CalcFatLightmapLayout(numLightmaps, maxLightmapsPerAxis, &lightmapCols, &lightmapRows);
+	if(lightmapCols < 1 || lightmapRows < 1 || lightmapCols * lightmapRows < numLightmaps) {
+		ri.Error(ERR_DROP, "R_LoadLightmaps: %d lightmaps exceed the maximum atlas capacity", numLightmaps);
+	}
 
 	tr.fatLightmapCols = lightmapCols;
 	tr.fatLightmapRows = lightmapRows;
@@ -3319,6 +3329,18 @@ void R_LoadOcclusionSystem(void) {
 	ri.Printf(PRINT_ALL, "...loaded %d occlusion groups, %d sky boxes, %d water surfaces (%d boxes)\n", w->numOccGroups, skyBoxes, numSpecial, numBoxes);
 }
 
+/* FNV-1a checksum: invalidates the sun-grid cache whenever the BSP changes. */
+static unsigned int R_BSPCacheChecksum(const byte* data, long size) {
+	unsigned int hash = 2166136261u;
+	long i;
+
+	for(i = 0; i < size; i++) {
+		hash ^= data[i];
+		hash *= 16777619u;
+	}
+	return hash;
+}
+
 /*
 =================
 RE_LoadWorldMap
@@ -3328,6 +3350,8 @@ Called directly from cgame
 */
 void RE_LoadWorldMap(const char* name) {
 	int i;
+	long bspFileSize;
+	unsigned int bspChecksum;
 	dheader_t* header;
 	union {
 		byte* b;
@@ -3364,10 +3388,11 @@ void RE_LoadWorldMap(const char* name) {
 	tr.worldMapLoaded = true;
 
 	// load it
-	ri.FS_ReadFile(name, &buffer.v);
-	if(!buffer.b) {
+	bspFileSize = ri.FS_ReadFile(name, &buffer.v);
+	if(!buffer.b || bspFileSize <= 0) {
 		ri.Error(ERR_DROP, "RE_LoadWorldMap: %s not found", name);
 	}
+	bspChecksum = R_BSPCacheChecksum(buffer.b, bspFileSize);
 
 	// clear tr.world so if the level fails to load, the next
 	// try will not look at the partially loaded version
@@ -3418,7 +3443,7 @@ void RE_LoadWorldMap(const char* name) {
 	// Apply q3map_sun plus runtime angle overrides before generating the grid.
 	tr.world = &s_worldData;
 	R_UpdateSkySun();
-	R_BuildEntitySunGrid(&s_worldData);
+	R_BuildEntitySunGrid(&s_worldData, bspChecksum);
 
 	// determine vertex light directions (the sunlight grid is now available)
 	R_CalcVertexLightDirs();

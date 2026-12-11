@@ -655,6 +655,8 @@ R_SetupProjection
 void R_SetupProjection(viewParms_t* dest, float zProj, float zFar, bool computeFrustum) {
 	float xmin, xmax, ymin, ymax;
 	float width, height, stereoSep = 0;
+	dest->zNear = 1.0f;
+	dest->zFar = zFar;
 
 	/*
 	 * offset the view origin of the viewer for stereo rendering

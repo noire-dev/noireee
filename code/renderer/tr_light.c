@@ -40,6 +40,27 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define SUN_GRID_NEG_Z (1 << 4)
 #define SUN_GRID_POS_Z (1 << 5)
 
+#define SUN_GRID_CACHE_MAGIC "NSUNLIT1"
+/* Bump when the sun-grid bake algorithm or cache metadata changes. */
+#define SUN_GRID_CACHE_VERSION 1
+
+typedef struct {
+	char magic[8];
+	int version;
+	int headerSize;
+	int mapChecksum;
+	int gridChecksum;
+	int dims[3];
+	vec3_t mins;
+	float cellSize;
+	vec3_t sunDirection;
+	float sunScale;
+	float skyScale;
+	float propagationCoeff;
+	int propagationPasses;
+	int dataSize;
+} sunGridCacheHeader_t;
+
 static void R_ComputeRuntimeEntityLight(trRefEntity_t* ent, entityLightState_t* state);
 
 /*
@@ -421,7 +442,165 @@ void R_FreeEntitySunGrid(world_t* world) {
 	world->entitySunGridValid = false;
 }
 
-void R_BuildEntitySunGrid(world_t* world) {
+static void R_SunGridCachePath(const world_t* world, char* path, int pathSize) {
+	Com_sprintf(path, pathSize, "maps/%s.lit", world->baseName);
+}
+
+static bool R_SunGridCacheFloatMatches(float a, float b, float epsilon) {
+	return fabsf(a - b) <= epsilon;
+}
+
+static unsigned int R_SunGridCacheChecksum(const byte* data, int size) {
+	unsigned int hash = 2166136261u;
+	int i;
+
+	for(i = 0; i < size; i++) {
+		hash ^= data[i];
+		hash *= 16777619u;
+	}
+	return hash;
+}
+
+static bool R_LoadEntitySunGridCache(world_t* world, const char* path, unsigned int mapChecksum,
+	const int dims[3], const vec3_t gridMins, float cellSize, const vec3_t sunDirection,
+	float sunScale, float skyScale, float coeff, int passes, int totalCells, bool* canSave) {
+	void* fileBuffer = NULL;
+	long fileSize;
+	sunGridCacheHeader_t header;
+	byte* cachedGrid;
+	int i;
+	long expectedSize = (long)sizeof(header) + (long)totalCells;
+
+	if(canSave) *canSave = true;
+
+	fileSize = ri.FS_ReadFile(path, &fileBuffer);
+	if(fileSize <= 0 || !fileBuffer) {
+		if(fileBuffer) ri.FS_FreeFile(fileBuffer);
+		return false;
+	}
+
+	/* Do not overwrite an unrelated .lit file (for example, coloured-light data). */
+	if(fileSize < (long)(sizeof(SUN_GRID_CACHE_MAGIC) - 1) ||
+	   memcmp(fileBuffer, SUN_GRID_CACHE_MAGIC, sizeof(SUN_GRID_CACHE_MAGIC) - 1) != 0) {
+		if(canSave) *canSave = false;
+		ri.FS_FreeFile(fileBuffer);
+		ri.Printf(PRINT_WARNING, "WARNING: %s exists but is not an entity sunlight cache; leaving it untouched\n", path);
+		return false;
+	}
+
+	if(fileSize != expectedSize || fileSize < (long)sizeof(header)) {
+		ri.FS_FreeFile(fileBuffer);
+		ri.Printf(PRINT_DEVELOPER, "...entity sunlight cache %s has unexpected size; rebuilding\n", path);
+		return false;
+	}
+
+	Com_Memcpy(&header, fileBuffer, sizeof(header));
+	if(LittleLong(header.version) != SUN_GRID_CACHE_VERSION ||
+	   LittleLong(header.headerSize) != (int)sizeof(header)) {
+		ri.FS_FreeFile(fileBuffer);
+		ri.Printf(PRINT_DEVELOPER, "...entity sunlight cache %s has an unsupported version; rebuilding\n", path);
+		return false;
+	}
+
+	if(LittleLong(header.mapChecksum) != (int)mapChecksum ||
+	   LittleLong(header.dataSize) != totalCells ||
+	   LittleLong(header.gridChecksum) != (int)R_SunGridCacheChecksum((byte*)fileBuffer + sizeof(header), totalCells) ||
+	   LittleLong(header.dims[0]) != dims[0] ||
+	   LittleLong(header.dims[1]) != dims[1] ||
+	   LittleLong(header.dims[2]) != dims[2] ||
+	   !R_SunGridCacheFloatMatches(LittleFloat(header.cellSize), cellSize, 0.001f) ||
+	   !R_SunGridCacheFloatMatches(LittleFloat(header.sunScale), sunScale, 0.0001f) ||
+	   !R_SunGridCacheFloatMatches(LittleFloat(header.skyScale), skyScale, 0.0001f) ||
+	   !R_SunGridCacheFloatMatches(LittleFloat(header.propagationCoeff), coeff, 0.0001f) ||
+	   LittleLong(header.propagationPasses) != passes) {
+		ri.FS_FreeFile(fileBuffer);
+		ri.Printf(PRINT_DEVELOPER, "...entity sunlight cache %s is stale; rebuilding\n", path);
+		return false;
+	}
+
+	for(i = 0; i < 3; i++) {
+		if(!R_SunGridCacheFloatMatches(LittleFloat(header.mins[i]), gridMins[i], 0.01f) ||
+		   !R_SunGridCacheFloatMatches(LittleFloat(header.sunDirection[i]), sunDirection[i], 0.0001f)) {
+			ri.FS_FreeFile(fileBuffer);
+			ri.Printf(PRINT_DEVELOPER, "...entity sunlight cache %s has different grid bounds or sun direction; rebuilding\n", path);
+			return false;
+		}
+	}
+
+	cachedGrid = (byte*)ri.Malloc(totalCells);
+	if(!cachedGrid) {
+		ri.FS_FreeFile(fileBuffer);
+		ri.Printf(PRINT_WARNING, "WARNING: unable to allocate %d bytes for entity sunlight cache\n", totalCells);
+		return false;
+	}
+	Com_Memcpy(cachedGrid, (byte*)fileBuffer + sizeof(header), totalCells);
+	ri.FS_FreeFile(fileBuffer);
+
+	R_FreeEntitySunGrid(world);
+	world->entitySunGrid = cachedGrid;
+	world->entitySunGridDims[0] = dims[0];
+	world->entitySunGridDims[1] = dims[1];
+	world->entitySunGridDims[2] = dims[2];
+	world->entitySunGridCellSize = cellSize;
+	VectorCopy(gridMins, world->entitySunGridMins);
+	world->entitySunGridValid = true;
+	return true;
+}
+
+static void R_SaveEntitySunGridCache(const world_t* world, const char* path, unsigned int mapChecksum,
+	const vec3_t sunDirection, float sunScale, float skyScale, float coeff, int passes) {
+	sunGridCacheHeader_t header;
+	byte* fileBuffer;
+	void* verifyBuffer = NULL;
+	long verifySize;
+	bool verified;
+	int totalCells;
+	int fileSize;
+	int i;
+
+	if(!world || !world->entitySunGridValid || !world->entitySunGrid) return;
+	totalCells = world->entitySunGridDims[0] * world->entitySunGridDims[1] * world->entitySunGridDims[2];
+	if(totalCells <= 0) return;
+	fileSize = (int)sizeof(header) + totalCells;
+
+	fileBuffer = (byte*)ri.Malloc(fileSize);
+	if(!fileBuffer) {
+		ri.Printf(PRINT_WARNING, "WARNING: unable to allocate %d bytes to save entity sunlight cache\n", fileSize);
+		return;
+	}
+
+	Com_Memset(&header, 0, sizeof(header));
+	Com_Memcpy(header.magic, SUN_GRID_CACHE_MAGIC, sizeof(header.magic));
+	header.version = LittleLong(SUN_GRID_CACHE_VERSION);
+	header.headerSize = LittleLong((int)sizeof(header));
+	header.mapChecksum = LittleLong((int)mapChecksum);
+	header.gridChecksum = LittleLong((int)R_SunGridCacheChecksum(world->entitySunGrid, totalCells));
+	for(i = 0; i < 3; i++) {
+		header.dims[i] = LittleLong(world->entitySunGridDims[i]);
+		header.mins[i] = LittleFloat(world->entitySunGridMins[i]);
+		header.sunDirection[i] = LittleFloat(sunDirection[i]);
+	}
+	header.cellSize = LittleFloat(world->entitySunGridCellSize);
+	header.sunScale = LittleFloat(sunScale);
+	header.skyScale = LittleFloat(skyScale);
+	header.propagationCoeff = LittleFloat(coeff);
+	header.propagationPasses = LittleLong(passes);
+	header.dataSize = LittleLong(totalCells);
+
+	Com_Memcpy(fileBuffer, &header, sizeof(header));
+	Com_Memcpy(fileBuffer + sizeof(header), world->entitySunGrid, totalCells);
+	ri.FS_WriteFile(path, fileBuffer, fileSize);
+
+	verifySize = ri.FS_ReadFile(path, &verifyBuffer);
+	verified = verifyBuffer && verifySize == fileSize && memcmp(verifyBuffer, fileBuffer, fileSize) == 0;
+	if(verifyBuffer) ri.FS_FreeFile(verifyBuffer);
+	ri.Free(fileBuffer);
+
+	if(verified) ri.Printf(PRINT_ALL, "...saved entity sunlight cache: %s (%d cells)\n", path, totalCells);
+	else ri.Printf(PRINT_WARNING, "WARNING: failed to verify entity sunlight cache: %s\n", path);
+}
+
+void R_BuildEntitySunGrid(world_t* world, unsigned int mapChecksum) {
 	vec3_t worldBounds[2];
 	vec3_t gridMins;
 	vec3_t start, end, point, neighbourPoint;
@@ -438,6 +617,8 @@ void R_BuildEntitySunGrid(world_t* world) {
 	int x, y, z;
 	int completedCells;
 	int lastProgress;
+	char cachePath[MAX_QEXTENDEDPATH];
+	bool canSaveCache = true;
 
 	if(!world) return;
 	if(!r_entitySunGrid || !r_entitySunGrid->integer) return;
@@ -450,6 +631,8 @@ void R_BuildEntitySunGrid(world_t* world) {
 	sunScale = Com_Clamp(0.0f, 1.0f, sunScale);
 	skyScale = Com_Clamp(0.0f, 1.0f, skyScale);
 	passes = r_entityGridPasses ? r_entityGridPasses->integer : 8;
+	coeff = Com_Clamp(0.0f, 1.0f, coeff);
+	passes = Com_Clamp(0, 32, passes);
 	maxCells = r_entitySunGridMaxCells ? r_entitySunGridMaxCells->integer : 1048576;
 	maxCells = Com_Clamp(1024, 4194304, maxCells);
 
@@ -476,6 +659,14 @@ void R_BuildEntitySunGrid(world_t* world) {
 	}
 	totalCells = dims[0] * dims[1] * dims[2];
 	if(totalCells <= 0) return;
+
+	R_SunGridCachePath(world, cachePath, sizeof(cachePath));
+	if(R_LoadEntitySunGridCache(world, cachePath, mapChecksum, dims, gridMins, cellSize,
+		tr.sunDirection, sunScale, skyScale, coeff, passes, totalCells, &canSaveCache)) {
+		ri.Printf(PRINT_ALL, "...loaded entity sunlight cache: %s (%d cells)\n", cachePath, totalCells);
+		R_SunGridSetProgressText("");
+		return;
+	}
 
 	direct = (byte*)ri.Malloc(totalCells);
 	values = (byte*)ri.Malloc(totalCells);
@@ -573,6 +764,7 @@ void R_BuildEntitySunGrid(world_t* world) {
 	if(!R_PropagateEntitySunGrid(world, coeff, passes)) Com_Memcpy(world->entitySunGrid, world->entitySunGridDirect, totalCells);
 	world->entitySunGridValid = true;
 	R_SunGridSetProgressText("");
+	if(canSaveCache) R_SaveEntitySunGridCache(world, cachePath, mapChecksum, tr.sunDirection, sunScale, skyScale, coeff, passes);
 
 	ri.Printf(PRINT_ALL, "...entity sunlight grid: %d x %d x %d (%d cells), cell %g, sun %.2f, open-sky %.2f, coeff %g, passes %d\n", dims[0], dims[1], dims[2], totalCells, cellSize, sunScale, skyScale, coeff, passes);
 }

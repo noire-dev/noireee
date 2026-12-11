@@ -165,10 +165,10 @@ void R_AddPostProcessCmd(void) {
 		return;
 	}
 	cmd->commandId = RC_POSTPROCESS;
-
 	cmd->refdef = tr.refdef;
 	cmd->viewParms = tr.viewParms;
 }
+
 
 /*
 =============

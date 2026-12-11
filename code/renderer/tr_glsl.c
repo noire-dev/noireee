@@ -63,6 +63,10 @@ extern const char* fallbackShader_gamma_vp;
 extern const char* fallbackShader_gamma_fp;
 extern const char* fallbackShader_bloom_vp;
 extern const char* fallbackShader_bloom_fp;
+extern const char* fallbackShader_vignette_vp;
+extern const char* fallbackShader_vignette_fp;
+
+
 extern const char* fallbackShader_movementblur_vp;
 extern const char* fallbackShader_movementblur_fp;
 extern const char* fallbackShader_camerablur_vp;
@@ -191,9 +195,6 @@ static uniformInfo_t uniformsInfo[] = {
     {"u_ZFadeLowest", GLSL_FLOAT},
     {"u_ZFadeHighest", GLSL_FLOAT},
 
-    {"u_BloomThreshold", GLSL_FLOAT},
-    {"u_BloomKnee", GLSL_FLOAT},
-
     {"u_MovementBlurStrength", GLSL_FLOAT},
 
     {"u_CameraBlurDir", GLSL_VEC2},
@@ -202,6 +203,9 @@ static uniformInfo_t uniformsInfo[] = {
     {"u_CameraBlurSrcBounds", GLSL_VEC4},
 
     {"u_LUTMap", GLSL_INT},
+
+    {"u_EffectParams2", GLSL_VEC4},
+    {"u_EffectSrcBounds", GLSL_VEC4},
 };
 
 typedef enum { GLSL_PRINTLOG_PROGRAM_INFO, GLSL_PRINTLOG_SHADER_INFO, GLSL_PRINTLOG_SHADER_SOURCE } glslPrintLog_t;
@@ -1183,6 +1187,14 @@ void GLSL_InitGPUShaders(void) {
 
 	numEtcShaders++;
 
+	if(!GLSL_InitGPUShader(&tr.vignetteShader, "vignette", attribs, true, extradefines, true, fallbackShader_vignette_vp, fallbackShader_vignette_fp)) {
+		ri.Error(ERR_FATAL, "Could not load vignette shader!");
+	}
+	GLSL_InitUniforms(&tr.vignetteShader);
+	GLSL_SetUniformInt(&tr.vignetteShader, UNIFORM_TEXTUREMAP, TB_COLORMAP);
+	GLSL_FinishGPUShader(&tr.vignetteShader);
+	numEtcShaders++;
+
 	if(glRefConfig.framebufferObject && (!qglesMajorVersion || qglesMajorVersion >= 3)) {
 		attribs = ATTR_POSITION | ATTR_TEXCOORD;
 		extradefines[0] = '\0';
@@ -1306,10 +1318,12 @@ void GLSL_ShutdownGPUShaders(void) {
 	GLSL_DeleteGPUShader(&tr.down4xShader);
 	GLSL_DeleteGPUShader(&tr.bokehShader);
 	GLSL_DeleteGPUShader(&tr.bloomShader);
+	GLSL_DeleteGPUShader(&tr.vignetteShader);
 	GLSL_DeleteGPUShader(&tr.lutShader);
 	GLSL_DeleteGPUShader(&tr.movementBlurShader);
 	GLSL_DeleteGPUShader(&tr.cameraBlurShader);
 	GLSL_DeleteGPUShader(&tr.tonemapShader);
+	GLSL_DeleteGPUShader(&tr.bloomShader);
 	GLSL_DeleteGPUShader(&tr.calclevels4xShader);
 
 	GLSL_DeleteGPUShader(&tr.shadowmaskShader);

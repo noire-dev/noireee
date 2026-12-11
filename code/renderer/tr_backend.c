@@ -1503,6 +1503,7 @@ const void* RB_PostProcess(const void* data) {
 	FBO_t *srcFbo, *dstFbo;
 	ivec4_t srcBox, dstBox;
 	bool autoExposure;
+	bool screenEffectsAllowed;
 
 	// finish any 2D drawing if needed
 	if(tess.numIndexes) RB_EndSurface();
@@ -1519,6 +1520,7 @@ const void* RB_PostProcess(const void* data) {
 
 	srcFbo = tr.renderFbo;
 	dstFbo = tr.renderFbo;
+	screenEffectsAllowed = !(backEnd.viewParms.flags & (VPF_CUBEMAP | VPF_WATERREFLECTION | VPF_SKYBOX3D));
 
 	if(tr.msaaResolveFbo) {
 		// Resolve the MSAA before anything else
@@ -1538,22 +1540,32 @@ const void* RB_PostProcess(const void* data) {
 	srcBox[3] = backEnd.viewParms.viewportHeight;
 
 	if(srcFbo) {
-		autoExposure = r_autoExposure->integer;
+		/* Bloom is accumulated in scene-linear space before tone mapping. */
+		RB_Bloom(srcFbo, srcBox, srcFbo, srcBox);
 
-		// Use an intermediate FBO because it can't blit to the same FBO directly
-		// and can't read from an MSAA dstFbo later.
-		RB_ToneMap(srcFbo, srcBox, tr.screenScratchFbo, srcBox, autoExposure), FBO_FastBlit(tr.screenScratchFbo, srcBox, srcFbo, srcBox, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+
+		// Tone mapping is a post-process choice, independent of the precision
+		// used by the scene render target (r_hdr). It can also be used on RGBA8.
+		if(r_toneMapping->integer) {
+			autoExposure = r_autoExposure->integer;
+
+			// Use an intermediate FBO because it can't blit to the same FBO directly
+			// and can't read from an MSAA dstFbo later.
+			RB_ToneMap(srcFbo, srcBox, tr.screenScratchFbo, srcBox, autoExposure);
+			FBO_FastBlit(tr.screenScratchFbo, srcBox, srcFbo, srcBox, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+		}
 
 		if(RB_LUT(srcFbo, srcBox, tr.screenScratchFbo, srcBox)) {
 			FBO_FastBlit(tr.screenScratchFbo, srcBox, srcFbo, srcBox, GL_COLOR_BUFFER_BIT, GL_NEAREST);
 		}
 
-		RB_Bloom(srcFbo, srcBox, srcFbo, srcBox);
 		RB_MovementBlur(srcFbo, srcBox, srcFbo, srcBox);
 		RB_CameraMotionBlur(srcFbo, srcBox, srcFbo, srcBox);
 	}
 
 	if(r_sunRays->integer) RB_SunRays(srcFbo, srcBox, srcFbo, srcBox);
+
+	if(srcFbo && screenEffectsAllowed) RB_Vignette(srcFbo, srcBox);
 
 	// RB_BokehBlur(srcFbo, srcBox, srcFbo, srcBox, backEnd.refdef.blurFactor); // TODO: blur pass or blur ui
 

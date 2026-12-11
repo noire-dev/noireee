@@ -217,7 +217,7 @@ void FBO_Init(void) {
 	R_IssuePendingRenderCommands();
 
 	hdrFormat = GL_RGBA8;
-	if(glRefConfig.textureFloat) hdrFormat = GL_RGBA16F_ARB;
+	if(r_hdr->integer && glRefConfig.textureFloat) hdrFormat = GL_RGBA16F_ARB;
 
 	if(glRefConfig.framebufferMultisample) qglGetIntegerv(GL_MAX_SAMPLES, &multisample);
 
@@ -255,9 +255,10 @@ void FBO_Init(void) {
 	if(tr.screenScratchImage) {
 		tr.screenScratchFbo = FBO_Create("screenScratch", tr.screenScratchImage->width, tr.screenScratchImage->height);
 		FBO_AttachImage(tr.screenScratchFbo, tr.screenScratchImage, GL_COLOR_ATTACHMENT0, 0);
-		FBO_AttachImage(tr.screenScratchFbo, tr.renderDepthImage, GL_DEPTH_ATTACHMENT, 0);
+		// No depth attachment: post-process passes use this as a color-only scratch target.
 		R_CheckFBO(tr.screenScratchFbo);
 	}
+
 
 	if(tr.sunRaysImage) {
 		tr.sunRaysFbo = FBO_Create("_sunRays", tr.renderDepthImage->width, tr.renderDepthImage->height);
@@ -317,12 +318,10 @@ void FBO_Init(void) {
 		}
 	}
 
-	if(tr.bloomImage[0]) {
-		for(i = 0; i < 2; i++) {
-			tr.bloomFbo[i] = FBO_Create(va("_bloom%d", i), tr.bloomImage[i]->width, tr.bloomImage[i]->height);
-			FBO_AttachImage(tr.bloomFbo[i], tr.bloomImage[i], GL_COLOR_ATTACHMENT0, 0);
-			R_CheckFBO(tr.bloomFbo[i]);
-		}
+	for(i = 0; i < MAX_BLOOM_LEVELS && tr.bloomImage[i]; i++) {
+		tr.bloomFbo[i] = FBO_Create(va("_bloom%d", i), tr.bloomImage[i]->width, tr.bloomImage[i]->height);
+		FBO_AttachImage(tr.bloomFbo[i], tr.bloomImage[i], GL_COLOR_ATTACHMENT0, 0);
+		R_CheckFBO(tr.bloomFbo[i]);
 	}
 
 	if(tr.movementBlurImage) {
