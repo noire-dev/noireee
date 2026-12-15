@@ -66,6 +66,40 @@ typedef unsigned int vaoCacheGlIndex_t;
 #define MAX_RENDER_DLIGHTS (MAX_DLIGHTS * 8)  // aggregate backing storage for multiple views per frame
 #define MAX_VAOS 16384
 
+// func_occlusion supports up to 256 independent groups. Surface/view masks are
+// represented as four 64-bit words so groups 64..255 are not truncated.
+#define OCC_MAX_GROUPS 256
+#define OCC_GROUP_MASK_WORDS ((OCC_MAX_GROUPS + 63) / 64)
+
+typedef struct occGroupMask_s {
+	uint64_t words[OCC_GROUP_MASK_WORDS];
+} occGroupMask_t;
+
+static ID_INLINE void OccGroupMask_Clear(occGroupMask_t* mask) {
+	int i;
+	for(i = 0; i < OCC_GROUP_MASK_WORDS; i++) mask->words[i] = 0;
+}
+
+static ID_INLINE void OccGroupMask_Set(occGroupMask_t* mask, int group) { mask->words[group >> 6] |= (uint64_t)1 << (group & 63); }
+
+static ID_INLINE bool OccGroupMask_Any(const occGroupMask_t* mask) {
+	int i;
+	for(i = 0; i < OCC_GROUP_MASK_WORDS; i++)
+		if(mask->words[i]) return true;
+	return false;
+}
+
+// A surface/entity is hidden only when every group containing it is hidden.
+static ID_INLINE bool OccGroupMask_IsFullyHidden(const occGroupMask_t* mask, const occGroupMask_t* hidden) {
+	bool any = false;
+	int i;
+	for(i = 0; i < OCC_GROUP_MASK_WORDS; i++) {
+		if(mask->words[i]) any = true;
+		if(mask->words[i] & ~hidden->words[i]) return false;
+	}
+	return any;
+}
+
 typedef struct cubemap_s {
 	vec3_t origin;
 	image_t* image;
@@ -258,7 +292,6 @@ typedef struct vao_s {
 	uint32_t vertexesVBO;
 	int vertexesSize;  // amount of memory data allocated for all vertices in bytes
 	vaoAttrib_t attribs[VAO_MAX_ATTRIBS];
-
 
 	uint32_t indexesIBO;
 	int indexesSize;  // amount of memory data allocated for all triangles in bytes
@@ -909,13 +942,13 @@ typedef struct {
 	int portalRecursion;  // number of portal transitions from the primary view
 	viewParmFlags_t flags;
 
-	uint64_t occlusionHidden;      // func_occlusion: биты групп, скрытых оклюзией (только основной вид игрока, иначе 0)
-	int frameSceneNum;             // copied from tr.frameSceneNum
-	int frameCount;                // copied from tr.frameCount
-	cplane_t portalPlane;          // oblique near clip plane for portal views
-	bool hasWaterReflection;       // planar water reflection (r_planarReflections) was rendered for this view
-	cplane_t waterReflectPlane;    // arbitrary world-space plane used by the planar reflection
-	float waterReflectMatrix[16];  // viewProjection of the mirrored camera (world -> clip)
+	occGroupMask_t occlusionHidden;  // func_occlusion: группы, скрытые окклюзией (только основной вид игрока)
+	int frameSceneNum;               // copied from tr.frameSceneNum
+	int frameCount;                  // copied from tr.frameCount
+	cplane_t portalPlane;            // oblique near clip plane for portal views
+	bool hasWaterReflection;         // planar water reflection (r_planarReflections) was rendered for this view
+	cplane_t waterReflectPlane;      // arbitrary world-space plane used by the planar reflection
+	float waterReflectMatrix[16];    // viewProjection of the mirrored camera (world -> clip)
 	int viewportX, viewportY, viewportWidth, viewportHeight;
 	// Optional scissor rectangle. A zero width/height uses the full viewport.
 	// Portal child views intersect this with the visible portal aperture bounds.
@@ -1255,7 +1288,6 @@ typedef struct srfVaoIQModel_s {
 	vao_t* vao;
 } srfVaoIQModel_t;
 
-
 extern void (*rb_surfaceTable[SF_NUM_SURFACE_TYPES])(void*);
 
 /*
@@ -1290,15 +1322,20 @@ typedef struct cullinfo_s {
 	float radiusSquared;  // radius * radius
 } cullinfo_t;
 
+typedef struct displacementDrawPart_s {
+	surfaceType_t* data;
+	struct shader_s* shader;
+} displacementDrawPart_t;
+
 typedef struct msurface_s {
 	// int					viewCount;		// if == tr.viewCount, already added
 	struct shader_s* shader;
 	int fogIndex;
 	int surfaceFlags;
 	bool hasFog;
-	bool isSky;              // поверхность входит в геометрию неба; назначается func_sky
-	uint64_t occlusionMask;  // func_occlusion: биты групп, внутри которых поверхность лежит целиком (0 = вне групп, рисуется всегда)
-	int occlusionSlot;       // индекс в world_t.occSpecial* для зеркал/воды мира, иначе -1
+	bool isSky;                    // поверхность входит в геометрию неба; назначается func_sky
+	occGroupMask_t occlusionMask;  // func_occlusion: группы, внутри которых поверхность лежит целиком
+	int occlusionSlot;             // индекс world water surface в world_t.occSpecial*, иначе -1
 	bool useCubemap;
 	vec3_t cubemapOrigin;
 	float cubemapBound;
@@ -1308,6 +1345,11 @@ typedef struct msurface_s {
 	cullinfo_t cullinfo;
 
 	surfaceType_t* data;  // any of srf*_t
+
+	// Optional startup-classified displacement geometry groups. Each group
+	// owns compact vertices/indexes and is emitted as a separate draw surface.
+	displacementDrawPart_t* displacementParts;
+	int numDisplacementParts;
 } msurface_t;
 
 #define CONTENTS_NODE -1
@@ -1344,7 +1386,7 @@ typedef struct {
 /*
  * Hardware Occlusion Queries (func_occlusion).
  *
- * Каждый func_occlusion = одна группа = один бит 64-битной маски (бит 0 — первый func_occlusion
+ * Каждый func_occlusion = одна группа = один бит маски (бит 0 — первый func_occlusion
  * в энтити-лампе, бит 1 — второй, ...). Один func_occlusion может состоять из нескольких brush —
  * все его AABB входят в ОДНУ группу и проверяются ОДНИМ запросом.
  * Поверхности мира, ЦЕЛИКОМ лежащие внутри хотя бы одного brush группы, получают её бит
@@ -1353,11 +1395,10 @@ typedef struct {
  * Объекты запросов (порядок проверки в кадре — именно такой):
  *   OCC_OBJ_SKY      — AABB небесных поверхностей: нет видимого неба = пропускаем весь проход 3D-скайбокса
  *   OCC_OBJ_GROUP0+g — группы func_occlusion
- *   OCC_OBJ_SPECIAL0+n — отдельные зеркала и вода на мировых поверхностях, которые не отсёк ни один AABB группы
+ *   OCC_OBJ_SPECIAL0+n — отдельные portal/mirror surfaces и мировые водные поверхности
  */
-#define OCC_MAX_GROUPS 64
 #define OCC_MAX_SPECIAL 128
-#define OCC_MAX_SKY_BOXES 1024
+#define OCC_MAX_SKY_BOXES 512
 #define OCC_MAX_BOXES 8000  // 8 вершин на бокс, glIndex_t 16-битный: 8000 * 8 < 65536
 #define OCC_QUERY_SLOTS 2   // кольцо запросов: результат кадра N читается в кадре N+1 без ожидания
 #define OCC_KEEP_FRAMES 2   // гистерезис: объект скрывается только после OCC_KEEP_FRAMES+1 подряд "не виден"
@@ -1380,7 +1421,7 @@ typedef struct occlusionState_s {
 	int nextSlot;
 	int lastIssueFrame;
 
-	uint64_t hiddenMask;  // скрытые группы (результат последних доступных запросов)
+	occGroupMask_t hiddenMask;  // скрытые группы (результат последних доступных запросов)
 	bool skyHidden;
 	byte specialHidden[OCC_MAX_SPECIAL];
 
@@ -1489,7 +1530,7 @@ typedef struct {
 	int numOccBoxes;
 	vec3_t (*occBoxes)[2];  // все AABB: группы, затем небо, затем зеркала/вода
 	int numOccGroups;
-	occRange_t occGroups[OCC_MAX_GROUPS];  // группа g = бит (1 << g)
+	occRange_t occGroups[OCC_MAX_GROUPS];  // одна GPU query на группу
 	occRange_t occSky;                     // небесные поверхности (только при 3D-скайбоксе)
 	int numOccSpecial;
 	occRange_t occSpecial[OCC_MAX_SPECIAL];
@@ -1527,9 +1568,9 @@ typedef struct model_s {
 	modtype_t type;
 	int index;  // model = tr.models[model->index]
 
-	int dataSize;                   // just for listing purposes
-	bmodel_t* bmodel;               // only if type == MOD_BRUSH
-	void* modelData;                // only if type == MOD_IQM
+	int dataSize;      // just for listing purposes
+	bmodel_t* bmodel;  // only if type == MOD_BRUSH
+	void* modelData;   // only if type == MOD_IQM
 
 } model_t;
 
@@ -1976,7 +2017,7 @@ extern cvar_t* r_sunAngleY;
 extern cvar_t* r_sunLightScale;
 extern cvar_t* r_sunAmbientScale;
 
-extern cvar_t* r_hdr;  // use floating-point HDR render targets when supported
+extern cvar_t* r_hdr;          // use floating-point HDR render targets when supported
 extern cvar_t* r_toneMapping;  // filmic tone mapping, independent of render-target precision
 
 extern cvar_t* r_autoExposure;
@@ -2007,6 +2048,8 @@ extern cvar_t* r_shadowUpdate;
 extern cvar_t* r_shadowResolution;
 extern cvar_t* r_shadowDistance;
 extern cvar_t* r_shadowFilter;
+extern cvar_t* r_shadowReceiverBias;
+extern cvar_t* r_shadowCascadeLambda;
 
 extern cvar_t* r_fog;
 extern cvar_t* r_fogDensity;
@@ -2020,6 +2063,7 @@ extern cvar_t* r_3dsky;
 
 extern cvar_t* r_occlusion;
 extern cvar_t* r_occlusionAsync;
+extern cvar_t* r_occlusionEntityMode;  // 0=center, 1=two opposite IQM bounds corners, 2=all eight corners
 
 extern cvar_t* r_portalRecursionCount;
 extern cvar_t* r_portalRedrawSkybox;
@@ -2069,8 +2113,6 @@ extern cvar_t* r_movementBlurStrength;
 
 extern cvar_t* r_cameraBlur;
 extern cvar_t* r_cameraBlurStrength;
-extern cvar_t* r_cameraBlurNearThreshold;
-extern cvar_t* r_cameraBlurNearSoftness;
 
 extern cvar_t* r_debugSort;
 
@@ -2292,6 +2334,7 @@ const void* RB_TakeVideoFrameCmd(const void* data);
 //
 shader_t* R_FindShader(const char* name, int lightmapIndex, bool mipRawImage);
 shader_t* R_FindShaderEx(const char* name, int lightmapIndex, bool mipRawImage, int realLightmapIndex);
+bool R_GetDisplacementShaderVariants(shader_t* source, shader_t** baseVariant, shader_t** overlayVariant);
 shader_t* R_GetShaderByHandle(qhandle_t hShader);
 bool R_ShaderRequiresCubemap(const shader_t* sh);
 shader_t* R_FindShaderByName(const char* name);

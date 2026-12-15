@@ -857,7 +857,7 @@ void R_OcclusionResetState(void) {
 	occlusionState_t* occ = &tr.occlusion;
 	int i;
 
-	occ->hiddenMask = 0;
+	OccGroupMask_Clear(&occ->hiddenMask);
 	occ->skyHidden = false;
 	Com_Memset(occ->specialHidden, 0, sizeof(occ->specialHidden));
 
@@ -874,13 +874,12 @@ void R_OcclusionResetState(void) {
 static void R_OcclusionUpdateMasks(void) {
 	occlusionState_t* occ = &tr.occlusion;
 	const world_t* w = tr.world;
-	uint64_t mask = 0;
 	int i;
 
+	OccGroupMask_Clear(&occ->hiddenMask);
 	for(i = 0; i < w->numOccGroups; i++) {
-		if(!occ->keep[OCC_OBJ_GROUP0 + i]) mask |= (uint64_t)1 << i;
+		if(!occ->keep[OCC_OBJ_GROUP0 + i]) OccGroupMask_Set(&occ->hiddenMask, i);
 	}
-	occ->hiddenMask = mask;
 
 	occ->skyHidden = w->hasSkybox && w->occSky.numBoxes > 0 && !occ->keep[OCC_OBJ_SKY];
 
@@ -1078,7 +1077,7 @@ void RB_OcclusionTest(void) {
 	for(i = 0; i < w->numOccSpecial; i++) {
 		const msurface_t* surf = w->occSpecialSurf[i];
 
-		if(surf->occlusionMask && !(surf->occlusionMask & ~occ->hiddenMask)) {
+		if(OccGroupMask_IsFullyHidden(&surf->occlusionMask, &occ->hiddenMask)) {
 			// поверхность уже скрыта группой и в кадре не рисуется: состояние неизвестно -> видимое
 			occ->keep[OCC_OBJ_SPECIAL0 + i] = OCC_KEEP_FRAMES + 1;
 			occ->stateFrame[OCC_OBJ_SPECIAL0 + i] = frame;
@@ -1150,7 +1149,7 @@ const void* RB_DrawSurfs(const void* data) {
 		FBO_t* oldFbo = glState.currentFBO;
 		vec4_t viewInfo;
 
-		VectorSet4(viewInfo, backEnd.viewParms.zFar / 1.0f, backEnd.viewParms.zFar, 0.0, 0.0);
+		VectorSet4(viewInfo, backEnd.viewParms.zFar, backEnd.viewParms.zFar, r_shadowReceiverBias ? Com_Clamp(0.0f, 8.0f, r_shadowReceiverBias->value) : 0.1f, 0.0f);
 
 		backEnd.depthFill = true;
 		qglColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);

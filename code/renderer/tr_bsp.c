@@ -1491,6 +1491,299 @@ static void R_PrecomputeCullInfo(void) {
 	}
 }
 
+typedef enum {
+	DISPLACEMENT_ALPHA_BASE = 0,
+	DISPLACEMENT_ALPHA_OVERLAY,
+	DISPLACEMENT_ALPHA_MIXED,
+	DISPLACEMENT_ALPHA_CLASS_COUNT
+} displacementAlphaClass_t;
+
+typedef struct {
+	int flaggedSurfaces;
+	int supportedSurfaces;
+	int optimizedSurfaces;
+	int splitSurfaces;
+	int uniformBaseSurfaces;
+	int uniformOverlaySurfaces;
+	int mixedOnlySurfaces;
+	int gridBaseSurfaces;
+	int gridOverlaySurfaces;
+	int gridMixedSurfaces;
+	int unsupportedShaders;
+	int unsupportedGeometry;
+	int malformedSurfaces;
+	int totalTriangles;
+	int baseTriangles;
+	int overlayTriangles;
+	int mixedTriangles;
+	int drawPartsCreated;
+} displacementStats_t;
+
+static displacementAlphaClass_t R_ClassifyDisplacementTriangle(const srfBspSurface_t* mesh, int firstIndex) {
+	uint16_t a = mesh->verts[mesh->indexes[firstIndex + 0]].color[3];
+	uint16_t b = mesh->verts[mesh->indexes[firstIndex + 1]].color[3];
+	uint16_t c = mesh->verts[mesh->indexes[firstIndex + 2]].color[3];
+
+	if(a == 0 && b == 0 && c == 0) return DISPLACEMENT_ALPHA_BASE;
+	if(a == 65535 && b == 65535 && c == 65535) return DISPLACEMENT_ALPHA_OVERLAY;
+	return DISPLACEMENT_ALPHA_MIXED;
+}
+
+static bool R_ClassifyDisplacementGrid(const srfBspSurface_t* grid, displacementAlphaClass_t* alphaClass) {
+	bool allZero = true;
+	bool allOne = true;
+	int i;
+
+	if(!grid || !grid->verts || grid->numVerts <= 0) return false;
+
+	for(i = 0; i < grid->numVerts; i++) {
+		uint16_t alpha = grid->verts[i].color[3];
+		if(alpha != 0) allZero = false;
+		if(alpha != 65535) allOne = false;
+		if(!allZero && !allOne) break;
+	}
+
+	if(allZero) *alphaClass = DISPLACEMENT_ALPHA_BASE;
+	else if(allOne) *alphaClass = DISPLACEMENT_ALPHA_OVERLAY;
+	else *alphaClass = DISPLACEMENT_ALPHA_MIXED;
+	return true;
+}
+
+static void R_SetDisplacementUniformPart(msurface_t* surf, shader_t* shader, displacementStats_t* stats) {
+	surf->displacementParts = ri.Hunk_Alloc(sizeof(*surf->displacementParts), h_low);
+	surf->numDisplacementParts = 1;
+	surf->displacementParts[0].data = surf->data;
+	surf->displacementParts[0].shader = shader;
+	stats->drawPartsCreated++;
+}
+
+static srfBspSurface_t* R_BuildDisplacementTrianglePart(const srfBspSurface_t* source, displacementAlphaClass_t alphaClass, int numIndexes) {
+	srfBspSurface_t* part;
+	int* vertexRemap;
+	int* newToOld;
+	int numUsedVerts = 0;
+	int indexWrite = 0;
+	int i, j;
+
+	if(!source || numIndexes <= 0 || source->numVerts <= 0) return NULL;
+
+	vertexRemap = ri.Malloc(source->numVerts * sizeof(*vertexRemap));
+	newToOld = ri.Malloc(source->numVerts * sizeof(*newToOld));
+	if(!vertexRemap || !newToOld) {
+		if(vertexRemap) ri.Free(vertexRemap);
+		if(newToOld) ri.Free(newToOld);
+		return NULL;
+	}
+	Com_Memset(vertexRemap, 0xFF, source->numVerts * sizeof(*vertexRemap));
+
+	// Build a compact per-class vertex remap. Reusing the full source vertex
+	// array for every partition would make VaoCache upload that entire array
+	// once per part, wasting bandwidth and memory.
+	for(i = 0; i < source->numIndexes; i += 3) {
+		if(R_ClassifyDisplacementTriangle(source, i) != alphaClass) continue;
+		for(j = 0; j < 3; j++) {
+			int oldIndex = source->indexes[i + j];
+			if(vertexRemap[oldIndex] < 0) {
+				if(numUsedVerts >= 65536) {
+					ri.Free(vertexRemap);
+					ri.Free(newToOld);
+					return NULL;
+				}
+				vertexRemap[oldIndex] = numUsedVerts;
+				newToOld[numUsedVerts++] = oldIndex;
+			}
+		}
+	}
+
+	if(numUsedVerts <= 0) {
+		ri.Free(vertexRemap);
+		ri.Free(newToOld);
+		return NULL;
+	}
+
+	part = ri.Hunk_Alloc(sizeof(*part), h_low);
+	*part = *source;
+	part->surfaceType = source->surfaceType;
+	part->numVerts = numUsedVerts;
+	part->verts = ri.Hunk_Alloc(numUsedVerts * sizeof(*part->verts), h_low);
+	part->numIndexes = numIndexes;
+	part->indexes = ri.Hunk_Alloc(numIndexes * sizeof(*part->indexes), h_low);
+
+	for(i = 0; i < numUsedVerts; i++) part->verts[i] = source->verts[newToOld[i]];
+
+	for(i = 0; i < source->numIndexes; i += 3) {
+		if(R_ClassifyDisplacementTriangle(source, i) != alphaClass) continue;
+		for(j = 0; j < 3; j++) part->indexes[indexWrite++] = (glIndex_t)vertexRemap[source->indexes[i + j]];
+	}
+
+	ri.Free(vertexRemap);
+	ri.Free(newToOld);
+	return part;
+}
+
+static bool R_BuildDisplacementTriangleParts(msurface_t* surf, srfBspSurface_t* source, shader_t* baseShader, shader_t* overlayShader, const int classIndexCounts[DISPLACEMENT_ALPHA_CLASS_COUNT], displacementStats_t* stats) {
+	static const displacementAlphaClass_t classOrder[DISPLACEMENT_ALPHA_CLASS_COUNT] = {
+		DISPLACEMENT_ALPHA_BASE,
+		DISPLACEMENT_ALPHA_OVERLAY,
+		DISPLACEMENT_ALPHA_MIXED
+	};
+	int numParts = 0;
+	int i, category;
+	srfBspSurface_t* partData[DISPLACEMENT_ALPHA_CLASS_COUNT] = {NULL, NULL, NULL};
+
+	for(i = 0; i < DISPLACEMENT_ALPHA_CLASS_COUNT; i++) {
+		category = classOrder[i];
+		if(classIndexCounts[category] > 0) numParts++;
+	}
+	if(numParts < 2) return false;
+
+	for(i = 0; i < DISPLACEMENT_ALPHA_CLASS_COUNT; i++) {
+		category = classOrder[i];
+		if(classIndexCounts[category] <= 0) continue;
+		partData[category] = R_BuildDisplacementTrianglePart(source, (displacementAlphaClass_t)category, classIndexCounts[category]);
+		if(!partData[category]) return false;
+	}
+
+	surf->displacementParts = ri.Hunk_Alloc(numParts * sizeof(*surf->displacementParts), h_low);
+	surf->numDisplacementParts = 0;
+	for(i = 0; i < DISPLACEMENT_ALPHA_CLASS_COUNT; i++) {
+		shader_t* partShader = NULL;
+		category = classOrder[i];
+		if(!partData[category]) continue;
+
+		switch(category) {
+			case DISPLACEMENT_ALPHA_BASE: partShader = baseShader; break;
+			case DISPLACEMENT_ALPHA_OVERLAY: partShader = overlayShader; break;
+			default: partShader = surf->shader; break;
+		}
+
+		surf->displacementParts[surf->numDisplacementParts].data = (surfaceType_t*)partData[category];
+		surf->displacementParts[surf->numDisplacementParts].shader = partShader;
+		surf->numDisplacementParts++;
+	}
+	stats->drawPartsCreated += numParts;
+	return true;
+}
+
+/*
+===============================
+R_OptimizeDisplacementSurfaces
+
+Runs once after patch subdivision/stitching. Face and triangle-soup meshes
+are classified per triangle and split into compact per-class vertex/index
+arrays. Patch surfaces keep their dynamic LOD and are optimized only when
+every final grid vertex has exactly the same endpoint alpha.
+===============================
+*/
+static void R_OptimizeDisplacementSurfaces(displacementStats_t* stats) {
+	int i;
+
+	Com_Memset(stats, 0, sizeof(*stats));
+
+	for(i = 0; i < s_worldData.numsurfaces; i++) {
+		msurface_t* surf = &s_worldData.surfaces[i];
+		shader_t* baseShader = NULL;
+		shader_t* overlayShader = NULL;
+		srfBspSurface_t* mesh;
+		int classIndexCounts[DISPLACEMENT_ALPHA_CLASS_COUNT] = {0, 0, 0};
+
+		if(!(surf->surfaceFlags & SURF_DISPLACEMENT) && !(surf->shader && (surf->shader->surfaceFlags & SURF_DISPLACEMENT))) continue;
+		stats->flaggedSurfaces++;
+
+		if(!surf->shader || !R_GetDisplacementShaderVariants(surf->shader, &baseShader, &overlayShader)) {
+			stats->unsupportedShaders++;
+			continue;
+		}
+		stats->supportedSurfaces++;
+
+		if(!surf->data) {
+			stats->unsupportedGeometry++;
+			continue;
+		}
+
+		mesh = (srfBspSurface_t*)surf->data;
+		switch(mesh->surfaceType) {
+			case SF_FACE:
+			case SF_TRIANGLES: {
+				int t;
+				if(!mesh->verts || !mesh->indexes || mesh->numVerts <= 0 || mesh->numIndexes <= 0 || (mesh->numIndexes % 3) != 0) {
+					stats->malformedSurfaces++;
+					break;
+				}
+
+				for(t = 0; t < mesh->numIndexes; t += 3) {
+					displacementAlphaClass_t alphaClass = R_ClassifyDisplacementTriangle(mesh, t);
+					classIndexCounts[alphaClass] += 3;
+					stats->totalTriangles++;
+				}
+
+				stats->baseTriangles += classIndexCounts[DISPLACEMENT_ALPHA_BASE] / 3;
+				stats->overlayTriangles += classIndexCounts[DISPLACEMENT_ALPHA_OVERLAY] / 3;
+				stats->mixedTriangles += classIndexCounts[DISPLACEMENT_ALPHA_MIXED] / 3;
+
+				if(classIndexCounts[DISPLACEMENT_ALPHA_BASE] > 0 && classIndexCounts[DISPLACEMENT_ALPHA_OVERLAY] == 0 && classIndexCounts[DISPLACEMENT_ALPHA_MIXED] == 0) {
+					R_SetDisplacementUniformPart(surf, baseShader, stats);
+					stats->uniformBaseSurfaces++;
+					stats->optimizedSurfaces++;
+				} else if(classIndexCounts[DISPLACEMENT_ALPHA_OVERLAY] > 0 && classIndexCounts[DISPLACEMENT_ALPHA_BASE] == 0 && classIndexCounts[DISPLACEMENT_ALPHA_MIXED] == 0) {
+					R_SetDisplacementUniformPart(surf, overlayShader, stats);
+					stats->uniformOverlaySurfaces++;
+					stats->optimizedSurfaces++;
+				} else if(classIndexCounts[DISPLACEMENT_ALPHA_MIXED] > 0 && classIndexCounts[DISPLACEMENT_ALPHA_BASE] == 0 && classIndexCounts[DISPLACEMENT_ALPHA_OVERLAY] == 0) {
+					stats->mixedOnlySurfaces++;
+				} else if(classIndexCounts[DISPLACEMENT_ALPHA_BASE] > 0 || classIndexCounts[DISPLACEMENT_ALPHA_OVERLAY] > 0) {
+					if(R_BuildDisplacementTriangleParts(surf, mesh, baseShader, overlayShader, classIndexCounts, stats)) {
+						stats->splitSurfaces++;
+						stats->optimizedSurfaces++;
+					} else {
+						surf->displacementParts = NULL;
+						surf->numDisplacementParts = 0;
+						stats->malformedSurfaces++;
+					}
+				}
+				break;
+			}
+
+			case SF_GRID: {
+				displacementAlphaClass_t alphaClass;
+				if(!R_ClassifyDisplacementGrid(mesh, &alphaClass)) {
+					stats->malformedSurfaces++;
+					break;
+				}
+				if(alphaClass == DISPLACEMENT_ALPHA_BASE) {
+					R_SetDisplacementUniformPart(surf, baseShader, stats);
+					stats->gridBaseSurfaces++;
+					stats->optimizedSurfaces++;
+				} else if(alphaClass == DISPLACEMENT_ALPHA_OVERLAY) {
+					R_SetDisplacementUniformPart(surf, overlayShader, stats);
+					stats->gridOverlaySurfaces++;
+					stats->optimizedSurfaces++;
+				} else {
+					stats->gridMixedSurfaces++;
+				}
+				break;
+			}
+
+			default:
+				stats->unsupportedGeometry++;
+				break;
+		}
+	}
+
+	ri.Printf(PRINT_ALL, "\n========== Displacement optimization ==========" );
+	ri.Printf(PRINT_ALL, "\nMarked surfaces: %d | eligible shader/surface pairs: %d", stats->flaggedSurfaces, stats->supportedSurfaces);
+	ri.Printf(PRINT_ALL, "\nOptimized surfaces: %d | split surfaces: %d | draw groups: %d", stats->optimizedSurfaces, stats->splitSurfaces, stats->drawPartsCreated);
+	ri.Printf(PRINT_ALL, "\nTriangles: %d total | base-only: %d | overlay-only: %d | mixed: %d", stats->totalTriangles, stats->baseTriangles, stats->overlayTriangles, stats->mixedTriangles);
+	ri.Printf(PRINT_ALL, "\nUniform faces: base %d | overlay %d | mixed-only %d", stats->uniformBaseSurfaces, stats->uniformOverlaySurfaces, stats->mixedOnlySurfaces);
+	ri.Printf(PRINT_ALL, "\nPatch grids: base %d | overlay %d | mixed (original blend kept) %d", stats->gridBaseSurfaces, stats->gridOverlaySurfaces, stats->gridMixedSurfaces);
+	ri.Printf(PRINT_ALL, "\nFallbacks: unsupported shader %d | unsupported geometry %d | malformed %d", stats->unsupportedShaders, stats->unsupportedGeometry, stats->malformedSurfaces);
+	if(stats->totalTriangles > 0) {
+		float bypassPercent = 100.0f * (stats->baseTriangles + stats->overlayTriangles) / stats->totalTriangles;
+		ri.Printf(PRINT_ALL, "\nPure-alpha triangles bypassing overlay blending: %.1f%%", bypassPercent);
+	}
+	ri.Printf(PRINT_ALL, "\n===============================================\n");
+}
+
 /*
 ===============
 R_LoadSurfaces
@@ -1533,6 +1826,8 @@ static void R_LoadSurfaces(lump_t* surfs, lump_t* verts, lump_t* indexLump) {
 	in = (void*)(fileBase + surfs->fileofs);
 	out = s_worldData.surfaces;
 	for(i = 0; i < count; i++, in++, out++) {
+		out->displacementParts = NULL;
+		out->numDisplacementParts = 0;
 		switch(LittleLong(in->surfaceType)) {
 			case MST_PATCH: out->data = ri.Hunk_Alloc(sizeof(srfBspSurface_t), h_low); break;
 			case MST_TRIANGLE_SOUP: out->data = ri.Hunk_Alloc(sizeof(srfBspSurface_t), h_low); break;
@@ -1584,6 +1879,12 @@ static void R_LoadSurfaces(lump_t* surfs, lump_t* verts, lump_t* indexLump) {
 	R_PrecomputeCullInfo();
 
 	ri.Printf(PRINT_ALL, "...loaded %d faces, %i meshes, %i trisurfs, %i flares\n", numFaces, numMeshes, numTriSurfs, numFlares);
+
+	// Run last so the console report summarizes fully prepared BSP surfaces.
+	{
+		displacementStats_t displacementStats;
+		R_OptimizeDisplacementSurfaces(&displacementStats);
+	}
 }
 
 /*
@@ -3073,7 +3374,7 @@ func_occlusion — brush-энтити для Hardware Occlusion Queries. Без 
 Генерировать их не нужно: они уже стоят на карте.
 
   - Каждый func_occlusion получает свою группу (бит 0, 1, 2, ... в порядке энтити-лампы,
-    максимум OCC_MAX_GROUPS = 64). Все brush одного func_occlusion — одна группа.
+    максимум OCC_MAX_GROUPS = 256). Все brush одного func_occlusion — одна группа.
   - Каждый brush даёт один AABB. Поверхность мира получает бит группы, только если она ЦЕЛИКОМ
     лежит внутри одного из AABB группы (частичное касание бит не даёт).
   - Небесные поверхности (только если на карте есть misc_skybox) -> OCC_OBJ_SKY.
@@ -3096,7 +3397,7 @@ void R_LoadOcclusionSystem(void) {
 	char* p;
 
 	for(i = 0; i < w->numsurfaces; i++) {
-		w->surfaces[i].occlusionMask = 0;
+		OccGroupMask_Clear(&w->surfaces[i].occlusionMask);
 		w->surfaces[i].occlusionSlot = -1;
 	}
 
@@ -3188,7 +3489,7 @@ void R_LoadOcclusionSystem(void) {
 					}
 
 					if(axis == 3) {
-						surf->occlusionMask |= (uint64_t)1 << g;
+						OccGroupMask_Set(&surf->occlusionMask, g);
 						break;
 					}
 				}

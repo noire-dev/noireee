@@ -1566,6 +1566,123 @@ void R_SortDrawSurfs(drawSurf_t* drawSurfs, int numDrawSurfs, worldSurfaceCache_
 	R_AddDrawSurfCmd(drawSurfs, numDrawSurfs, worldCache);
 }
 
+/*
+ * Test an IQM entity against hidden func_occlusion brush bounds.
+ * This is deliberately limited to the primary world view by VPF_OCCLUSIONTEST;
+ * brush models and every secondary view keep their existing render path.
+ *
+ * r_occlusionEntityMode:
+ *   0 - transformed center of the animated model bounds
+ *   1 - both opposite (-X,-Y,-Z / +X,+Y,+Z) corners
+ *   2 - all eight corners of the animated model bounds
+ *
+ * All selected points must fit inside the SAME brush AABB. That avoids
+ * rejecting large entities whose sample points happen to land in separate,
+ * disconnected brushes belonging to one func_occlusion group.
+ */
+static bool R_OcclusionPointInsideBox(const vec3_t point, const vec3_t box[2]) {
+	int axis;
+
+	for(axis = 0; axis < 3; axis++) {
+		if(point[axis] < box[0][axis] || point[axis] > box[1][axis]) return false;
+	}
+
+	return true;
+}
+
+static void R_OcclusionTransformEntityPoint(const trRefEntity_t* ent, const vec3_t localPoint, vec3_t worldPoint) {
+	worldPoint[0] = ent->e.origin[0] + localPoint[0] * ent->e.axis[0][0] + localPoint[1] * ent->e.axis[1][0] + localPoint[2] * ent->e.axis[2][0];
+	worldPoint[1] = ent->e.origin[1] + localPoint[0] * ent->e.axis[0][1] + localPoint[1] * ent->e.axis[1][1] + localPoint[2] * ent->e.axis[2][1];
+	worldPoint[2] = ent->e.origin[2] + localPoint[0] * ent->e.axis[0][2] + localPoint[1] * ent->e.axis[1][2] + localPoint[2] * ent->e.axis[2][2];
+}
+
+static bool R_OcclusionIQMEntityHidden(const trRefEntity_t* ent, const model_t* model) {
+	const world_t* w = tr.world;
+	const iqmData_t* data;
+	const float* allBounds;
+	const float* oldBounds;
+	const float* newBounds;
+	vec3_t localMins, localMaxs;
+	vec3_t samplePoints[8];
+	int mode, numFrames, oldFrame, newFrame;
+	int numSamples, i, axis, group, boxIndex;
+	occGroupMask_t entityOccMask;
+
+	if(!(tr.viewParms.flags & VPF_OCCLUSIONTEST) || !w || !model || model->type != MOD_IQM || !model->modelData) return false;
+	if(!OccGroupMask_Any(&tr.viewParms.occlusionHidden) || w->numOccGroups <= 0 || !w->occBoxes) return false;
+
+	OccGroupMask_Clear(&entityOccMask);
+	data = (const iqmData_t*)model->modelData;
+	allBounds = data->anim ? data->anim->bounds : data->bounds;
+	numFrames = data->anim ? data->anim->num_frames : data->num_frames;
+	if(!allBounds) return false;  // Unknown bounds must remain visible.
+
+	/* Match R_CullIQM: use the union of the current and previous animation frames. */
+	oldFrame = ent->e.oldframe;
+	newFrame = ent->e.frame;
+	if(numFrames > 0) {
+		if(oldFrame < 0 || oldFrame >= numFrames) oldFrame = 0;
+		if(newFrame < 0 || newFrame >= numFrames) newFrame = 0;
+		oldBounds = allBounds + 6 * oldFrame;
+		newBounds = allBounds + 6 * newFrame;
+	} else {
+		oldBounds = allBounds;
+		newBounds = allBounds;
+	}
+
+	for(axis = 0; axis < 3; axis++) {
+		localMins[axis] = oldBounds[axis] < newBounds[axis] ? oldBounds[axis] : newBounds[axis];
+		localMaxs[axis] = oldBounds[axis + 3] > newBounds[axis + 3] ? oldBounds[axis + 3] : newBounds[axis + 3];
+	}
+
+	mode = r_occlusionEntityMode ? r_occlusionEntityMode->integer : 0;
+	if(mode < 0) mode = 0;
+	if(mode > 2) mode = 2;
+
+	if(mode == 0) {
+		vec3_t localCenter;
+		VectorAdd(localMins, localMaxs, localCenter);
+		VectorScale(localCenter, 0.5f, localCenter);
+		R_OcclusionTransformEntityPoint(ent, localCenter, samplePoints[0]);
+		numSamples = 1;
+	} else if(mode == 1) {
+		R_OcclusionTransformEntityPoint(ent, localMins, samplePoints[0]);
+		R_OcclusionTransformEntityPoint(ent, localMaxs, samplePoints[1]);
+		numSamples = 2;
+	} else {
+		for(i = 0; i < 8; i++) {
+			vec3_t localPoint;
+			for(axis = 0; axis < 3; axis++) {
+				localPoint[axis] = (i & (1 << axis)) ? localMaxs[axis] : localMins[axis];
+			}
+			R_OcclusionTransformEntityPoint(ent, localPoint, samplePoints[i]);
+		}
+		numSamples = 8;
+	}
+
+	/*
+	 * Track every group that fully contains the entity. Like world surfaces,
+	 * an entity is rejected only when ALL groups containing it are hidden.
+	 * This preserves correct behaviour where func_occlusion groups overlap.
+	 */
+	for(group = 0; group < w->numOccGroups; group++) {
+		const occRange_t* range = &w->occGroups[group];
+
+		for(boxIndex = 0; boxIndex < range->numBoxes; boxIndex++) {
+			const vec3_t* box = w->occBoxes[range->firstBox + boxIndex];
+			for(i = 0; i < numSamples; i++) {
+				if(!R_OcclusionPointInsideBox(samplePoints[i], box)) break;
+			}
+			if(i == numSamples) {
+				OccGroupMask_Set(&entityOccMask, group);
+				break;
+			}
+		}
+	}
+
+	return OccGroupMask_IsFullyHidden(&entityOccMask, &tr.viewParms.occlusionHidden);
+}
+
 static void R_AddEntitySurface(int entityNum) {
 	trRefEntity_t* ent;
 	shader_t* shader;
@@ -1639,7 +1756,10 @@ static void R_AddEntitySurface(int entityNum) {
 				R_AddDrawSurf(&entitySurface, tr.defaultShader, 0, 0, 0, vec3_origin, 0.0f);
 			} else {
 				switch(tr.currentModel->type) {
-					case MOD_IQM: R_AddIQMSurfaces(ent); break;
+					case MOD_IQM:
+						if(R_OcclusionIQMEntityHidden(ent, tr.currentModel)) return;
+						R_AddIQMSurfaces(ent);
+						break;
 					case MOD_BRUSH: R_AddBrushModelSurfaces(ent); break;
 					case MOD_BAD:  // null model axis
 						if((ent->e.renderfx & RF_THIRD_PERSON) && !tr.viewParms.isPortal) {
@@ -1914,10 +2034,10 @@ R_SetupViewRules
 ================
 */
 static void R_SetupViewRules(viewParms_t* parms) {
-	parms->occlusionHidden = 0;
+	OccGroupMask_Clear(&parms->occlusionHidden);
 	parms->flags &= ~VPF_OCCLUSIONTEST;
 	if(tr.occlusion.active && R_OcclusionPrimaryView(parms)) {
-		parms->occlusionHidden = tr.occlusion.hiddenMask;
+		Com_Memcpy(&parms->occlusionHidden, &tr.occlusion.hiddenMask, sizeof(parms->occlusionHidden));
 		parms->flags |= VPF_OCCLUSIONTEST;
 	}
 }
@@ -2130,7 +2250,13 @@ void R_RenderDlightCubemaps(const refdef_t* fd) {
 	tr.refdef.numDrawSurfs = savedNumDrawSurfs;
 }
 
-static float CalcSplit(float n, float f, float i, float m) { return (n * pow(f / n, i / m) + (f - n) * i / m) / 2.0f; }
+static float CalcSplit(float n, float f, float i, float m) {
+	float fraction = i / m;
+	float logarithmicSplit = n * pow(f / n, fraction);
+	float uniformSplit = n + (f - n) * fraction;
+	float lambda = r_shadowCascadeLambda ? Com_Clamp(0.0f, 1.0f, r_shadowCascadeLambda->value) : 0.9f;
+	return lambda * logarithmicSplit + (1.0f - lambda) * uniformSplit;
+}
 
 void R_RenderSunShadowMaps(const refdef_t* fd, int level) {
 	viewParms_t shadowParms;

@@ -47,7 +47,6 @@ cvar_t* r_lodbias;
 
 cvar_t* r_speeds;
 
-cvar_t* r_ext_texture_filter_anisotropic;
 cvar_t* r_ext_max_anisotropy;
 
 cvar_t* r_ext_framebuffer_multisample;
@@ -101,6 +100,8 @@ cvar_t* r_shadowUpdate;
 cvar_t* r_shadowResolution;
 cvar_t* r_shadowDistance;
 cvar_t* r_shadowFilter;
+cvar_t* r_shadowReceiverBias;
+cvar_t* r_shadowCascadeLambda;
 
 cvar_t* r_fog;
 cvar_t* r_fogDensity;
@@ -114,6 +115,7 @@ cvar_t* r_3dsky;
 
 cvar_t* r_occlusion;
 cvar_t* r_occlusionAsync;
+cvar_t* r_occlusionEntityMode;
 
 cvar_t* r_portalRecursionCount;
 cvar_t* r_portalRedrawSkybox;
@@ -160,8 +162,6 @@ cvar_t* r_movementBlurStrength;
 
 cvar_t* r_cameraBlur;
 cvar_t* r_cameraBlurStrength;
-cvar_t* r_cameraBlurNearThreshold;
-cvar_t* r_cameraBlurNearSoftness;
 
 cvar_t* r_resolution;
 cvar_t* r_picmip;
@@ -894,7 +894,6 @@ void R_Register(void) {
 	// latched and archived variables
 	r_ext_framebuffer_multisample = ri.Cvar_Get("r_ext_framebuffer_multisample", "0", CVAR_ARCHIVE | CVAR_LATCH);
 
-	r_ext_texture_filter_anisotropic = ri.Cvar_Get("r_ext_texture_filter_anisotropic", "16", CVAR_ARCHIVE | CVAR_LATCH);
 	r_ext_max_anisotropy = ri.Cvar_Get("r_ext_max_anisotropy", "16", CVAR_ARCHIVE | CVAR_LATCH);
 
 	r_picmip = ri.Cvar_Get("r_picmip", "0", CVAR_ARCHIVE | CVAR_LATCH);
@@ -957,6 +956,12 @@ void R_Register(void) {
 	r_shadowResolution = ri.Cvar_Get("r_shadowResolution", "1024", CVAR_ARCHIVE | CVAR_LATCH);
 	r_shadowDistance = ri.Cvar_Get("r_shadowDistance", "8192", CVAR_ARCHIVE | CVAR_LATCH);
 	r_shadowFilter = ri.Cvar_Get("r_shadowFilter", "1", CVAR_ARCHIVE | CVAR_LATCH);
+	r_shadowReceiverBias = ri.Cvar_Get("r_shadowReceiverBias", "0.1", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_shadowReceiverBias, 0.0f, 8.0f, false);
+	ri.Cvar_SetDescription(r_shadowReceiverBias, "World-space receiver position bias for cascaded sun shadows; lower values preserve thin occluders but can increase shadow acne");
+	r_shadowCascadeLambda = ri.Cvar_Get("r_shadowCascadeLambda", "0.9", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_shadowCascadeLambda, 0.0f, 1.0f, false);
+	ri.Cvar_SetDescription(r_shadowCascadeLambda, "Cascaded sun-shadow split distribution (0 = uniform, 1 = logarithmic)");
 
 	r_fog = ri.Cvar_Get("r_fog", "1", CVAR_ARCHIVE);
 	r_fogDensity = ri.Cvar_Get("r_fogDensity", "1.0", CVAR_ARCHIVE);
@@ -970,6 +975,8 @@ void R_Register(void) {
 
 	r_occlusion = ri.Cvar_Get("r_occlusion", "1", CVAR_ARCHIVE);
 	r_occlusionAsync = ri.Cvar_Get("r_occlusionAsync", "1", CVAR_ARCHIVE);
+	// 0 = center point, 1 = two opposite model-bound corners, 2 = all eight corners.
+	r_occlusionEntityMode = ri.Cvar_Get("r_occlusionEntityMode", "0", CVAR_ARCHIVE);
 
 	r_portalRecursionCount = ri.Cvar_Get("r_portalRecursionCount", "1", CVAR_ARCHIVE);
 	r_portalRedrawSkybox = ri.Cvar_Get("r_portalRedrawSkybox", "0", CVAR_ARCHIVE);
@@ -1030,8 +1037,6 @@ void R_Register(void) {
 
 	r_cameraBlur = ri.Cvar_Get("r_cameraBlur", "1", CVAR_ARCHIVE);
 	r_cameraBlurStrength = ri.Cvar_Get("r_cameraBlurStrength", "2", CVAR_ARCHIVE);
-	r_cameraBlurNearThreshold = ri.Cvar_Get("r_cameraBlurNearThreshold", "0.25", CVAR_ARCHIVE);
-	r_cameraBlurNearSoftness = ri.Cvar_Get("r_cameraBlurNearSoftness", "0.08", CVAR_ARCHIVE);
 
 	// archived variables that can change at any time
 	r_lodbias = ri.Cvar_Get("r_lodbias", "0", CVAR_ARCHIVE);

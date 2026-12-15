@@ -938,6 +938,10 @@ image_t* R_CreateImage2(const char* name, byte* pic, int width, int height, GLen
 
 	image->type = type;
 	image->flags = flags;
+	// Preserve source alpha information even when the GPU format is an
+	// RGBA compression format that does not distinguish opaque images.
+	// Unknown/generated images are treated conservatively as alpha-bearing.
+	image->hasAlpha = !pic || !rgba8 || RawImage_HasAlpha(pic, width * height);
 
 	strcpy(image->imgName, name);
 

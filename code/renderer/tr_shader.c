@@ -38,6 +38,12 @@ static shader_t* hashTable[FILE_HASH_SIZE];
 #define MAX_SHADERTEXT_HASH 2048
 static char** shaderTextHashTable[MAX_SHADERTEXT_HASH];
 
+// Cached opaque variants for supported SURF_DISPLACEMENT shaders.
+// 0 = not inspected, 1 = variants created, 2 = unsupported.
+static byte displacementVariantState[MAX_SHADERS];
+static shader_t* displacementBaseVariants[MAX_SHADERS];
+static shader_t* displacementOverlayVariants[MAX_SHADERS];
+
 /*
 ================
 return a hash value for the filename
@@ -1318,7 +1324,7 @@ infoParm_t	infoParms[] = {
 	{"nodamage",		0,	SURF_NODAMAGE,		0 },
 	//{"metalsteps",	0,	SURF_METALSTEPS,	0 },
 	//{"flesh",			0,	SURF_FLESH,			0 },
-	{"nosteps",			0,	SURF_NOSTEPS,		0 },
+	{"displacement",	0,	SURF_DISPLACEMENT,	0 },
 
 	// drawsurf attributes
 	{"nodraw",		0,	SURF_NODRAW,		0 },	// don't generate a drawsurface (or a lightmap)
@@ -2252,6 +2258,190 @@ static shader_t* GeneratePermanentShader(void) {
 	hashTable[hash] = newShader;
 
 	return newShader;
+}
+
+/*
+===============================
+R_CopyDisplacementShaderStage
+
+Copy a finalized shader stage, including owned tcMod arrays.
+===============================
+*/
+static shaderStage_t* R_CopyDisplacementShaderStage(const shaderStage_t* source) {
+	shaderStage_t* copy;
+	int bundle;
+
+	if(!source) return NULL;
+	copy = ri.Hunk_Alloc(sizeof(*copy), h_low);
+	*copy = *source;
+
+	for(bundle = 0; bundle < NUM_TEXTURE_BUNDLES; bundle++) {
+		int numTexMods = source->bundle[bundle].numTexMods;
+		if(numTexMods <= 0) continue;
+		if(!source->bundle[bundle].texMods) return NULL;
+
+		copy->bundle[bundle].texMods = ri.Hunk_Alloc(numTexMods * sizeof(texModInfo_t), h_low);
+		Com_Memcpy(copy->bundle[bundle].texMods, source->bundle[bundle].texMods, numTexMods * sizeof(texModInfo_t));
+	}
+
+	return copy;
+}
+
+/*
+===============================
+R_CreateDisplacementOpaqueVariant
+
+Create a one-stage opaque shader from one of the source shader's finalized
+GLSL stages. The upper-layer variant inherits the opaque depth-write state
+from the lower layer and no longer consumes vertex alpha.
+===============================
+*/
+static shader_t* R_CreateDisplacementOpaqueVariant(shader_t* source, const shaderStage_t* selectedStage, const shaderStage_t* opaqueStateStage, const char* suffix) {
+	shader_t* variant;
+	shaderStage_t* stageCopy;
+	int hash;
+
+	if(!source || !selectedStage || !opaqueStateStage || tr.numShaders >= MAX_SHADERS) return NULL;
+
+	variant = ri.Hunk_Alloc(sizeof(*variant), h_low);
+	*variant = *source;
+
+	Com_sprintf(variant->name, sizeof(variant->name), "__disp_%d_%s", source->index, suffix);
+	variant->index = tr.numShaders;
+	variant->sortedIndex = tr.numShaders;
+	variant->sort = SS_OPAQUE;
+	variant->fogPass = FP_EQUAL;
+	variant->defaultShader = false;
+	variant->numUnfoggedPasses = 1;
+	variant->remappedShader = NULL;
+	variant->next = NULL;
+
+	for(int i = 0; i < MAX_SHADER_STAGES; i++) variant->stages[i] = NULL;
+
+	stageCopy = R_CopyDisplacementShaderStage(selectedStage);
+	if(!stageCopy) return NULL;
+
+	// Alpha is constant for every triangle assigned to this variant. Make the
+	// stage opaque and restore the depth-write behavior of the original base.
+	stageCopy->stateBits &= ~(GLS_SRCBLEND_BITS | GLS_DSTBLEND_BITS | GLS_DEPTHMASK_TRUE);
+	stageCopy->stateBits |= opaqueStateStage->stateBits & GLS_DEPTHMASK_TRUE;
+	stageCopy->alphaGen = AGEN_IDENTITY;
+	stageCopy->adjustColorsForFog = opaqueStateStage->adjustColorsForFog;
+	// The removed vertex-alpha stage may have been the only reason the
+	// original shader requested vertex colors. Drop that attribute when the
+	// selected RGB generator does not consume it either.
+	switch(stageCopy->rgbGen) {
+		case CGEN_VERTEX:
+		case CGEN_EXACT_VERTEX:
+		case CGEN_VERTEX_LIT:
+		case CGEN_EXACT_VERTEX_LIT:
+		case CGEN_ONE_MINUS_VERTEX:
+			break;
+		default:
+			variant->vertexAttribs &= ~ATTR_COLOR;
+			break;
+	}
+	variant->stages[0] = stageCopy;
+
+	tr.shaders[tr.numShaders] = variant;
+	tr.sortedShaders[tr.numShaders] = variant;
+	tr.numShaders++;
+	SortNewShader();
+
+	// These generated names are private renderer names, but registering them
+	// in the normal hash keeps shader lookup/remap behavior well-defined.
+	hash = generateHashValue(variant->name, FILE_HASH_SIZE);
+	variant->next = hashTable[hash];
+	hashTable[hash] = variant;
+
+	return variant;
+}
+
+/*
+===============================
+R_GetDisplacementShaderVariants
+
+The optimization is deliberately restricted to the known two-layer pattern:
+- one opaque diffuse stage;
+- one GL_SRC_ALPHA / GL_ONE_MINUS_SRC_ALPHA stage using alphaGen vertex;
+- both stages already collapsed to the renderer's GLSL lightall representation.
+Anything else keeps the original material untouched.
+===============================
+*/
+bool R_GetDisplacementShaderVariants(shader_t* source, shader_t** baseVariant, shader_t** overlayVariant) {
+	const unsigned blendMask = GLS_SRCBLEND_BITS | GLS_DSTBLEND_BITS;
+	const unsigned alphaBlend = GLS_SRCBLEND_SRC_ALPHA | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA;
+	const unsigned sharedStateMask = ~(blendMask | GLS_DEPTHMASK_TRUE);
+	const shaderStage_t* baseStage = NULL;
+	const shaderStage_t* overlayStage = NULL;
+	int i;
+	int sourceIndex;
+
+	if(baseVariant) *baseVariant = NULL;
+	if(overlayVariant) *overlayVariant = NULL;
+	if(!source) return false;
+
+	sourceIndex = source->index;
+	if(sourceIndex < 0 || sourceIndex >= MAX_SHADERS) return false;
+
+	if(displacementVariantState[sourceIndex] == 1) {
+		if(baseVariant) *baseVariant = displacementBaseVariants[sourceIndex];
+		if(overlayVariant) *overlayVariant = displacementOverlayVariants[sourceIndex];
+		return displacementBaseVariants[sourceIndex] != NULL && displacementOverlayVariants[sourceIndex] != NULL;
+	}
+	if(displacementVariantState[sourceIndex] == 2) return false;
+
+	// Mark unsupported first so malformed shaders are not re-inspected for
+	// every surface using the same material.
+	displacementVariantState[sourceIndex] = 2;
+
+	if(source->defaultShader || source->numDeforms != 0 || source->isSky || source->isPortal || source->isWater || source->numUnfoggedPasses != 2) return false;
+	if(!source->stages[0] || !source->stages[1]) return false;
+
+	for(i = 0; i < 2; i++) {
+		const shaderStage_t* stage = source->stages[i];
+		unsigned blendBits;
+
+		if(!stage || !stage->active || stage->type != ST_GLSL) return false;
+		if(!stage->bundle[TB_DIFFUSEMAP].image[0]) return false;
+		if(stage->stateBits & GLS_ATEST_BITS) return false;
+
+		blendBits = stage->stateBits & blendMask;
+		if(blendBits == alphaBlend && stage->alphaGen == AGEN_VERTEX) {
+			if(overlayStage) return false;
+			overlayStage = stage;
+		} else if(blendBits == 0 && (stage->stateBits & GLS_DEPTHMASK_TRUE)) {
+			if(baseStage) return false;
+			baseStage = stage;
+		} else {
+			return false;
+		}
+	}
+
+	if(!baseStage || !overlayStage) return false;
+
+	// Only the intended base-then-overlay stack is safe to collapse. The
+	// overlay texture itself must be opaque; otherwise its image alpha could
+	// still reveal the base layer when vertex alpha is 1.
+	if(source->stages[0] != baseStage || source->stages[1] != overlayStage) return false;
+	if(overlayStage->bundle[TB_DIFFUSEMAP].numImageAnimations > 0) return false;
+	if(overlayStage->bundle[TB_DIFFUSEMAP].image[0]->hasAlpha) return false;
+	if((baseStage->stateBits & sharedStateMask) != (overlayStage->stateBits & sharedStateMask)) return false;
+	if(tr.numShaders > MAX_SHADERS - 2) return false;
+
+	displacementBaseVariants[sourceIndex] = R_CreateDisplacementOpaqueVariant(source, baseStage, baseStage, "base");
+	if(!displacementBaseVariants[sourceIndex]) return false;
+
+	displacementOverlayVariants[sourceIndex] = R_CreateDisplacementOpaqueVariant(source, overlayStage, baseStage, "overlay");
+	if(!displacementOverlayVariants[sourceIndex]) {
+		displacementBaseVariants[sourceIndex] = NULL;
+		return false;
+	}
+
+	displacementVariantState[sourceIndex] = 1;
+	if(baseVariant) *baseVariant = displacementBaseVariants[sourceIndex];
+	if(overlayVariant) *overlayVariant = displacementOverlayVariants[sourceIndex];
+	return true;
 }
 
 /*
@@ -3228,6 +3418,9 @@ void R_InitShaders(void) {
 	ri.Printf(PRINT_ALL, "Initializing Shaders\n");
 
 	Com_Memset(hashTable, 0, sizeof(hashTable));
+	Com_Memset(displacementVariantState, 0, sizeof(displacementVariantState));
+	Com_Memset(displacementBaseVariants, 0, sizeof(displacementBaseVariants));
+	Com_Memset(displacementOverlayVariants, 0, sizeof(displacementOverlayVariants));
 
 	CreateInternalShaders();
 

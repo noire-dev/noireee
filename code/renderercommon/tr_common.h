@@ -52,7 +52,8 @@ typedef struct image_s {
 	int frameUsed;  // for texture usage in frame statistics
 
 	int internalFormat;
-	int TMU;  // only needed for voodoo2
+	bool hasAlpha;  // true when source pixels contain non-opaque alpha (or are unknown)
+	int TMU;        // only needed for voodoo2
 
 	imgType_t type;
 	imgFlags_t flags;
@@ -90,7 +91,6 @@ extern cvar_t* r_swapInterval;
 
 extern cvar_t* r_ext_multitexture;
 
-extern cvar_t* r_ext_texture_filter_anisotropic;
 extern cvar_t* r_ext_max_anisotropy;
 
 float R_NoiseGet4f(float x, float y, float z, double t);

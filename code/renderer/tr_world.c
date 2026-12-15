@@ -21,7 +21,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 #include "tr_local.h"
 
-#define WORLD_SURFACE_CACHE_COUNT 24
+#define WORLD_SURFACE_CACHE_COUNT 96
 
 static worldSurfaceCache_t s_worldSurfaceCaches[WORLD_SURFACE_CACHE_COUNT];
 static worldSurfaceCache_t s_sunShadowWorldCache;
@@ -69,7 +69,7 @@ static uint64_t R_CalculateWorldSurfaceCacheKey(void) {
 	 * shadow faces are different light volumes, so their selected light index
 	 * remains part of the key. */
 	if(view->flags & VPF_DLIGHTSHADOW) WORLD_CACHE_HASH(hash, view->targetFboCubemapIndex);
-	WORLD_CACHE_HASH(hash, view->occlusionHidden);
+	for(i = 0; i < OCC_GROUP_MASK_WORDS; i++) WORLD_CACHE_HASH(hash, view->occlusionHidden.words[i]);
 	WORLD_CACHE_HASH(hash, tr.refdef.areamask);
 
 	/* Dynamic-light visibility is part of the command list, not just shading.
@@ -489,6 +489,28 @@ static bool R_DlightCullSurface(msurface_t* surf, dlightMask_t* dlightBits) {
 }
 
 
+static bool R_AddWorldSurfaceDrawPart(surfaceType_t* data, shader_t* shader, int fogIndex, bool noDlights, const msurface_t* surf, const dlightMask_t* dlightBits) {
+	if(!data || !shader) return false;
+
+	if(tr.refdef.numDrawSurfs >= MAX_DRAWSURFS) {
+		if(s_buildingWorldSurfaceCache) s_worldSurfaceCacheBuildFailed = true;
+		return false;
+	}
+
+	if(s_buildingWorldSurfaceCache && !R_ReserveWorldCacheDrawSurf(s_buildingWorldSurfaceCache)) {
+		s_worldSurfaceCacheBuildFailed = true;
+		return false;
+	}
+
+	R_AddDrawSurf(data, shader, fogIndex, !noDlights, surf->useCubemap, surf->cubemapOrigin, surf->cubemapBound);
+	{
+		drawSurf_t* drawSurf = &tr.refdef.drawSurfs[(tr.refdef.numDrawSurfs - 1) & DRAWSURF_MASK];
+		drawSurf->hasDlightBits = true;
+		DlightMask_Copy(&drawSurf->dlightBits, dlightBits);
+	}
+	return true;
+}
+
 static void R_AddWorldSurface(msurface_t* surf, const dlightMask_t* sourceDlightBits) {
 	dlightMask_t dlightBits;
 	int fogIndex;
@@ -515,11 +537,11 @@ static void R_AddWorldSurface(msurface_t* surf, const dlightMask_t* sourceDlight
 
 	/*
 	 * func_occlusion: поверхность скрыта, только если скрыты ВСЕ группы, которых она коснулась
-	 * (видна хотя бы одна группа — рисуем). occlusionHidden != 0 лишь у основного вида игрока
+	 * (видна хотя бы одна группа — рисуем). Маска скрытых групп есть только у основного вида игрока
 	 * (R_SetupViewRules), поэтому зеркала, отражения, кубмапы и тени этот фильтр не затрагивает.
-	 * Поверхности без групп (occlusionMask == 0) и небо рисуются всегда.
+	 * Поверхности без групп (пустая occlusionMask) и небо рисуются всегда.
 	 */
-	if(surf->occlusionMask && !(surf->occlusionMask & ~tr.viewParms.occlusionHidden)) return;
+	if(OccGroupMask_IsFullyHidden(&surf->occlusionMask, &tr.viewParms.occlusionHidden)) return;
 
 	// Геометрия неба не участвует в тенях от солнца и dlight.
 	if((surf->isSky || surf->shader->isSky) && (tr.viewParms.flags & VPF_DEPTHSHADOW)) return;
@@ -552,15 +574,25 @@ static void R_AddWorldSurface(msurface_t* surf, const dlightMask_t* sourceDlight
 		}
 	}
 
-	if(s_buildingWorldSurfaceCache && !R_ReserveWorldCacheDrawSurf(s_buildingWorldSurfaceCache)) {
-		s_worldSurfaceCacheBuildFailed = true;
-		return;
-	}
-	R_AddDrawSurf(surf->data, surf->shader, fogIndex, !noDlights, surf->useCubemap, surf->cubemapOrigin, surf->cubemapBound);
+	/*
+	 * Displacement surfaces may have been split into opaque base-only,
+	 * opaque overlay-only, and original blended triangle groups at map load.
+	 * Runtime alpha overrides and shader remaps must use the untouched source
+	 * material/geometry instead of the baked classification.
+	 */
 	{
-		drawSurf_t* drawSurf = &tr.refdef.drawSurfs[(tr.refdef.numDrawSurfs - 1) & DRAWSURF_MASK];
-		drawSurf->hasDlightBits = true;
-		DlightMask_Copy(&drawSurf->dlightBits, &dlightBits);
+		bool forceEntityAlpha = tr.currentEntity && (tr.currentEntity->e.renderfx & RF_FORCE_ENT_ALPHA);
+		bool useDisplacementParts = surf->displacementParts && surf->numDisplacementParts > 0 && !surf->shader->remappedShader && !forceEntityAlpha;
+
+		if(useDisplacementParts) {
+			int part;
+			for(part = 0; part < surf->numDisplacementParts; part++) {
+				const displacementDrawPart_t* drawPart = &surf->displacementParts[part];
+				if(!R_AddWorldSurfaceDrawPart(drawPart->data, drawPart->shader, fogIndex, noDlights, surf, &dlightBits)) return;
+			}
+		} else {
+			R_AddWorldSurfaceDrawPart(surf->data, surf->shader, fogIndex, noDlights, surf, &dlightBits);
+		}
 	}
 }
 

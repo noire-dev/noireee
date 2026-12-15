@@ -11,7 +11,7 @@ uniform mat4      u_ShadowMvp3;
 uniform mat4      u_ShadowMvp4;
 
 uniform vec3   u_ViewOrigin;
-uniform vec4   u_ViewInfo; // zfar / znear, zfar
+uniform vec4   u_ViewInfo; // zFar, zFar, receiver bias in world units, reserved
 
 varying vec2   var_DepthTex;
 varying vec3   var_ViewDir;
@@ -91,7 +91,7 @@ void main()
 	float result;
 
 	float depth = getLinearDepth(u_ScreenDepthMap, var_DepthTex, u_ViewInfo.x);
-	vec4 biasPos = vec4(u_ViewOrigin + var_ViewDir * (depth - 2.00 / u_ViewInfo.x), 1.0);
+	vec4 biasPos = vec4(u_ViewOrigin + var_ViewDir * (depth - u_ViewInfo.z / u_ViewInfo.x), 1.0);
 
 	vec4 shadowpos = u_ShadowMvp * biasPos;
 

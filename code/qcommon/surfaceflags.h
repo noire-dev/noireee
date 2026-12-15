@@ -67,17 +67,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define SURF_NOLIGHTMAP     0x00000400 // surface doesn't need a lightmap
 #define SURF_POINTLIGHT     0x00000800 // generate lighting info at vertexes
 //#define SURF_METALSTEPS   0x00001000 // unused, replaced by SURF_METAL
-#define SURF_NOSTEPS        0x00002000 // unused
+//#define SURF_NOSTEPS      0x00002000 // unused, replaced by SURF_DISPLACEMENT
 #define SURF_NONSOLID       0x00004000 // don't collide against curves with this set
 #define SURF_LIGHTFILTER    0x00008000 // act as a light filter during q3map -light
 #define SURF_ALPHASHADOW    0x00010000 // do per-pixel light shadow casting in q3map
-//#define SURF_NODLIGHT       0x00020000 // unused, replaced by SURF_PHYSICS
+//#define SURF_NODLIGHT     0x00020000 // unused, replaced by SURF_PHYSICS
 #define SURF_NOPHYSICS      0x00020000 // don't add to Bullet Physics
 #define SURF_DUST           0x00040000 // maybe will be use for dust with materials
 
 // pbr flags
 #define SURF_CUBEMAP        0x00000010 // reflective?
 #define SURF_CUBEMAP_WATER  0x00000040 // correct reflect?
+
+// other flags
+#define SURF_DISPLACEMENT   0x00002000 // from SURF_NOSTEPS
 
 // material flags
 #define SURF_CHAINLINK      0x00080000
