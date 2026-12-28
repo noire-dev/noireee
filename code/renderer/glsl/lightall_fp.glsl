@@ -445,10 +445,12 @@ void main()
 	L /= sqrt(max(sqrLightDist, 0.000001));
 
   #if defined(USE_LIGHT_VECTOR)
-    #if defined(USE_LINEAR_ATTENUATION)
-	// Legacy linear falloff. var_LightDir.w stores the squared light radius.
+    #if defined(USE_ENTITY_Q3_ATTENUATION)
+	// Entity BSP point lights only: Q3Map2 inverse-square attenuation.
+	// This branch is compiled solely for ForwardEntityBspLights variants.
+	// Other lightall variants keep the renderer's original attenuation below.
 	attenuation = (var_LightDir.w > 0.0 && sqrLightDist < var_LightDir.w)
-		? (1.0 - sqrt(sqrLightDist / var_LightDir.w)) : 0.0;
+		? (1.0 / max(sqrLightDist, 256.0)) : 0.0;
     #else
 	attenuation = CalcLightAttenuation(float(var_LightDir.w > 0.0), var_LightDir.w / sqrLightDist);
     #endif

@@ -987,7 +987,7 @@ void GLSL_InitGPUShaders(void) {
 
 		// skip impossible combos
 		if((i & LIGHTDEF_USE_PARALLAXMAP) && !r_parallaxMapping->integer) continue;
-		if((i & LIGHTDEF_USE_LINEAR_ATTENUATION) && lightType != LIGHTDEF_USE_LIGHT_VECTOR) continue;
+		if((i & LIGHTDEF_USE_ENTITY_Q3_ATTENUATION) && lightType != LIGHTDEF_USE_LIGHT_VECTOR) continue;
 
 		if((i & LIGHTDEF_USE_SHADOWMAP) && (!lightType || !r_shadows->integer)) continue;
 
@@ -997,7 +997,7 @@ void GLSL_InitGPUShaders(void) {
 
 		extradefines[0] = '\0';
 
-		if(!(i & LIGHTDEF_USE_LINEAR_ATTENUATION) &&
+		if(!(i & LIGHTDEF_USE_ENTITY_Q3_ATTENUATION) &&
 			r_dynamicLight->integer >= 2 && lightType == LIGHTDEF_USE_LIGHT_VECTOR) {
 			Q_strcat(extradefines, 1024, "#define USE_DLIGHT_SHADOWMAP\n");
 		}
@@ -1011,8 +1011,8 @@ void GLSL_InitGPUShaders(void) {
 
 		if(lightType) {
 			Q_strcat(extradefines, 1024, "#define USE_LIGHT\n");
-			if(i & LIGHTDEF_USE_LINEAR_ATTENUATION) {
-				Q_strcat(extradefines, 1024, "#define USE_LINEAR_ATTENUATION\n");
+			if(i & LIGHTDEF_USE_ENTITY_Q3_ATTENUATION) {
+				Q_strcat(extradefines, 1024, "#define USE_ENTITY_Q3_ATTENUATION\n");
 			}
 
 			switch(lightType) {
@@ -1038,7 +1038,7 @@ void GLSL_InitGPUShaders(void) {
 
 			// The forward dynamic-light pass uses texture unit 6 for its shadow cubemap.
 			// Do not compile reflection sampling into that pass (same sampler unit).
-			if(r_cubeReflections->integer && !(i & LIGHTDEF_USE_LINEAR_ATTENUATION)) {
+			if(r_cubeReflections->integer && !(i & LIGHTDEF_USE_ENTITY_Q3_ATTENUATION)) {
 				Q_strcat(extradefines, 1024, "#define USE_CUBEMAP\n");
 			}
 			// Planar water reflection (r_planarReflections). Uses its own texture unit (TB_WATERREFLECT),

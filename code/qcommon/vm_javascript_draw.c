@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "vm_javascript.h"
 #include <math.h>
@@ -11,6 +11,41 @@ float color_background[4] = {0.10f, 0.10f, 0.125f, 0.70f};
 cgui_t cgui;
 glconfig_t glconfig;
 hud_s hud;
+
+#define UI_SHADER_CACHE_SIZE 512
+#define UI_SHADER_PATH_SIZE 256
+
+typedef struct {
+	bool occupied;
+	qhandle_t handle;
+	char path[UI_SHADER_PATH_SIZE];
+} uiShaderCacheEntry_t;
+
+static uiShaderCacheEntry_t uiShaderCache[UI_SHADER_CACHE_SIZE];
+
+static unsigned int UI_ShaderCacheHash(const char* path) {
+	unsigned int hash = 2166136261u;
+	while(*path) {
+		hash ^= (unsigned char)*path++;
+		hash *= 16777619u;
+	}
+	return hash & (UI_SHADER_CACHE_SIZE - 1);
+}
+
+static qhandle_t UI_RegisterShaderCached(const char* path) {
+	unsigned int index;
+	uiShaderCacheEntry_t* entry;
+	if(!path || !path[0]) return 0;
+	index = UI_ShaderCacheHash(path);
+	entry = &uiShaderCache[index];
+	if(entry->occupied && !strcmp(entry->path, path)) return entry->handle;
+	entry->handle = trap_R_RegisterShaderNoMip(path);
+	Q_strncpyz(entry->path, path, sizeof(entry->path));
+	entry->occupied = true;
+	return entry->handle;
+}
+
+void UI_DrawCacheReset(void) { memset(uiShaderCache, 0, sizeof(uiShaderCache)); }
 
 static void getScreenProperties(void) {
 	trap_GetGlconfig(&glconfig);
@@ -30,6 +65,7 @@ static void getScreenProperties(void) {
 void CL_UIInit(void) {
 	int i;
 
+	UI_DrawCacheReset();
 	getScreenProperties();
 
 	cgui.whiteShader = trap_R_RegisterShaderNoMip("white");
@@ -57,16 +93,16 @@ void drawhShaderAdjusted(float x, float y, float w, float h, qhandle_t shaderID)
 }
 
 void drawShader(float x, float y, float w, float h, const char* file) {
-	qhandle_t shaderID = trap_R_RegisterShaderNoMip(file);
+	qhandle_t shaderID = UI_RegisterShaderCached(file);
 	if(shaderID) {
 		trap_R_DrawStretchPic(x, y, w, h, 0, 0, 1, 1, shaderID);
 	} else {
 		if(w > h)
-			trap_R_DrawStretchPic(x + ((w - h) * 0.5), y, h, h, 0, 0, 1, 1, trap_R_RegisterShaderNoMip("menu/loading"));
+			trap_R_DrawStretchPic(x + ((w - h) * 0.5), y, h, h, 0, 0, 1, 1, UI_RegisterShaderCached("menu/loading"));
 		else if(w < h)
-			trap_R_DrawStretchPic(x, y + ((h - w) * 0.5), w, w, 0, 0, 1, 1, trap_R_RegisterShaderNoMip("menu/loading"));
+			trap_R_DrawStretchPic(x, y + ((h - w) * 0.5), w, w, 0, 0, 1, 1, UI_RegisterShaderCached("menu/loading"));
 		else
-			trap_R_DrawStretchPic(x, y, w, h, 0, 0, 1, 1, trap_R_RegisterShaderNoMip("menu/loading"));
+			trap_R_DrawStretchPic(x, y, w, h, 0, 0, 1, 1, UI_RegisterShaderCached("menu/loading"));
 	}
 }
 
@@ -110,7 +146,7 @@ static int getUTF8Font(int code, const char* style, float fontSize) {
 	int sheetIndex = code / 256;
 	if(strcmp(style, "Emoji") && code >= 1280) style = "Regular";
 	if(isEmojiPage(sheetIndex)) style = "Emoji";
-	return trap_R_RegisterShaderNoMip(va("menu/fonts/%s_%s_%i_%i", "default", style, sheetIndex, getFontRes(fontSize)));
+	return UI_RegisterShaderCached(va("menu/fonts/%s_%s_%i_%i", "default", style, sheetIndex, getFontRes(fontSize)));
 }
 
 static int isHex(char c) { return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F') || (c >= 'a' && c <= 'f'); }
@@ -216,7 +252,6 @@ static float drawChars(int x, int y, const char* str, float* color, float fontSc
 			currentIndex += 4;
 			continue;
 		}
-
 
 		if((*s & 0x80) == 0) {
 			codepoint = *s;
@@ -455,9 +490,7 @@ void drawModelHandle(float x, float y, float w, float h, qhandle_t modelHandle, 
 
 	/* Move the entity so its AABB center, not its model origin, sits on the view axis. */
 	for(i = 0; i < 3; i++) {
-		rotatedCenter[i] = ent.axis[0][i] * center[0]
-			+ ent.axis[1][i] * center[1]
-			+ ent.axis[2][i] * center[2];
+		rotatedCenter[i] = ent.axis[0][i] * center[0] + ent.axis[1][i] * center[1] + ent.axis[2][i] * center[2];
 	}
 	VectorSet(target, distance, 0.0f, 0.0f);
 	VectorSubtract(target, rotatedCenter, origin);
@@ -472,9 +505,7 @@ void drawModelHandle(float x, float y, float w, float h, qhandle_t modelHandle, 
 	trap_R_RenderScene(&refdef);
 }
 
-void drawModel(float x, float y, float w, float h, const char* model, float scale) {
-	drawModelHandle(x, y, w, h, trap_R_RegisterModel(model), model, scale);
-}
+void drawModel(float x, float y, float w, float h, const char* model, float scale) { drawModelHandle(x, y, w, h, trap_R_RegisterModel(model), model, scale); }
 
 void drawModelAdjusted(float x, float y, float w, float h, const char* model, float scale) {
 	adjustFrom640(&x, &y, &w, &h, NULL, NULL);

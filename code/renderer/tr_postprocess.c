@@ -255,15 +255,7 @@ static bool RB_UpdateSunFlareVis(void) {
 
 	// Note: On desktop OpenGL this is a sample count (glRefConfig.occlusionQueryTarget == GL_SAMPLES_PASSED)
 	// but on OpenGL ES this is a boolean (glRefConfig.occlusionQueryTarget == GL_ANY_SAMPLES_PASSED)
-#ifdef PROFILER_ENABLED
-	{
-		double queryStartUs = RB_MicrosNow();
-		qglGetQueryObjectuiv(tr.sunFlareQuery[tr.sunFlareQueryIndex], GL_QUERY_RESULT, &sampleCount);
-		rbTraceSunQueryUs += RB_MicrosNow() - queryStartUs;
-	}
-#else
 	qglGetQueryObjectuiv(tr.sunFlareQuery[tr.sunFlareQueryIndex], GL_QUERY_RESULT, &sampleCount);
-#endif
 	return sampleCount > 0;
 }
 
@@ -410,8 +402,7 @@ void RB_Bloom(FBO_t* src, ivec4_t srcBox, FBO_t* dst, ivec4_t dstBox) {
 	if(scatter > 0.0f) {
 		VectorSet4(color, scatter, scatter, scatter, scatter);
 		for(i = levels - 2; i >= 0; i--) {
-			FBO_Blit(tr.bloomFbo[i + 1], NULL, NULL, tr.bloomFbo[i], NULL, NULL, color,
-			         GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
+			FBO_Blit(tr.bloomFbo[i + 1], NULL, NULL, tr.bloomFbo[i], NULL, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
 		}
 	}
 
@@ -420,8 +411,7 @@ void RB_Bloom(FBO_t* src, ivec4_t srcBox, FBO_t* dst, ivec4_t dstBox) {
 	 * not additive highlight glow, so shadows and mid-tones soften as well.
 	 */
 	VectorSet4(color, softness, softness, softness, softness);
-	FBO_Blit(tr.bloomFbo[0], NULL, NULL, dst, dstBox, NULL, color,
-	         GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
+	FBO_Blit(tr.bloomFbo[0], NULL, NULL, dst, dstBox, NULL, color, GLS_SRCBLEND_ONE | GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA);
 }
 
 /*

@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "../qcommon/vm_javascript.h"
 #include "gmod_material_presets.h"
@@ -27,27 +27,9 @@ static const physicsMaterialDef_t physicsMaterials[PHYS_MAT_COUNT] = {
     {"wood", 1.28f, 4.8f, 5.0f},
 };
 
-
 // Prop materials use the same order as the EV_FOOTSTEP_* surface event range.
 // IDs are compact 8-bit values; SURF_* are bit flags and are not stored directly.
-typedef enum {
-	PROP_MAT_CHAINLINK = 0,
-	PROP_MAT_CONCRETE,
-	PROP_MAT_DIRT,
-	PROP_MAT_DUCT,
-	PROP_MAT_GRASS,
-	PROP_MAT_GRAVEL,
-	PROP_MAT_LADDER,
-	PROP_MAT_METAL,
-	PROP_MAT_METALGRATE,
-	PROP_MAT_MUD,
-	PROP_MAT_SAND,
-	PROP_MAT_SLOSH,
-	PROP_MAT_TILE,
-	PROP_MAT_WOOD,
-	PROP_MAT_WOODPANEL,
-	PROP_MAT_COUNT
-} propMaterialId_t;
+typedef enum { PROP_MAT_CHAINLINK = 0, PROP_MAT_CONCRETE, PROP_MAT_DIRT, PROP_MAT_DUCT, PROP_MAT_GRASS, PROP_MAT_GRAVEL, PROP_MAT_LADDER, PROP_MAT_METAL, PROP_MAT_METALGRATE, PROP_MAT_MUD, PROP_MAT_SAND, PROP_MAT_SLOSH, PROP_MAT_TILE, PROP_MAT_WOOD, PROP_MAT_WOODPANEL, PROP_MAT_COUNT } propMaterialId_t;
 
 typedef struct {
 	const char* name;
@@ -61,23 +43,7 @@ typedef struct {
 } propMaterialDef_t;
 
 // Initial gameplay defaults. Tune these without changing material IDs or footsteps.
-static const propMaterialDef_t propMaterials[PROP_MAT_COUNT] = {
-	{"chainlink",  SURF_CHAINLINK,  "metal",    0.04f, 3.0f, 3.2f,  8.0f,  80},
-	{"concrete",  SURF_CONCRETE,  "concrete", 0.02f, 3.0f, 3.5f, 50.0f, 200},
-	{"dirt",      SURF_DIRT,      "plaster",  0.10f, 3.5f, 4.0f, 20.0f,  60},
-	{"duct",      SURF_DUCT,      "metal",    0.04f, 3.0f, 3.2f, 12.0f,  90},
-	{"grass",     SURF_GRASS,     "body",     1.00f, 5.0f, 5.0f,  5.0f,  35},
-	{"gravel",    SURF_GRAVEL,    "concrete", 0.02f, 3.0f, 3.5f, 25.0f,  90},
-	{"ladder",    SURF_LADDER,    "metal",    0.04f, 3.0f, 3.2f, 12.0f, 100},
-	{"metal",     SURF_METAL,     "metal",    0.04f, 3.0f, 3.2f, 25.0f, 150},
-	{"metalgrate",SURF_METALGRATE,"metal",    0.04f, 3.0f, 3.2f, 15.0f, 130},
-	{"mud",       SURF_MUD,       "plaster",  0.10f, 3.5f, 4.0f, 18.0f,  60},
-	{"sand",      SURF_SAND,      "plaster",  0.10f, 3.5f, 4.0f, 20.0f,  45},
-	{"slosh",     SURF_SLOSH,     "flesh",    1.00f, 5.0f, 5.5f, 10.0f,  60},
-	{"tile",      SURF_TILE,      "glass",    0.05f, 3.2f, 3.5f, 12.0f,  75},
-	{"wood",      SURF_WOOD,      "wood",     1.28f, 4.8f, 5.0f, 10.0f, 100},
-	{"woodpanel", SURF_WOODPANEL, "wood",     1.28f, 4.8f, 5.0f,  8.0f,  85}
-};
+static const propMaterialDef_t propMaterials[PROP_MAT_COUNT] = {{"chainlink", SURF_CHAINLINK, "metal", 0.04f, 3.0f, 3.2f, 8.0f, 80}, {"concrete", SURF_CONCRETE, "concrete", 0.02f, 3.0f, 3.5f, 50.0f, 200}, {"dirt", SURF_DIRT, "plaster", 0.10f, 3.5f, 4.0f, 20.0f, 60}, {"duct", SURF_DUCT, "metal", 0.04f, 3.0f, 3.2f, 12.0f, 90}, {"grass", SURF_GRASS, "body", 1.00f, 5.0f, 5.0f, 5.0f, 35}, {"gravel", SURF_GRAVEL, "concrete", 0.02f, 3.0f, 3.5f, 25.0f, 90}, {"ladder", SURF_LADDER, "metal", 0.04f, 3.0f, 3.2f, 12.0f, 100}, {"metal", SURF_METAL, "metal", 0.04f, 3.0f, 3.2f, 25.0f, 150}, {"metalgrate", SURF_METALGRATE, "metal", 0.04f, 3.0f, 3.2f, 15.0f, 130}, {"mud", SURF_MUD, "plaster", 0.10f, 3.5f, 4.0f, 18.0f, 60}, {"sand", SURF_SAND, "plaster", 0.10f, 3.5f, 4.0f, 20.0f, 45}, {"slosh", SURF_SLOSH, "flesh", 1.00f, 5.0f, 5.5f, 10.0f, 60}, {"tile", SURF_TILE, "glass", 0.05f, 3.2f, 3.5f, 12.0f, 75}, {"wood", SURF_WOOD, "wood", 1.28f, 4.8f, 5.0f, 10.0f, 100}, {"woodpanel", SURF_WOODPANEL, "wood", 1.28f, 4.8f, 5.0f, 8.0f, 85}};
 
 int G_PropMaterialID(const char* materialName) {
 	int i;
@@ -144,12 +110,7 @@ static gentity_t* G_PhysicsEventEntity(int entityNum) {
 #define PHYS_MAX_SOUND_VARIANTS 64
 #define PHYS_SOUND_CACHE_SIZE 32
 
-typedef enum {
-	PHYS_SOUND_SOFT = 0,
-	PHYS_SOUND_HARD,
-	PHYS_SOUND_BREAK,
-	PHYS_SOUND_KIND_COUNT
-} physicsSoundKind_t;
+typedef enum { PHYS_SOUND_SOFT = 0, PHYS_SOUND_HARD, PHYS_SOUND_BREAK, PHYS_SOUND_KIND_COUNT } physicsSoundKind_t;
 
 typedef struct {
 	int material;
@@ -173,8 +134,7 @@ static int G_PhysicsScanSoundVariants(const char* matName, physicsSoundKind_t ki
 		if(kind == PHYS_SOUND_BREAK)
 			Com_sprintf(path, sizeof(path), "sound/physics/%s/break%i.wav", matName, i);
 		else
-			Com_sprintf(path, sizeof(path), "sound/physics/%s/impact_%s%i.wav",
-				matName, kind == PHYS_SOUND_HARD ? "hard" : "soft", i);
+			Com_sprintf(path, sizeof(path), "sound/physics/%s/impact_%s%i.wav", matName, kind == PHYS_SOUND_HARD ? "hard" : "soft", i);
 
 		if(trap_FS_FOpenFile(path, &f, FS_READ) >= 0) {
 			trap_FS_FCloseFile(f);
@@ -208,8 +168,7 @@ static int G_PhysicsPickSoundVariant(int material, const char* matName, physicsS
 		memset(entry, 0, sizeof(*entry));
 		entry->material = material;
 		for(soundKind = 0; soundKind < PHYS_SOUND_KIND_COUNT; ++soundKind) {
-			entry->count[soundKind] = G_PhysicsScanSoundVariants(matName,
-				(physicsSoundKind_t)soundKind, &entry->variants[soundKind]);
+			entry->count[soundKind] = G_PhysicsScanSoundVariants(matName, (physicsSoundKind_t)soundKind, &entry->variants[soundKind]);
 		}
 		mask = entry->variants[kind];
 		count = entry->count[kind];
@@ -242,8 +201,7 @@ static const gmodMaterialSoundPreset_t* G_PhysicsFindMaterialPreset(const char* 
 	int i;
 	if(!presetName || !presetName[0]) return NULL;
 	for(i = 0; i < GMOD_MATERIAL_SOUND_PRESET_COUNT; ++i) {
-		if(!Q_stricmp(presetName, gmodMaterialSoundPresets[i].name))
-			return &gmodMaterialSoundPresets[i];
+		if(!Q_stricmp(presetName, gmodMaterialSoundPresets[i].name)) return &gmodMaterialSoundPresets[i];
 	}
 	return NULL;
 }
@@ -254,9 +212,18 @@ static const char* G_PhysicsPickMaterialPresetSound(const char* presetName, phys
 	int count = 0;
 	if(!preset) return NULL;
 	switch(kind) {
-		case PHYS_SOUND_SOFT: files = preset->impactSoft; count = preset->impactSoftCount; break;
-		case PHYS_SOUND_HARD: files = preset->impactHard; count = preset->impactHardCount; break;
-		case PHYS_SOUND_BREAK: files = preset->breakSounds; count = preset->breakSoundCount; break;
+		case PHYS_SOUND_SOFT:
+			files = preset->impactSoft;
+			count = preset->impactSoftCount;
+			break;
+		case PHYS_SOUND_HARD:
+			files = preset->impactHard;
+			count = preset->impactHardCount;
+			break;
+		case PHYS_SOUND_BREAK:
+			files = preset->breakSounds;
+			count = preset->breakSoundCount;
+			break;
 		default: return NULL;
 	}
 	if(!files || count <= 0) return NULL;
@@ -284,8 +251,7 @@ void G_PhysicsCollision(int entityA, int entityB, float speed, const vec3_t poin
 		const char* matName = prop->physicsIsProp ? G_PropMaterial(prop)->impactFamily : G_PhysicsMaterial(prop)->name;
 		physicsSoundKind_t soundKind = (speed >= 165.0f) ? PHYS_SOUND_HARD : PHYS_SOUND_SOFT;
 		const char* impactType = (soundKind == PHYS_SOUND_HARD) ? "hard" : "soft";
-		const char* presetSound = prop->physicsIsProp ?
-			G_PhysicsPickMaterialPresetSound(prop->physicsMaterialPreset, soundKind) : NULL;
+		const char* presetSound = prop->physicsIsProp ? G_PhysicsPickMaterialPresetSound(prop->physicsMaterialPreset, soundKind) : NULL;
 		int matIdx = prop->physicsIsProp ? (PHYS_MAT_COUNT + prop->physicsPropMaterial) : prop->physicsMaterial;
 		int pick = 0;
 		char soundPath[MAX_QPATH];
@@ -300,8 +266,7 @@ void G_PhysicsCollision(int entityA, int entityB, float speed, const vec3_t poin
 			} else {
 				Com_sprintf(soundPath, sizeof(soundPath), "sound/physics/%s/impact_%s.wav", matName, impactType);
 				// Some material folders intentionally have no soft/hard samples at all.
-				if(G_PhysicsSoundFileExists(soundPath))
-					G_TempEntity(effectOrigin, EV_GENERAL_SOUND, G_SoundIndex(soundPath));
+				if(G_PhysicsSoundFileExists(soundPath)) G_TempEntity(effectOrigin, EV_GENERAL_SOUND, G_SoundIndex(soundPath));
 			}
 		}
 		if(speed >= 45.0f) G_TempEntity(effectOrigin, EV_PARTICLE, PP_PHYSICS_DUST);
@@ -332,7 +297,7 @@ void G_PhysicsCollision(int entityA, int entityB, float speed, const vec3_t poin
 }
 
 void G_PropDie(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, int damage, int mod) {
-	js_type_t hookTypes[] = { JS_TYPE_INT, JS_TYPE_STRING, JS_TYPE_VECTOR3, JS_TYPE_INT };
+	js_type_t hookTypes[] = {JS_TYPE_INT, JS_TYPE_STRING, JS_TYPE_VECTOR3, JS_TYPE_INT};
 	js_value_t hookValues[4] = {0};
 	vec3_t origin;
 	float x, y, z;
@@ -344,7 +309,9 @@ void G_PropDie(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, int d
 
 	// Read the Bullet transform immediately before dispatching the debris event.
 	trap_Phys_GetPosition(self->s.number, &x, &y, &z);
-	origin[0] = x; origin[1] = y; origin[2] = z;
+	origin[0] = x;
+	origin[1] = y;
+	origin[2] = z;
 
 	// Exact Source surfaceprop break event first; retain the old family fallback
 	// for presets that intentionally define no dedicated break samples.
@@ -366,7 +333,10 @@ void G_PropDie(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, int d
 
 	hookValues[0].i = self->s.number;
 	Q_strncpyz(hookValues[1].s, self->model ? self->model : "", sizeof(hookValues[1].s));
-	hookValues[2].vector[0] = origin[0]; hookValues[2].vector[1] = origin[1]; hookValues[2].vector[2] = origin[2]; hookValues[2].vector[3] = 0.0f;
+	hookValues[2].vector[0] = origin[0];
+	hookValues[2].vector[1] = origin[1];
+	hookValues[2].vector[2] = origin[2];
+	hookValues[2].vector[3] = 0.0f;
 	hookValues[3].i = (int)self->physicsPropMaterial;
 	JS_HookRun("propBreak", hookTypes, hookValues, 4);
 
@@ -676,8 +646,7 @@ void G_RunPhysics(gentity_t* ent) {
 			VectorSubtract(worldMins, origin, ent->r.mins);
 			VectorSubtract(worldMaxs, origin, ent->r.maxs);
 			for(int axis = 0; axis < 3; ++axis) {
-				if(fabsf(ent->r.mins[axis] - oldMins[axis]) > 0.25f ||
-				   fabsf(ent->r.maxs[axis] - oldMaxs[axis]) > 0.25f) boundsChanged = true;
+				if(fabsf(ent->r.mins[axis] - oldMins[axis]) > 0.25f || fabsf(ent->r.maxs[axis] - oldMaxs[axis]) > 0.25f) boundsChanged = true;
 			}
 		}
 		if(origin[2] < -65535) {

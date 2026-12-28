@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #ifndef __JAVASCRIPT_CORE_H
 #define __JAVASCRIPT_CORE_H

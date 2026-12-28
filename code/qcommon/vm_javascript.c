@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "vm_javascript.h"
 #include "q_shared.h"
@@ -55,8 +55,7 @@ void JSE_Bool(bool* value) {
 
 void JSE_Vector3(vec3_t value) {
 	api_foundEntry = true;
-	if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && vmargs.t[api_valueIndex] == JS_TYPE_VECTOR3)
-		VectorCopy(vmargs.v[api_valueIndex].vector, value);
+	if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && vmargs.t[api_valueIndex] == JS_TYPE_VECTOR3) VectorCopy(vmargs.v[api_valueIndex].vector, value);
 	VectorCopy(value, vmresult.v.vector);
 	vmresult.v.vector[3] = 0.0f;
 	vmresult.t = JS_TYPE_VECTOR3;
@@ -64,8 +63,7 @@ void JSE_Vector3(vec3_t value) {
 
 void JSE_Vector4(float value[4]) {
 	api_foundEntry = true;
-	if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && vmargs.t[api_valueIndex] == JS_TYPE_VECTOR4)
-		memcpy(value, vmargs.v[api_valueIndex].vector, sizeof(float) * 4);
+	if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && vmargs.t[api_valueIndex] == JS_TYPE_VECTOR4) memcpy(value, vmargs.v[api_valueIndex].vector, sizeof(float) * 4);
 	memcpy(vmresult.v.vector, value, sizeof(float) * 4);
 	vmresult.t = JS_TYPE_VECTOR4;
 }
@@ -76,13 +74,9 @@ void JSE_Vector4(float value[4]) {
 		return;                    \
 	}
 
-static bool JS_VMArgIsVector3(int index) {
-	return index >= 0 && index < MAX_JS_ARGS && vmargs.t[index] == JS_TYPE_VECTOR3;
-}
+static bool JS_VMArgIsVector3(int index) { return index >= 0 && index < MAX_JS_ARGS && vmargs.t[index] == JS_TYPE_VECTOR3; }
 
-static bool JS_VMArgIsVector4(int index) {
-	return index >= 0 && index < MAX_JS_ARGS && vmargs.t[index] == JS_TYPE_VECTOR4;
-}
+static bool JS_VMArgIsVector4(int index) { return index >= 0 && index < MAX_JS_ARGS && vmargs.t[index] == JS_TYPE_VECTOR4; }
 
 static void JS_VMReturnBool(bool value) {
 	vmresult.t = JS_TYPE_INT;
@@ -236,9 +230,7 @@ static void GAPI_UpdatePhysicsEntityBounds(gentity_t* entity) {
 	VectorSubtract(worldMaxs, origin, entity->r.maxs);
 }
 
-static int GAPI_PropSpawn(const char* modelName, const vec3_t origin, const vec3_t angles,
-					  const char* materialName, float massOverride, int healthOverride, bool breakable,
-					  const char* materialPreset) {
+static int GAPI_PropSpawn(const char* modelName, const vec3_t origin, const vec3_t angles, const char* materialName, float massOverride, int healthOverride, bool breakable, const char* materialPreset) {
 	gentity_t* entity;
 	int materialID;
 	float mass;
@@ -255,10 +247,7 @@ static int GAPI_PropSpawn(const char* modelName, const vec3_t origin, const vec3
 	entity->physicsIsProp = true;
 	entity->physicsBreakable = breakable;
 	G_SetPropMaterial(entity, materialName && materialName[0] ? materialName : "concrete");
-	Q_strncpyz(entity->physicsMaterialPreset,
-		materialPreset && materialPreset[0] ? materialPreset :
-		(materialName && materialName[0] ? materialName : "concrete"),
-		sizeof(entity->physicsMaterialPreset));
+	Q_strncpyz(entity->physicsMaterialPreset, materialPreset && materialPreset[0] ? materialPreset : (materialName && materialName[0] ? materialName : "concrete"), sizeof(entity->physicsMaterialPreset));
 	materialID = (int)entity->physicsPropMaterial;
 	mass = (massOverride >= 0.0f) ? massOverride : G_PropMaterialDefaultMass(materialID);
 	health = (healthOverride != (-2147483647)) ? healthOverride : G_PropMaterialDefaultHealth(materialID);
@@ -277,8 +266,7 @@ static int GAPI_PropSpawn(const char* modelName, const vec3_t origin, const vec3
 	VectorCopy(angles, entity->s.apos.trBase);
 	VectorCopy(origin, entity->r.currentOrigin);
 	VectorCopy(angles, entity->r.currentAngles);
-	trap_Phys_CreateModel(entity->s.number, entity->s.modelindex,
-		entity->s.origin[0], entity->s.origin[1], entity->s.origin[2], entity->physicsMass);
+	trap_Phys_CreateModel(entity->s.number, entity->s.modelindex, entity->s.origin[0], entity->s.origin[1], entity->s.origin[2], entity->physicsMass);
 	trap_Phys_SetAngles(entity->s.number, entity->s.angles[0], entity->s.angles[1], entity->s.angles[2]);
 	if(mass > 0.0f) trap_Phys_UnfreezeObject(entity->s.number);
 	GAPI_UpdatePhysicsEntityBounds(entity);
@@ -669,7 +657,21 @@ static void API_Window(int windowID, int fieldID, int i1, int i2, int i3, int i4
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_String(shell.window[windowID].lists[i1].entry[i2].extension, LIST_MAX_EXTENSION))
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].previewType))
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].previewHandle))
-	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Bool(&shell.window[windowID].lists[i1].entry[i2].isHidden); if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && shell.window[windowID].lists[i1].entry[i2].isHidden && shell.window[windowID].lists[i1].selectedItem == i2) API_ListSetSelection(windowID, i1, -1);)
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); {
+		uiList_s* list = &shell.window[windowID].lists[i1];
+		bool wasHidden = list->entry[i2].isHidden;
+		JSE_Bool(&list->entry[i2].isHidden);
+		if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && i2 < list->count && wasHidden != list->entry[i2].isHidden) {
+			if(list->entry[i2].isHidden) {
+				if(list->visibleCount > 0) list->visibleCount--;
+				list->hiddenCount++;
+			} else {
+				if(list->hiddenCount > 0) list->hiddenCount--;
+				list->visibleCount++;
+			}
+		}
+		if(vmargs.t[api_valueIndex] != JS_TYPE_NONE && list->entry[i2].isHidden && list->selectedItem == i2) API_ListSetSelection(windowID, i1, -1);
+	})
 	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Bool(&shell.window[windowID].lists[i1].entry[i2].selected); if(vmargs.t[api_valueIndex] != JS_TYPE_NONE) {
 		uiList_s* list = &shell.window[windowID].lists[i1];
 		if(i2 >= list->count) {
@@ -764,19 +766,14 @@ void VMCall(int func_id) {
 			bool healthValid = vmargs.t[5] == JS_TYPE_NONE || vmargs.t[5] == JS_TYPE_INT;
 			bool breakableValid = vmargs.t[6] == JS_TYPE_NONE || vmargs.t[6] == JS_TYPE_INT;
 			bool presetValid = vmargs.t[7] == JS_TYPE_NONE || vmargs.t[7] == JS_TYPE_STRING;
-			if(vmargs.t[0] != JS_TYPE_STRING || !JS_VMArgIsVector3(1) || !JS_VMArgIsVector3(2) ||
-				!massValid || !healthValid || !breakableValid || !presetValid) {
-				vmresult.t = JS_TYPE_INT; vmresult.v.i = -1;
+			if(vmargs.t[0] != JS_TYPE_STRING || !JS_VMArgIsVector3(1) || !JS_VMArgIsVector3(2) || !massValid || !healthValid || !breakableValid || !presetValid) {
+				vmresult.t = JS_TYPE_INT;
+				vmresult.v.i = -1;
 				break;
 			}
 			VectorCopy(vmargs.v[1].vector, origin);
 			VectorCopy(vmargs.v[2].vector, angles);
-			vmresult.v.i = GAPI_PropSpawn(vmargs.v[0].s, origin, angles,
-				vmargs.t[3] == JS_TYPE_STRING ? vmargs.v[3].s : "concrete",
-				vmargs.t[4] == JS_TYPE_NONE ? -1.0f : vmargs.v[4].f,
-				vmargs.t[5] == JS_TYPE_NONE ? (-2147483647) : vmargs.v[5].i,
-				vmargs.t[6] == JS_TYPE_NONE ? true : (vmargs.v[6].i != 0),
-				vmargs.t[7] == JS_TYPE_STRING ? vmargs.v[7].s : NULL);
+			vmresult.v.i = GAPI_PropSpawn(vmargs.v[0].s, origin, angles, vmargs.t[3] == JS_TYPE_STRING ? vmargs.v[3].s : "concrete", vmargs.t[4] == JS_TYPE_NONE ? -1.0f : vmargs.v[4].f, vmargs.t[5] == JS_TYPE_NONE ? (-2147483647) : vmargs.v[5].i, vmargs.t[6] == JS_TYPE_NONE ? true : (vmargs.v[6].i != 0), vmargs.t[7] == JS_TYPE_STRING ? vmargs.v[7].s : NULL);
 			vmresult.t = JS_TYPE_INT;
 			break;
 		}
@@ -785,9 +782,7 @@ void VMCall(int func_id) {
 		case VM_GAPIPHYSGETLINEARVELOCITY:
 		case VM_GAPIPHYSGETANGULARVELOCITY: {
 			vec3_t out;
-			int which = func_id == VM_GAPIPHYSGETPOSITION ? 0 :
-				(func_id == VM_GAPIPHYSGETANGLES ? 1 :
-				(func_id == VM_GAPIPHYSGETLINEARVELOCITY ? 2 : 3));
+			int which = func_id == VM_GAPIPHYSGETPOSITION ? 0 : (func_id == VM_GAPIPHYSGETANGLES ? 1 : (func_id == VM_GAPIPHYSGETLINEARVELOCITY ? 2 : 3));
 			GAPI_PhysGetVector(vmargs.v[0].i, &out[0], &out[1], &out[2], which);
 			VectorCopy(out, vmresult.v.vector);
 			vmresult.v.vector[3] = 0.0f;
@@ -799,85 +794,122 @@ void VMCall(int func_id) {
 		case VM_GAPIPHYSSETLINEARVELOCITY:
 		case VM_GAPIPHYSSETANGULARVELOCITY: {
 			vec3_t value;
-			int which = func_id == VM_GAPIPHYSSETPOSITION ? 0 :
-				(func_id == VM_GAPIPHYSSETANGLES ? 1 :
-				(func_id == VM_GAPIPHYSSETLINEARVELOCITY ? 2 : 3));
-			if(!JS_VMArgIsVector3(1)) { JS_VMReturnBool(false); break; }
+			int which = func_id == VM_GAPIPHYSSETPOSITION ? 0 : (func_id == VM_GAPIPHYSSETANGLES ? 1 : (func_id == VM_GAPIPHYSSETLINEARVELOCITY ? 2 : 3));
+			if(!JS_VMArgIsVector3(1)) {
+				JS_VMReturnBool(false);
+				break;
+			}
 			VectorCopy(vmargs.v[1].vector, value);
 			GAPI_PhysSetVector(vmargs.v[0].i, value, which);
 			JS_VMReturnBool(true);
 			break;
 		}
 		case VM_GAPIPHYSCENTRALFORCE:
-			if(!JS_VMArgIsVector3(1)) { JS_VMReturnBool(false); break; }
+			if(!JS_VMArgIsVector3(1)) {
+				JS_VMReturnBool(false);
+				break;
+			}
 			trap_Phys_ApplyCentralForce(vmargs.v[0].i, vmargs.v[1].vector[0], vmargs.v[1].vector[1], vmargs.v[1].vector[2]);
-			JS_VMReturnBool(true); break;
+			JS_VMReturnBool(true);
+			break;
 		case VM_GAPIPHYSFORCEATPOSITION:
-			if(!JS_VMArgIsVector3(1) || !JS_VMArgIsVector3(2)) { JS_VMReturnBool(false); break; }
-			trap_Phys_ApplyForceAtPosition(vmargs.v[0].i,
-				vmargs.v[1].vector[0], vmargs.v[1].vector[1], vmargs.v[1].vector[2],
-				vmargs.v[2].vector[0], vmargs.v[2].vector[1], vmargs.v[2].vector[2]);
-			JS_VMReturnBool(true); break;
+			if(!JS_VMArgIsVector3(1) || !JS_VMArgIsVector3(2)) {
+				JS_VMReturnBool(false);
+				break;
+			}
+			trap_Phys_ApplyForceAtPosition(vmargs.v[0].i, vmargs.v[1].vector[0], vmargs.v[1].vector[1], vmargs.v[1].vector[2], vmargs.v[2].vector[0], vmargs.v[2].vector[1], vmargs.v[2].vector[2]);
+			JS_VMReturnBool(true);
+			break;
 		case VM_GAPIPHYSTORQUE:
-			if(!JS_VMArgIsVector3(1)) { JS_VMReturnBool(false); break; }
+			if(!JS_VMArgIsVector3(1)) {
+				JS_VMReturnBool(false);
+				break;
+			}
 			trap_Phys_ApplyTorque(vmargs.v[0].i, vmargs.v[1].vector[0], vmargs.v[1].vector[1], vmargs.v[1].vector[2]);
-			JS_VMReturnBool(true); break;
-		case VM_GAPIPHYSFREEZE: trap_Phys_FreezeObject(vmargs.v[0].i); vmresult.t = JS_TYPE_INT; vmresult.v.i = 1; break;
-		case VM_GAPIPHYSUNFREEZE: trap_Phys_UnfreezeObject(vmargs.v[0].i); vmresult.t = JS_TYPE_INT; vmresult.v.i = 1; break;
-		case VM_GAPIPHYSISSLEEPING: vmresult.t = JS_TYPE_INT; vmresult.v.i = trap_Phys_IsSleeping(vmargs.v[0].i); break;
+			JS_VMReturnBool(true);
+			break;
+		case VM_GAPIPHYSFREEZE:
+			trap_Phys_FreezeObject(vmargs.v[0].i);
+			vmresult.t = JS_TYPE_INT;
+			vmresult.v.i = 1;
+			break;
+		case VM_GAPIPHYSUNFREEZE:
+			trap_Phys_UnfreezeObject(vmargs.v[0].i);
+			vmresult.t = JS_TYPE_INT;
+			vmresult.v.i = 1;
+			break;
+		case VM_GAPIPHYSISSLEEPING:
+			vmresult.t = JS_TYPE_INT;
+			vmresult.v.i = trap_Phys_IsSleeping(vmargs.v[0].i);
+			break;
 		case VM_GAPIPHYSGETAABBMINS:
 		case VM_GAPIPHYSGETAABBMAXS: {
 			vec3_t mins, maxs;
 			trap_Phys_GetAABB(vmargs.v[0].i, mins, maxs);
 			VectorCopy(func_id == VM_GAPIPHYSGETAABBMINS ? mins : maxs, vmresult.v.vector);
-			vmresult.v.vector[3] = 0.0f; vmresult.t = JS_TYPE_VECTOR3; break;
+			vmresult.v.vector[3] = 0.0f;
+			vmresult.t = JS_TYPE_VECTOR3;
+			break;
 		}
 		case VM_GAPIPHYSWELD:
-			if(!JS_VMArgIsVector3(2)) { JS_VMReturnBool(false); break; }
+			if(!JS_VMArgIsVector3(2)) {
+				JS_VMReturnBool(false);
+				break;
+			}
 			trap_Phys_Weld(vmargs.v[0].i, vmargs.v[1].i, vmargs.v[2].vector[0], vmargs.v[2].vector[1], vmargs.v[2].vector[2]);
-			JS_VMReturnBool(true); break;
+			JS_VMReturnBool(true);
+			break;
 		case VM_GAPIPHYSSETMASS: {
 			int id = vmargs.v[0].i;
 			float mass = vmargs.v[1].f;
-			bool ok = (vmargs.t[1] == JS_TYPE_INT || vmargs.t[1] == JS_TYPE_FLOAT) &&
-				id >= 0 && id < MAX_GENTITIES && g_entities[id].inuse &&
-				g_entities[id].s.eType == ET_PHYSICS && mass >= 0.0f && mass <= 1000000.0f;
+			bool ok = (vmargs.t[1] == JS_TYPE_INT || vmargs.t[1] == JS_TYPE_FLOAT) && id >= 0 && id < MAX_GENTITIES && g_entities[id].inuse && g_entities[id].s.eType == ET_PHYSICS && mass >= 0.0f && mass <= 1000000.0f;
 			if(ok) {
 				g_entities[id].physicsMass = mass;
 				trap_Phys_SetMass(id, mass);
 			}
-			vmresult.t = JS_TYPE_INT; vmresult.v.i = ok ? 1 : 0; break;
+			vmresult.t = JS_TYPE_INT;
+			vmresult.v.i = ok ? 1 : 0;
+			break;
 		}
 		case VM_GAPIENTITYSETHEALTH: {
 			int id = vmargs.v[0].i;
 			int health = vmargs.v[1].i;
-			bool ok = (vmargs.t[1] == JS_TYPE_INT) && id >= 0 && id < MAX_GENTITIES &&
-				g_entities[id].inuse && health >= -1;
+			bool ok = (vmargs.t[1] == JS_TYPE_INT) && id >= 0 && id < MAX_GENTITIES && g_entities[id].inuse && health >= -1;
 			if(ok) {
 				g_entities[id].health = health;
-				if(g_entities[id].physicsIsProp && g_entities[id].physicsBreakable)
-					g_entities[id].takedamage = (health != -1);
+				if(g_entities[id].physicsIsProp && g_entities[id].physicsBreakable) g_entities[id].takedamage = (health != -1);
 			}
-			vmresult.t = JS_TYPE_INT; vmresult.v.i = ok ? 1 : 0; break;
+			vmresult.t = JS_TYPE_INT;
+			vmresult.v.i = ok ? 1 : 0;
+			break;
 		}
 		case VM_GAPIPHYSCREATESHAPE:
 			vmresult.t = JS_TYPE_INT;
-			vmresult.v.i = trap_Phys_CreateShape(vmargs.v[0].i, vmargs.v[1].s,
-				vmargs.t[2] == JS_TYPE_NONE ? true : (vmargs.v[2].i != 0));
+			vmresult.v.i = trap_Phys_CreateShape(vmargs.v[0].i, vmargs.v[1].s, vmargs.t[2] == JS_TYPE_NONE ? true : (vmargs.v[2].i != 0));
 			break;
 		case VM_GAPIPHYSDELETEOBJECT:
-			trap_Phys_DeleteObject(vmargs.v[0].i); vmresult.t = JS_TYPE_INT; vmresult.v.i = 1; break;
+			trap_Phys_DeleteObject(vmargs.v[0].i);
+			vmresult.t = JS_TYPE_INT;
+			vmresult.v.i = 1;
+			break;
 		case VM_GAPIPHYSCREATEMODEL: {
 			int id = vmargs.v[0].i, modelIndex = vmargs.v[1].i;
 			vec3_t origin;
-			if(!JS_VMArgIsVector3(2)) { JS_VMReturnBool(false); break; }
+			if(!JS_VMArgIsVector3(2)) {
+				JS_VMReturnBool(false);
+				break;
+			}
 			VectorCopy(vmargs.v[2].vector, origin);
 			trap_Phys_CreateModel(id, modelIndex, origin[0], origin[1], origin[2], vmargs.v[3].f);
-			JS_VMReturnBool(true); break;
+			JS_VMReturnBool(true);
+			break;
 		}
 		case VM_GAPIPHYSCREATECAPSULE: {
 			physCapsuleDef_t def;
-			if(!JS_VMArgIsVector3(3) || !JS_VMArgIsVector3(4) || !JS_VMArgIsVector4(5)) { JS_VMReturnBool(false); break; }
+			if(!JS_VMArgIsVector3(3) || !JS_VMArgIsVector3(4) || !JS_VMArgIsVector4(5)) {
+				JS_VMReturnBool(false);
+				break;
+			}
 			memset(&def, 0, sizeof(def));
 			def.radius = vmargs.v[1].f;
 			def.cylinderLength = vmargs.v[2].f;
@@ -888,40 +920,52 @@ void VMCall(int func_id) {
 			def.linearDamping = vmargs.v[7].f;
 			def.angularDamping = vmargs.v[8].f;
 			trap_Phys_CreateCapsule(vmargs.v[0].i, &def);
-			JS_VMReturnBool(true); break;
+			JS_VMReturnBool(true);
+			break;
 		}
 		case VM_GAPIPHYSCREATECONETWIST: {
 			physConeTwistDef_t def;
-			if(!JS_VMArgIsVector3(2) || !JS_VMArgIsVector3(3)) { JS_VMReturnBool(false); break; }
+			if(!JS_VMArgIsVector3(2) || !JS_VMArgIsVector3(3)) {
+				JS_VMReturnBool(false);
+				break;
+			}
 			memset(&def, 0, sizeof(def));
-			def.entityA = vmargs.v[0].i; def.entityB = vmargs.v[1].i;
+			def.entityA = vmargs.v[0].i;
+			def.entityB = vmargs.v[1].i;
 			memcpy(def.pivot, vmargs.v[2].vector, sizeof(float) * 3);
 			memcpy(def.axis, vmargs.v[3].vector, sizeof(float) * 3);
-			def.swing1 = vmargs.v[4].f; def.swing2 = vmargs.v[5].f; def.twist = vmargs.v[6].f;
+			def.swing1 = vmargs.v[4].f;
+			def.swing2 = vmargs.v[5].f;
+			def.twist = vmargs.v[6].f;
 			trap_Phys_CreateConeTwist(&def);
-			JS_VMReturnBool(true); break;
+			JS_VMReturnBool(true);
+			break;
 		}
 		case VM_GAPIPHYSIGNORECOLLISIONGROUP: {
-			int ids[MAX_JS_ARGS]; int count = 0;
+			int ids[MAX_JS_ARGS];
+			int count = 0;
 			for(int i = 0; i < MAX_JS_ARGS && vmargs.t[i] != JS_TYPE_NONE; ++i) {
 				if(vmargs.t[i] == JS_TYPE_INT) ids[count++] = vmargs.v[i].i;
 			}
 			trap_Phys_IgnoreCollisionGroup(ids, count);
-			vmresult.t = JS_TYPE_INT; vmresult.v.i = 1; break;
+			vmresult.t = JS_TYPE_INT;
+			vmresult.v.i = 1;
+			break;
 		}
 		case VM_GAPIPHYSGETWATERSAMPLE: {
-			float points[225 * 4]; vec3_t localMins, localMaxs; int index = vmargs.v[1].i;
+			float points[225 * 4];
+			vec3_t localMins, localMaxs;
+			int index = vmargs.v[1].i;
 			trap_Phys_GetWaterSamples(vmargs.v[0].i, points, localMins, localMaxs);
 			if(index < 0 || index >= 225) index = 0;
 			memcpy(vmresult.v.vector, &points[index * 4], sizeof(float) * 4);
-			vmresult.t = JS_TYPE_VECTOR4; break;
+			vmresult.t = JS_TYPE_VECTOR4;
+			break;
 		}
 
 		case VM_GAPIPLAYERCROSHAIRPOINT: {
 			int clientNum = vmargs.v[0].i;
-			vmresult.v.f = (clientNum >= 0 && clientNum < level.maxclients && g_entities[clientNum].client)
-				? GAPI_PlayerCrosshairPoint(&g_entities[clientNum], vmargs.v[1].f, vmargs.v[2].i)
-				: 0.0f;
+			vmresult.v.f = (clientNum >= 0 && clientNum < level.maxclients && g_entities[clientNum].client) ? GAPI_PlayerCrosshairPoint(&g_entities[clientNum], vmargs.v[1].f, vmargs.v[2].i) : 0.0f;
 			vmresult.t = JS_TYPE_FLOAT;
 			break;
 		}

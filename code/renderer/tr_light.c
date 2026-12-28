@@ -839,6 +839,19 @@ static float R_LinearLightFalloff(float dist, float radius) {
 }
 
 /*
+ * Ambient-only inverse-square attenuation for entity BSP lights.
+ * Entity ambient is accumulated in the legacy 0..255 color scale and later
+ * divided by 255 when uploaded as u_AmbientLight. Normalize the Q3Map2
+ * inverse-square curve at the 16-unit minimum distance so the default
+ * r_entityBSPLightAmbScale remains useful instead of becoming ~256x weaker.
+ * The direct per-pixel BSP-light shader keeps its raw 1 / distance^2 term.
+ */
+static float R_EntityQ3PointLightAttenuation(float distSq) {
+	if(distSq < 256.0f) distSq = 256.0f; /* 16 world-unit minimum distance */
+	return 256.0f / distSq;
+}
+
+/*
  * Build the entity's world-space AABB from its local model bounds. Brush
  * models use their inline-model bounds, and IQM uses its model-wide bounds.
  * Transforming all eight corners
@@ -895,12 +908,13 @@ static float R_DistanceSquaredToBounds(const vec3_t point, const vec3_t bounds[2
 }
 
 /*
- * Approximate how much of an entity AABB is within a BSP light's radius.
- * A 3x3x3 sample grid prevents a light near one end of a long model from
- * tinting the whole entity as strongly as a light surrounding the whole box.
+ * Average entity-only inverse-square attenuation over a 3x3x3 AABB sample
+ * grid. Samples outside the retained entity-light influence radius contribute
+ * zero; this does not change the attenuation used by world lighting helpers.
  */
-static float R_AABBAverageLightFalloff(const vec3_t lightOrigin, const vec3_t bounds[2], float radius) {
+static float R_EntityAABBAverageQ3Attenuation(const vec3_t lightOrigin, const vec3_t bounds[2], float radius) {
 	float sum = 0.0f;
+	float radiusSq = radius * radius;
 	int x, y, z;
 
 	if(radius <= 0.0f) return 0.0f;
@@ -908,13 +922,13 @@ static float R_AABBAverageLightFalloff(const vec3_t lightOrigin, const vec3_t bo
 		for(y = 0; y < 3; y++) {
 			for(x = 0; x < 3; x++) {
 				vec3_t sample, delta;
-				float dist;
+				float distSq;
 				sample[0] = bounds[0][0] + (bounds[1][0] - bounds[0][0]) * (0.5f * x);
 				sample[1] = bounds[0][1] + (bounds[1][1] - bounds[0][1]) * (0.5f * y);
 				sample[2] = bounds[0][2] + (bounds[1][2] - bounds[0][2]) * (0.5f * z);
 				VectorSubtract(lightOrigin, sample, delta);
-				dist = VectorLength(delta);
-				sum += R_LinearLightFalloff(dist, radius);
+				distSq = VectorLengthSquared(delta);
+				if(distSq < radiusSq) sum += R_EntityQ3PointLightAttenuation(distSq);
 			}
 		}
 	}
@@ -1035,61 +1049,106 @@ static void R_RuntimeLightForPoint(world_t* world, const vec3_t point, vec3_t am
 			best[j] = l;
 		}
 
-		for(i = 0; i < numBest; i++) {
-			lightEnt_t* le = &world->lightEnts[best[i]];
-			float distSq = bestDistSq[i];
-			float dist = sqrtf(distSq);
-			float radius = R_BSPLightRadius(le);
-			float photons = le->brightness;
-			float ambientScale = r_entityLightAmbScale->value * r_entityBSPLightAmbScale->value;
-			float directScale = r_entityLightScale->value * r_entityBSPLightScale->value;
-			float falloff = R_LinearLightFalloff(dist, radius);
-			vec3_t closestPoint;
+		/*
+		 * Cull occluded sources first. The entity path stores the surviving
+		 * BSP lights and evaluates them independently in ForwardEntityBspLights;
+		 * the public point-light helpers below retain their legacy linear model.
+		 */
+		{
+			int visible[MAX_ENTITY_LIGHTS];
+			int numVisible = 0;
+			int numSelected = 0;
+			float sourceScale = 1.0f;
 
-			if(radius <= 0.0f || falloff <= 0.0f) continue;
+			Com_Memset(visible, 0, sizeof(visible));
+			for(i = 0; i < numBest; i++) {
+				lightEnt_t* le = &world->lightEnts[best[i]];
+				float radius = R_BSPLightRadius(le);
+				vec3_t closestPoint;
 
-			if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
-				R_DistanceSquaredToBounds(le->origin, entityBounds, closestPoint);
-			} else {
-				VectorCopy(point, closestPoint);
-			}
-			if(traceLights) {
+				if(radius <= 0.0f) continue;
 				if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
-					if(!R_EntityAABBLightVisible(le->origin, entityBounds, closestPoint, radius)) continue;
-				} else if(R_LightTraceBlocked(closestPoint, le->origin)) {
-					continue;
+					R_DistanceSquaredToBounds(le->origin, entityBounds, closestPoint);
+				} else {
+					VectorCopy(point, closestPoint);
 				}
+				if(traceLights) {
+					if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
+						if(!R_EntityAABBLightVisible(le->origin, entityBounds, closestPoint, radius)) continue;
+					} else if(R_LightTraceBlocked(closestPoint, le->origin)) {
+						continue;
+					}
+				}
+				visible[i] = 1;
+				numVisible++;
 			}
 
 			if(selectedBspLights) {
-				/* The per-fragment shader applies this source only where the model is in range. */
-				if(numSelectedBspLights && *numSelectedBspLights < MAX_ENTITY_LIGHTS) {
-					selectedBspLights[*numSelectedBspLights] = best[i];
-					(*numSelectedBspLights)++;
+				/* Entity-only path: no 1/N scaling; each light keeps its own photons. */
+				for(i = 0; i < numBest && numSelected < MAX_ENTITY_LIGHTS; i++) {
+					if(visible[i]) selectedBspLights[numSelected++] = best[i];
 				}
-			} else if(directScale != 0.0f) {
-				vec3_t contribution;
-				float weight;
+				if(numSelectedBspLights) *numSelectedBspLights = numSelected;
 
-				VectorScale(le->color, photons * falloff * directScale, contribution);
-				VectorAdd(directedLight, contribution, directedLight);
+				for(i = 0; i < numBest; i++) {
+					lightEnt_t* le;
+					float distSq, radius, photons, ambientScale, ambientAttenuation;
+					vec3_t ambientContribution;
 
-				weight = VectorLength(contribution);
-				if(weight > 0.0f && dist > 0.001f) {
-					VectorSubtract(le->origin, point, delta);
-					VectorScale(delta, 1.0f / dist, delta);
-					VectorMA(direction, weight, delta, direction);
+					if(!visible[i]) continue;
+					le = &world->lightEnts[best[i]];
+					distSq = bestDistSq[i];
+					radius = R_BSPLightRadius(le);
+					photons = le->brightness;
+					ambientScale = r_entityLightAmbScale->value * r_entityBSPLightAmbScale->value;
+					if(radius <= 0.0f || ambientScale == 0.0f) continue;
+
+					ambientAttenuation = R_EntityQ3PointLightAttenuation(distSq);
+					if(entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
+						ambientAttenuation = R_EntityAABBAverageQ3Attenuation(le->origin, entityBounds, radius);
+					}
+					VectorScale(le->color, photons * ambientAttenuation * ambientScale, ambientContribution);
+					VectorAdd(ambientLight, ambientContribution, ambientLight);
 				}
-			}
+			} else {
+				/* Non-entity queries keep their original linear falloff and 1/N mix. */
+				sourceScale = numVisible > 0 ? 1.0f / (float)numVisible : 0.0f;
+				for(i = 0; i < numBest; i++) {
+					lightEnt_t* le;
+					float distSq, dist, radius, photons, ambientScale, directScale, falloff;
 
-			if(ambientScale != 0.0f) {
-				vec3_t ambientContribution;
-				float ambientFalloff = falloff;
-				if(selectedBspLights && entityBounds && r_entityLightByAABB && r_entityLightByAABB->integer) {
-					ambientFalloff = R_AABBAverageLightFalloff(le->origin, entityBounds, radius);
+					if(!visible[i]) continue;
+					le = &world->lightEnts[best[i]];
+					distSq = bestDistSq[i];
+					dist = sqrtf(distSq);
+					radius = R_BSPLightRadius(le);
+					photons = le->brightness;
+					ambientScale = r_entityLightAmbScale->value * r_entityBSPLightAmbScale->value;
+					directScale = r_entityLightScale->value * r_entityBSPLightScale->value;
+					falloff = R_LinearLightFalloff(dist, radius);
+					if(radius <= 0.0f || falloff <= 0.0f) continue;
+
+					if(directScale != 0.0f) {
+						vec3_t contribution;
+						float weight;
+
+						VectorScale(le->color, photons * falloff * directScale * sourceScale, contribution);
+						VectorAdd(directedLight, contribution, directedLight);
+
+						weight = VectorLength(contribution);
+						if(weight > 0.0f && dist > 0.001f) {
+							VectorSubtract(le->origin, point, delta);
+							VectorScale(delta, 1.0f / dist, delta);
+							VectorMA(direction, weight, delta, direction);
+						}
+					}
+
+					if(ambientScale != 0.0f) {
+						vec3_t ambientContribution;
+						VectorScale(le->color, photons * falloff * ambientScale * sourceScale, ambientContribution);
+						VectorAdd(ambientLight, ambientContribution, ambientLight);
+					}
 				}
-				VectorScale(le->color, photons * ambientFalloff * ambientScale, ambientContribution);
-				VectorAdd(ambientLight, ambientContribution, ambientLight);
 			}
 		}
 	}

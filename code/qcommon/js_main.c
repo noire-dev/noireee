@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "q_shared.h"
 #include "qcommon.h"
@@ -99,8 +99,7 @@ static bool JS_ReadVector(duk_context* ctx, duk_idx_t index, int dimensions, flo
 		{
 			double component = duk_get_number(ctx, -1);
 			duk_pop(ctx);
-			if(!isfinite(component) || component > (double)FLT_MAX || component < -(double)FLT_MAX)
-				return false;
+			if(!isfinite(component) || component > (double)FLT_MAX || component < -(double)FLT_MAX) return false;
 			out[i] = (float)component;
 		}
 	}
@@ -498,7 +497,6 @@ bool JSCall(int func_id, js_args_t* args, js_result_t* result) {
 	duk_set_top(js_ctx, top);
 	return true;
 }
-
 
 void JS_Restart(void) {
 	Com_Printf("#5ffRestarting JavaScript VM...\n");

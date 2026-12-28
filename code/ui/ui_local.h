@@ -1,4 +1,4 @@
-// Copyright (C) 2023-2026 Noire's Mod — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #ifndef __UI_LOCAL_H__
 #define __UI_LOCAL_H__
@@ -131,6 +131,8 @@ typedef struct {
 typedef struct {
 	int count;
 	int selectedItem;
+	int visibleCount;  // Cached: avoids rescanning up to 4096 entries every frame.
+	int hiddenCount;
 	listEntry_s entry[LIST_MAX_ENTRIES];
 } uiList_s;
 
@@ -152,6 +154,7 @@ typedef struct {
 	float scaleFactor;
 	int focusedElement;
 	int keyCapture;
+	int elementHighWaterMark;  // Exclusive end of the populated element range.
 	element_s element[WINDOW_MAX_ELEMENTS];
 	uiList_s lists[WINDOW_MAX_LISTS];
 	float worldX, worldY, worldZ;

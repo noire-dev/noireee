@@ -734,13 +734,16 @@ static void ForwardDlightEnt(shaderStage_t* pStage) {
 }
 
 /*
- * Render each selected BSP light as an independent point-light pass. Unlike
- * the old entity-origin aggregation, the shader evaluates the light vector,
- * normal response and linear distance attenuation at every fragment.
+ * Entity-only BSP-light pass. Each selected map light is rendered separately;
+ * this is the ONLY caller that requests LIGHTDEF_USE_ENTITY_Q3_ATTENUATION.
+ * Ordinary world materials and native dynamic-light passes keep their normal
+ * lightall shader variants and attenuation code.
  */
 static void ForwardEntityBspLights(shaderStage_t* pStage) {
 	int i;
+	int numLights;
 	int deformGen;
+	float sourceScale;
 	vec5_t deformParams;
 	vec4_t texMatrix[8];
 	vec4_t fogDistanceVector, fogDepthVector = {0, 0, 0, 0};
@@ -754,14 +757,19 @@ static void ForwardEntityBspLights(shaderStage_t* pStage) {
 	}
 
 	if(ent->numBspLights > MAX_ENTITY_LIGHTS) return;
-	if(r_entityLightNum->integer <= 0) return;
+	numLights = ent->numBspLights;
+	if(numLights > r_entityLightNum->integer) numLights = r_entityLightNum->integer;
+	if(numLights <= 0) return;
 	if(r_entityLightScale->value <= 0.0f || r_entityBSPLightScale->value <= 0.0f) return;
+
+	/* The visible BSP light sources share one per-entity energy budget. */
+	sourceScale = 1.0f / (float)numLights;
 
 	ComputeDeformValues(&deformGen, deformParams);
 	ComputeFogValues(fogDistanceVector, fogDepthVector, &eyeT);
 	ComputeTexMods(pStage, TB_DIFFUSEMAP, texMatrix);
 
-	for(i = 0; i < ent->numBspLights && i < r_entityLightNum->integer; i++) {
+	for(i = 0; i < numLights; i++) {
 		int lightIndex = ent->bspLightIndices[i];
 		lightEnt_t* le;
 		shaderProgram_t* sp;
@@ -773,7 +781,7 @@ static void ForwardEntityBspLights(shaderStage_t* pStage) {
 		if(lightIndex < 0 || lightIndex >= tr.world->numLightEnts) continue;
 		le = &tr.world->lightEnts[lightIndex];
 
-		photons = le->brightness * r_entityLightScale->value * r_entityBSPLightScale->value;
+		photons = le->brightness * r_entityLightScale->value * r_entityBSPLightScale->value * sourceScale;
 		if(photons <= 0.0f || le->brightness <= 0.0f) continue;
 
 		radius = R_BSPLightRadius(le);
@@ -783,9 +791,9 @@ static void ForwardEntityBspLights(shaderStage_t* pStage) {
 			index = pStage->glslShaderIndex;
 			index &= ~(LIGHTDEF_LIGHTTYPE_MASK | LIGHTDEF_USE_DLIGHT_PROJECTOR |
 				LIGHTDEF_USE_SHADOWMAP | LIGHTDEF_USE_PARALLAXMAP);
-			index |= LIGHTDEF_USE_LIGHT_VECTOR | LIGHTDEF_USE_LINEAR_ATTENUATION;
+			index |= LIGHTDEF_USE_LIGHT_VECTOR | LIGHTDEF_USE_ENTITY_Q3_ATTENUATION;
 		} else {
-			index = LIGHTDEF_USE_LIGHT_VECTOR | LIGHTDEF_USE_LINEAR_ATTENUATION;
+			index = LIGHTDEF_USE_LIGHT_VECTOR | LIGHTDEF_USE_ENTITY_Q3_ATTENUATION;
 			if(pStage->bundle[0].tcGen != TCGEN_TEXTURE || pStage->bundle[0].numTexMods != 0) {
 				index |= LIGHTDEF_USE_TCGEN_AND_TCMOD;
 			}

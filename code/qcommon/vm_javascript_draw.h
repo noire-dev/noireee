@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 typedef enum {
 	K_TAB = 9,
@@ -343,6 +343,7 @@ extern glconfig_t glconfig;
 #define FONT_WIDTH_CJK 0.80
 #define DEFAULT_MAXCHARS 4096
 
+void UI_DrawCacheReset(void);
 void CL_UIInit(void);
 void adjustFrom640(float* x, float* y, float* w, float* h, float* corner, float* fontScale);
 void drawhShader(float x, float y, float w, float h, qhandle_t shaderID);

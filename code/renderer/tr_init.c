@@ -37,13 +37,7 @@ glstate_t glState;
 static void GfxInfo_f(void);
 static void GfxMemInfo_f(void);
 
-#ifdef USE_RENDERER_DLOPEN
-cvar_t* com_altivec;
-#endif
-
 cvar_t* r_ignore;
-
-cvar_t* r_lodbias;
 
 cvar_t* r_speeds;
 
@@ -97,6 +91,7 @@ cvar_t* r_jiggleMoveModifier;
 cvar_t* r_depthPrepass;
 cvar_t* r_shadows;
 cvar_t* r_shadowUpdate;
+cvar_t* r_shadowEntities;
 cvar_t* r_shadowResolution;
 cvar_t* r_shadowDistance;
 cvar_t* r_shadowFilter;
@@ -130,7 +125,6 @@ cvar_t* r_dynamicLightUpdate;
 cvar_t* r_dynamicLightResolution;
 cvar_t* r_dynamicLightCull;
 cvar_t* r_worldRunReplay;
-cvar_t* r_backendViews;
 
 cvar_t* r_skyTopColor;
 cvar_t* r_skyBottomColor;
@@ -887,14 +881,10 @@ R_Register
 ===============
 */
 void R_Register(void) {
-#ifdef USE_RENDERER_DLOPEN
-	com_altivec = ri.Cvar_Get("com_altivec", "1", CVAR_ARCHIVE);
-#endif
-
 	// latched and archived variables
 	r_ext_framebuffer_multisample = ri.Cvar_Get("r_ext_framebuffer_multisample", "0", CVAR_ARCHIVE | CVAR_LATCH);
 
-	r_ext_max_anisotropy = ri.Cvar_Get("r_ext_max_anisotropy", "16", CVAR_ARCHIVE | CVAR_LATCH);
+	r_ext_max_anisotropy = ri.Cvar_Get("r_ext_max_anisotropy", "8", CVAR_ARCHIVE | CVAR_LATCH);
 
 	r_picmip = ri.Cvar_Get("r_picmip", "0", CVAR_ARCHIVE | CVAR_LATCH);
 	ri.Cvar_CheckRange(r_picmip, 0, 16, true);
@@ -903,13 +893,13 @@ void R_Register(void) {
 	r_noborder = ri.Cvar_Get("r_noborder", "0", CVAR_ARCHIVE | CVAR_LATCH);
 	r_subdivisions = ri.Cvar_Get("r_subdivisions", "4", CVAR_ARCHIVE | CVAR_LATCH);
 
-	r_externalGLSL = ri.Cvar_Get("r_externalGLSL", "0", CVAR_LATCH);
+	r_externalGLSL = ri.Cvar_Get("r_externalGLSL", "1", CVAR_LATCH);
 
 	r_toneMapMin = ri.Cvar_Get("r_toneMapMin", "-8.00", CVAR_CHEAT);
 	r_toneMapAvg = ri.Cvar_Get("r_toneMapAvg", "-2.48", CVAR_CHEAT);
 	r_toneMapMax = ri.Cvar_Get("r_toneMapMax", "-1.00", CVAR_CHEAT);
 
-	r_sunRays = ri.Cvar_Get("r_sunRays", "1", CVAR_ARCHIVE | CVAR_LATCH);
+	r_sunRays = ri.Cvar_Get("r_sunRays", "0", CVAR_ARCHIVE | CVAR_LATCH);
 	r_sunRaysStrength = ri.Cvar_Get("r_sunRaysStrength", "0.64", CVAR_ARCHIVE);
 	r_sunSize = ri.Cvar_Get("r_sunSize", "0.53", CVAR_ARCHIVE);
 	r_sunColor = ri.Cvar_Get("r_sunColor", "1.0 0.95 0.82", CVAR_ARCHIVE);
@@ -937,7 +927,7 @@ void R_Register(void) {
 	r_parallaxMapShadows = ri.Cvar_Get("r_parallaxMapShadows", "0", CVAR_ARCHIVE | CVAR_LATCH);
 
 	r_cubeReflections = ri.Cvar_Get("r_cubeReflections", "2", CVAR_ARCHIVE | CVAR_LATCH);
-	r_cubeReflectionsResolution = ri.Cvar_Get("r_cubeReflectionsResolution", "32", CVAR_ARCHIVE | CVAR_LATCH);
+	r_cubeReflectionsResolution = ri.Cvar_Get("r_cubeReflectionsResolution", "64", CVAR_ARCHIVE | CVAR_LATCH);
 	r_cubeReflectionsGrid = ri.Cvar_Get("r_cubeReflectionsGrid", "64", CVAR_ARCHIVE | CVAR_LATCH);
 	r_cubeReflectionsMaterials = ri.Cvar_Get("r_cubeReflectionsMaterials", "1", CVAR_ARCHIVE | CVAR_LATCH);
 	r_cubeReflectionsEntities = ri.Cvar_Get("r_cubeReflectionsEntities", "1", CVAR_ARCHIVE | CVAR_LATCH);
@@ -953,13 +943,14 @@ void R_Register(void) {
 	r_depthPrepass = ri.Cvar_Get("r_depthPrepass", "1", CVAR_ARCHIVE | CVAR_LATCH);
 	r_shadows = ri.Cvar_Get("r_shadows", "1", CVAR_ARCHIVE | CVAR_LATCH);
 	r_shadowUpdate = ri.Cvar_Get("r_shadowUpdate", "3", CVAR_ARCHIVE);
-	r_shadowResolution = ri.Cvar_Get("r_shadowResolution", "1024", CVAR_ARCHIVE | CVAR_LATCH);
+	r_shadowEntities = ri.Cvar_Get("r_shadowEntities", "1", CVAR_ARCHIVE);
+	r_shadowResolution = ri.Cvar_Get("r_shadowResolution", "2048", CVAR_ARCHIVE | CVAR_LATCH);
 	r_shadowDistance = ri.Cvar_Get("r_shadowDistance", "8192", CVAR_ARCHIVE | CVAR_LATCH);
 	r_shadowFilter = ri.Cvar_Get("r_shadowFilter", "1", CVAR_ARCHIVE | CVAR_LATCH);
-	r_shadowReceiverBias = ri.Cvar_Get("r_shadowReceiverBias", "0.1", CVAR_ARCHIVE);
+	r_shadowReceiverBias = ri.Cvar_Get("r_shadowReceiverBias", "1", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_shadowReceiverBias, 0.0f, 8.0f, false);
 	ri.Cvar_SetDescription(r_shadowReceiverBias, "World-space receiver position bias for cascaded sun shadows; lower values preserve thin occluders but can increase shadow acne");
-	r_shadowCascadeLambda = ri.Cvar_Get("r_shadowCascadeLambda", "0.9", CVAR_ARCHIVE);
+	r_shadowCascadeLambda = ri.Cvar_Get("r_shadowCascadeLambda", "0.85", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_shadowCascadeLambda, 0.0f, 1.0f, false);
 	ri.Cvar_SetDescription(r_shadowCascadeLambda, "Cascaded sun-shadow split distribution (0 = uniform, 1 = logarithmic)");
 
@@ -982,16 +973,15 @@ void R_Register(void) {
 	r_portalRedrawSkybox = ri.Cvar_Get("r_portalRedrawSkybox", "0", CVAR_ARCHIVE);
 
 	r_planarReflections = ri.Cvar_Get("r_planarReflections", "1", CVAR_ARCHIVE | CVAR_LATCH);
-	r_planarReflectionsScale = ri.Cvar_Get("r_planarReflectionsScale", "1.00", CVAR_ARCHIVE | CVAR_LATCH);
+	r_planarReflectionsScale = ri.Cvar_Get("r_planarReflectionsScale", "0.50", CVAR_ARCHIVE | CVAR_LATCH);
 	r_planarReflectionsDistortion = ri.Cvar_Get("r_planarReflectionsDistortion", "2048", CVAR_ARCHIVE);
 	r_planarReflectionsSkybox = ri.Cvar_Get("r_planarReflectionsSkybox", "1", CVAR_ARCHIVE);
 
-	r_dynamicLight = ri.Cvar_Get("r_dynamicLight", "2", CVAR_ARCHIVE | CVAR_LATCH);
+	r_dynamicLight = ri.Cvar_Get("r_dynamicLight", "1", CVAR_ARCHIVE | CVAR_LATCH);
 	r_dynamicLightUpdate = ri.Cvar_Get("r_dynamicLightUpdate", "1", CVAR_ARCHIVE);
 	r_dynamicLightCull = ri.Cvar_Get("r_dynamicLightCull", "1", CVAR_ARCHIVE);
 	r_worldRunReplay = ri.Cvar_Get("r_worldRunReplay", "1", CVAR_ARCHIVE);
-	r_backendViews = ri.Cvar_Get("r_backendViews", "0", 0);
-	r_dynamicLightResolution = ri.Cvar_Get("r_dynamicLightResolution", "128", CVAR_ARCHIVE | CVAR_LATCH);
+	r_dynamicLightResolution = ri.Cvar_Get("r_dynamicLightResolution", "64", CVAR_ARCHIVE | CVAR_LATCH);
 
 	r_skyTopColor = ri.Cvar_Get("r_skyTopColor", "1.00 1.00 1.00", CVAR_ARCHIVE);
 	r_skyBottomColor = ri.Cvar_Get("r_skyBottomColor", "1.00 1.00 1.00", CVAR_ARCHIVE);
@@ -1008,25 +998,25 @@ void R_Register(void) {
 	r_skyDuskIntensity = ri.Cvar_Get("r_skyDuskIntensity", "1.00", CVAR_ARCHIVE);
 	r_skyDuskScale = ri.Cvar_Get("r_skyDuskScale", "18.0", CVAR_ARCHIVE);
 
-	r_bloom = ri.Cvar_Get("r_bloom", "1", CVAR_ARCHIVE);
+	r_bloom = ri.Cvar_Get("r_bloom", "0", CVAR_ARCHIVE);
 	ri.Cvar_SetDescription(r_bloom, "Enable depth-independent screen-space diffuse approximation (GI-like colour bleeding and softening)");
-	r_bloomIntensity = ri.Cvar_Get("r_bloomIntensity", "0.10", CVAR_ARCHIVE);
+	r_bloomIntensity = ri.Cvar_Get("r_bloomIntensity", "0.32", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_bloomIntensity, 0.0f, 1.0f, false);
 	ri.Cvar_SetDescription(r_bloomIntensity, "Blend strength of the screen-space diffuse colour field (0 = off)");
-	r_bloomBlur = ri.Cvar_Get("r_bloomBlur", "2.0", CVAR_ARCHIVE);
-	ri.Cvar_CheckRange(r_bloomBlur, 0.0f, 4.0f, false);
+	r_bloomBlur = ri.Cvar_Get("r_bloomBlur", "8.0", CVAR_ARCHIVE);
+	ri.Cvar_CheckRange(r_bloomBlur, 0.0f, 8.0f, false);
 	ri.Cvar_SetDescription(r_bloomBlur, "Spread of depth-independent screen-space diffuse scattering; higher values mix broader levels");
 
-	r_vignette = ri.Cvar_Get("r_vignette", "1", CVAR_ARCHIVE);
+	r_vignette = ri.Cvar_Get("r_vignette", "0", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_vignette, 0, 1, true);
 	ri.Cvar_SetDescription(r_vignette, "Enable screen-space vignette");
-	r_vignetteIntensity = ri.Cvar_Get("r_vignetteIntensity", "0.15", CVAR_ARCHIVE);
+	r_vignetteIntensity = ri.Cvar_Get("r_vignetteIntensity", "0.24", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_vignetteIntensity, 0.0f, 1.0f, false);
 	ri.Cvar_SetDescription(r_vignetteIntensity, "Vignette darkening strength");
-	r_vignetteRadius = ri.Cvar_Get("r_vignetteRadius", "0.72", CVAR_ARCHIVE);
+	r_vignetteRadius = ri.Cvar_Get("r_vignetteRadius", "0.32", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_vignetteRadius, 0.1f, 1.2f, false);
 	ri.Cvar_SetDescription(r_vignetteRadius, "Vignette start radius as a normalized fraction of the screen diagonal");
-	r_vignetteSoftness = ri.Cvar_Get("r_vignetteSoftness", "0.35", CVAR_ARCHIVE);
+	r_vignetteSoftness = ri.Cvar_Get("r_vignetteSoftness", "0.64", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_vignetteSoftness, 0.01f, 1.0f, false);
 	ri.Cvar_SetDescription(r_vignetteSoftness, "Vignette transition softness");
 
@@ -1039,8 +1029,6 @@ void R_Register(void) {
 	r_cameraBlurStrength = ri.Cvar_Get("r_cameraBlurStrength", "2", CVAR_ARCHIVE);
 
 	// archived variables that can change at any time
-	r_lodbias = ri.Cvar_Get("r_lodbias", "0", CVAR_ARCHIVE);
-
 	r_textureMode = ri.Cvar_Get("r_textureMode", "GL_LINEAR_MIPMAP_LINEAR", CVAR_ARCHIVE);
 	r_swapInterval = ri.Cvar_Get("r_swapInterval", "1", CVAR_ARCHIVE | CVAR_LATCH);
 	r_gamma = ri.Cvar_Get("r_gamma", "1", CVAR_ARCHIVE);
@@ -1051,11 +1039,11 @@ void R_Register(void) {
 	ri.Cvar_CheckRange(r_entityLightTrace, 0, 1, true);
 	ri.Cvar_SetDescription(r_entityLightTrace, "Trace line of sight from entity lighting origins to light sources");
 
-	r_entityLightNum = ri.Cvar_Get("r_entityLightNum", "4", CVAR_ARCHIVE);
+	r_entityLightNum = ri.Cvar_Get("r_entityLightNum", "20", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityLightNum, 0, MAX_ENTITY_LIGHTS, true);
 	ri.Cvar_SetDescription(r_entityLightNum, "Maximum number of nearest BSP map lights considered per entity; with r_entityLightByAABB selection uses model bounds");
 
-	r_entityLightDistance = ri.Cvar_Get("r_entityLightDistance", "1.0", CVAR_ARCHIVE);
+	r_entityLightDistance = ri.Cvar_Get("r_entityLightDistance", "0.64", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityLightDistance, 0.0f, 64.0f, false);
 	ri.Cvar_SetDescription(r_entityLightDistance, "Global distance multiplier for runtime BSP entity lights");
 
@@ -1083,19 +1071,19 @@ void R_Register(void) {
 	ri.Cvar_CheckRange(r_entityProjectorAmbScale, 0.0f, 16.0f, false);
 	ri.Cvar_SetDescription(r_entityProjectorAmbScale, "Ambient multiplier for projector tint in the runtime entity-lighting system");
 
-	r_entitySunScale = ri.Cvar_Get("r_entitySunScale", "1.0", CVAR_ARCHIVE);
+	r_entitySunScale = ri.Cvar_Get("r_entitySunScale", "0.64", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entitySunScale, 0.0f, 16.0f, false);
 	ri.Cvar_SetDescription(r_entitySunScale, "Direct-light multiplier for sunlight");
 
-	r_entitySunAmbScale = ri.Cvar_Get("r_entitySunAmbScale", "0.40", CVAR_ARCHIVE);
+	r_entitySunAmbScale = ri.Cvar_Get("r_entitySunAmbScale", "0.32", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entitySunAmbScale, 0.0f, 16.0f, false);
 	ri.Cvar_SetDescription(r_entitySunAmbScale, "Ambient-light multiplier for sunlight");
 
-	r_entityBSPLightScale = ri.Cvar_Get("r_entityBSPLightScale", "1.0", CVAR_ARCHIVE);
+	r_entityBSPLightScale = ri.Cvar_Get("r_entityBSPLightScale", "0.16", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityBSPLightScale, 0.0f, 16.0f, false);
 	ri.Cvar_SetDescription(r_entityBSPLightScale, "Direct-light multiplier for BSP light entities");
 
-	r_entityBSPLightAmbScale = ri.Cvar_Get("r_entityBSPLightAmbScale", "0.30", CVAR_ARCHIVE);
+	r_entityBSPLightAmbScale = ri.Cvar_Get("r_entityBSPLightAmbScale", "2.00", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityBSPLightAmbScale, 0.0f, 16.0f, false);
 	ri.Cvar_SetDescription(r_entityBSPLightAmbScale, "Ambient-light multiplier for BSP light entities");
 
@@ -1108,7 +1096,7 @@ void R_Register(void) {
 	ri.Cvar_SetDescription(r_entitySun, "Enable sunlight in runtime entity lighting");
 
 	{
-		cvar_t* progress = ri.Cvar_Get("renderer.light.generation.progress", "Idle", 0);
+		cvar_t* progress = ri.Cvar_Get("renderer.light.generation.progress", "", 0);
 		ri.Cvar_SetDescription(progress, "Current renderer light-generation stage and progress percentage");
 	}
 
@@ -1116,19 +1104,19 @@ void R_Register(void) {
 	ri.Cvar_CheckRange(r_entitySunGrid, 0, 1, true);
 	ri.Cvar_SetDescription(r_entitySunGrid, "Use precomputed BSP visibility grid for runtime entity sunlight; disabled means unoccluded sunlight");
 
-	r_entitySunGridSize = ri.Cvar_Get("r_entitySunGridSize", "128", CVAR_ARCHIVE | CVAR_LATCH);
+	r_entitySunGridSize = ri.Cvar_Get("r_entitySunGridSize", "64", CVAR_ARCHIVE | CVAR_LATCH);
 	ri.Cvar_CheckRange(r_entitySunGridSize, 16, 1024, true);
 	ri.Cvar_SetDescription(r_entitySunGridSize, "World-space cell size in units for the entity sunlight visibility grid");
 
-	r_entityGridCoeff = ri.Cvar_Get("r_entityGridCoeff", "0.5", CVAR_ARCHIVE | CVAR_LATCH);
+	r_entityGridCoeff = ri.Cvar_Get("r_entityGridCoeff", "0.64", CVAR_ARCHIVE | CVAR_LATCH);
 	ri.Cvar_CheckRange(r_entityGridCoeff, 0.0f, 1.0f, false);
 	ri.Cvar_SetDescription(r_entityGridCoeff, "Per-neighbour light propagation attenuation; neighbour receives floor(L * coeff)");
 
-	r_entitySunGridSunScale = ri.Cvar_Get("r_entitySunGridSunScale", "0.75", CVAR_ARCHIVE | CVAR_LATCH);
+	r_entitySunGridSunScale = ri.Cvar_Get("r_entitySunGridSunScale", "0.68", CVAR_ARCHIVE | CVAR_LATCH);
 	ri.Cvar_CheckRange(r_entitySunGridSunScale, 0.0f, 1.0f, false);
 	ri.Cvar_SetDescription(r_entitySunGridSunScale, "Direct sunlight contribution to each entity sun-grid cell (0..1)");
 
-	r_entitySunGridSkyScale = ri.Cvar_Get("r_entitySunGridSkyScale", "0.25", CVAR_ARCHIVE | CVAR_LATCH);
+	r_entitySunGridSkyScale = ri.Cvar_Get("r_entitySunGridSkyScale", "0.32", CVAR_ARCHIVE | CVAR_LATCH);
 	ri.Cvar_CheckRange(r_entitySunGridSkyScale, 0.0f, 1.0f, false);
 	ri.Cvar_SetDescription(r_entitySunGridSkyScale, "Open-sky contribution from a vertical upward visibility trace (0..1)");
 
@@ -1136,23 +1124,23 @@ void R_Register(void) {
 	ri.Cvar_CheckRange(r_entityGridPasses, 0, 32, true);
 	ri.Cvar_SetDescription(r_entityGridPasses, "Maximum number of sunlight propagation steps between visible neighbouring cells");
 
-	r_entitySunGridMaxCells = ri.Cvar_Get("r_entitySunGridMaxCells", "1048576", CVAR_ARCHIVE | CVAR_LATCH);
-	ri.Cvar_CheckRange(r_entitySunGridMaxCells, 1024, 4194304, true);
+	r_entitySunGridMaxCells = ri.Cvar_Get("r_entitySunGridMaxCells", "8388608", CVAR_ARCHIVE | CVAR_LATCH);
+	ri.Cvar_CheckRange(r_entitySunGridMaxCells, 1024, 8388608, true);
 	ri.Cvar_SetDescription(r_entitySunGridMaxCells, "Safety limit for the number of cells in the entity sunlight grid; increase cell size or raise this only for large maps");
 
 	r_entityDlights = ri.Cvar_Get("r_entityDlights", "1", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityDlights, 0, 1, true);
 	ri.Cvar_SetDescription(r_entityDlights, "Enable point dynamic-light tint in runtime entity lightmap; native shader lighting and 3D shadows remain enabled");
 
-	r_entityProjectors = ri.Cvar_Get("r_entityProjectors", "1", CVAR_ARCHIVE);
+	r_entityProjectors = ri.Cvar_Get("r_entityProjectors", "0", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityProjectors, 0, 1, true);
 	ri.Cvar_SetDescription(r_entityProjectors, "Enable projector tint in runtime entity lightmap; native projector shaders, cookies and 3D shadows remain enabled");
 
-	r_entityLightByAABB = ri.Cvar_Get("r_entityLightByAABB", "1", CVAR_ARCHIVE);
+	r_entityLightByAABB = ri.Cvar_Get("r_entityLightByAABB", "0", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityLightByAABB, 0, 1, true);
 	ri.Cvar_SetDescription(r_entityLightByAABB, "Select BSP point lights by intersection with the entity world AABB; enabled lights are evaluated per fragment so large models can be lit in separate areas");
 
-	r_entityFrameCount = ri.Cvar_Get("r_entityFrameCount", "32", CVAR_ARCHIVE);
+	r_entityFrameCount = ri.Cvar_Get("r_entityFrameCount", "16", CVAR_ARCHIVE);
 	ri.Cvar_CheckRange(r_entityFrameCount, 0, 1024, true);
 	ri.Cvar_SetDescription(r_entityFrameCount, "Max entities per frame getting runtime lighting recomputed (round-robin)");
 
@@ -1218,8 +1206,6 @@ void R_Init(void) {
 	R_ResetEntityLighting();  // кэш рантайм-освещения энтити: пометить слоты невалидными
 
 	if(sizeof(glconfig_t) != 11312) ri.Error(ERR_FATAL, "Mod ABI incompatible: sizeof(glconfig_t) == %u != 11312", (unsigned int)sizeof(glconfig_t));
-
-	//	Swap_Init();
 
 	if((intptr_t)tess.xyz & 15) {
 		ri.Printf(PRINT_WARNING, "tess.xyz not 16 byte aligned\n");

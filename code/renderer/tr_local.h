@@ -171,7 +171,7 @@ typedef struct {
 	float brightness;  // photons, Q3Map2 point-light intensity
 } lightEnt_t;
 
-#define MAX_ENTITY_LIGHTS 32
+#define MAX_ENTITY_LIGHTS 38
 
 // Persistent lighting state per scene entity slot. Recomputed round-robin
 // (r_entityFrameCount entities per frame). BSP point lights remain separate;
@@ -650,7 +650,7 @@ enum {
 	DLIGHTDEF_COUNT = 0x0002,
 };
 
-enum { LIGHTDEF_USE_LIGHTMAP = 0x0001, LIGHTDEF_USE_LIGHT_VECTOR = 0x0002, LIGHTDEF_USE_LIGHT_VERTEX = 0x0003, LIGHTDEF_LIGHTTYPE_MASK = 0x0003, LIGHTDEF_ENTITY_MODEL = 0x0004, LIGHTDEF_USE_TCGEN_AND_TCMOD = 0x0008, LIGHTDEF_USE_PARALLAXMAP = 0x0010, LIGHTDEF_USE_SHADOWMAP = 0x0020, LIGHTDEF_ENTITY_BONE_ANIMATION = 0x0040, LIGHTDEF_USE_DLIGHT_PROJECTOR = 0x0080, LIGHTDEF_USE_LINEAR_ATTENUATION = 0x0100, LIGHTDEF_ALL = 0x01FF, LIGHTDEF_COUNT = 0x0200 };
+enum { LIGHTDEF_USE_LIGHTMAP = 0x0001, LIGHTDEF_USE_LIGHT_VECTOR = 0x0002, LIGHTDEF_USE_LIGHT_VERTEX = 0x0003, LIGHTDEF_LIGHTTYPE_MASK = 0x0003, LIGHTDEF_ENTITY_MODEL = 0x0004, LIGHTDEF_USE_TCGEN_AND_TCMOD = 0x0008, LIGHTDEF_USE_PARALLAXMAP = 0x0010, LIGHTDEF_USE_SHADOWMAP = 0x0020, LIGHTDEF_ENTITY_BONE_ANIMATION = 0x0040, LIGHTDEF_USE_DLIGHT_PROJECTOR = 0x0080, LIGHTDEF_USE_ENTITY_Q3_ATTENUATION = 0x0100, LIGHTDEF_ALL = 0x01FF, LIGHTDEF_COUNT = 0x0200 };
 
 enum { SHADOWMAPDEF_USE_BONE_ANIMATION = 0x0001, SHADOWMAPDEF_ALL = 0x0001, SHADOWMAPDEF_COUNT = 0x0002 };
 
@@ -1966,23 +1966,11 @@ typedef struct {
 extern backEndState_t backEnd;
 extern trGlobals_t tr;
 
-#ifdef PROFILER_ENABLED
-#define PROFILER_TIMER(name) int name = 0
-#define PROFILER_BEGIN(name) ((name) = ri.Milliseconds())
-#define PROFILER_END(name, field) (tr.perfStats.field += ri.Milliseconds() - (name))
-#else
-#define PROFILER_TIMER(name)
-#define PROFILER_BEGIN(name) ((void)0)
-#define PROFILER_END(name, field) ((void)0)
-#endif
-
 extern glstate_t glState;  // outside of TR since it shouldn't be cleared during ref re-init
 extern glRefConfig_t glRefConfig;
 
 // cvars
 extern cvar_t* r_ignore;  // used for debugging anything
-
-extern cvar_t* r_lodbias;  // push/pull LOD transitions
 
 extern cvar_t* r_speeds;  // various levels of information display
 
@@ -2045,6 +2033,7 @@ extern cvar_t* r_jiggleMoveModifier;
 extern cvar_t* r_depthPrepass;
 extern cvar_t* r_shadows;
 extern cvar_t* r_shadowUpdate;
+extern cvar_t* r_shadowEntities;
 extern cvar_t* r_shadowResolution;
 extern cvar_t* r_shadowDistance;
 extern cvar_t* r_shadowFilter;
@@ -2078,11 +2067,6 @@ extern cvar_t* r_dynamicLightUpdate;
 extern cvar_t* r_dynamicLightResolution;
 extern cvar_t* r_dynamicLightCull;
 extern cvar_t* r_worldRunReplay;
-extern cvar_t* r_backendViews;
-#ifdef PROFILER_ENABLED
-double RB_MicrosNow(void);
-extern double rbTraceSunQueryUs;
-#endif
 
 extern cvar_t* r_skyTopColor;
 extern cvar_t* r_skyBottomColor;

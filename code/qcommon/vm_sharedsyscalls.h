@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 void trap_Print(const char* text);
 void trap_Error(const char* text) Q_NO_RETURN;

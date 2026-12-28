@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 //
 // sv_ragdoll.c - server side IQM skeleton loader for ragdolls.
 //
@@ -341,9 +341,12 @@ static bool SVR_DecodeFrame(const iqmHeader_t* header, const char* path, int fra
 			if(mask & (1u << k)) {
 				v += (float)LittleShort(*framedata++) * scl[k];
 			}
-			if(k < 3) t[k] = v;
-			else if(k < 7) r[k - 3] = v;
-			else s[k - 7] = v;
+			if(k < 3)
+				t[k] = v;
+			else if(k < 7)
+				r[k - 3] = v;
+			else
+				s[k - 7] = v;
 		}
 
 		VectorCopy(t, out[j].translate);

@@ -819,7 +819,6 @@ void RE_BeginScene(const refdef_t* fd) {
 		tr.refdef.blurFactor = 0.0f;
 	}
 
-
 	// derived info
 
 	tr.refdef.floatTime = tr.refdef.time * 0.001;
@@ -908,7 +907,6 @@ void RE_RenderScene(const refdef_t* fd) {
 	viewParms_t parms;
 	int startTime;
 	int sceneMsec;
-	PROFILER_TIMER(stageStart);
 
 	if(!tr.registered) return;
 
@@ -927,19 +925,10 @@ void RE_RenderScene(const refdef_t* fd) {
 
 	RE_BeginScene(fd);
 
-	PROFILER_BEGIN(stageStart);
 	R_JiggleUpdateScene();
-	PROFILER_END(stageStart, jigglePhysicsMsec);
-
-	PROFILER_BEGIN(stageStart);
 	R_UpdateEntityLighting();
-	PROFILER_END(stageStart, entityLightingMsec);
-
-	PROFILER_BEGIN(stageStart);
 	if(!(fd->rdflags & RDF_NOWORLDMODEL) && tr.refdef.num_dlights && r_dynamicLight->integer >= 2) R_RenderDlightCubemaps(fd);
-	PROFILER_END(stageStart, lightShadowMsec);
 
-	PROFILER_BEGIN(stageStart);
 	if(glRefConfig.framebufferObject && r_shadows->integer && !(fd->rdflags & RDF_NOWORLDMODEL)) {
 		bool sunDirectionChanged = !VectorCompare(tr.refdef.sunDir, tr.lastCascadeSunDirection);
 
@@ -983,9 +972,7 @@ void RE_RenderScene(const refdef_t* fd) {
 			Mat4Copy(tr.lastCascadeSunMvp, tr.refdef.sunShadowMvp[3]);
 		}
 	}
-	PROFILER_END(stageStart, sunShadowMsec);
 
-	PROFILER_BEGIN(stageStart);
 	if(!(fd->rdflags & RDF_NOWORLDMODEL) && r_cubeReflections->integer && tr.cubemap) {
 		static int current_side = 0;
 		if(r_cubeReflections->integer == 1) {
@@ -1021,7 +1008,6 @@ void RE_RenderScene(const refdef_t* fd) {
 			for(i = 0; i < 6; i++) R_RenderCubemapSide(i, true);
 		}
 	}
-	PROFILER_END(stageStart, cubeReflectionMsec);
 
 	// setup view parms for the initial view
 	//
@@ -1035,8 +1021,8 @@ void RE_RenderScene(const refdef_t* fd) {
 	parms.viewportWidth = tr.refdef.width;
 	parms.viewportHeight = tr.refdef.height;
 
-	if(!(fd->rdflags & RDF_NOWORLDMODEL) && r_renderScale->integer != 100) {
-		float scale = Com_Clamp(25, 100, r_renderScale->integer) / 100.0f;
+	if(!(fd->rdflags & RDF_NOWORLDMODEL) && (r_renderScale->integer != 100 && !r_ext_framebuffer_multisample->integer)) {
+		float scale = Com_Clamp(10, 100, r_renderScale->integer) / 100.0f;
 
 		parms.viewportWidth = MAX(1, (int)(parms.viewportWidth * scale));
 		parms.viewportHeight = MAX(1, (int)(parms.viewportHeight * scale));
@@ -1116,8 +1102,5 @@ void RE_RenderScene(const refdef_t* fd) {
 	RE_EndScene();
 
 	sceneMsec = ri.Milliseconds() - startTime;
-#ifdef PROFILER_ENABLED
-	tr.perfStats.sceneMsec += sceneMsec;
-#endif
 	tr.frontEndMsec += sceneMsec;
 }

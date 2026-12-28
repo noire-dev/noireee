@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 //
 // cl_ragdoll.c - parsing of the ragdoll states that follow the packet entities
 // in a snapshot message (counterpart of SV_EmitPacketRagdolls in sv_snapshot.c).

@@ -1793,15 +1793,10 @@ R_GenerateDrawSurfs
 */
 worldSurfaceCache_t* R_GenerateDrawSurfs(void) {
 	worldSurfaceCache_t* worldCache;
-	PROFILER_TIMER(stageStart);
 
-	PROFILER_BEGIN(stageStart);
 	worldCache = R_AddWorldSurfaces();
-	PROFILER_END(stageStart, visibilityWorldMsec);
 
-	PROFILER_BEGIN(stageStart);
 	if(!(tr.viewParms.flags & VPF_CUBEMAP)) R_AddPolygonSurfaces();
-	PROFILER_END(stageStart, visibilityPolygonMsec);
 
 	// The portal projection (including its oblique depth row and matching
 	// extracted frustum) is finalized before BSP traversal in R_RenderView.
@@ -1809,9 +1804,7 @@ worldSurfaceCache_t* R_GenerateDrawSurfs(void) {
 	if(!(tr.viewParms.flags & VPF_SHADOWMAPS) && !tr.viewParms.isPortal) R_SetFarClip();
 	if(!tr.viewParms.isPortal) R_SetupProjectionZ(&tr.viewParms);
 
-	PROFILER_BEGIN(stageStart);
 	R_AddEntitySurfaces();
-	PROFILER_END(stageStart, visibilityEntityMsec);
 	return worldCache;
 }
 
@@ -2054,7 +2047,6 @@ void R_RenderView(viewParms_t* parms) {
 	int firstDrawSurf;
 	int numDrawSurfs;
 	worldSurfaceCache_t* worldCache;
-	PROFILER_TIMER(stageStart);
 
 	if(parms->viewportWidth <= 0 || parms->viewportHeight <= 0) return;
 
@@ -2091,9 +2083,7 @@ void R_RenderView(viewParms_t* parms) {
 	// R_AddWorldSurface() notes the nearest planar water surface of this view
 	tr.waterFound = false;
 
-	PROFILER_BEGIN(stageStart);
 	worldCache = R_GenerateDrawSurfs();
-	PROFILER_END(stageStart, visibilityMsec);
 
 	// if we overflowed MAX_DRAWSURFS, the drawsurfs
 	// wrapped around in the buffer and we will be missing
@@ -2106,9 +2096,7 @@ void R_RenderView(viewParms_t* parms) {
 	// planar water reflection (r_planarReflections): the mirrored view has to be queued before this view
 	if(tr.waterFound && r_planarReflections->integer && tr.waterReflectionFbo) R_RenderWaterReflection();
 
-	PROFILER_BEGIN(stageStart);
 	R_SortDrawSurfs(tr.refdef.drawSurfs + firstDrawSurf, numDrawSurfs - firstDrawSurf, worldCache);
-	PROFILER_END(stageStart, sortingMsec);
 }
 
 static void R_RenderOneDlightCubemap(const refdef_t* fd, int lightIndex, int face, int savedNumDrawSurfs) {
@@ -2535,7 +2523,7 @@ void R_RenderSunShadowMaps(const refdef_t* fd, int level) {
 			worldCache = R_AddWorldSurfaces();
 			// R_AddPolygonSurfaces();
 
-			if(level != 3 && (level == 0 || r_shadowUpdate->integer != 0)) R_AddEntitySurfaces();
+			if(level != 3 && (level == 0 || r_shadowUpdate->integer != 0) && r_shadowEntities->integer) R_AddEntitySurfaces();
 
 			R_SortDrawSurfs(tr.refdef.drawSurfs + firstDrawSurf, tr.refdef.numDrawSurfs - firstDrawSurf, worldCache);
 		}

@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "../qcommon/vm_javascript.h"
 
@@ -126,7 +126,7 @@ void Touch_Item(gentity_t* ent, gentity_t* other, trace_t* trace) {
 
 	// js hook: itemPickup(player, itemID)
 	{
-		js_type_t types[] = { JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT };
+		js_type_t types[] = {JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT};
 		js_value_t values[3] = {0};
 		values[0].i = other->s.number;
 		values[1].i = ITEM_INDEX(ent->item);

@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 //
 // cg_ragdoll.c - drawing of server-side ragdolls (ET_RAGDOLL).
 //

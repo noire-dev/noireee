@@ -1,4 +1,4 @@
-// Copyright (C) 2023-2026 Noire's Mod (noire.dev) — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "../qcommon/vm_javascript.h"
 #include <math.h>
@@ -98,6 +98,8 @@ static void UI_ShellInit(void) {  // Инициализация Shell
 
 	memset(&shell, 0, sizeof(shell));
 	shell.scale = trap_Cvar_VariableValue("shell.global.scale");
+	shell.activeWindow = NONE;
+	shell.focusedWindow = NONE;
 	shell.listScrollWindow = NONE;
 	shell.listScrollElement = NONE;
 	shell.windowCorner = trap_Cvar_VariableValue("shell.window.corner");
@@ -275,12 +277,8 @@ static float UI_SliderValue(float min, float max, float x, float w) {  // Зна
 }
 
 static int UI_ListVisibleCount(const uiList_s* list) {
-	int i, count = 0;
 	if(!list) return 0;
-	for(i = 0; i < list->count; i++) {
-		if(!list->entry[i].isHidden) count++;
-	}
-	return count;
+	return list->visibleCount;
 }
 
 static void UI_ListClampScroll(element_s* element, const uiList_s* list) {
@@ -444,7 +442,9 @@ static void UI_GeneralCallback(element_s* e) {  // Обработка актив
 			list = &window->lists[e->listID];
 			UI_ListClampScroll(e, list);
 			if(UI_ListBeginScrollDrag(e, list)) break;
-			for(rawIndex = 0; rawIndex < list->count && !selected; rawIndex++) {
+			rawIndex = list->hiddenCount ? 0 : e->scroll;
+			visibleIndex = list->hiddenCount ? 0 : e->scroll;
+			for(; rawIndex < list->count && !selected; rawIndex++) {
 				listEntry_s* entry = &list->entry[rawIndex];
 				int row, col;
 				if(entry->isHidden) continue;
@@ -791,15 +791,14 @@ int UI_MouseEvent(int dx, int dy) {  // Обработка событий мыш
 		}
 	}
 
-	shell.window[shell.focusedWindow].focusedElement = NONE;
-	for(i = WINDOW_MAX_ELEMENTS - 1; i >= 0; i--) {  // Поиск элемента под курсором
+	if(shell.focusedWindow != NONE) {
 		window_s* window = &shell.window[shell.focusedWindow];
-
-		if(shell.focusedWindow == NONE) break;
-
-		if(UI_CursorOnItem(&window->element[i])) {
-			window->focusedElement = i;
-			break;
+		window->focusedElement = NONE;
+		for(i = window->elementHighWaterMark - 1; i >= 0; i--) {  // Поиск только среди занятых слотов
+			if(window->element[i].created && UI_CursorOnItem(&window->element[i])) {
+				window->focusedElement = i;
+				break;
+			}
 		}
 	}
 
@@ -982,9 +981,11 @@ static void UI_Slider_Draw(element_s* e) {
 }
 
 static void UI_Action_Draw(element_s* e) {
+	window_s* window = (window_s*)e->parentWindow;
+	window_s* activeWindow = shell.activeWindow >= 0 && shell.activeWindow < SHELL_MAX_WINDOWS ? &shell.window[shell.activeWindow] : NULL;
 	float text_y = UISTYLE_Y;
 	int hoverStyle = UISTYLE_HOVER;
-	char* bind = (shell.window[shell.activeWindow].keyCapture == e->id) ? ">_" : e->bind;
+	char* bind = (activeWindow && activeWindow->id == window->id && activeWindow->keyCapture == e->id) ? ">_" : e->bind;
 
 	drawRoundedRect(UISTYLE_BACKGROUND);
 	drawString(UISTYLE_LEFT_TEXT(e->text));
@@ -1002,9 +1003,10 @@ static void UI_Spin_Draw(element_s* e) {
 
 static void UI_Field_Draw(element_s* e) {
 	window_s* window = (window_s*)e->parentWindow;
+	window_s* activeWindow = shell.activeWindow >= 0 && shell.activeWindow < SHELL_MAX_WINDOWS ? &shell.window[shell.activeWindow] : NULL;
 	float text_y = UISTYLE_Y;
 	int hoverStyle = UISTYLE_HOVER;
-	bool keyCaptureActive = (shell.window[shell.activeWindow].keyCapture == e->id && window->id == shell.window[shell.activeWindow].id);
+	bool keyCaptureActive = activeWindow && activeWindow->keyCapture == e->id && window->id == activeWindow->id;
 
 	if(keyCaptureActive) hoverStyle = 0;
 
@@ -1029,7 +1031,9 @@ static void UI_List_Draw(element_s* e) {
 	UI_ListClampScroll(e, list);
 	UI_ListClearHiddenSelection(e, list);
 
-	for(rawIndex = 0; rawIndex < list->count; rawIndex++) {
+	rawIndex = list->hiddenCount ? 0 : e->scroll;
+	visibleIndex = list->hiddenCount ? 0 : e->scroll;
+	for(; rawIndex < list->count; rawIndex++) {
 		listEntry_s* entry = &list->entry[rawIndex];
 		int previewType = entry->previewType == LIST_PREVIEW_AUTO ? e->previewType : entry->previewType;
 		int row, col;
@@ -1240,7 +1244,7 @@ static void UI_Draw3DWindow(float x, float y, float z, int windowID, float max) 
 	if(window->y == UI_WINDOW_TITLE_HEIGHT) window->y -= UI_WINDOW_TITLE_HEIGHT;
 	drawRoundedRect(window->x, window->y, window->w, window->h, shell.windowCorner * shell.scale, cgui.colors[window->colorBackground], NO_TOP_LEFT | NO_TOP_RIGHT | NO_BOTTOM_LEFT | NO_BOTTOM_RIGHT);
 	if(window->h > glconfig.vidHeight * 0.025 && !blocked)
-		for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) UI_ElementRender(windowID, i);
+		for(i = 0; i < window->elementHighWaterMark; i++) UI_ElementRender(windowID, i);
 	if(window->y == 0) window->y += UI_WINDOW_TITLE_HEIGHT;
 
 	alphaRoundedRect = 1.00;
@@ -1260,8 +1264,8 @@ static void UI_Draw3DWindow(float x, float y, float z, int windowID, float max) 
 		shell.activeWindow = window->id;
 
 		shell.window[shell.focusedWindow].focusedElement = NONE;
-		for(i = WINDOW_MAX_ELEMENTS - 1; i >= 0; i--) {  // Поиск элемента под курсором
-			if(UI_CursorOnItem(&window->element[i])) {
+		for(i = window->elementHighWaterMark - 1; i >= 0; i--) {  // Поиск только среди занятых слотов
+			if(window->element[i].created && UI_CursorOnItem(&window->element[i])) {
 				window->focusedElement = i;
 				break;
 			}
@@ -1277,8 +1281,7 @@ static void UI_Draw3DWindow(float x, float y, float z, int windowID, float max) 
 }
 
 static void UI_ShellDraw(void) {  // Отрисовка всех окон и подсказки
-	window_s* focusedWindow = &shell.window[shell.focusedWindow];
-	window_s* activeWindow = &shell.window[shell.activeWindow];
+	window_s* activeWindow = shell.activeWindow >= 0 && shell.activeWindow < SHELL_MAX_WINDOWS ? &shell.window[shell.activeWindow] : NULL;
 	int i, j;
 	float tc = shell.windowCorner * shell.scale;
 	float th = UI_WINDOW_TITLE_HEIGHT;
@@ -1305,13 +1308,13 @@ static void UI_ShellDraw(void) {  // Отрисовка всех окон и п�
 			drawRoundedRect(window->x, window->y - th, window->w, th, tc, cgui.colors[window->colorTitle], NO_BOTTOM_LEFT | NO_BOTTOM_RIGHT | adaptiveStyle);
 			drawString(window->x + (window->w * 0.5), (window->y - th) + (th - FONT_SIZE * (0.75 * shell.scale)) * 0.5, window->name, FONTSTYLE_CENTER | FONTSTYLE_BOLD, cgui.colors[window->colorText], 0.75 * shell.scale, 256);
 		}
-		for(j = 0; j < WINDOW_MAX_ELEMENTS; j++) {
+		for(j = 0; j < window->elementHighWaterMark; j++) {
 			UI_ElementRender(shell.zOrder[i], j);
 		}
 		if(!(window->style & UI_NOTITLE)) drawShader(clamp(window->x + (8 * shell.scale), 0, glconfig.vidWidth - (th * 0.70)), clamp(window->y - (th * 0.85), 0, glconfig.vidHeight - (th * 0.70)), th * 0.70, th * 0.70, window->icon);
 	}
 
-	if(activeWindow->keyCapture >= 0) UI_DrawTip("Press any key, ESC for cancel");
+	if(activeWindow && activeWindow->keyCapture >= 0) UI_DrawTip("Press any key, ESC for cancel");
 }
 
 static void UI_ShellRender(void) {  // Отрисовка UI
@@ -1406,7 +1409,7 @@ int UI_DrawConnectScreen(void) {  // Экран подключение к сер
 					drawRoundedRect(window->x, window->y, window->w, window->h, tc, cgui.colors[window->colorBackground], NO_TOP_LEFT | NO_TOP_RIGHT | NO_BOTTOM_LEFT | NO_BOTTOM_RIGHT);
 					if(shell.debug) drawOutline(window->x, window->y, window->w, window->h, 2, cgui.colors[JSC_DEBUG2]);
 				}
-				for(j = 0; j < WINDOW_MAX_ELEMENTS; j++)
+				for(j = 0; j < window->elementHighWaterMark; j++)
 					if(window->pinned) UI_ElementRender(shell.zOrder[i], j);
 				if(window->y == 0) window->y += UI_WINDOW_TITLE_HEIGHT;
 			}
@@ -1449,28 +1452,35 @@ int UI_DrawConnectScreen(void) {  // Экран подключение к сер
 }
 
 void UI_CloseWindow(int windowID) {  // Закрытие окна
-	if(shell.activeWindow == shell.window[windowID].id) shell.activeWindow = 0;
+	if(windowID < 0 || windowID >= SHELL_MAX_WINDOWS) return;
+	if(shell.activeWindow == windowID) shell.activeWindow = NONE;
+	if(shell.focusedWindow == windowID) shell.focusedWindow = NONE;
 	memset(&shell.window[windowID], 0, sizeof(shell.window[windowID]));
 }
 
 void UI_ClearWindow(int windowID, int min, int max) {  // Очистка окна
 	int i;
-
-	for(i = min; i <= max; i++) memset(&shell.window[windowID].element[i], 0, sizeof(shell.window[windowID].element[i]));
+	window_s* window;
+	if(windowID < 0 || windowID >= SHELL_MAX_WINDOWS) return;
+	window = &shell.window[windowID];
+	if(min < 0) min = 0;
+	if(max >= WINDOW_MAX_ELEMENTS) max = WINDOW_MAX_ELEMENTS - 1;
+	if(min > max) return;
+	for(i = min; i <= max; i++) memset(&window->element[i], 0, sizeof(window->element[i]));
+	if(max >= window->elementHighWaterMark - 1) {
+		while(window->elementHighWaterMark > 0 && !window->element[window->elementHighWaterMark - 1].created) window->elementHighWaterMark--;
+	}
 }
 
 int UI_GetElementFree(int windowID) {
-	int id = -1;
 	int i;
-
-	for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
-		if(!shell.window[windowID].element[i].created) {
-			id = i;
-			break;
-		}
+	window_s* window;
+	if(windowID < 0 || windowID >= SHELL_MAX_WINDOWS || !shell.window[windowID].created) return NONE;
+	window = &shell.window[windowID];
+	for(i = 0; i < window->elementHighWaterMark; i++) {
+		if(!window->element[i].created) return i;
 	}
-
-	return id;
+	return window->elementHighWaterMark < WINDOW_MAX_ELEMENTS ? window->elementHighWaterMark : NONE;
 }
 
 int UI_Window(int windowID, char* nameID, char* name, char* icon, int style, float w, float h, int colorText, int colorTitle, int colorBackground) {
@@ -1494,6 +1504,7 @@ int UI_Window(int windowID, char* nameID, char* name, char* icon, int style, flo
 	memset(shell.window[id].lists, 0, sizeof(shell.window[id].lists));
 	for(i = 0; i < WINDOW_MAX_LISTS; i++) shell.window[id].lists[i].selectedItem = -1;
 	memset(shell.window[id].element, 0, sizeof(shell.window[id].element));
+	shell.window[id].elementHighWaterMark = 0;
 	shell.window[id].created = true;
 	shell.window[id].minimized = false;
 	shell.window[id].pinned = false;
@@ -1527,20 +1538,23 @@ static int UI_GenericItem(int windowID, int elementID, int type, float x, float 
 	int i;
 
 	if(elementID == NONE) {
-		for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
-			if(!shell.window[windowID].element[i].created) {
+		window_s* window = &shell.window[windowID];
+		for(i = 0; i < window->elementHighWaterMark; i++) {
+			if(!window->element[i].created) {
 				id = i;
 				break;
 			}
 		}
+		if(id == NONE && window->elementHighWaterMark < WINDOW_MAX_ELEMENTS) id = window->elementHighWaterMark;
 	}
 
-	if(id == NONE) {
+	if(id < 0 || id >= WINDOW_MAX_ELEMENTS) {
 		trap_Print("#f55NMRE: element limit exceeded \n");
 		return id;
 	}
 
 	shell.window[windowID].element[id].created = true;
+	if(id + 1 > shell.window[windowID].elementHighWaterMark) shell.window[windowID].elementHighWaterMark = id + 1;
 	shell.window[windowID].element[id].type = type;
 	shell.window[windowID].element[id].id = id;
 	shell.window[windowID].element[id].parentWindow = &shell.window[windowID];
@@ -1675,7 +1689,7 @@ static int UI_ListEffectivePreviewType(int windowID, int listID, const listEntry
 	element_s* element;
 
 	if(entry->previewType != LIST_PREVIEW_AUTO) return entry->previewType;
-	for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
+	for(i = 0; i < shell.window[windowID].elementHighWaterMark; i++) {
 		element = &shell.window[windowID].element[i];
 		if(element->created && element->type == ETYPE_LIST && element->listID == listID) {
 			if(element->previewType < LIST_PREVIEW_AUTO || element->previewType > LIST_PREVIEW_NONE) return LIST_PREVIEW_AUTO;
@@ -1783,6 +1797,7 @@ static listEntry_s* UI_ListAppendEntry(uiList_s* list) {
 	entry = &list->entry[list->count++];
 	memset(entry, 0, sizeof(*entry));
 	entry->previewType = LIST_PREVIEW_AUTO;
+	list->visibleCount++;
 	return entry;
 }
 
@@ -1815,14 +1830,28 @@ void UI_ListSetCount(int windowID, int listID, int count) {
 	oldCount = clamp(list->count, 0, LIST_MAX_ENTRIES);
 	newCount = clamp(count, 0, LIST_MAX_ENTRIES);
 	if(newCount > oldCount) {
-		for(i = oldCount; i < newCount; i++) list->entry[i].previewPrepared = false;
+		for(i = oldCount; i < newCount; i++) {
+			list->entry[i].previewPrepared = false;
+			if(list->entry[i].isHidden)
+				list->hiddenCount++;
+			else
+				list->visibleCount++;
+		}
 	} else if(newCount < oldCount) {
 		memset(&list->entry[newCount], 0, (oldCount - newCount) * sizeof(listEntry_s));
+		list->visibleCount = 0;
+		list->hiddenCount = 0;
+		for(i = 0; i < newCount; i++) {
+			if(list->entry[i].isHidden)
+				list->hiddenCount++;
+			else
+				list->visibleCount++;
+		}
 		if(list->selectedItem >= newCount) {
 			list->selectedItem = -1;
 			for(i = 0; i < newCount; i++) list->entry[i].selected = false;
 		}
-		for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
+		for(i = 0; i < shell.window[windowID].elementHighWaterMark; i++) {
 			element_s* element = &shell.window[windowID].element[i];
 			if(!element->created || element->type != ETYPE_LIST || element->listID != listID) continue;
 			if(newCount == 0 || element->scroll >= newCount) element->scroll = 0;
@@ -1842,8 +1871,10 @@ void UI_ListClear(int windowID, int listID) {
 	list = &shell.window[windowID].lists[listID];
 	memset(list->entry, 0, sizeof(list->entry));
 	list->count = 0;
+	list->visibleCount = 0;
+	list->hiddenCount = 0;
 	list->selectedItem = -1;
-	for(i = 0; i < WINDOW_MAX_ELEMENTS; i++) {
+	for(i = 0; i < shell.window[windowID].elementHighWaterMark; i++) {
 		element_s* element = &shell.window[windowID].element[i];
 		if(element->created && element->type == ETYPE_LIST && element->listID == listID) {
 			element->scroll = 0;

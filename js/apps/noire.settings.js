@@ -111,57 +111,15 @@ function NoireSettings_UpdateTab(id) {
     }
 
     if (ctx[id].tabs[ctx[id].currentTab].name === "Graphics") {
-        ctx[id].resolution = ctx[id].tabEndID;
-        for (var i = 0; i < 64; i++) {
-            if (cvar.string("displaymode." + i) === "") {
-                api.element(id, ctx[id].resolution, "optionsCount", i);
-                break;
-            }
-            api.element(id, ctx[id].resolution, "options", cvar.string("displaymode." + i), i);
-        }
-        ui.spin(id, ctx[id].resolution, 234, y, 800 - 224 - 20, ctx[id].elementHeight, "Resolution", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_resolution", EMODE.STRING);
-        ctx[id].mode = ui.spin(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Mode", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_fullscreen", EMODE.NUMBER);
-        api.element(id, ctx[id].mode, "options", "Window", 0);
-        api.element(id, ctx[id].mode, "options", "Fullscreen", 1);
-        api.element(id, ctx[id].mode, "options", "Full desktop", 2);
-        api.element(id, ctx[id].mode, "optionsCount", 3);
-        ctx[id].anisotropy = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Anisotropy", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_ext_texture_filter_anisotropic");
-        ctx[id].postfx = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Post-processing", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_postfx");
-        ctx[id].hdr = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "HDR", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_hdr");
-        ctx[id].entityLimit = ui.spin(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Entity limit", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "ui_effectsLevel", EMODE.NUMBER);
-        api.element(id, ctx[id].entityLimit, "options", "Very low", 0);
-        api.element(id, ctx[id].entityLimit, "options", "Low", 1);
-        api.element(id, ctx[id].entityLimit, "options", "Medium", 2);
-        api.element(id, ctx[id].entityLimit, "options", "High", 3);
-        api.element(id, ctx[id].entityLimit, "options", "Very High", 4);
-        api.element(id, ctx[id].entityLimit, "options", "Ultra", 5);
-        api.element(id, ctx[id].entityLimit, "optionsCount", 6);
-        ctx[id].textureQuality = ui.spin(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Texture quality", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_picmip", EMODE.NUMBER);
-        api.element(id, ctx[id].textureQuality, "options", "High", 0);
-        api.element(id, ctx[id].textureQuality, "options", "Medium", 1);
-        api.element(id, ctx[id].textureQuality, "options", "Low", 2);
-        api.element(id, ctx[id].textureQuality, "options", "Very low", 3);
-        api.element(id, ctx[id].textureQuality, "options", "Ultra low", 4);
-        api.element(id, ctx[id].textureQuality, "optionsCount", 5);
-        api.element(id, ctx[id].tabEndID += 1, "valueMod", 2.00);
-        ctx[id].antiAliasing = ui.spin(id, ctx[id].tabEndID, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Anti-aliasing", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_ext_multisample", EMODE.NUMBER);
-        api.element(id, ctx[id].antiAliasing, "options", "Off", 0);
-        api.element(id, ctx[id].antiAliasing, "options", "1x", 1);
-        api.element(id, ctx[id].antiAliasing, "options", "2x", 2);
-        api.element(id, ctx[id].antiAliasing, "options", "3x", 3);
-        api.element(id, ctx[id].antiAliasing, "options", "4x", 4);
-        api.element(id, ctx[id].antiAliasing, "optionsCount", 5);
-        api.element(id, ctx[id].tabEndID += 1, "valueMod", 0.05);
-        ctx[id].bloomLevel = ui.spin(id, ctx[id].tabEndID, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Bloom level", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_bloom_intensity", EMODE.NUMBER);
-        api.element(id, ctx[id].bloomLevel, "options", "Off", 0);
-        api.element(id, ctx[id].bloomLevel, "options", "Low", 1);
-        api.element(id, ctx[id].bloomLevel, "options", "Medium", 2);
-        api.element(id, ctx[id].bloomLevel, "options", "High", 3);
-        api.element(id, ctx[id].bloomLevel, "options", "Ultra", 4);
-        api.element(id, ctx[id].bloomLevel, "optionsCount", 5);
-        ctx[id].gamma = ui.slider(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Gamma", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_gamma", 0.50, 3.00, EMODE.FLOAT);
-        ctx[id].vsync = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "V-Sync", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_swapInterval");
-        ctx[id].maxfps = ui.field(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Max FPS", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "com_maxfps");
+        ctx[id].graphicsStudio = ui.button(id, ctx[id].tabEndID, 234, y, 800 - 224 - 20, ctx[id].elementHeight, "Open Graphics Studio  →", UI.BOLD, color.accent3, 0.82);
+        ui.func(id, ctx[id].graphicsStudio, NoireSettings_OpenGraphics);
+        ctx[id].renderScale = ui.slider(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Render scale", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_renderScale", 25, 100, EMODE.INT);
+        ctx[id].hdr = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "HDR render targets", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_hdr");
+        ctx[id].toneMapping = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Filmic tone mapping", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_toneMapping");
+        ctx[id].autoExposure = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Auto exposure", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_autoExposure");
+        ctx[id].gamma = ui.field(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Gamma", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_gamma");
+        ctx[id].vsync = ui.checkbox(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Vertical sync", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_swapInterval");
+        ctx[id].picmip = ui.slider(id, ctx[id].tabEndID += 1, 234, y += ctx[id].elementHeight + ctx[id].elementSpace, 800 - 224 - 20, ctx[id].elementHeight, "Texture mip bias", UI.BOLD, color.windowItem, ctx[id].elementFontScale, "r_picmip", 0, 16, EMODE.INT);
     }
 
     if (ctx[id].tabs[ctx[id].currentTab].name === "Sound") {
@@ -256,6 +214,11 @@ function NoireSettings_FillPlayerModels(id) {
     }
 }
 
+function NoireSettings_OpenGraphics(id) {
+    var graphicsApp = app.getByNameID("noire.graphics");
+    if (graphicsApp >= 0) app.launch(graphicsApp);
+}
+
 function NoireSettings_ApplyScale(id) {
     cvar.set("shell.global.scale", api.element(id, ctx[id].scaleFactor, "value") / 10);
     api.shell("scale", cvar.float("shell.global.scale"));
@@ -328,12 +291,7 @@ function NoireSettings_Call(id, eid, key) {
     if (!ctx[id].tabs[ctx[id].currentTab]) return;
 
     if (ctx[id].tabs[ctx[id].currentTab].name === "Graphics") {
-        if (eid == ctx[id].resolution) ctx[id].needsToApply = true;
-        if (eid == ctx[id].mode) ctx[id].needsToApply = true;
-        if (eid == ctx[id].anisotropy) ctx[id].needsToApply = true;
-        if (eid == ctx[id].textureQuality) ctx[id].needsToApply = true;
-        if (eid == ctx[id].antiAliasing) ctx[id].needsToApply = true;
-        if (eid == ctx[id].vsync) ctx[id].needsToApply = true;
+        if (eid == ctx[id].hdr || eid == ctx[id].vsync || eid == ctx[id].picmip) ctx[id].needsToApply = true;
     }
     if (ctx[id].tabs[ctx[id].currentTab].name === "Appearance") {
         if (eid == ctx[id].windowCorner) ctx[id].needsToApply = true;
@@ -346,14 +304,7 @@ function NoireSettings_Call(id, eid, key) {
 }
 
 function NoireSettings_Update(id) {
-    if (api.window(id, "minimized")) api.element(id, ctx[id].minimize, "colorBackground", color.accent3);
-    else api.element(id, ctx[id].minimize, "colorBackground", color.windowButton);
-    if (api.window(id, "pinned")) api.element(id, ctx[id].pin, "colorBackground", color.accent3);
-    else api.element(id, ctx[id].pin, "colorBackground", color.windowButton);
-    if (api.window(id, "linked")) api.element(id, ctx[id].link, "colorBackground", color.accent3);
-    else api.element(id, ctx[id].link, "colorBackground", color.windowButton);
-    if (api.window(id, "keyboardCapture")) api.element(id, ctx[id].keyboard, "colorBackground", color.accent3);
-    else api.element(id, ctx[id].keyboard, "colorBackground", color.windowButton);
+    // Shell-button state is updated by the button callbacks; no per-frame API polling is needed.
 }
 
 function NoireSettings_BackgroundUpdate(id) {
@@ -369,27 +320,28 @@ function NoireSettings_Exit(id) {
 }
 
 function NoireSettings_Minimize(id) {
-    if (api.window(id, "minimized")) api.window(id, "minimized", false);
-    else api.window(id, "minimized", true);
+    var value = !api.window(id, "minimized");
+    api.window(id, "minimized", value);
+    api.element(id, ctx[id].minimize, "colorBackground", value ? color.accent3 : color.windowButton);
 }
 
 function NoireSettings_Pin(id) {
-    if (api.window(id, "pinned")) api.window(id, "pinned", false);
-    else api.window(id, "pinned", true);
+    var value = !api.window(id, "pinned");
+    api.window(id, "pinned", value);
+    api.element(id, ctx[id].pin, "colorBackground", value ? color.accent3 : color.windowButton);
 }
 
 function NoireSettings_Link(id) {
-    if (api.window(id, "linked")) {
-        api.window(id, "linked", false);
-    } else {
-        ui.teleportWindowToPlayer(id, 128);
-        api.window(id, "linked", true);
-    }
+    var value = !api.window(id, "linked");
+    if (value) ui.teleportWindowToPlayer(id, 128);
+    api.window(id, "linked", value);
+    api.element(id, ctx[id].link, "colorBackground", value ? color.accent3 : color.windowButton);
 }
 
 function NoireSettings_Keyboard(id) {
-    if (api.window(id, "keyboardCapture")) api.window(id, "keyboardCapture", false);
-    else api.window(id, "keyboardCapture", true);
+    var value = !api.window(id, "keyboardCapture");
+    api.window(id, "keyboardCapture", value);
+    api.element(id, ctx[id].keyboard, "colorBackground", value ? color.accent3 : color.windowButton);
 }
 
 app.register("noire.settings", "Settings", NoireSettings_Init, NoireSettings_Key, NoireSettings_Call, NoireSettings_Update, NoireSettings_BackgroundUpdate, NoireSettings_Shutdown);

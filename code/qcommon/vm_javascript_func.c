@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "vm_javascript.h"
 
@@ -170,8 +170,14 @@ void JS_HookRun(const char* hookName, const js_type_t* types, const js_value_t* 
 	for(size_t i = 0; i < count; ++i) {
 		int dst = (int)i + 1;
 		switch(types[i]) {
-			case JS_TYPE_INT: jsargs.t[dst] = JS_TYPE_INT; jsargs.v[dst].i = values[i].i; break;
-			case JS_TYPE_FLOAT: jsargs.t[dst] = JS_TYPE_FLOAT; jsargs.v[dst].f = values[i].f; break;
+			case JS_TYPE_INT:
+				jsargs.t[dst] = JS_TYPE_INT;
+				jsargs.v[dst].i = values[i].i;
+				break;
+			case JS_TYPE_FLOAT:
+				jsargs.t[dst] = JS_TYPE_FLOAT;
+				jsargs.v[dst].f = values[i].f;
+				break;
 			case JS_TYPE_STRING:
 				jsargs.t[dst] = JS_TYPE_STRING;
 				Q_strncpyz(jsargs.v[dst].s, values[i].s, sizeof(jsargs.v[dst].s));
@@ -189,9 +195,7 @@ void JS_HookRun(const char* hookName, const js_type_t* types, const js_value_t* 
 				// A NONE value terminates JSCall's positional argument list.
 				trap_Print("#ff5JS_HookRun: JS_TYPE_NONE cannot be used as an interior argument\n");
 				return;
-			default:
-				trap_Print("#ff5JS_HookRun: invalid argument type\n");
-				return;
+			default: trap_Print("#ff5JS_HookRun: invalid argument type\n"); return;
 		}
 	}
 

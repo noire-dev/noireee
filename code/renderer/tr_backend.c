@@ -382,10 +382,6 @@ void RB_RenderDrawSurfList(worldSurfaceCache_t* worldCache, drawSurf_t* worldDra
 	double originalTime;
 	FBO_t* fbo = NULL;
 
-#ifdef PROFILER_ENABLED
-	double drawListStartUs = s_traceActive ? RB_MicrosNow() : 0.0;
-#endif
-
 	// save original time for entity shader offsets
 	originalTime = backEnd.refdef.floatTime;
 
@@ -553,13 +549,6 @@ void RB_RenderDrawSurfList(worldSurfaceCache_t* worldCache, drawSurf_t* worldDra
 
 	qglDepthRange(0, 1);
 	backEnd.currentDlightBits = NULL;
-
-#ifdef PROFILER_ENABLED
-	if(s_traceActive) {
-		s_traceDrawListUs += RB_MicrosNow() - drawListStartUs;
-		s_traceDrawListCalls++;
-	}
-#endif
 }
 
 /*
@@ -1113,25 +1102,6 @@ const void* RB_DrawSurfs(const void* data) {
 
 	cmd = (const drawSurfsCommand_t*)data;
 
-#ifdef PROFILER_ENABLED
-	double viewStartUs = 0.0;
-	int snapSurfaces = 0, snapBatches = 0, snapShaders = 0, snapBinds = 0, snapReplays = 0, snapReplaySurfs = 0, snapRecords = 0, snapIndexes = 0;
-	int viewFlags = cmd->viewParms.flags;
-	const char* viewFbo = cmd->viewParms.targetFbo ? cmd->viewParms.targetFbo->name : "screen";
-	double snapDrawListUs = s_traceDrawListUs;
-	if(s_traceActive) {
-		viewStartUs = RB_MicrosNow();
-		snapSurfaces = backEnd.pc.c_surfaces;
-		snapBatches = backEnd.pc.c_surfBatches;
-		snapShaders = backEnd.pc.c_shaders;
-		snapBinds = backEnd.pc.c_glslShaderBinds;
-		snapReplays = backEnd.pc.c_runReplays;
-		snapReplaySurfs = backEnd.pc.c_runReplaySurfs;
-		snapRecords = backEnd.pc.c_runRecords;
-		snapIndexes = backEnd.pc.c_totalIndexes;
-	}
-#endif
-
 	backEnd.refdef = cmd->refdef;
 	backEnd.viewParms = cmd->viewParms;
 
@@ -1322,16 +1292,6 @@ const void* RB_DrawSurfs(const void* data) {
 	backEnd.viewParms.isReflected = false;
 	backEnd.viewParms.flags = 0;
 
-#ifdef PROFILER_ENABLED
-	if(s_traceActive) {
-		char flagsStr[128];
-		double viewUs = RB_MicrosNow() - viewStartUs;
-		s_traceViewsUs += viewUs;
-		RB_TraceFlagsString(viewFlags, flagsStr, sizeof(flagsStr));
-		ri.Printf(PRINT_ALL, "[backend] view %d: %.2f ms (drawlist %.2f) | world %d + transient %d | surfs drawn %d, batches %d, shaders(draws) %d, glsl binds %d | replay runs %d (%d surfs), recorded runs %d | tris*passes %d | fbo=%s | %s\n", s_traceViewNum++, viewUs / 1000.0, (s_traceDrawListUs - snapDrawListUs) / 1000.0, cmd->worldCache ? cmd->worldCache->numDrawSurfs : 0, cmd->numDrawSurfs, backEnd.pc.c_surfaces - snapSurfaces, backEnd.pc.c_surfBatches - snapBatches, backEnd.pc.c_shaders - snapShaders, backEnd.pc.c_glslShaderBinds - snapBinds, backEnd.pc.c_runReplays - snapReplays, backEnd.pc.c_runReplaySurfs - snapReplaySurfs, backEnd.pc.c_runRecords - snapRecords, (backEnd.pc.c_totalIndexes - snapIndexes) / 3, viewFbo, flagsStr);
-	}
-#endif
-
 	R_ReleaseWorldSurfaceCache(cmd->worldCache);
 
 	return (const void*)(cmd + 1);
@@ -1427,13 +1387,8 @@ RB_SwapBuffers
 
 =============
 */
-#ifdef PROFILER_ENABLED
-static int s_backEndFrameStart;
-#endif
-
 const void* RB_SwapBuffers(const void* data) {
 	const swapBuffersCommand_t* cmd;
-	PROFILER_TIMER(stageStart);
 
 	// finish any 2D drawing if needed
 	if(tess.numIndexes) {
@@ -1442,50 +1397,13 @@ const void* RB_SwapBuffers(const void* data) {
 
 	cmd = (const swapBuffersCommand_t*)data;
 
-#ifdef PROFILER_ENABLED
-	tr.perfStats.backEndSubmitMsec = ri.Milliseconds() - s_backEndFrameStart;
-#endif
-
-#ifdef PROFILER_ENABLED
-	if(s_traceActive) {
-		double totalUs = RB_MicrosNow() - s_traceFrameStartUs;
-		ri.Printf(PRINT_ALL, "[backend] frame submit %.2f ms = views %.2f (of which drawlists %.2f in %d calls) + everything else %.2f (2D/UI, postprocess, occlusion, gamma, readbacks)\n", totalUs / 1000.0, s_traceViewsUs / 1000.0, s_traceDrawListUs / 1000.0, s_traceDrawListCalls, (totalUs - s_traceViewsUs) / 1000.0);
-		ri.Printf(PRINT_ALL, "[backend] other commands: 2D stretchpic %.2f ms (%d cmds) | set color %.2f (%d) | clear depth %.2f (%d) | postprocess %.2f (%d) | gamma %.2f (%d) | draw buffer %.2f (%d)\n", s_traceCmdUs[RC_STRETCH_PIC] / 1000.0, s_traceCmdCount[RC_STRETCH_PIC], s_traceCmdUs[RC_SET_COLOR] / 1000.0, s_traceCmdCount[RC_SET_COLOR], s_traceCmdUs[RC_CLEARDEPTH] / 1000.0, s_traceCmdCount[RC_CLEARDEPTH], s_traceCmdUs[RC_POSTPROCESS] / 1000.0, s_traceCmdCount[RC_POSTPROCESS], s_traceCmdUs[RC_GAMMA] / 1000.0, s_traceCmdCount[RC_GAMMA], s_traceCmdUs[RC_DRAW_BUFFER] / 1000.0, s_traceCmdCount[RC_DRAW_BUFFER]);
-		ri.Printf(PRINT_ALL, "[backend] postprocess CPU: tonemap %.2f | lut %.2f | bloom %.2f | movement blur %.2f | camera blur %.2f | sun rays %.2f | render scale %.2f ms || sun-flare query wait (GPU sync) %.2f ms\n", s_tracePPUs[0] / 1000.0, s_tracePPUs[1] / 1000.0, s_tracePPUs[2] / 1000.0, s_tracePPUs[3] / 1000.0, s_tracePPUs[4] / 1000.0, s_tracePPUs[5] / 1000.0, s_tracePPUs[6] / 1000.0, rbTraceSunQueryUs / 1000.0);
-		{
-			// Real GPU time per command (GL_TIME_ELAPSED). The frame is drained first, so reading the results never stalls.
-			double gpuTotalUs = 0.0;
-			int q;
-			qglFinish();
-			for(q = 0; q < s_traceNumQueries; q++) {
-				GLuint ns = 0;
-				qglGetQueryObjectuiv(s_traceQueries[q], GL_QUERY_RESULT, &ns);
-				gpuTotalUs += ns / 1000.0;
-				if(s_traceQueryCmd[q] == RC_DRAW_SURFS)
-					ri.Printf(PRINT_ALL, "[gpu] view %d: %.2f ms\n", s_traceQueryView[q], ns / 1000000.0);
-				else
-					ri.Printf(PRINT_ALL, "[gpu] %s: %.2f ms\n", s_traceQueryCmd[q] == RC_POSTPROCESS ? "postprocess" : "gamma", ns / 1000000.0);
-			}
-			ri.Printf(PRINT_ALL, "[gpu] total of timed commands: %.2f ms (2D/UI and the final blit are not included)\n", gpuTotalUs / 1000.0);
-		}
-		s_traceActive = false;
-		ri.Cvar_Set("r_backendViews", "0");
-	}
-#endif
-
-	PROFILER_BEGIN(stageStart);
 	RB_PresentToScreen();
-	PROFILER_END(stageStart, backEndPresentMsec);
 
-	PROFILER_BEGIN(stageStart);
 	if(!glState.finishCalled) {
 		qglFinish();
 	}
-	PROFILER_END(stageStart, backEndFinishMsec);
 
-	PROFILER_BEGIN(stageStart);
 	GLimp_EndFrame();
-	PROFILER_END(stageStart, backEndSwapMsec);
 
 	backEnd.projection2D = false;
 
@@ -1541,7 +1459,6 @@ const void* RB_PostProcess(const void* data) {
 	if(srcFbo) {
 		/* Bloom is accumulated in scene-linear space before tone mapping. */
 		RB_Bloom(srcFbo, srcBox, srcFbo, srcBox);
-
 
 		// Tone mapping is a post-process choice, independent of the precision
 		// used by the scene render target (r_hdr). It can also be used on RGBA8.
@@ -1653,52 +1570,9 @@ void RB_ExecuteRenderCommands(const void* data) {
 	int t1, t2;
 
 	t1 = ri.Milliseconds();
-#ifdef PROFILER_ENABLED
-	s_backEndFrameStart = t1;
-	if(!r_backendViews->integer) {
-		s_traceArmFrame = 0;
-	} else if(!s_traceActive && s_traceArmFrame == 0) {
-		// r_backendViews N (N > 1): wait N frames so the console can be closed before the capture
-		s_traceArmFrame = tr.frameCount + (r_backendViews->integer > 1 ? r_backendViews->integer : 0) + 1;
-	}
-	if(r_backendViews->integer && !s_traceActive && tr.frameCount >= s_traceArmFrame) {
-		s_traceArmFrame = 0;
-		s_traceNumQueries = 0;
-		rbTraceSunQueryUs = 0.0;
-		Com_Memset(s_tracePPUs, 0, sizeof(s_tracePPUs));
-		s_traceActive = true;
-		s_traceViewNum = 0;
-		s_traceViewsUs = 0.0;
-		s_traceDrawListUs = 0.0;
-		s_traceDrawListCalls = 0;
-		Com_Memset(s_traceCmdUs, 0, sizeof(s_traceCmdUs));
-		Com_Memset(s_traceCmdCount, 0, sizeof(s_traceCmdCount));
-		s_traceFrameStartUs = RB_MicrosNow();
-	}
-#endif
 
 	while(1) {
-#ifdef PROFILER_ENABLED
-		int traceCmdId;
-		double traceCmdStartUs;
-		bool traceGpuTimed = false;
-#endif
 		data = PADP(data, sizeof(void*));
-
-#ifdef PROFILER_ENABLED
-		traceCmdId = *(const int*)data;
-		traceCmdStartUs = s_traceActive ? RB_MicrosNow() : 0.0;
-		if(s_traceActive && (traceCmdId == RC_DRAW_SURFS || traceCmdId == RC_POSTPROCESS || traceCmdId == RC_GAMMA) && s_traceNumQueries < TRACE_MAX_GPU_QUERIES) {
-			if(!s_traceQueriesInit) {
-				qglGenQueries(TRACE_MAX_GPU_QUERIES, s_traceQueries);
-				s_traceQueriesInit = true;
-			}
-			qglBeginQuery(GL_TIME_ELAPSED, s_traceQueries[s_traceNumQueries]);
-			s_traceQueryCmd[s_traceNumQueries] = traceCmdId;
-			s_traceQueryView[s_traceNumQueries] = (traceCmdId == RC_DRAW_SURFS) ? s_traceViewNum : -1;
-			traceGpuTimed = true;
-		}
-#endif
 
 		switch(*(const int*)data) {
 			case RC_SET_COLOR: data = RB_SetColor(data); break;
@@ -1721,16 +1595,5 @@ void RB_ExecuteRenderCommands(const void* data) {
 				backEnd.pc.msec = t2 - t1;
 				return;
 		}
-
-#ifdef PROFILER_ENABLED
-		if(traceGpuTimed) {
-			qglEndQuery(GL_TIME_ELAPSED);
-			s_traceNumQueries++;
-		}
-		if(s_traceActive && traceCmdId > 0 && traceCmdId < 16) {
-			s_traceCmdUs[traceCmdId] += RB_MicrosNow() - traceCmdStartUs;
-			s_traceCmdCount[traceCmdId]++;
-		}
-#endif
 	}
 }

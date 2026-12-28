@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Noire's Mod [noire.dev] — GPLv2
+// Copyright (C) 2027 Noire's Mod [noire.dev] — GPLv2
 
 #include "../qcommon/vm_javascript.h"
 #include "bg_public.h"
@@ -361,7 +361,7 @@ static void Missile_Fire(gentity_t* ent, int weapon) {
 void FireWeapon(gentity_t* ent) {
 	// js hook: weaponFire(player, weaponID)
 	{
-		js_type_t types[] = { JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT };
+		js_type_t types[] = {JS_TYPE_INT, JS_TYPE_INT, JS_TYPE_INT};
 		js_value_t values[3] = {0};
 		values[0].i = ent->s.number;
 		values[1].i = ent->s.weapon;
