@@ -984,8 +984,13 @@ void RE_RenderScene(const refdef_t* fd) {
 			tr.cubemap->origin[0] = (r_cubeReflectionsGrid->value * gX) + (r_cubeReflectionsGrid->value * 0.5);
 			tr.cubemap->origin[1] = (r_cubeReflectionsGrid->value * gY) + (r_cubeReflectionsGrid->value * 0.5);
 			tr.cubemap->origin[2] = (r_cubeReflectionsGrid->value * gZ) + (r_cubeReflectionsGrid->value * 0.5);
-			if(gX != tr.cubemap->gridX[current_side] || gY != tr.cubemap->gridY[current_side] || gZ != tr.cubemap->gridZ[current_side]) {
+			// r_cloudsCubemaps 2: also redraw a side when the cloud map has been refreshed
+			static int sideClouds[6];
+			int clouds = R_CloudsCubemapMode() >= 2 ? R_CloudsGeneration() : 0;
+
+			if(gX != tr.cubemap->gridX[current_side] || gY != tr.cubemap->gridY[current_side] || gZ != tr.cubemap->gridZ[current_side] || clouds != sideClouds[current_side]) {
 				R_RenderCubemapSide(current_side, true);
+				sideClouds[current_side] = clouds;
 				tr.cubemap->gridX[current_side] = gX;
 				tr.cubemap->gridY[current_side] = gY;
 				tr.cubemap->gridZ[current_side] = gZ;

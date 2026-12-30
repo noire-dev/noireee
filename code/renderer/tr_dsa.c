@@ -65,6 +65,17 @@ int GL_BindMultiTexture(GLenum texunit, GLenum target, GLuint texture) {
 	return 1;
 }
 
+/*
+ * Binds with texunit left active, for glTex* calls that have no DSA wrapper.
+ * Keeps both caches right (with real DSA a plain bind does not switch units).
+ */
+void GL_BindForUpload(GLenum texunit, GLenum target, GLuint texture) {
+	qglActiveTexture(texunit);
+	glDsaState.texunit = texunit;
+	qglBindTexture(target, texture);
+	glDsaState.textures[texunit - GL_TEXTURE0] = texture;
+}
+
 GLvoid APIENTRY GLDSA_BindMultiTextureEXT(GLenum texunit, GLenum target, GLuint texture) {
 	if(glDsaState.texunit != texunit) {
 		qglActiveTexture(texunit);

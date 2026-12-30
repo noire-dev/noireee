@@ -10,6 +10,11 @@ uniform mat4      u_ShadowMvp2;
 uniform mat4      u_ShadowMvp3;
 uniform mat4      u_ShadowMvp4;
 
+// volumetric cloud shadows (see tr_clouds.c)
+uniform sampler2D u_CloudShadowMap;
+uniform vec4   u_CloudShadowArea;  // xy = center, z = 1 / size, w = strength (0 = off)
+uniform vec4   u_CloudShadowSun;   // xyz = sun direction, w = height of the shadow plane
+
 uniform vec3   u_ViewOrigin;
 uniform vec4   u_ViewInfo; // zFar, zFar, receiver bias in world units, reserved
 
@@ -80,6 +85,21 @@ float PCF(const sampler2DShadow shadowmap, const vec2 st, const float dist)
 	return mult;
 }
 
+float cloudShadow(const vec3 pos)
+{
+	// follow the sun ray from the surface to the plane the map was rendered for
+	vec3 sun = u_CloudShadowSun.xyz;
+	vec2 p = pos.xy + sun.xy * ((u_CloudShadowSun.w - pos.z) / max(sun.z, 0.05));
+	vec2 uv = (p - u_CloudShadowArea.xy) * u_CloudShadowArea.z + 0.5;
+
+	vec2 edge = abs(uv - 0.5) * 2.0;
+	float fade = u_CloudShadowArea.w
+		* (1.0 - smoothstep(0.85, 1.0, max(edge.x, edge.y)))
+		* smoothstep(0.02, 0.12, sun.z);
+
+	return mix(1.0, texture2D(u_CloudShadowMap, uv).r, fade);
+}
+
 float getLinearDepth(sampler2D depthMap, vec2 tex, float zFarDivZNear)
 {
 	float sampleZDivW = texture2D(depthMap, tex).r - DEPTH_MAX_ERROR;
@@ -130,6 +150,11 @@ void main()
 				result = PCF(u_ShadowMap4, shadowpos.xy, shadowpos.z);
 			}
 		}
+	}
+
+	if (u_CloudShadowArea.w > 0.0 && depth < 0.999)
+	{
+		result *= cloudShadow(biasPos.xyz);
 	}
 
 	gl_FragColor = vec4(vec3(result), 1.0);

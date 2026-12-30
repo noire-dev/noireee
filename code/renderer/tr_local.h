@@ -1871,6 +1871,12 @@ typedef struct {
 	shaderProgram_t shadowmaskShader;
 	shaderProgram_t proceduralSkyShader;
 
+	// volumetric clouds (tr_clouds.c)
+	shaderProgram_t cloudsBakeShader;
+	shaderProgram_t cloudsShader;
+	shaderProgram_t cloudsShadowShader;
+	shaderProgram_t cloudsSunMaskShader;
+
 	// -----------------------------------------
 
 	viewParms_t viewParms;
@@ -2072,16 +2078,6 @@ extern cvar_t* r_skyTopColor;
 extern cvar_t* r_skyBottomColor;
 extern cvar_t* r_skyFadeBias;
 extern cvar_t* r_skyBrightness;
-extern cvar_t* r_skyStars;
-extern cvar_t* r_skyStarsShader;
-extern cvar_t* r_skyStarsLayers;
-extern cvar_t* r_skyStarsScale;
-extern cvar_t* r_skyStarsFade;
-extern cvar_t* r_skyStarsSpeedX;
-extern cvar_t* r_skyStarsSpeedY;
-extern cvar_t* r_skyDuskColor;
-extern cvar_t* r_skyDuskIntensity;
-extern cvar_t* r_skyDuskScale;
 
 extern cvar_t* r_bloom;
 extern cvar_t* r_bloomIntensity;
@@ -2466,6 +2462,19 @@ void R_DrawSkyBox(shaderCommands_t* shader);
 void RB_DrawSun(float scale, shader_t* shader);
 void R_UpdateSkySun(void);
 void R_ResetSkyShaderState(void);
+
+//
+// tr_clouds.c
+//
+void R_CloudsRegisterCvars(void);
+void R_ResetCloudsState(void);
+void R_ShutdownClouds(void);
+int R_CloudsGeneration(void);
+int R_CloudsCubemapMode(void);
+void RB_CloudsUpdate(void);
+void RB_CloudsBindSky(void);
+void RB_CloudsBindShadow(const shaderProgram_t* program);
+void RB_CloudsMaskSunRays(void);
 void RB_ClipSkyPolygons(shaderCommands_t* shader);
 
 /*

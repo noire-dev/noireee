@@ -75,6 +75,9 @@ extern const char* fallbackShader_lut_vp;
 extern const char* fallbackShader_lut_fp;
 extern const char* fallbackShader_procedural_sky_vp;
 extern const char* fallbackShader_procedural_sky_fp;
+extern const char* fallbackShader_clouds_vp;
+extern const char* fallbackShader_clouds_fp;
+extern const char* fallbackShader_cloudsbake_fp;
 
 typedef struct uniformInfo_s {
 	char* name;
@@ -1290,6 +1293,26 @@ void GLSL_InitGPUShaders(void) {
 	R_ResetSkyShaderState();
 	numEtcShaders++;
 
+	// volumetric clouds need 3D textures and textureLod (desktop GLSL 1.30+)
+	R_ResetCloudsState();
+	if(glRefConfig.framebufferObject && !qglesMajorVersion && (glRefConfig.glslMajorVersion > 1 || glRefConfig.glslMinorVersion >= 30)) {
+		attribs = ATTR_POSITION | ATTR_TEXCOORD;
+
+		if(!GLSL_InitGPUShader(&tr.cloudsBakeShader, "cloudsbake", attribs, true, "", true, fallbackShader_clouds_vp, fallbackShader_cloudsbake_fp)) {
+			ri.Error(ERR_FATAL, "Could not load cloud noise shader!");
+		}
+		if(!GLSL_InitGPUShader(&tr.cloudsShader, "clouds", attribs, true, "", true, fallbackShader_clouds_vp, fallbackShader_clouds_fp)) {
+			ri.Error(ERR_FATAL, "Could not load clouds shader!");
+		}
+		if(!GLSL_InitGPUShader(&tr.cloudsShadowShader, "clouds", attribs, true, "#define CLOUDS_SHADOW\n", true, fallbackShader_clouds_vp, fallbackShader_clouds_fp)) {
+			ri.Error(ERR_FATAL, "Could not load cloud shadow shader!");
+		}
+		if(!GLSL_InitGPUShader(&tr.cloudsSunMaskShader, "clouds", attribs, true, "#define CLOUDS_SUNMASK\n", true, fallbackShader_clouds_vp, fallbackShader_clouds_fp)) {
+			ri.Error(ERR_FATAL, "Could not load cloud sun mask shader!");
+		}
+		numEtcShaders += 4;
+	}
+
 	endTime = ri.Milliseconds();
 
 	ri.Printf(PRINT_ALL, "loaded %i GLSL shaders (%i gen %i light %i etc) in %5.2f seconds\n", numGenShaders + numLightShaders + numEtcShaders, numGenShaders, numLightShaders, numEtcShaders, (endTime - startTime) / 1000.0);
@@ -1329,6 +1352,12 @@ void GLSL_ShutdownGPUShaders(void) {
 	GLSL_DeleteGPUShader(&tr.shadowmaskShader);
 	GLSL_DeleteGPUShader(&tr.proceduralSkyShader);
 	R_ResetSkyShaderState();
+
+	R_ShutdownClouds();
+	GLSL_DeleteGPUShader(&tr.cloudsBakeShader);
+	GLSL_DeleteGPUShader(&tr.cloudsShader);
+	GLSL_DeleteGPUShader(&tr.cloudsShadowShader);
+	GLSL_DeleteGPUShader(&tr.cloudsSunMaskShader);
 }
 
 void GLSL_BindProgram(shaderProgram_t* program) {

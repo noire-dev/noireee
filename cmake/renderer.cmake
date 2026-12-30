@@ -8,6 +8,7 @@ include(renderer_common)
 set(RENDERER_GL2_SOURCES
     ${SOURCE_DIR}/renderer/tr_backend.c
     ${SOURCE_DIR}/renderer/tr_bsp.c
+    ${SOURCE_DIR}/renderer/tr_clouds.c
     ${SOURCE_DIR}/renderer/tr_cmds.c
     ${SOURCE_DIR}/renderer/tr_curve.c
     ${SOURCE_DIR}/renderer/tr_dsa.c

@@ -1108,6 +1108,9 @@ const void* RB_DrawSurfs(const void* data) {
 	isShadowView = !!(backEnd.viewParms.flags & VPF_DEPTHSHADOW);
 	isDlightShadowView = isShadowView && backEnd.viewParms.targetFbo == tr.dlightShadowFbo;
 
+	// volumetric clouds: sky map and ground shadow map, once per frame
+	RB_CloudsUpdate();
+
 	// clear the z buffer, set the modelview, etc
 	RB_BeginDrawingView();
 
@@ -1221,6 +1224,8 @@ const void* RB_DrawSurfs(const void* data) {
 					GLSL_SetUniformVec4(&tr.shadowmaskShader, UNIFORM_VIEWINFO, viewInfo);
 				}
 
+				RB_CloudsBindShadow(&tr.shadowmaskShader);
+
 				RB_InstantQuad2(quadVerts, texCoords);  //, color, shaderProgram, invTexRes);
 			}
 		}
@@ -1268,6 +1273,9 @@ const void* RB_DrawSurfs(const void* data) {
 			if(glRefConfig.occlusionQuery) {
 				qglEndQuery(glRefConfig.occlusionQueryTarget);
 			}
+
+			// after the query: clouds dim the rays, not the flare visibility test
+			RB_CloudsMaskSunRays();
 
 			FBO_Bind(oldFbo);
 		}

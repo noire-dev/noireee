@@ -130,16 +130,6 @@ cvar_t* r_skyTopColor;
 cvar_t* r_skyBottomColor;
 cvar_t* r_skyFadeBias;
 cvar_t* r_skyBrightness;
-cvar_t* r_skyStars;
-cvar_t* r_skyStarsShader;
-cvar_t* r_skyStarsLayers;
-cvar_t* r_skyStarsScale;
-cvar_t* r_skyStarsFade;
-cvar_t* r_skyStarsSpeedX;
-cvar_t* r_skyStarsSpeedY;
-cvar_t* r_skyDuskColor;
-cvar_t* r_skyDuskIntensity;
-cvar_t* r_skyDuskScale;
 
 cvar_t* r_bloom;
 cvar_t* r_bloomIntensity;
@@ -987,16 +977,7 @@ void R_Register(void) {
 	r_skyBottomColor = ri.Cvar_Get("r_skyBottomColor", "1.00 1.00 1.00", CVAR_ARCHIVE);
 	r_skyFadeBias = ri.Cvar_Get("r_skyFadeBias", "1.0", CVAR_ARCHIVE);
 	r_skyBrightness = ri.Cvar_Get("r_skyBrightness", "1.0", CVAR_ARCHIVE);
-	r_skyStars = ri.Cvar_Get("r_skyStars", "1", CVAR_ARCHIVE);
-	r_skyStarsShader = ri.Cvar_Get("r_skyStarsShader", "", CVAR_ARCHIVE);
-	r_skyStarsLayers = ri.Cvar_Get("r_skyStarsLayers", "1", CVAR_ARCHIVE);
-	r_skyStarsScale = ri.Cvar_Get("r_skyStarsScale", "1.0", CVAR_ARCHIVE);
-	r_skyStarsFade = ri.Cvar_Get("r_skyStarsFade", "1.0", CVAR_ARCHIVE);
-	r_skyStarsSpeedX = ri.Cvar_Get("r_skyStarsSpeedX", "0.0", CVAR_ARCHIVE);
-	r_skyStarsSpeedY = ri.Cvar_Get("r_skyStarsSpeedY", "0.0", CVAR_ARCHIVE);
-	r_skyDuskColor = ri.Cvar_Get("r_skyDuskColor", "1.00 1.00 1.00", CVAR_ARCHIVE);
-	r_skyDuskIntensity = ri.Cvar_Get("r_skyDuskIntensity", "1.00", CVAR_ARCHIVE);
-	r_skyDuskScale = ri.Cvar_Get("r_skyDuskScale", "18.0", CVAR_ARCHIVE);
+	R_CloudsRegisterCvars();
 
 	r_bloom = ri.Cvar_Get("r_bloom", "0", CVAR_ARCHIVE);
 	ri.Cvar_SetDescription(r_bloom, "Enable depth-independent screen-space diffuse approximation (GI-like colour bleeding and softening)");
