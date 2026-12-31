@@ -168,6 +168,11 @@ void SCR_DrawScreenField(void) {
 			case CA_ACTIVE:
 				// draw active
 				CL_CGameRendering();
+
+				// draw shell windows pinned to the screen or linked to the
+				// world while the shell itself is closed (noire's mod)
+				VM_Call(uivm, UI_DRAW_CONNECT_SCREEN, false);
+
 				SCR_DrawDemoRecording();
 #ifdef USE_VOIP
 				SCR_DrawVoipMeter();

@@ -321,7 +321,7 @@ bool GLimp_ParseResolution(const char* str, int* width, int* height) {
 	return false;
 }
 
-static int GLimp_SetMode(const char* resolution, int fullscreen, bool noborder, bool fixedFunction) {
+static int GLimp_SetMode(const char* resolution, int fullscreen, bool fixedFunction) {
 	struct GLimp_ContextType {
 		int profileMask;
 		int majorVersion;
@@ -361,7 +361,7 @@ static int GLimp_SetMode(const char* resolution, int fullscreen, bool noborder, 
 
 	ri.Printf(PRINT_ALL, "...setting resolution %s:", resolution);
 
-	if(fullscreen == 2) {
+	if(fullscreen >= 2) {
 		// use desktop video resolution
 		if(desktopMode.h > 0) {
 			glConfig.vidWidth = desktopMode.w;
@@ -399,11 +399,12 @@ static int GLimp_SetMode(const char* resolution, int fullscreen, bool noborder, 
 		SDL_window = NULL;
 	}
 
-	if(fullscreen) {
+	if(fullscreen >= 2) {
 		flags |= SDL_WINDOW_FULLSCREEN;
 		glConfig.isFullscreen = true;
 	} else {
-		if(noborder) flags |= SDL_WINDOW_BORDERLESS;
+		// r_fullscreen ladder: 1 - borderless windowed ("fullscreen window")
+		if(fullscreen == 1) flags |= SDL_WINDOW_BORDERLESS;
 		glConfig.isFullscreen = false;
 	}
 
@@ -616,7 +617,7 @@ static int GLimp_SetMode(const char* resolution, int fullscreen, bool noborder, 
 			continue;
 		}
 
-		if(fullscreen) {
+		if(fullscreen >= 2) {
 			SDL_DisplayMode desiredMode;
 
 			switch(testColorBits) {
@@ -680,7 +681,7 @@ static int GLimp_SetMode(const char* resolution, int fullscreen, bool noborder, 
 GLimp_StartDriverAndSetMode
 ===============
 */
-static bool GLimp_StartDriverAndSetMode(const char* resolution, int fullscreen, bool noborder, bool gl3Core) {
+static bool GLimp_StartDriverAndSetMode(const char* resolution, int fullscreen, bool gl3Core) {
 	rserr_t err;
 
 	if(!SDL_WasInit(SDL_INIT_VIDEO)) {
@@ -696,14 +697,14 @@ static bool GLimp_StartDriverAndSetMode(const char* resolution, int fullscreen, 
 		ri.Cvar_Set("r_sdlDriver", driverName);
 	}
 
-	if(fullscreen && ri.Cvar_VariableIntegerValue("in_nograb")) {
-		ri.Printf(PRINT_ALL, "Fullscreen not allowed with in_nograb 1\n");
+	if(fullscreen >= 2 && ri.Cvar_VariableIntegerValue("in_nograb")) {
+		ri.Printf(PRINT_ALL, "Exclusive fullscreen not allowed with in_nograb 1\n");
 		ri.Cvar_Set("r_fullscreen", "0");
 		r_fullscreen->modified = false;
 		fullscreen = 0;
 	}
 
-	err = GLimp_SetMode(resolution, fullscreen, noborder, gl3Core);
+	err = GLimp_SetMode(resolution, fullscreen, gl3Core);
 
 	switch(err) {
 		case RSERR_INVALID_FULLSCREEN: ri.Printf(PRINT_ALL, "...WARNING: fullscreen unavailable in this resolution\n"); return false;
@@ -836,17 +837,17 @@ void GLimp_Init(bool fixedFunction) {
 	ri.Sys_GLimpInit();
 
 	// Create the window and set up the context
-	if(GLimp_StartDriverAndSetMode(r_resolution->string, r_fullscreen->integer, r_noborder->integer, fixedFunction)) goto success;
+	if(GLimp_StartDriverAndSetMode(r_resolution->string, r_fullscreen->integer, fixedFunction)) goto success;
 
 	// Try again, this time in a platform specific "safe mode"
 	ri.Sys_GLimpSafeInit();
 
-	if(GLimp_StartDriverAndSetMode(r_resolution->string, r_fullscreen->integer, false, fixedFunction)) goto success;
+	if(GLimp_StartDriverAndSetMode(r_resolution->string, r_fullscreen->integer, fixedFunction)) goto success;
 
 	// Finally, try the default screen resolution
 	if(strcmp(r_resolution->string, R_RESOLUTION_FALLBACK)) {
 		ri.Printf(PRINT_ALL, "Setting r_resolution %s failed, falling back on r_resolution %s\n", r_resolution->string, R_RESOLUTION_FALLBACK);
-		if(GLimp_StartDriverAndSetMode(R_RESOLUTION_FALLBACK, 0, false, fixedFunction)) goto success;
+		if(GLimp_StartDriverAndSetMode(R_RESOLUTION_FALLBACK, 0, fixedFunction)) goto success;
 	}
 
 	// Nothing worked, give up
@@ -913,23 +914,26 @@ void GLimp_EndFrame(void) {
 		// Find out the current state
 		fullscreen = !!(SDL_GetWindowFlags(SDL_window) & SDL_WINDOW_FULLSCREEN);
 
-		if(r_fullscreen->integer && ri.Cvar_VariableIntegerValue("in_nograb")) {
-			ri.Printf(PRINT_ALL, "Fullscreen not allowed with in_nograb 1\n");
+		if(r_fullscreen->integer >= 2 && ri.Cvar_VariableIntegerValue("in_nograb")) {
+			ri.Printf(PRINT_ALL, "Exclusive fullscreen not allowed with in_nograb 1\n");
 			ri.Cvar_Set("r_fullscreen", "0");
 			r_fullscreen->modified = false;
 		}
 
 		// Is the state we want different from the current state?
-		needToToggle = !!r_fullscreen->integer != fullscreen;
+		needToToggle = (r_fullscreen->integer >= 2) != fullscreen;
 
 		if(needToToggle) {
-			sdlToggled = SDL_SetWindowFullscreen(SDL_window, r_fullscreen->integer) >= 0;
+			sdlToggled = SDL_SetWindowFullscreen(SDL_window, r_fullscreen->integer >= 2) >= 0;
 
 			// SDL_WM_ToggleFullScreen didn't work, so do it the slow way
 			if(!sdlToggled) ri.Cmd_ExecuteText(EXEC_APPEND, "vid_restart\n");
 
 			ri.IN_Restart();
 		}
+
+		// borderless windowed state (r_fullscreen 1), no mode switch needed
+		if(r_fullscreen->integer < 2) SDL_SetWindowBordered(SDL_window, r_fullscreen->integer != 1);
 
 		r_fullscreen->modified = false;
 	}

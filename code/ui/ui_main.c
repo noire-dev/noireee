@@ -1182,6 +1182,15 @@ static void UI_Draw3DWindow(float x, float y, float z, int windowID, float max) 
 	trace_t trace;
 	bool blocked = false;
 
+	// окно привязали через булево поле без телепорта — ставим перед камерой,
+	// иначе localZ == 0 и окно навсегда остаётся невидимым (worldMoveDist = 0)
+	if(window->linked && window->worldMoveDist <= 0.01f) {
+		UI_Move3DWindow(windowID, 128.00f);
+		x = window->worldX;
+		y = window->worldY;
+		z = window->worldZ;
+	}
+
 	viewOrg[0] = trap_Cvar_VariableValue("cgame.vieworg[0]");
 	viewOrg[1] = trap_Cvar_VariableValue("cgame.vieworg[1]");
 	viewOrg[2] = trap_Cvar_VariableValue("cgame.vieworg[2]");
@@ -1324,10 +1333,20 @@ static void UI_ShellDraw(void) {  // Отрисовка всех окон и п�
 	if(activeWindow && activeWindow->keyCapture >= 0) UI_DrawTip("Press any key, ESC for cancel");
 }
 
+static bool UI_LoadingScreen(void) {  // Экран загрузки/подключения: окна скрыты
+	uiClientState_t cstate;
+
+	trap_GetClientState(&cstate);
+	return (cstate.connState > CA_DISCONNECTED && cstate.connState < CA_ACTIVE);
+}
+
 static void UI_ShellRender(void) {  // Отрисовка UI
 	int i;
 
 	JS_ShellDraw();
+	// при загрузке карты или подключении к серверу окна не рисуются
+	// и не обновляются (JS-десктоп и JS_ShellBackgroundUpdate продолжают работать)
+	if(UI_LoadingScreen()) return;
 	for(i = 0; i < SHELL_MAX_WINDOWS; i++) {
 		if(!shell.window[i].created || !strlen(shell.window[i].nameID)) continue;
 		JS_ShellUpdate(i);
@@ -1405,10 +1424,16 @@ int UI_DrawConnectScreen(void) {  // Экран подключение к сер
 			if(window->linked) {
 				UI_Draw3DWindow(window->worldX, window->worldY, window->worldZ, window->id, 128);
 			} else {
+				float savedY = window->y;
 				UI_ScaleToWindow(window);
-				if(window->y == UI_WINDOW_TITLE_HEIGHT) window->y -= UI_WINDOW_TITLE_HEIGHT;
 				if(window->pinned) {
 					float titleHeight = 0;
+					// титул при пине не рисуется: окно, прилепленное к верху
+					// экрана (титул занял бы полосу сверху), рисуем телом от
+					// самого верха, иначе оно съезжает вниз на высоту титула.
+					// Сравнение с допуском: JS пишет y как double, и точного
+					// равенства с (40 * shell.scale) во float нет
+					if(window->y > UI_WINDOW_TITLE_HEIGHT - 0.5f && window->y < UI_WINDOW_TITLE_HEIGHT + 0.5f) window->y = 0.0f;
 					if(shell.windowOutline && shell.windowColoredOutline && window->colorBackground != JSC_EMPTY)
 						drawRoundedRect(window->x - 1, (window->y - titleHeight) - 1, window->w + 2, (window->h + titleHeight) + 2, tc, cgui.colors[JSC_ENABLED], NO_BOTTOM_LEFT | NO_BOTTOM_RIGHT | NO_TOP_LEFT | NO_TOP_RIGHT);
 					else if(shell.windowOutline && window->colorBackground != JSC_EMPTY)
@@ -1418,7 +1443,7 @@ int UI_DrawConnectScreen(void) {  // Экран подключение к сер
 				}
 				for(j = 0; j < window->elementHighWaterMark; j++)
 					if(window->pinned) UI_ElementRender(shell.zOrder[i], j);
-				if(window->y == 0) window->y += UI_WINDOW_TITLE_HEIGHT;
+				window->y = savedY;  // точный откат: прежний хак безвозвратно двигал вниз окна с y == 0
 			}
 		}
 

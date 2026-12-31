@@ -106,6 +106,8 @@ cvar_t* j_up_axis;
 
 cvar_t* cl_activeAction;
 
+cvar_t* ui_control;  // UI shell input capture: 0 - game, 1 - mouse to UI, 2 - mouse+keyboard to UI
+
 cvar_t* cl_motdString;
 
 cvar_t* cl_allowDownload;
@@ -3086,6 +3088,8 @@ void CL_Init(void) {
 #endif
 
 	cl_timeout = Cvar_Get("cl_timeout", "200", 0);
+
+	ui_control = Cvar_Get("ui.control", "0", 0);
 
 	cl_timeNudge = Cvar_Get("cl_timeNudge", "0", CVAR_TEMP);
 	cl_shownet = Cvar_Get("cl_shownet", "0", CVAR_TEMP);

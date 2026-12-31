@@ -158,7 +158,6 @@ cvar_t* r_renderScale;
 cvar_t* r_subdivisions;
 
 cvar_t* r_fullscreen;
-cvar_t* r_noborder;
 
 cvar_t* r_entityLightTrace;
 cvar_t* r_entityLightNum;
@@ -880,7 +879,6 @@ void R_Register(void) {
 	ri.Cvar_CheckRange(r_picmip, 0, 16, true);
 	r_resolution = ri.Cvar_Get("r_resolution", "640x480", CVAR_ARCHIVE | CVAR_LATCH);
 	r_fullscreen = ri.Cvar_Get("r_fullscreen", "2", CVAR_ARCHIVE);
-	r_noborder = ri.Cvar_Get("r_noborder", "0", CVAR_ARCHIVE | CVAR_LATCH);
 	r_subdivisions = ri.Cvar_Get("r_subdivisions", "4", CVAR_ARCHIVE | CVAR_LATCH);
 
 	r_externalGLSL = ri.Cvar_Get("r_externalGLSL", "1", CVAR_LATCH);

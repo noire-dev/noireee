@@ -59,6 +59,36 @@ static int in_eventTime = 0;
 
 static SDL_Window* SDL_window = NULL;
 
+static int in_hitTestFullscreen = -1;
+
+/*
+===============
+IN_HitTestFunc
+
+In borderless windowed fullscreen (r_fullscreen 1) the window can be
+dragged across the desktop by holding Alt while the console is down.
+===============
+*/
+static SDL_HitTestResult IN_HitTestFunc(SDL_Window* win, const SDL_Point* area, void* data) {
+	if(Key_GetCatcher() & KEYCATCH_CONSOLE && keys[K_ALT].down) return SDL_HITTEST_DRAGGABLE;
+	return SDL_HITTEST_NORMAL;
+}
+
+static void IN_UpdateWindowHitTest(void) {
+	int fullscreen;
+
+	if(!SDL_window) return;
+
+	fullscreen = Cvar_VariableIntegerValue("r_fullscreen");
+	if(fullscreen == in_hitTestFullscreen) return;
+	in_hitTestFullscreen = fullscreen;
+
+	if(fullscreen == 1)
+		SDL_SetWindowHitTest(SDL_window, IN_HitTestFunc, NULL);
+	else
+		SDL_SetWindowHitTest(SDL_window, NULL, NULL);
+}
+
 #define CTRL(a) ((a) - 'a' + 1)
 
 /*
@@ -1034,8 +1064,10 @@ void IN_Frame(void) {
 	// If not DISCONNECTED (main menu) or ACTIVE (in game), we're loading
 	loading = (clc.state != CA_DISCONNECTED && clc.state != CA_ACTIVE);
 
+	IN_UpdateWindowHitTest();
+
 	// update isFullscreen since it might of changed since the last vid_restart
-	cls.glconfig.isFullscreen = Cvar_VariableIntegerValue("r_fullscreen") != 0;
+	cls.glconfig.isFullscreen = Cvar_VariableIntegerValue("r_fullscreen") >= 2;
 
 	if(!cls.glconfig.isFullscreen && (Key_GetCatcher() & KEYCATCH_CONSOLE)) {
 		// Console is down in windowed mode
@@ -1094,7 +1126,10 @@ void IN_Init(void* windowData) {
 	SDL_StartTextInput();
 
 	mouseAvailable = (in_mouse->value != 0);
-	IN_DeactivateMouse(Cvar_VariableIntegerValue("r_fullscreen") != 0);
+	IN_DeactivateMouse(Cvar_VariableIntegerValue("r_fullscreen") >= 2);
+
+	in_hitTestFullscreen = -1;
+	IN_UpdateWindowHitTest();
 
 	appState = SDL_GetWindowFlags(SDL_window);
 	Cvar_SetValue("com_unfocused", !(appState & SDL_WINDOW_INPUT_FOCUS));
@@ -1112,11 +1147,12 @@ IN_Shutdown
 void IN_Shutdown(void) {
 	SDL_StopTextInput();
 
-	IN_DeactivateMouse(Cvar_VariableIntegerValue("r_fullscreen") != 0);
+	IN_DeactivateMouse(Cvar_VariableIntegerValue("r_fullscreen") >= 2);
 	mouseAvailable = false;
 
 	IN_ShutdownJoystick();
 
+	in_hitTestFullscreen = -1;
 	SDL_window = NULL;
 }
 

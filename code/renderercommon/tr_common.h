@@ -85,7 +85,6 @@ extern bool haveClampToEdge;
 //
 
 extern cvar_t* r_resolution;
-extern cvar_t* r_noborder;
 extern cvar_t* r_fullscreen;
 extern cvar_t* r_swapInterval;
 

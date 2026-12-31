@@ -1075,7 +1075,8 @@ void CL_KeyDownEvent(int key, unsigned time) {
 			return;
 		}
 
-		Cvar_SetValue("r_fullscreen", !Cvar_VariableIntegerValue("r_fullscreen"));
+		// Noire's Mod fullscreen ladder: 0 - windowed, 1 - borderless, 2 - exclusive
+		Cvar_SetValue("r_fullscreen", Cvar_VariableIntegerValue("r_fullscreen") >= 2 ? 0 : 2);
 		return;
 	}
 
@@ -1115,6 +1116,14 @@ void CL_KeyDownEvent(int key, unsigned time) {
 			return;
 		}
 
+		VM_Call(uivm, UI_KEY_EVENT, key, true, false);
+		return;
+	}
+
+	// ui.control window input capture: while the shell is closed, the active
+	// (linked) window still receives mouse buttons and wheel, and with
+	// ui.control 2 the whole keyboard, instead of the game bindings
+	if(!(Key_GetCatcher() & (KEYCATCH_CONSOLE | KEYCATCH_UI | KEYCATCH_MESSAGE)) && clc.state != CA_DISCONNECTED && ui_control->integer && uivm && ((key == K_ALT || key == K_MOUSE1 || key == K_MOUSE2 || key == K_MWHEELDOWN || key == K_MWHEELUP) || ui_control->integer == 2)) {
 		VM_Call(uivm, UI_KEY_EVENT, key, true, false);
 		return;
 	}
@@ -1163,7 +1172,8 @@ void CL_KeyUpEvent(int key, unsigned time) {
 	//
 	CL_ParseBinding(key, false, time);
 
-	if(Key_GetCatcher() & KEYCATCH_UI && uivm) {
+	// ui.control window input capture (see CL_KeyDownEvent)
+	if(uivm && (Key_GetCatcher() & KEYCATCH_UI || ui_control->integer) && ((key == K_ALT || key == K_MOUSE1 || key == K_MOUSE2 || key == K_MWHEELDOWN || key == K_MWHEELUP) || ui_control->integer == 2)) {
 		VM_Call(uivm, UI_KEY_EVENT, key, false, false);
 	}
 }
@@ -1199,7 +1209,8 @@ void CL_CharEvent(int key) {
 	// distribute the key down event to the appropriate handler
 	if(Key_GetCatcher() & KEYCATCH_CONSOLE) {
 		Field_CharEvent(&g_consoleField, key);
-	} else if(Key_GetCatcher() & KEYCATCH_UI) {
+	} else if(uivm && (Key_GetCatcher() & KEYCATCH_UI || ui_control->integer == 2)) {
+		// ui.control 2: captured keyboard input goes into the UI window
 		VM_Call(uivm, UI_KEY_EVENT, key, true, true);
 	} else if(Key_GetCatcher() & KEYCATCH_MESSAGE) {
 		Field_CharEvent(&chatField, key);

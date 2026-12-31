@@ -894,6 +894,48 @@ void R_AddMapPortalEntities(void) {
 }
 
 /*
+================
+R_PublishViewCvars
+
+Expose the current camera (origin, axes, FOV) through cvars so the UI
+shell can draw and move windows linked to the world: UI_Draw3DWindow and
+UI_Move3DWindow read "cgame.vieworg[N]", "cgame.viewaxis[N][M]" and
+"cgame.fov_x"/"cgame.fov_y".
+================
+*/
+static cvar_t* cgameViewOrg[3];
+static cvar_t* cgameViewAxis[3][3];
+static cvar_t* cgameFovX;
+static cvar_t* cgameFovY;
+
+static void R_PublishViewCvars(const refdef_t* fd) {
+	static bool registered = false;
+	char name[64];
+	int i, j;
+
+	if(!registered) {
+		registered = true;
+		for(i = 0; i < 3; i++) {
+			Com_sprintf(name, sizeof(name), "cgame.vieworg[%d]", i);
+			cgameViewOrg[i] = ri.Cvar_Get(name, "0", 0);
+			for(j = 0; j < 3; j++) {
+				Com_sprintf(name, sizeof(name), "cgame.viewaxis[%d][%d]", i, j);
+				cgameViewAxis[i][j] = ri.Cvar_Get(name, "0", 0);
+			}
+		}
+		cgameFovX = ri.Cvar_Get("cgame.fov_x", "90", 0);
+		cgameFovY = ri.Cvar_Get("cgame.fov_y", "90", 0);
+	}
+
+	for(i = 0; i < 3; i++) {
+		ri.Cvar_SetValue(cgameViewOrg[i]->name, fd->vieworg[i]);
+		for(j = 0; j < 3; j++) ri.Cvar_SetValue(cgameViewAxis[i][j]->name, fd->viewaxis[i][j]);
+	}
+	ri.Cvar_SetValue(cgameFovX->name, fd->fov_x);
+	ri.Cvar_SetValue(cgameFovY->name, fd->fov_y);
+}
+
+/*
 @@@@@@@@@@@@@@@@@@@@@
 RE_RenderScene
 
@@ -911,6 +953,9 @@ void RE_RenderScene(const refdef_t* fd) {
 	if(!tr.registered) return;
 
 	startTime = ri.Milliseconds();
+
+	// keep the UI world-window projection in sync with the camera
+	R_PublishViewCvars(fd);
 
 	// Runtime sky sun controls must be applied before refdef and cascade setup.
 	R_UpdateSkySun();
