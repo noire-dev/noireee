@@ -88,8 +88,6 @@ cvar_t* com_protocol;
 #ifdef LEGACY_PROTOCOL
 cvar_t* com_legacyprotocol;
 #endif
-cvar_t* com_basegame;
-cvar_t* com_homepath;
 cvar_t* com_busyWait;
 #ifndef DEDICATED
 cvar_t* con_autochat;
@@ -105,8 +103,6 @@ int com_frameNumber;
 
 bool com_errorEntered = false;
 bool com_fullyInitialized = false;
-bool com_gameRestarting = false;
-bool com_gameClientRestarting = false;
 
 char com_errorMessage[MAXPRINTMSG];
 
@@ -247,7 +243,6 @@ void QDECL Com_Error(int code, const char* fmt, ...) {
 	static int lastErrorTime;
 	static int errorCount;
 	int currentTime;
-	bool restartClient;
 
 	if(com_errorEntered && strlen(com_errorMessage)) {
 		Sys_Error("recursive error after: %s", com_errorMessage);
@@ -282,43 +277,28 @@ void QDECL Com_Error(int code, const char* fmt, ...) {
 
 	if(code != ERR_DISCONNECT && code != ERR_NEED_CD) Cvar_Set("com_errorMessage", com_errorMessage);
 
-	restartClient = com_gameClientRestarting && !(com_cl_running && com_cl_running->integer);
-
-	com_gameRestarting = false;
-	com_gameClientRestarting = false;
 
 	if(code == ERR_DISCONNECT || code == ERR_SERVERDISCONNECT) {
 		VM_Forced_Unload_Start();
 		SV_Shutdown("Server disconnected");
-		if(restartClient) {
-			CL_Init();
-		}
 		CL_Disconnect(true);
 		CL_FlushMemory();
 		VM_Forced_Unload_Done();
 		// make sure we can get at our local stuff
-		FS_PureServerSetLoadedPaks("", "");
 		com_errorEntered = false;
 		longjmp(abortframe, -1);
 	} else if(code == ERR_DROP) {
 		Com_Printf("********************\nERROR: %s\n********************\n", com_errorMessage);
 		VM_Forced_Unload_Start();
 		SV_Shutdown(va("Server crashed: %s", com_errorMessage));
-		if(restartClient) {
-			CL_Init();
-		}
 		CL_Disconnect(true);
 		CL_FlushMemory();
 		VM_Forced_Unload_Done();
-		FS_PureServerSetLoadedPaks("", "");
 		com_errorEntered = false;
 		longjmp(abortframe, -1);
 	} else if(code == ERR_NEED_CD) {
 		VM_Forced_Unload_Start();
 		SV_Shutdown("Server didn't have CD");
-		if(restartClient) {
-			CL_Init();
-		}
 		if(com_cl_running && com_cl_running->integer) {
 			CL_Disconnect(true);
 			CL_FlushMemory();
@@ -329,7 +309,6 @@ void QDECL Com_Error(int code, const char* fmt, ...) {
 			VM_Forced_Unload_Done();
 		}
 
-		FS_PureServerSetLoadedPaks("", "");
 
 		com_errorEntered = false;
 		longjmp(abortframe, -1);
@@ -2246,65 +2225,6 @@ void Com_ExecuteCfg(void) {
 	}
 }
 
-/*
-==================
-Com_GameRestart
-
-Change to a new mod properly with cleaning up cvars before switching.
-==================
-*/
-
-void Com_GameRestart(int checksumFeed, bool disconnect) {
-	// make sure no recursion can be triggered
-	if(!com_gameRestarting && com_fullyInitialized) {
-		com_gameRestarting = true;
-		com_gameClientRestarting = com_cl_running->integer;
-
-		// Kill server if we have one
-		if(com_sv_running->integer) SV_Shutdown("Game directory changed");
-
-		if(com_gameClientRestarting) {
-			if(disconnect) CL_Disconnect(false);
-
-			CL_Shutdown("Game directory changed", disconnect, false);
-		}
-
-		FS_Restart(checksumFeed);
-
-		// Clean out any user and VM created cvars
-		Cvar_Restart(true);
-		Com_ExecuteCfg();
-
-		if(disconnect) {
-			// We don't want to change any network settings if gamedir
-			// change was triggered by a connect to server because the
-			// new network settings might make the connection fail.
-			NET_Restart_f();
-		}
-
-		if(com_gameClientRestarting) {
-			CL_Init();
-			CL_StartHunkUsers(false);
-		}
-
-		com_gameRestarting = false;
-		com_gameClientRestarting = false;
-	}
-}
-
-/*
-==================
-Com_GameRestart_f
-
-Expose possibility to change current running mod to the user
-==================
-*/
-
-void Com_GameRestart_f(void) {
-	Cvar_Set("fs_game", Cmd_Argv(1));
-
-	Com_GameRestart(0, true);
-}
 
 #ifndef STANDALONE
 
@@ -2492,8 +2412,6 @@ void Com_Init(char* commandLine) {
 	CL_InitKeyCommands();
 
 	com_standalone = Cvar_Get("com_standalone", "0", CVAR_ROM);
-	com_basegame = Cvar_Get("com_basegame", BASEGAME, CVAR_INIT);
-	com_homepath = Cvar_Get("com_homepath", "", CVAR_INIT | CVAR_PROTECTED);
 
 	FS_InitFilesystem();
 
@@ -2510,12 +2428,12 @@ void Com_Init(char* commandLine) {
 	Cmd_AddCommand("changeVectors", MSG_ReportChangeVectors_f);
 	Cmd_AddCommand("writeconfig", Com_WriteConfig_f);
 	Cmd_SetCommandCompletionFunc("writeconfig", Cmd_CompleteCfgName);
-	Cmd_AddCommand("game_restart", Com_GameRestart_f);
 
 	Com_ExecuteCfg();
 
 	// override anything from the config files with command line args
 	Com_StartupVariable(NULL);
+	FS_LoadAddons();
 
 	// get dedicated here for proper hunk megs initialization
 #ifdef DEDICATED
@@ -2577,7 +2495,7 @@ void Com_Init(char* commandLine) {
 
 	s = va("%s %s %s", Q3_VERSION, PLATFORM_STRING, PRODUCT_DATE);
 	com_version = Cvar_Get("version", s, CVAR_ROM | CVAR_SERVERINFO);
-	com_gamename = Cvar_Get("com_gamename", GAMENAME_FOR_MASTER, CVAR_SERVERINFO | CVAR_INIT);
+	com_gamename = Cvar_Get("com_gamename", "noire", CVAR_SERVERINFO | CVAR_INIT);
 	com_protocol = Cvar_Get("com_protocol", va("%i", PROTOCOL_VERSION), CVAR_SERVERINFO | CVAR_INIT);
 #ifdef LEGACY_PROTOCOL
 	com_legacyprotocol = Cvar_Get("com_legacyprotocol", va("%i", PROTOCOL_LEGACY_VERSION), CVAR_INIT);
@@ -2728,13 +2646,7 @@ void Com_WriteConfiguration(void) {
 	// not needed for dedicated or standalone
 #if !defined(DEDICATED) && !defined(STANDALONE)
 	if(!com_standalone->integer) {
-		const char* gamedir;
-		gamedir = Cvar_VariableString("fs_game");
-		if(UI_usesUniqueCDKey() && gamedir[0] != 0) {
-			Com_WriteCDKey(gamedir, &cl_cdkey[16]);
-		} else {
-			Com_WriteCDKey(BASEGAME, cl_cdkey);
-		}
+		Com_WriteCDKey(BASEGAME, cl_cdkey);
 	}
 #endif
 }
@@ -3184,13 +3096,13 @@ void Field_CompleteKeyname(void) {
 Field_CompleteFilename
 ===============
 */
-void Field_CompleteFilename(const char* dir, const char* ext, char* filter, bool stripExt, bool allowNonPureFilesOnDisk) {
+void Field_CompleteFilename(const char* dir, const char* ext, char* filter, bool stripExt) {
 	matchCount = 0;
 	shortestMatch[0] = 0;
 
-	FS_FilenameCompletion(dir, ext, filter, stripExt, FindMatches, allowNonPureFilesOnDisk);
+	FS_FilenameCompletion(dir, ext, filter, stripExt, FindMatches);
 
-	if(!Field_Complete()) FS_FilenameCompletion(dir, ext, filter, stripExt, PrintMatches, allowNonPureFilesOnDisk);
+	if(!Field_Complete()) FS_FilenameCompletion(dir, ext, filter, stripExt, PrintMatches);
 }
 
 /*

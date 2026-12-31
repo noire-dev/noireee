@@ -52,16 +52,18 @@ function Shell_MainMenu() {
         api.element(windowID, shell.desktop.spawnMenu, "hoverTextColor", color.accent3);
     ui.func(windowID, shell.desktop.spawnMenu, function () { Shell_SetMenuPage("spawn"); });
 
-    shell.desktop.connect = ui.button(windowID, -1, x, y += space, 338, 28, "Find Multiplayer Game", UI.LEFT | UI.BOLD, color.empty, size);
+    shell.desktop.connect = ui.button(windowID, -1, x, y += space, 338, 28, "Connect by IP", UI.LEFT | UI.BOLD, color.empty, size);
         api.element(windowID, shell.desktop.connect, "colorText", color.white);
         api.element(windowID, shell.desktop.connect, "hoverTextColor", color.accent3);
+    ui.func(windowID, shell.desktop.connect, function () { app.launch(app.getByNameID("noire.connect")); });
     y += pagespace;
     shell.desktop.profile = ui.button(windowID, -1, x, y += space, 338, 28, "Profile", UI.LEFT | UI.BOLD, color.empty, size);
         api.element(windowID, shell.desktop.profile, "colorText", color.white);
         api.element(windowID, shell.desktop.profile, "hoverTextColor", color.accent3);
-    shell.desktop.mods = ui.button(windowID, -1, x, y += space, 338, 28, "Mods", UI.LEFT | UI.BOLD, color.empty, size);
+    shell.desktop.mods = ui.button(windowID, -1, x, y += space, 338, 28, "Addons", UI.LEFT | UI.BOLD, color.empty, size);
         api.element(windowID, shell.desktop.mods, "colorText", color.white);
         api.element(windowID, shell.desktop.mods, "hoverTextColor", color.accent3);
+    ui.func(windowID, shell.desktop.mods, function () { app.launch(app.getByNameID("noire.addons")); });
     shell.desktop.demos = ui.button(windowID, -1, x, y += space, 338, 28, "Demos", UI.LEFT | UI.BOLD, color.empty, size);
         api.element(windowID, shell.desktop.demos, "colorText", color.white);
         api.element(windowID, shell.desktop.demos, "hoverTextColor", color.accent3);

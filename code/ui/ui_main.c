@@ -1053,12 +1053,19 @@ static void UI_List_Draw(element_s* e) {
 		iconW = e->itemW - (e->margin4[2] + e->margin4[0]);
 		iconH = e->itemH - (e->margin4[3] + e->margin4[1]);
 		itemHovered = UI_CursorInRect(itemX, itemY, e->itemW, e->itemH) && shell.focusedWindow == window->id;
-		itemTextColor = e->colorText;
+		itemTextColor = (entry->colorText >= 0 && entry->colorText < CGUI_COLORCOUNT) ? entry->colorText : e->colorText;
 		if(entry->selected) {
 			int selectedColor = e->selectColor;
 			if(e->selectTextColor != -1) itemTextColor = e->selectTextColor;
 			if(selectedColor != -1) {
-				if(e->selectedStyle & UI_SELECTED_ACCENT_OUTLINE) {
+				if(e->selectedStyle & UI_SELECTED_ACCENT_TAB) {
+					float markerW = (float)fmax(2.0, (double)(3.0f * shell.scale));
+					float markerH = (float)fmin(e->itemH - 4.0f * shell.scale, 14.0f * shell.scale);
+					drawRoundedRect(itemX, itemY, e->itemW, e->itemH, e->corner, cgui.colors[selectedColor], 0);
+					if(e->selectedAccentColor >= 0 && e->selectedAccentColor < CGUI_COLORCOUNT && markerH > 0.0f) {
+						drawRoundedRect(itemX + (2.0f * shell.scale), itemY + ((e->itemH - markerH) * 0.5f), markerW, markerH, markerW * 0.5f, cgui.colors[e->selectedAccentColor], 0);
+					}
+				} else if(e->selectedStyle & UI_SELECTED_ACCENT_OUTLINE) {
 					float outline = (float)fmax(1.0, (double)shell.scale);
 					float innerW = (float)fmax(0.0, (double)e->itemW - (outline * 2.0));
 					float innerH = (float)fmax(0.0, (double)e->itemH - (outline * 2.0));
@@ -1572,6 +1579,7 @@ static int UI_GenericItem(int windowID, int elementID, int type, float x, float 
 	shell.window[windowID].element[id].selectColor = -1;
 	shell.window[windowID].element[id].hoverTextColor = -1;
 	shell.window[windowID].element[id].selectTextColor = -1;
+	shell.window[windowID].element[id].selectedAccentColor = -1;
 	shell.window[windowID].element[id].baseScrollBarGutter = 0.0f;
 	shell.window[windowID].element[id].baseCorner = trap_Cvar_VariableValue("shell.element.corner");
 	shell.window[windowID].element[id].baseMargin = trap_Cvar_VariableValue("shell.element.corner") * 1.50;
@@ -1797,6 +1805,7 @@ static listEntry_s* UI_ListAppendEntry(uiList_s* list) {
 	entry = &list->entry[list->count++];
 	memset(entry, 0, sizeof(*entry));
 	entry->previewType = LIST_PREVIEW_AUTO;
+	entry->colorText = -1;
 	list->visibleCount++;
 	return entry;
 }
@@ -1813,6 +1822,7 @@ int UI_List(int windowID, int elementID, float x, float y, float w, float h, flo
 	shell.window[windowID].element[id].selectColor = -1;
 	shell.window[windowID].element[id].hoverTextColor = -1;
 	shell.window[windowID].element[id].selectTextColor = -1;
+	shell.window[windowID].element[id].selectedAccentColor = -1;
 	shell.window[windowID].element[id].selectedStyle = shell.window[windowID].element[id].hoverStyle;
 	if(shell.window[windowID].lists[listID].count == 0) shell.window[windowID].lists[listID].selectedItem = -1;
 	shell.window[windowID].element[id].col = (int)fmax(1.0, (double)col);
@@ -1831,6 +1841,7 @@ void UI_ListSetCount(int windowID, int listID, int count) {
 	newCount = clamp(count, 0, LIST_MAX_ENTRIES);
 	if(newCount > oldCount) {
 		for(i = oldCount; i < newCount; i++) {
+			list->entry[i].colorText = -1;
 			list->entry[i].previewPrepared = false;
 			if(list->entry[i].isHidden)
 				list->hiddenCount++;

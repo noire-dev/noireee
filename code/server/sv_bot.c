@@ -394,7 +394,7 @@ int SV_BotLibSetup(void) {
 		return -1;
 	}
 
-	botlib_export->BotLibVarSet("basegame", com_basegame->string);
+	botlib_export->BotLibVarSet("basegame", "game");
 
 	return botlib_export->BotLibSetup();
 }

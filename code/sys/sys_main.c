@@ -89,13 +89,6 @@ char* Sys_DefaultInstallPath(void) {
 
 /*
 =================
-Sys_DefaultAppPath
-=================
-*/
-char* Sys_DefaultAppPath(void) { return Sys_BinaryPath(); }
-
-/*
-=================
 Sys_In_Restart_f
 
 Restart the input subsystem
@@ -161,11 +154,10 @@ Sys_PIDFileName
 =================
 */
 static char* Sys_PIDFileName(const char* gamedir) {
-	const char* homeStatePath = Cvar_VariableString("fs_homestatepath");
-
-	if(*homeStatePath != '\0') return va("%s/%s/%s", homeStatePath, gamedir, PID_FILENAME);
-
-	return NULL;
+	char* userDataPath;
+	(void)gamedir;
+	userDataPath = FS_BaseDir_BuildOSPath(Sys_DefaultInstallPath(), "userdata");
+	return va("%s%c%s", userDataPath, PATH_SEP, PID_FILENAME);
 }
 
 /*
@@ -230,10 +222,7 @@ void Sys_InitPIDFile(const char* gamedir) {
 	if(Sys_WritePIDFile(gamedir)) {
 #ifndef DEDICATED
 		char message[1024];
-		char modName[MAX_OSPATH];
-
-		FS_GetModDescription(gamedir, modName, sizeof(modName));
-		Q_CleanStr(modName);
+		const char* modName = "Noire";
 
 		Com_sprintf(message,
 		            sizeof(message),
@@ -462,8 +451,7 @@ void Sys_UnloadDll(void* dllHandle) {
 =================
 Sys_LoadDll
 
-First try to load library name from system library path,
-from executable path, then fs_basepath.
+Load a library from the system library path or executable directory.
 =================
 */
 
@@ -497,23 +485,7 @@ void* Sys_LoadDll(const char* name, bool useSystemLib) {
 			Com_Printf("Skipping trying to load \"%s\" from \"%s\", file name is too long.\n", name, topDir);
 		}
 
-		if(!dllhandle) {
-			const char* basePath = Cvar_VariableString("fs_basepath");
-
-			if(!basePath || !*basePath) basePath = ".";
-
-			if(FS_FilenameCompare(topDir, basePath)) {
-				len = Com_sprintf(libPath, sizeof(libPath), "%s%c%s", basePath, PATH_SEP, name);
-				if(len < sizeof(libPath)) {
-					Com_Printf("Trying to load \"%s\" from \"%s\"...\n", name, basePath);
-					dllhandle = Sys_LoadLibrary(libPath);
-				} else {
-					Com_Printf("Skipping trying to load \"%s\" from \"%s\", file name is too long.\n", name, basePath);
-				}
-			}
-
-			if(!dllhandle) Com_Printf("Loading \"%s\" failed\n", name);
-		}
+		if(!dllhandle) Com_Printf("Loading \"%s\" failed\n", name);
 	}
 
 	return dllhandle;
@@ -642,16 +614,6 @@ char* Sys_ParseProtocolUri(const char* uri) {
 }
 #endif
 
-#ifndef DEFAULT_BASEDIR
-#if defined(DEFAULT_RELATIVE_BASEDIR)
-#define DEFAULT_BASEDIR Sys_BinaryPathRelative(DEFAULT_RELATIVE_BASEDIR)
-#elif defined(__APPLE__)
-#define DEFAULT_BASEDIR Sys_StripAppBundle(Sys_BinaryPath())
-#else
-#define DEFAULT_BASEDIR Sys_BinaryPath()
-#endif
-#endif
-
 /*
 =================
 Sys_SigHandler
@@ -734,8 +696,12 @@ int main(int argc, char** argv) {
 #endif
 
 	Sys_ParseArgs(argc, argv);
-	Sys_SetBinaryPath(Sys_Dirname(argv[0]));
-	Sys_SetDefaultInstallPath(DEFAULT_BASEDIR);
+	{
+		char executablePath[MAX_OSPATH];
+		Q_strncpyz(executablePath, Sys_GetExecutablePath(argc > 0 ? argv[0] : NULL), sizeof(executablePath));
+		Sys_SetBinaryPath(Sys_Dirname(executablePath));
+		Sys_SetDefaultInstallPath(Sys_BinaryPath());
+	}
 
 	// Concatenate the command line for passing to Com_Init
 	for(i = 1; i < argc; i++) {

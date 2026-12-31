@@ -82,150 +82,6 @@ void Sys_SetFloatEnv(void) { _controlfp(FPUCW, FPUCWMASK); }
 
 /*
 ================
-Sys_DefaultHomePath
-================
-*/
-static char* Sys_DefaultHomePath(void) {
-	static char homePath[MAX_OSPATH] = {0};
-
-	if(!*homePath && com_homepath) {
-		TCHAR szPath[MAX_PATH];
-
-		if(!SUCCEEDED(SHGetFolderPathA(NULL, CSIDL_APPDATA, NULL, 0, szPath))) {
-			Com_Printf("Unable to detect CSIDL_APPDATA\n");
-			return NULL;
-		}
-
-		Com_sprintf(homePath, sizeof(homePath), "%s%c", szPath, PATH_SEP);
-
-		if(com_homepath->string[0])
-			Q_strcat(homePath, sizeof(homePath), com_homepath->string);
-		else
-			Q_strcat(homePath, sizeof(homePath), HOMEPATH_NAME);
-	}
-
-	return homePath;
-}
-
-char* Sys_DefaultHomeConfigPath(void) { return Sys_DefaultHomePath(); }
-char* Sys_DefaultHomeDataPath(void) { return Sys_DefaultHomePath(); }
-char* Sys_DefaultHomeStatePath(void) { return Sys_DefaultHomePath(); }
-
-/*
-================
-Sys_SteamPath
-================
-*/
-char* Sys_SteamPath(void) {
-#ifndef STANDALONE
-
-#define STEAMPATH_NAME "Quake 3 Arena"
-#define STEAMPATH_APPID "2200"
-
-	static char steamPath[MAX_OSPATH] = {0};
-
-	HKEY steamRegKey;
-	DWORD pathLen = MAX_OSPATH;
-	bool finishPath = false;
-
-	// Assuming Steam is a 32-bit app
-	if(!steamPath[0] && !RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App " STEAMPATH_APPID, 0, KEY_QUERY_VALUE | KEY_WOW64_32KEY, &steamRegKey)) {
-		pathLen = MAX_OSPATH;
-		if(RegQueryValueEx(steamRegKey, "InstallLocation", NULL, NULL, (LPBYTE)steamPath, &pathLen)) steamPath[0] = '\0';
-
-		RegCloseKey(steamRegKey);
-	}
-
-	if(!steamPath[0] && !RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\Valve\\Steam", 0, KEY_QUERY_VALUE, &steamRegKey)) {
-		pathLen = MAX_OSPATH;
-		if(RegQueryValueEx(steamRegKey, "SteamPath", NULL, NULL, (LPBYTE)steamPath, &pathLen))
-			if(RegQueryValueEx(steamRegKey, "InstallPath", NULL, NULL, (LPBYTE)steamPath, &pathLen)) steamPath[0] = '\0';
-
-		if(steamPath[0]) finishPath = true;
-
-		RegCloseKey(steamRegKey);
-	}
-
-	if(steamPath[0]) {
-		if(pathLen == MAX_OSPATH) pathLen--;
-
-		steamPath[pathLen] = '\0';
-
-		if(finishPath) Q_strcat(steamPath, MAX_OSPATH, "\\SteamApps\\common\\" STEAMPATH_NAME);
-	}
-
-	return steamPath;
-#else
-	return "";
-#endif
-}
-
-/*
-================
-Sys_GogPath
-================
-*/
-char* Sys_GogPath(void) {
-#ifndef STANDALONE
-
-#define GOGPATH_ID "1441704920"
-
-	static char gogPath[MAX_OSPATH] = {0};
-
-	HKEY gogRegKey;
-	DWORD pathLen = MAX_OSPATH;
-
-	if(!gogPath[0] && !RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\GOG.com\\Games\\" GOGPATH_ID, 0, KEY_QUERY_VALUE | KEY_WOW64_32KEY, &gogRegKey)) {
-		pathLen = MAX_OSPATH;
-		if(RegQueryValueEx(gogRegKey, "PATH", NULL, NULL, (LPBYTE)gogPath, &pathLen)) gogPath[0] = '\0';
-
-		RegCloseKey(gogRegKey);
-	}
-
-	if(gogPath[0]) {
-		if(pathLen == MAX_OSPATH) pathLen--;
-
-		gogPath[pathLen] = '\0';
-	}
-
-	return gogPath;
-#else
-	return "";
-#endif
-}
-
-/*
-================
-Sys_MicrosoftStorePath
-================
-*/
-char* Sys_MicrosoftStorePath(void) {
-#ifndef STANDALONE
-
-#define MSSTORE_PATH "Quake 3"
-
-	static char microsoftStorePath[MAX_OSPATH] = {0};
-
-	if(!microsoftStorePath[0]) {
-		TCHAR szPath[MAX_PATH];
-
-		if(!SUCCEEDED(SHGetFolderPathA(NULL, CSIDL_PROGRAM_FILES, NULL, 0, szPath))) {
-			Com_Printf("Unable to detect CSIDL_PROGRAM_FILES\n");
-			return microsoftStorePath;
-		}
-
-		// default: C:\Program Files\ModifiableWindowsApps\Quake 3\EN
-		Com_sprintf(microsoftStorePath, sizeof(microsoftStorePath), "%s%cModifiableWindowsApps%c%s%cEN", szPath, PATH_SEP, PATH_SEP, MSSTORE_PATH, PATH_SEP);
-	}
-
-	return microsoftStorePath;
-#else
-	return "";
-#endif
-}
-
-/*
-================
 Sys_Milliseconds
 ================
 */
@@ -389,6 +245,18 @@ char* Sys_Cwd(void) {
 	cwd[MAX_OSPATH - 1] = 0;
 
 	return cwd;
+}
+
+/*
+==============
+Sys_GetExecutablePath
+==============
+*/
+const char* Sys_GetExecutablePath(const char* argv0) {
+	static char executablePath[MAX_OSPATH];
+	DWORD length = GetModuleFileNameA(NULL, executablePath, sizeof(executablePath));
+	if(length > 0 && length < sizeof(executablePath)) return executablePath;
+	return argv0 ? argv0 : Sys_Cwd();
 }
 
 /*
@@ -658,33 +526,22 @@ Display an error message
 ==============
 */
 void Sys_ErrorDialog(const char* error) {
+	char buffer[1024];
+	unsigned int size;
+	int f = -1;
+	char userDataPath[MAX_OSPATH];
+	char* ospath;
+	Q_strncpyz(userDataPath, FS_BaseDir_BuildOSPath(Sys_DefaultInstallPath(), "userdata"), sizeof(userDataPath));
+	ospath = FS_BaseDir_BuildOSPath(userDataPath, "logs/crashlog.txt");
 	Sys_Print(va("%s\n", error));
-
-	if(Sys_Dialog(DT_YES_NO, va("%s. Copy console log to clipboard?", error), "Error") == DR_YES) {
-		HGLOBAL memoryHandle;
-		char* clipMemory;
-
-		memoryHandle = GlobalAlloc(GMEM_MOVEABLE | GMEM_DDESHARE, CON_LogSize() + 1);
-		clipMemory = (char*)GlobalLock(memoryHandle);
-
-		if(clipMemory) {
-			char* p = clipMemory;
-			char buffer[1024];
-			unsigned int size;
-
-			while((size = CON_LogRead(buffer, sizeof(buffer))) > 0) {
-				Com_Memcpy(p, buffer, size);
-				p += size;
-			}
-
-			*p = '\0';
-
-			if(OpenClipboard(NULL) && EmptyClipboard()) SetClipboardData(CF_TEXT, memoryHandle);
-
-			GlobalUnlock(clipMemory);
-			CloseClipboard();
-		}
+	Sys_Dialog(DT_ERROR, va("%s. See \"%s\" for details.", error, ospath), "Error");
+	if(FS_CreatePath(ospath)) return;
+	f = _open(ospath, _O_CREAT | _O_TRUNC | _O_WRONLY | _O_BINARY, _S_IREAD | _S_IWRITE);
+	if(f == -1) return;
+	while((size = CON_LogRead(buffer, sizeof(buffer))) > 0) {
+		if(_write(f, buffer, size) != (int)size) break;
 	}
+	_close(f);
 }
 
 /*

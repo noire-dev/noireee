@@ -176,7 +176,6 @@ typedef struct {
 	char serverMessage[MAX_STRING_TOKENS];  // for display on connection dialog
 
 	int challenge;     // from the server to use for connecting
-	int checksumFeed;  // from the server for checksum calculations
 
 	// these are our reliable messages that go to the server
 	int reliableSequence;
@@ -288,23 +287,7 @@ typedef struct {
 	char info[MAX_INFO_STRING];
 } ping_t;
 
-typedef struct {
-	netadr_t adr;
-	char hostName[MAX_HOSTNAME_LENGTH];
-	char mapName[MAX_NAME_LENGTH];
-	char game[MAX_NAME_LENGTH];
-	int netType;
-	int gameType;
-	int clients;
-	int maxClients;
-	int minPing;
-	int maxPing;
-	int ping;
-	bool visible;
-	int punkbuster;
-	int g_humanplayers;
-	int g_needpass;
-} serverInfo_t;
+
 
 typedef struct {
 	bool cddialog;  // bring up the cd needed dialog next frame
@@ -321,20 +304,6 @@ typedef struct {
 
 	int realtime;       // ignores pause
 	int realFrametime;  // ignoring pause, so console always works
-
-	int numlocalservers;
-	serverInfo_t localServers[MAX_OTHER_SERVERS];
-
-	int numglobalservers;
-	serverInfo_t globalServers[MAX_GLOBAL_SERVERS];
-	// additional global servers
-	int numGlobalServerAddresses;
-	netadr_t globalServerAddresses[MAX_GLOBAL_SERVERS];
-
-	int numfavoriteservers;
-	serverInfo_t favoriteServers[MAX_OTHER_SERVERS];
-
-	int pingUpdateSource;  // source currently pinging or updating
 
 	// update server info
 	netadr_t updateServer;
@@ -355,8 +324,6 @@ typedef struct {
 
 extern clientStatic_t cls;
 
-extern char cl_oldGame[MAX_QPATH];
-extern bool cl_oldGameSet;
 
 //=============================================================================
 
@@ -474,10 +441,6 @@ void CL_StopRecord_f(void);
 void CL_InitDownloads(void);
 void CL_NextDownload(void);
 
-void CL_GetPing(int n, char* buf, int buflen, int* pingtime);
-void CL_GetPingInfo(int n, char* buf, int buflen);
-void CL_ClearPing(int n);
-int CL_GetPingQueueCount(void);
 
 void CL_ShutdownRef(void);
 void CL_InitRef(void);
@@ -515,7 +478,6 @@ char* Key_KeynumToString(int keynum);
 //
 // cl_parse.c
 //
-extern int cl_connectedToPureServer;
 extern int cl_connectedToCheatServer;
 
 #ifdef USE_VOIP
@@ -528,11 +490,7 @@ void CL_ParseServerMessage(msg_t* msg);
 //====================================================================
 
 void CL_ServerInfoPacket(netadr_t from, msg_t* msg);
-void CL_LocalServers_f(void);
-void CL_GlobalServers_f(void);
-void CL_FavoriteServers_f(void);
 void CL_Ping_f(void);
-bool CL_UpdateVisiblePings_f(int source);
 
 //
 // console
@@ -646,8 +604,6 @@ void CL_InitUI(void);
 void CL_ShutdownUI(void);
 int Key_GetCatcher(void);
 void Key_SetCatcher(int catcher);
-void LAN_LoadCachedServers(void);
-void LAN_SaveServersToCache(void);
 
 //
 // cl_net_chan.c

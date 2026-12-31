@@ -72,10 +72,6 @@ typedef struct {
 	bool restarting;        // if true, send configstring changes during SS_LOADING
 	int serverId;           // changes each server start
 	int restartedServerId;  // serverId before a map_restart
-	int checksumFeed;       // the feed key that we use to compute the pure checksum strings
-	// https://zerowing.idsoftware.com/bugzilla/show_bug.cgi?id=475
-	// the serverId associated with the current checksumFeed (always <= serverId)
-	int checksumFeedServerId;
 	int snapshotCounter;  // incremented for each snapshot built
 	int timeResidual;     // <= 1000 / sv_frame->value
 	int nextFrameTime;    // when time > nextFrameTime, process world
@@ -157,7 +153,7 @@ typedef struct client_s {
 	// downloading
 	char downloadName[MAX_QPATH];                        // if not empty string, we are downloading
 	fileHandle_t download;                               // file being downloaded
-	int downloadSize;                                    // total bytes (can't use EOF because of paks)
+	int downloadSize;                                    // total bytes (can't use EOF because of ZIP archives)
 	int downloadCount;                                   // bytes sent
 	int downloadClientBlock;                             // last block we sent to the client, awaiting ack
 	int downloadCurrentBlock;                            // current block number
@@ -178,8 +174,6 @@ typedef struct client_s {
 	int ping;
 	int rate;          // bytes / second
 	int snapshotMsec;  // requests a snapshot every snapshotMsec unless rate choked
-	int pureAuthentic;
-	bool gotCP;  // TTimo - additional flag to distinguish between a bad pure checksum, and no cp command at all
 	netchan_t netchan;
 	// TTimo
 	// queuing outgoing fragmented messages to send them properly, without udp packet bursts
@@ -249,13 +243,11 @@ typedef struct {
 	int numSnapshotRagdolls;          // sv_maxclients->integer*PACKET_BACKUP*MAX_SNAPSHOT_RAGDOLLS
 	int nextSnapshotRagdolls;         // next snapshotRagdolls to use
 	ragdollState_t* snapshotRagdolls; // [numSnapshotRagdolls]
-	int nextHeartbeatTime;
 	challenge_t challenges[MAX_CHALLENGES];  // to prevent invalid IPs from connecting
 	netadr_t redirectAddress;                // for rcon return messages
 #ifndef STANDALONE
 	netadr_t authorizeAddress;  // authorize server address
 #endif
-	int masterResolveTime[MAX_MASTER_SERVERS];  // next svs.time that server should do dns lookup for master server
 } serverStatic_t;
 
 #define SERVER_MAXBANS 1024
@@ -284,7 +276,6 @@ extern cvar_t* sv_maxclients;
 
 extern cvar_t* sv_privateClients;
 extern cvar_t* sv_hostname;
-extern cvar_t* sv_master[MAX_MASTER_SERVERS];
 extern cvar_t* sv_reconnectlimit;
 extern cvar_t* sv_showloss;
 extern cvar_t* sv_padPackets;
@@ -297,7 +288,6 @@ extern cvar_t* sv_maxRate;
 extern cvar_t* sv_dlRate;
 extern cvar_t* sv_minPing;
 extern cvar_t* sv_maxPing;
-extern cvar_t* sv_pure;
 extern cvar_t* sv_floodProtect;
 extern cvar_t* sv_lanForceRate;
 #ifndef STANDALONE
@@ -344,9 +334,7 @@ void SV_FinalMessage(char* message);
 void QDECL SV_SendServerCommand(client_t* cl, const char* fmt, ...) Q_PRINTF_FUNC(2, 3);
 
 void SV_AddOperatorCommands(void);
-void SV_RemoveOperatorCommands(void);
 
-void SV_MasterShutdown(void);
 int SV_RateMsec(client_t* client);
 
 //
@@ -390,7 +378,6 @@ int SV_SendQueuedMessages(void);
 //
 // sv_ccmds.c
 //
-void SV_Heartbeat_f(void);
 
 //
 // sv_snapshot.c

@@ -268,6 +268,7 @@ ui.listGet = function (windowID, listID, index, field) {
         previewHandle: "listEntryPreviewHandle",
         isHidden: "listEntryIsHidden",
         selected: "listEntrySelected",
+        colorText: "listEntryColorText",
     };
     if (fields[field] === undefined || index < 0 || index >= ui.listCount(windowID, listID)) return undefined;
     return api.window(windowID, fields[field], undefined, listID, index);
@@ -289,6 +290,7 @@ ui.listAddItem = function (windowID, listID, item) {
     api.window(windowID, "listCount", index + 1, listID);
     api.window(windowID, "listEntryIsHidden", item.isHidden === true, listID, index);
     api.window(windowID, "listEntrySelected", item.selected === true, listID, index);
+    api.window(windowID, "listEntryColorText", item.colorText === undefined ? -1 : item.colorText, listID, index);
     return index;
 }
 

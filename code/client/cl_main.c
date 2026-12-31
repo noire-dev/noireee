@@ -128,8 +128,6 @@ clientStatic_t cls;
 vm_t* cgvm;
 
 char cl_reconnectArgs[MAX_OSPATH];
-char cl_oldGame[MAX_QPATH];
-bool cl_oldGameSet;
 
 // Structure containing functions exported from refresh DLL
 refexport_t re;
@@ -150,7 +148,6 @@ typedef struct serverStatus_s {
 
 serverStatus_t cl_serverStatusList[MAX_SERVERSTATUSREQUESTS];
 
-static int noGameRestart = false;
 
 extern void SV_BotFrame(int time);
 void CL_CheckForResend(void);
@@ -727,8 +724,6 @@ void CL_Record_f(void) {
 
 	// write the client num
 	MSG_WriteLong(&buf, clc.clientNum);
-	// write the checksum feed
-	MSG_WriteLong(&buf, clc.checksumFeed);
 
 	// finished writing the client packet
 	MSG_WriteByte(&buf, svc_EOF);
@@ -946,7 +941,7 @@ static void CL_CompleteDemoName(char* args, int argNum) {
 		char demoFilter[16];
 
 		Com_sprintf(demoFilter, sizeof(demoFilter), "*.%s*", DEMOEXT);
-		Field_CompleteFilename("demos", "", demoFilter, false, true);
+		Field_CompleteFilename("demos", "", demoFilter, false);
 	}
 }
 
@@ -1111,7 +1106,7 @@ void CL_ShutdownAll(bool shutdownRef) {
 =================
 CL_ClearMemory
 
-Called by Com_GameRestart
+Called during a client restart
 =================
 */
 void CL_ClearMemory(bool shutdownRef) {
@@ -1224,15 +1219,6 @@ static void CL_UpdateGUID(const char* prefix, int prefix_len) {
 		Cvar_Set("cl_guid", Com_MD5File(QKEY_FILE, QKEY_SIZE, prefix, prefix_len));
 }
 
-static void CL_OldGame(void) {
-	if(cl_oldGameSet) {
-		// change back to previous fs_game
-		cl_oldGameSet = false;
-		Cvar_Set2("fs_game", cl_oldGame, true);
-		FS_ConditionalRestart(clc.checksumFeed, false);
-	}
-}
-
 /*
 =====================
 CL_Disconnect
@@ -1308,10 +1294,6 @@ void CL_Disconnect(bool showMainMenu) {
 		CL_WritePacket();
 	}
 
-	// Remove pure paks
-	FS_PureServerSetLoadedPaks("", "");
-	FS_PureServerSetReferencedPaks("", "");
-
 	CL_ClearState();
 
 	// wipe the client connection
@@ -1321,9 +1303,6 @@ void CL_Disconnect(bool showMainMenu) {
 
 	// allow cheats locally
 	Cvar_Set("sv_cheats", "1");
-
-	// not connected to a pure server anymore
-	cl_connectedToPureServer = false;
 
 #ifdef USE_VOIP
 	// not connected to voip server anymore.
@@ -1339,10 +1318,6 @@ void CL_Disconnect(bool showMainMenu) {
 
 	CL_UpdateGUID(NULL, 0);
 
-	if(!noGameRestart)
-		CL_OldGame();
-	else
-		noGameRestart = false;
 }
 
 /*
@@ -1586,7 +1561,6 @@ void CL_Connect_f(void) {
 	Cvar_Set("sv_killserver", "1");
 	SV_Frame(0);
 
-	noGameRestart = true;
 	CL_Disconnect(true);
 	Con_Close();
 
@@ -1739,27 +1713,6 @@ void CL_Rcon_f(void) {
 
 /*
 =================
-CL_SendPureChecksums
-=================
-*/
-void CL_SendPureChecksums(void) {
-	char cMsg[MAX_INFO_VALUE];
-
-	// if we are pure we need to send back a command with our referenced pk3 checksums
-	Com_sprintf(cMsg, sizeof(cMsg), "cp %d %s", cl.serverId, FS_ReferencedPakPureChecksums());
-
-	CL_AddReliableCommand(cMsg, false);
-}
-
-/*
-=================
-CL_ResetPureClientAtServer
-=================
-*/
-void CL_ResetPureClientAtServer(void) { CL_AddReliableCommand("vdr", false); }
-
-/*
-=================
 CL_Vid_Restart_f
 
 Restart the video subsystem
@@ -1769,59 +1722,40 @@ doesn't know what graphics to reload
 =================
 */
 void CL_Vid_Restart_f(void) {
-	// Settings may have changed so stop recording now
+	// Settings may have changed so stop recording now.
 	if(CL_VideoRecording()) {
 		CL_CloseAVI();
 	}
 
 	if(clc.demorecording) CL_StopRecord_f();
 
-	// don't let them loop during the restart
 	S_StopAllSounds();
 
-	if(!FS_ConditionalRestart(clc.checksumFeed, true)) {
-		// if not running a server clear the whole hunk
-		if(com_sv_running->integer) {
-			// clear all the client data on the hunk
-			Hunk_ClearToMark();
-		} else {
-			// clear the whole hunk
-			Hunk_Clear();
-		}
+	if(com_sv_running->integer) {
+		Hunk_ClearToMark();
+	} else {
+		Hunk_Clear();
+	}
 
-		// shutdown the UI
-		CL_ShutdownUI();
-		// shutdown the CGame
-		CL_ShutdownCGame();
-		// shutdown the renderer and clear the renderer interface
-		CL_ShutdownRef();
-		// client is no longer pure until new checksums are sent
-		CL_ResetPureClientAtServer();
-		// clear pak references
-		FS_ClearPakReferences(FS_UI_REF | FS_CGAME_REF);
-		// reinitialize the filesystem if the game directory or checksum has changed
+	CL_ShutdownUI();
+	CL_ShutdownCGame();
+	CL_ShutdownRef();
+	FS_ClearPakReferences(FS_UI_REF | FS_CGAME_REF);
+	/* Rebuild addon search paths after the content hunk has been reset. */
+	FS_LoadAddons();
 
-		cls.rendererStarted = false;
-		cls.uiStarted = false;
-		cls.cgameStarted = false;
-		cls.soundRegistered = false;
+	cls.rendererStarted = false;
+	cls.uiStarted = false;
+	cls.cgameStarted = false;
+	cls.soundRegistered = false;
 
-		// unpause so the cgame definitely gets a snapshot and renders a frame
-		Cvar_Set("cl_paused", "0");
+	Cvar_Set("cl_paused", "0");
+	CL_InitRef();
+	CL_StartHunkUsers(false);
 
-		// initialize the renderer interface
-		CL_InitRef();
-
-		// startup all the client stuff
-		CL_StartHunkUsers(false);
-
-		// start the cgame if connected
-		if(clc.state > CA_CONNECTED && clc.state != CA_CINEMATIC) {
-			cls.cgameStarted = true;
-			CL_InitCGame();
-			// send pure checksums
-			CL_SendPureChecksums();
-		}
+	if(clc.state > CA_CONNECTED && clc.state != CA_CINEMATIC) {
+		cls.cgameStarted = true;
+		CL_InitCGame();
 	}
 }
 
@@ -1851,20 +1785,6 @@ void CL_Snd_Restart_f(void) {
 	// sound will be reinitialized by vid_restart
 	CL_Vid_Restart_f();
 }
-
-/*
-==================
-CL_PK3List_f
-==================
-*/
-void CL_OpenedPK3List_f(void) { Com_Printf("Opened PK3 Names: %s\n", FS_LoadedPakNames()); }
-
-/*
-==================
-CL_PureList_f
-==================
-*/
-void CL_ReferencedPK3List_f(void) { Com_Printf("Referenced PK3 Names: %s\n", FS_ReferencedPakNames()); }
 
 /*
 ==================
@@ -1919,7 +1839,7 @@ void CL_DownloadsComplete(void) {
 		clc.httpUsed = false;
 		if(clc.disconnectedForHttpDownload) {
 			if(clc.downloadRestart) {
-				FS_Restart(clc.checksumFeed);
+				FS_Restart();
 				clc.downloadRestart = false;
 			}
 			clc.disconnectedForHttpDownload = false;
@@ -1933,7 +1853,7 @@ void CL_DownloadsComplete(void) {
 	if(clc.downloadRestart) {
 		clc.downloadRestart = false;
 
-		FS_Restart(clc.checksumFeed);  // We possibly downloaded a pak, restart the file system to load it
+		FS_Restart();  // We possibly downloaded a pak, restart the file system to load it
 
 		// inform the server so we get new gamestate info
 		CL_AddReliableCommand("donedl", false);
@@ -1960,13 +1880,13 @@ void CL_DownloadsComplete(void) {
 	// if this is a local client then only the client part of the hunk
 	// will be cleared, note that this is done after the hunk mark has been set
 	CL_FlushMemory();
+	// Rebuild addon search paths before the new client gamestate loads its content.
+	FS_LoadAddons();
 
 	// initialize the CGame
 	cls.cgameStarted = true;
 	CL_InitCGame();
 
-	// set pure checksums
-	CL_SendPureChecksums();
 
 	CL_WritePacket();
 	CL_WritePacket();
@@ -2055,7 +1975,7 @@ void CL_NextDownload(void) {
 
 	// A download has finished, check whether this matches a referenced checksum
 	if(*clc.downloadName) {
-		char* zippath = FS_BaseDir_BuildOSPath(Cvar_VariableString("fs_homedatapath"), clc.downloadName);
+		char* zippath = FS_BaseDir_BuildOSPath(FS_BaseDir_BuildOSPath(Sys_DefaultInstallPath(), "userdata"), clc.downloadName);
 
 		if(!FS_CompareZipChecksum(zippath)) Com_Error(ERR_DROP, "Incorrect checksum for file: %s", clc.downloadName);
 	}
@@ -2155,7 +2075,7 @@ void CL_InitDownloads(void) {
 			           missingfiles);
 		}
 	} else if(FS_ComparePaks(clc.downloadList, sizeof(clc.downloadList), true)) {
-		Com_Printf("Need paks: %s\n", clc.downloadList);
+		Com_Printf("Need ZIPs: %s\n", clc.downloadList);
 
 		if(*clc.downloadList) {
 			// if autodownloading is not enabled on the server
@@ -2273,134 +2193,6 @@ void CL_MotdPacket(netadr_t from) {
 	Q_strncpyz(cls.updateInfoString, info, sizeof(cls.updateInfoString));
 	Cvar_Set("cl_motdString", challenge);
 #endif
-}
-
-/*
-===================
-CL_InitServerInfo
-===================
-*/
-void CL_InitServerInfo(serverInfo_t* server, netadr_t* address) {
-	server->adr = *address;
-	server->clients = 0;
-	server->hostName[0] = '\0';
-	server->mapName[0] = '\0';
-	server->maxClients = 0;
-	server->maxPing = 0;
-	server->minPing = 0;
-	server->ping = -1;
-	server->game[0] = '\0';
-	server->gameType = 0;
-	server->netType = 0;
-	server->punkbuster = 0;
-	server->g_humanplayers = 0;
-	server->g_needpass = 0;
-}
-
-#define MAX_SERVERSPERPACKET 256
-
-/*
-===================
-CL_ServersResponsePacket
-===================
-*/
-void CL_ServersResponsePacket(const netadr_t* from, msg_t* msg, bool extended) {
-	int i, j, count, total;
-	netadr_t addresses[MAX_SERVERSPERPACKET];
-	int numservers;
-	byte* buffptr;
-	byte* buffend;
-
-	Com_Printf("CL_ServersResponsePacket from %s\n", NET_AdrToStringwPort(*from));
-
-	if(cls.numglobalservers == -1) {
-		// state to detect lack of servers or lack of response
-		cls.numglobalservers = 0;
-		cls.numGlobalServerAddresses = 0;
-	}
-
-	// parse through server response string
-	numservers = 0;
-	buffptr = msg->data;
-	buffend = buffptr + msg->cursize;
-
-	// advance to initial token
-	do {
-		if(*buffptr == '\\' || (extended && *buffptr == '/')) break;
-
-		buffptr++;
-	} while(buffptr < buffend);
-
-	while(buffptr + 1 < buffend) {
-		// IPv4 address
-		if(*buffptr == '\\') {
-			buffptr++;
-
-			if(buffend - buffptr < sizeof(addresses[numservers].ip) + sizeof(addresses[numservers].port) + 1) break;
-
-			for(i = 0; i < sizeof(addresses[numservers].ip); i++) addresses[numservers].ip[i] = *buffptr++;
-
-			addresses[numservers].type = NA_IP;
-		}
-		// IPv6 address, if it's an extended response
-		else if(extended && *buffptr == '/') {
-			buffptr++;
-
-			if(buffend - buffptr < sizeof(addresses[numservers].ip6) + sizeof(addresses[numservers].port) + 1) break;
-
-			for(i = 0; i < sizeof(addresses[numservers].ip6); i++) addresses[numservers].ip6[i] = *buffptr++;
-
-			addresses[numservers].type = NA_IP6;
-			addresses[numservers].scope_id = from->scope_id;
-		} else
-			// syntax error!
-			break;
-
-		// parse out port
-		addresses[numservers].port = (*buffptr++) << 8;
-		addresses[numservers].port += *buffptr++;
-		addresses[numservers].port = BigShort(addresses[numservers].port);
-
-		// syntax check
-		if(*buffptr != '\\' && *buffptr != '/') break;
-
-		numservers++;
-		if(numservers >= MAX_SERVERSPERPACKET) break;
-	}
-
-	count = cls.numglobalservers;
-
-	for(i = 0; i < numservers && count < MAX_GLOBAL_SERVERS; i++) {
-		// build net address
-		serverInfo_t* server = &cls.globalServers[count];
-
-		// Tequila: It's possible to have sent many master server requests. Then
-		// we may receive many times the same addresses from the master server.
-		// We just avoid to add a server if it is still in the global servers list.
-		for(j = 0; j < count; j++) {
-			if(NET_CompareAdr(cls.globalServers[j].adr, addresses[i])) break;
-		}
-
-		if(j < count) continue;
-
-		CL_InitServerInfo(server, &addresses[i]);
-		// advance to next slot
-		count++;
-	}
-
-	// if getting the global list
-	if(count >= MAX_GLOBAL_SERVERS && cls.numGlobalServerAddresses < MAX_GLOBAL_SERVERS) {
-		// if we couldn't store the servers in the main list anymore
-		for(; i < numservers && cls.numGlobalServerAddresses < MAX_GLOBAL_SERVERS; i++) {
-			// just store the addresses in an additional list
-			cls.globalServerAddresses[cls.numGlobalServerAddresses++] = addresses[i];
-		}
-	}
-
-	cls.numglobalservers = count;
-	total = count + cls.numGlobalServerAddresses;
-
-	Com_Printf("%d servers parsed (total %d)\n", numservers, total);
 }
 
 /*
@@ -2589,18 +2381,6 @@ void CL_ConnectionlessPacket(netadr_t from, msg_t* msg) {
 			Q_strncpyz(clc.serverMessage, s, sizeof(clc.serverMessage));
 			Com_Printf("%s", s);
 		}
-		return;
-	}
-
-	// list of servers sent back by a master server (classic)
-	if(!Q_strncmp(c, "getserversResponse", 18)) {
-		CL_ServersResponsePacket(&from, msg, false);
-		return;
-	}
-
-	// list of servers sent back by a master server (extended)
-	if(!Q_strncmp(c, "getserversExtResponse", 21)) {
-		CL_ServersResponsePacket(&from, msg, true);
 		return;
 	}
 
@@ -3271,6 +3051,15 @@ void CL_Sayto_f(void) {
 
 /*
 ====================
+CL_ReferencedZipList_f
+====================
+*/
+static void CL_ReferencedZipList_f(void) {
+	Com_Printf("Referenced game ZIP names: %s\n", FS_ReferencedPakNames());
+}
+
+/*
+====================
 CL_Init
 ====================
 */
@@ -3282,7 +3071,6 @@ void CL_Init(void) {
 	if(!com_fullyInitialized) {
 		CL_ClearState();
 		clc.state = CA_DISCONNECTED;  // no longer CA_UNINITIALIZED
-		cl_oldGameSet = false;
 	}
 
 	cls.realtime = 0;
@@ -3445,15 +3233,12 @@ void CL_Init(void) {
 	Cmd_AddCommand("stoprecord", CL_StopRecord_f);
 	Cmd_AddCommand("connect", CL_Connect_f);
 	Cmd_AddCommand("reconnect", CL_Reconnect_f);
-	Cmd_AddCommand("localservers", CL_LocalServers_f);
-	Cmd_AddCommand("globalservers", CL_GlobalServers_f);
 	Cmd_AddCommand("rcon", CL_Rcon_f);
 	Cmd_SetCommandCompletionFunc("rcon", CL_CompleteRcon);
 	Cmd_AddCommand("ping", CL_Ping_f);
 	Cmd_AddCommand("serverstatus", CL_ServerStatus_f);
 	Cmd_AddCommand("showip", CL_ShowIP_f);
-	Cmd_AddCommand("fs_openedList", CL_OpenedPK3List_f);
-	Cmd_AddCommand("fs_referencedList", CL_ReferencedPK3List_f);
+	Cmd_AddCommand("fs_referencedZipList", CL_ReferencedZipList_f);
 	Cmd_AddCommand("model", CL_SetModel_f);
 	Cmd_AddCommand("video", CL_Video_f);
 	Cmd_AddCommand("stopvideo", CL_StopVideo_f);
@@ -3496,7 +3281,7 @@ void CL_Shutdown(char* finalmsg, bool disconnect, bool quit) {
 	}
 	recursive = true;
 
-	noGameRestart = quit;
+	(void)quit; /* Game-directory switching was removed; shutdown no longer needs a restart guard. */
 
 	if(disconnect) CL_Disconnect(true);
 
@@ -3519,14 +3304,11 @@ void CL_Shutdown(char* finalmsg, bool disconnect, bool quit) {
 	Cmd_RemoveCommand("stoprecord");
 	Cmd_RemoveCommand("connect");
 	Cmd_RemoveCommand("reconnect");
-	Cmd_RemoveCommand("localservers");
-	Cmd_RemoveCommand("globalservers");
 	Cmd_RemoveCommand("rcon");
 	Cmd_RemoveCommand("ping");
 	Cmd_RemoveCommand("serverstatus");
 	Cmd_RemoveCommand("showip");
-	Cmd_RemoveCommand("fs_openedList");
-	Cmd_RemoveCommand("fs_referencedList");
+		Cmd_RemoveCommand("fs_referencedZipList");
 	Cmd_RemoveCommand("model");
 	Cmd_RemoveCommand("video");
 	Cmd_RemoveCommand("stopvideo");
@@ -3544,147 +3326,42 @@ void CL_Shutdown(char* finalmsg, bool disconnect, bool quit) {
 	Com_Printf("-----------------------\n");
 }
 
-static void CL_SetServerInfo(serverInfo_t* server, const char* info, int ping) {
-	if(server) {
-		if(info) {
-			server->clients = atoi(Info_ValueForKey(info, "clients"));
-			Q_strncpyz(server->hostName, Info_ValueForKey(info, "hostname"), MAX_HOSTNAME_LENGTH);
-			Q_strncpyz(server->mapName, Info_ValueForKey(info, "mapname"), MAX_NAME_LENGTH);
-			server->maxClients = atoi(Info_ValueForKey(info, "sv_maxclients"));
-			Q_strncpyz(server->game, Info_ValueForKey(info, "game"), MAX_NAME_LENGTH);
-			server->netType = atoi(Info_ValueForKey(info, "nettype"));
-			server->minPing = atoi(Info_ValueForKey(info, "minping"));
-			server->maxPing = atoi(Info_ValueForKey(info, "maxping"));
-			server->punkbuster = atoi(Info_ValueForKey(info, "punkbuster"));
-			server->g_humanplayers = atoi(Info_ValueForKey(info, "g_humanplayers"));
-			server->g_needpass = atoi(Info_ValueForKey(info, "g_needpass"));
-		}
-		server->ping = ping;
-	}
-}
-
-static void CL_SetServerInfoByAddress(netadr_t from, const char* info, int ping) {
-	int i;
-
-	for(i = 0; i < MAX_OTHER_SERVERS; i++) {
-		if(NET_CompareAdr(from, cls.localServers[i].adr)) {
-			CL_SetServerInfo(&cls.localServers[i], info, ping);
-		}
-	}
-
-	for(i = 0; i < MAX_GLOBAL_SERVERS; i++) {
-		if(NET_CompareAdr(from, cls.globalServers[i].adr)) {
-			CL_SetServerInfo(&cls.globalServers[i], info, ping);
-		}
-	}
-
-	for(i = 0; i < MAX_OTHER_SERVERS; i++) {
-		if(NET_CompareAdr(from, cls.favoriteServers[i].adr)) {
-			CL_SetServerInfo(&cls.favoriteServers[i], info, ping);
-		}
-	}
-}
-
 /*
 ===================
 CL_ServerInfoPacket
 ===================
 */
 void CL_ServerInfoPacket(netadr_t from, msg_t* msg) {
-	int i, type;
-	char info[MAX_INFO_STRING];
+	int i;
 	char* infoString;
-	int prot;
+	int protocol;
 	char* gamename;
 	bool gameMismatch;
 
 	infoString = MSG_ReadString(msg);
-
-	// if this isn't the correct gamename, ignore it
 	gamename = Info_ValueForKey(infoString, "gamename");
-
 #ifdef LEGACY_PROTOCOL
-	// gamename is optional for legacy protocol
 	if(com_legacyprotocol->integer && !*gamename)
 		gameMismatch = false;
 	else
 #endif
 		gameMismatch = !*gamename || strcmp(gamename, com_gamename->string) != 0;
+	if(gameMismatch) return;
 
-	if(gameMismatch) {
-		Com_DPrintf("Game mismatch in info packet: %s\n", infoString);
-		return;
-	}
-
-	// if this isn't the correct protocol version, ignore it
-	prot = atoi(Info_ValueForKey(infoString, "protocol"));
-
-	if(prot != com_protocol->integer
+	protocol = atoi(Info_ValueForKey(infoString, "protocol"));
+	if(protocol != com_protocol->integer
 #ifdef LEGACY_PROTOCOL
-	   && prot != com_legacyprotocol->integer
+	   && protocol != com_legacyprotocol->integer
 #endif
-	) {
-		Com_DPrintf("Different protocol info packet: %s\n", infoString);
-		return;
-	}
+	) return;
 
-	// iterate servers waiting for ping response
-	for(i = 0; i < MAX_PINGREQUESTS; i++) {
+	for(i = 0; i < MAX_PINGREQUESTS; ++i) {
 		if(cl_pinglist[i].adr.port && !cl_pinglist[i].time && NET_CompareAdr(from, cl_pinglist[i].adr)) {
-			// calc ping time
 			cl_pinglist[i].time = Sys_Milliseconds() - cl_pinglist[i].start;
-			Com_DPrintf("ping time %dms from %s\n", cl_pinglist[i].time, NET_AdrToString(from));
-
-			// save of info
 			Q_strncpyz(cl_pinglist[i].info, infoString, sizeof(cl_pinglist[i].info));
-
-			// tack on the net type
-			// NOTE: make sure these types are in sync with the netnames strings in the UI
-			switch(from.type) {
-				case NA_BROADCAST:
-				case NA_IP: type = 1; break;
-				case NA_IP6: type = 2; break;
-				default: type = 0; break;
-			}
-			Info_SetValueForKey(cl_pinglist[i].info, "nettype", va("%d", type));
-			CL_SetServerInfoByAddress(from, infoString, cl_pinglist[i].time);
-
+			Com_Printf("%s: %d ms\n", NET_AdrToStringwPort(from), cl_pinglist[i].time);
 			return;
 		}
-	}
-
-	// if not just sent a local broadcast or pinging local servers
-	if(cls.pingUpdateSource != AS_LOCAL) {
-		return;
-	}
-
-	for(i = 0; i < MAX_OTHER_SERVERS; i++) {
-		// empty slot
-		if(cls.localServers[i].adr.port == 0) {
-			break;
-		}
-
-		// avoid duplicate
-		if(NET_CompareAdr(from, cls.localServers[i].adr)) {
-			return;
-		}
-	}
-
-	if(i == MAX_OTHER_SERVERS) {
-		Com_DPrintf("MAX_OTHER_SERVERS hit, dropping infoResponse\n");
-		return;
-	}
-
-	// add this to the list
-	cls.numlocalservers = i + 1;
-	CL_InitServerInfo(&cls.localServers[i], &from);
-
-	Q_strncpyz(info, MSG_ReadString(msg), MAX_INFO_STRING);
-	if(strlen(info)) {
-		if(info[strlen(info) - 1] != '\n') {
-			Q_strcat(info, sizeof(info), "\n");
-		}
-		Com_Printf("%s: %s", NET_AdrToStringwPort(from), info);
 	}
 }
 
@@ -3870,224 +3547,6 @@ void CL_ServerStatusResponse(netadr_t from, msg_t* msg) {
 
 /*
 ==================
-CL_LocalServers_f
-==================
-*/
-void CL_LocalServers_f(void) {
-	char* message;
-	int i, j;
-	netadr_t to;
-
-	Com_Printf("Scanning for servers on the local network...\n");
-
-	// reset the list, waiting for response
-	cls.numlocalservers = 0;
-	cls.pingUpdateSource = AS_LOCAL;
-
-	for(i = 0; i < MAX_OTHER_SERVERS; i++) {
-		bool b = cls.localServers[i].visible;
-		Com_Memset(&cls.localServers[i], 0, sizeof(cls.localServers[i]));
-		cls.localServers[i].visible = b;
-	}
-	Com_Memset(&to, 0, sizeof(to));
-
-	// The 'xxx' in the message is a challenge that will be echoed back
-	// by the server.  We don't care about that here, but master servers
-	// can use that to prevent spoofed server responses from invalid ip
-	message = "\377\377\377\377getinfo xxx";
-
-	// send each message twice in case one is dropped
-	for(i = 0; i < 2; i++) {
-		// send a broadcast packet on each server port
-		// we support multiple server ports so a single machine
-		// can nicely run multiple servers
-		for(j = 0; j < NUM_SERVER_PORTS; j++) {
-			to.port = BigShort((short)(PORT_SERVER + j));
-
-			to.type = NA_BROADCAST;
-			NET_SendPacket(NS_CLIENT, strlen(message), message, to);
-			to.type = NA_MULTICAST6;
-			NET_SendPacket(NS_CLIENT, strlen(message), message, to);
-		}
-	}
-}
-
-/*
-==================
-CL_GlobalServers_f
-
-Originally master 0 was Internet and master 1 was MPlayer.
-ioquake3 2008; added support for requesting five separate master servers using 0-4.
-ioquake3 2017; made master 0 fetch all master servers and 1-5 request a single master server.
-==================
-*/
-void CL_GlobalServers_f(void) {
-	netadr_t to;
-	int count, i, masterNum;
-	char command[1024], *masteraddress;
-
-	if((count = Cmd_Argc()) < 3 || (masterNum = atoi(Cmd_Argv(1))) < 0 || masterNum > MAX_MASTER_SERVERS) {
-		Com_Printf("usage: globalservers <master# 0-%d> <protocol> [keywords]\n", MAX_MASTER_SERVERS);
-		return;
-	}
-
-	// request from all master servers
-	if(masterNum == 0) {
-		int numAddress = 0;
-
-		for(i = 1; i <= MAX_MASTER_SERVERS; i++) {
-			sprintf(command, "sv_master%d", i);
-			masteraddress = Cvar_VariableString(command);
-
-			if(!*masteraddress) continue;
-
-			numAddress++;
-
-			Com_sprintf(command, sizeof(command), "globalservers %d %s %s\n", i, Cmd_Argv(2), Cmd_ArgsFrom(3));
-			Cbuf_AddText(command);
-		}
-
-		if(!numAddress) {
-			Com_Printf("CL_GlobalServers_f: Error: No master server addresses.\n");
-		}
-		return;
-	}
-
-	sprintf(command, "sv_master%d", masterNum);
-	masteraddress = Cvar_VariableString(command);
-
-	if(!*masteraddress) {
-		Com_Printf("CL_GlobalServers_f: Error: No master server address given.\n");
-		return;
-	}
-
-	// reset the list, waiting for response
-	// -1 is used to distinguish a "no response"
-
-	i = NET_StringToAdr(masteraddress, &to, NA_UNSPEC);
-
-	if(!i) {
-		Com_Printf("CL_GlobalServers_f: Error: could not resolve address of master %s\n", masteraddress);
-		return;
-	} else if(i == 2)
-		to.port = BigShort(PORT_MASTER);
-
-	Com_Printf("Requesting servers from %s (%s)...\n", masteraddress, NET_AdrToStringwPort(to));
-
-	cls.numglobalservers = -1;
-	cls.pingUpdateSource = AS_GLOBAL;
-
-	// Use the extended query for IPv6 masters
-	if(to.type == NA_IP6 || to.type == NA_MULTICAST6) {
-		int v4enabled = Cvar_VariableIntegerValue("net_enabled") & NET_ENABLEV4;
-
-		if(v4enabled) {
-			Com_sprintf(command, sizeof(command), "getserversExt %s %s", com_gamename->string, Cmd_Argv(2));
-		} else {
-			Com_sprintf(command, sizeof(command), "getserversExt %s %s ipv6", com_gamename->string, Cmd_Argv(2));
-		}
-	} else if(!Q_stricmp(com_gamename->string, LEGACY_MASTER_GAMENAME))
-		Com_sprintf(command, sizeof(command), "getservers %s", Cmd_Argv(2));
-	else
-		Com_sprintf(command, sizeof(command), "getservers %s %s", com_gamename->string, Cmd_Argv(2));
-
-	for(i = 3; i < count; i++) {
-		Q_strcat(command, sizeof(command), " ");
-		Q_strcat(command, sizeof(command), Cmd_Argv(i));
-	}
-
-	NET_OutOfBandPrint(NS_SERVER, to, "%s", command);
-}
-
-/*
-==================
-CL_GetPing
-==================
-*/
-void CL_GetPing(int n, char* buf, int buflen, int* pingtime) {
-	const char* str;
-	int time;
-	int maxPing;
-
-	if(n < 0 || n >= MAX_PINGREQUESTS || !cl_pinglist[n].adr.port) {
-		// empty or invalid slot
-		buf[0] = '\0';
-		*pingtime = 0;
-		return;
-	}
-
-	str = NET_AdrToStringwPort(cl_pinglist[n].adr);
-	Q_strncpyz(buf, str, buflen);
-
-	time = cl_pinglist[n].time;
-	if(!time) {
-		// check for timeout
-		time = Sys_Milliseconds() - cl_pinglist[n].start;
-		maxPing = Cvar_VariableIntegerValue("cl_maxPing");
-		if(maxPing < 100) {
-			maxPing = 100;
-		}
-		if(time < maxPing) {
-			// not timed out yet
-			time = 0;
-		}
-	}
-
-	CL_SetServerInfoByAddress(cl_pinglist[n].adr, cl_pinglist[n].info, cl_pinglist[n].time);
-
-	*pingtime = time;
-}
-
-/*
-==================
-CL_GetPingInfo
-==================
-*/
-void CL_GetPingInfo(int n, char* buf, int buflen) {
-	if(n < 0 || n >= MAX_PINGREQUESTS || !cl_pinglist[n].adr.port) {
-		// empty or invalid slot
-		if(buflen) buf[0] = '\0';
-		return;
-	}
-
-	Q_strncpyz(buf, cl_pinglist[n].info, buflen);
-}
-
-/*
-==================
-CL_ClearPing
-==================
-*/
-void CL_ClearPing(int n) {
-	if(n < 0 || n >= MAX_PINGREQUESTS) return;
-
-	cl_pinglist[n].adr.port = 0;
-}
-
-/*
-==================
-CL_GetPingQueueCount
-==================
-*/
-int CL_GetPingQueueCount(void) {
-	int i;
-	int count;
-	ping_t* pingptr;
-
-	count = 0;
-	pingptr = cl_pinglist;
-
-	for(i = 0; i < MAX_PINGREQUESTS; i++, pingptr++) {
-		if(pingptr->adr.port) {
-			count++;
-		}
-	}
-
-	return (count);
-}
-
-/*
-==================
 CL_GetFreePing
 ==================
 */
@@ -4178,112 +3637,8 @@ void CL_Ping_f(void) {
 	pingptr->start = Sys_Milliseconds();
 	pingptr->time = 0;
 
-	CL_SetServerInfoByAddress(pingptr->adr, NULL, 0);
 
 	NET_OutOfBandPrint(NS_CLIENT, to, "getinfo xxx");
-}
-
-/*
-==================
-CL_UpdateVisiblePings_f
-==================
-*/
-bool CL_UpdateVisiblePings_f(int source) {
-	int slots, i;
-	char buff[MAX_STRING_CHARS];
-	int pingTime;
-	int max;
-	bool status = false;
-
-	if(source < 0 || source > AS_FAVORITES) {
-		return false;
-	}
-
-	cls.pingUpdateSource = source;
-
-	slots = CL_GetPingQueueCount();
-	if(slots < MAX_PINGREQUESTS) {
-		serverInfo_t* server = NULL;
-
-		switch(source) {
-			case AS_LOCAL:
-				server = &cls.localServers[0];
-				max = cls.numlocalservers;
-				break;
-			case AS_GLOBAL:
-				server = &cls.globalServers[0];
-				max = cls.numglobalservers;
-				break;
-			case AS_FAVORITES:
-				server = &cls.favoriteServers[0];
-				max = cls.numfavoriteservers;
-				break;
-			default: return false;
-		}
-		for(i = 0; i < max; i++) {
-			if(server[i].visible) {
-				if(server[i].ping == -1) {
-					int j;
-
-					if(slots >= MAX_PINGREQUESTS) {
-						break;
-					}
-					for(j = 0; j < MAX_PINGREQUESTS; j++) {
-						if(!cl_pinglist[j].adr.port) {
-							continue;
-						}
-						if(NET_CompareAdr(cl_pinglist[j].adr, server[i].adr)) {
-							// already on the list
-							break;
-						}
-					}
-					if(j >= MAX_PINGREQUESTS) {
-						status = true;
-						for(j = 0; j < MAX_PINGREQUESTS; j++) {
-							if(!cl_pinglist[j].adr.port) {
-								break;
-							}
-						}
-						memcpy(&cl_pinglist[j].adr, &server[i].adr, sizeof(netadr_t));
-						cl_pinglist[j].start = Sys_Milliseconds();
-						cl_pinglist[j].time = 0;
-						NET_OutOfBandPrint(NS_CLIENT, cl_pinglist[j].adr, "getinfo xxx");
-						slots++;
-					}
-				}
-				// if the server has a ping higher than cl_maxPing or
-				// the ping packet got lost
-				else if(server[i].ping == 0) {
-					// if we are updating global servers
-					if(source == AS_GLOBAL) {
-						//
-						if(cls.numGlobalServerAddresses > 0) {
-							// overwrite this server with one from the additional global servers
-							cls.numGlobalServerAddresses--;
-							CL_InitServerInfo(&server[i], &cls.globalServerAddresses[cls.numGlobalServerAddresses]);
-							// NOTE: the server[i].visible flag stays untouched
-						}
-					}
-				}
-			}
-		}
-	}
-
-	if(slots) {
-		status = true;
-	}
-	for(i = 0; i < MAX_PINGREQUESTS; i++) {
-		if(!cl_pinglist[i].adr.port) {
-			continue;
-		}
-		CL_GetPing(i, buff, MAX_STRING_CHARS, &pingTime);
-		if(pingTime != 0) {
-			CL_ClearPing(i);
-			status = true;
-		}
-	}
-
-	return status;
 }
 
 /*

@@ -320,7 +320,6 @@ void CL_ParseSnapshot(msg_t* msg) {
 
 //=====================================================================
 
-int cl_connectedToPureServer;
 int cl_connectedToCheatServer;
 
 /*
@@ -334,10 +333,10 @@ gamestate, and possibly during gameplay.
 */
 void CL_SystemInfoChanged(void) {
 	char* systemInfo;
-	const char *s, *t;
+	const char* s;
+	const char* t;
 	char key[BIG_INFO_KEY];
 	char value[BIG_INFO_VALUE];
-	bool gameSet;
 
 	systemInfo = cl.gameState.stringData + cl.gameState.stringOffsets[CS_SYSTEMINFO];
 	// NOTE TTimo:
@@ -369,16 +368,12 @@ void CL_SystemInfoChanged(void) {
 		Cvar_SetCheatState();
 	}
 
-	// check pure server string
-	s = Info_ValueForKey(systemInfo, "sv_paks");
-	t = Info_ValueForKey(systemInfo, "sv_pakNames");
-	FS_PureServerSetLoadedPaks(s, t);
-
+	/* Optional server ZIP autodownload manifest; unrelated to pure restrictions. */
 	s = Info_ValueForKey(systemInfo, "sv_referencedPaks");
 	t = Info_ValueForKey(systemInfo, "sv_referencedPakNames");
-	FS_PureServerSetReferencedPaks(s, t);
+	FS_SetServerReferencedPaks(s, t);
 
-	gameSet = false;
+
 	// scan through all the variables in the systeminfo and locally set cvars to match
 	s = systemInfo;
 	while(s) {
@@ -389,15 +384,6 @@ void CL_SystemInfoChanged(void) {
 			break;
 		}
 
-		// ehw!
-		if(!Q_stricmp(key, "fs_game")) {
-			if(FS_InvalidGameDir(value)) {
-				Com_Printf(S_COLOR_YELLOW "WARNING: Server sent invalid fs_game value %s\n", value);
-				continue;
-			}
-
-			gameSet = true;
-		}
 
 		if((cvar_flags = Cvar_Flags(key)) == CVAR_NONEXISTENT)
 			Cvar_Get(key, value, CVAR_SERVER_CREATED | CVAR_ROM);
@@ -411,11 +397,6 @@ void CL_SystemInfoChanged(void) {
 			Cvar_SetSafe(key, value);
 		}
 	}
-	// if game folder should not be set and it is set at the client side
-	if(!gameSet && *Cvar_VariableString("fs_game")) {
-		Cvar_Set("fs_game", "");
-	}
-	cl_connectedToPureServer = Cvar_VariableValue("sv_pure");
 }
 
 /*
@@ -444,7 +425,6 @@ void CL_ParseGamestate(msg_t* msg) {
 	entityState_t nullstate;
 	int cmd;
 	char* s;
-	char oldGame[MAX_QPATH];
 
 	Con_Close();
 
@@ -497,11 +477,7 @@ void CL_ParseGamestate(msg_t* msg) {
 	}
 
 	clc.clientNum = MSG_ReadLong(msg);
-	// read the checksum feed
-	clc.checksumFeed = MSG_ReadLong(msg);
 
-	// save old gamedir
-	Cvar_VariableStringBuffer("fs_game", oldGame, sizeof(oldGame));
 
 	// parse useful values out of CS_SERVERINFO
 	CL_ParseServerInfo();
@@ -512,13 +488,7 @@ void CL_ParseGamestate(msg_t* msg) {
 	// stop recording now so the demo won't have an unnecessary level load at the end.
 	if(cl_autoRecordDemo->integer && clc.demorecording) CL_StopRecord_f();
 
-	// reinitialize the filesystem if the game directory has changed
-	if(!cl_oldGameSet && (Cvar_Flags("fs_game") & CVAR_MODIFIED)) {
-		cl_oldGameSet = true;
-		Q_strncpyz(cl_oldGame, oldGame, sizeof(cl_oldGame));
-	}
 
-	FS_ConditionalRestart(clc.checksumFeed, false);
 
 	// This used to call CL_StartHunkUsers, but now we enter the download state before loading the
 	// cgame

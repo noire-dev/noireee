@@ -153,18 +153,8 @@ void SV_GetChallenge(netadr_t from) {
 			Com_DPrintf("authorize server timed out\n");
 		else {
 			// otherwise send their ip to the authorize server
-			const char* game;
-
 			Com_DPrintf("sending getIpAuthorize for %s\n", NET_AdrToString(from));
-
-			game = Cvar_VariableString("fs_game");
-			if(game[0] == 0) {
-				game = BASEGAME;
-			}
-
-			// the 0 is for backwards compatibility with obsolete sv_allowanonymous flags
-			// getIpAuthorize <challenge> <IP> <game> 0 <auth-flag>
-			NET_OutOfBandPrint(NS_SERVER, svs.authorizeAddress, "getIpAuthorize %i %i.%i.%i.%i %s 0 %s", challenge->challenge, from.ip[0], from.ip[1], from.ip[2], from.ip[3], game, sv_strictAuth->string);
+			NET_OutOfBandPrint(NS_SERVER, svs.authorizeAddress, "getIpAuthorize %i %i.%i.%i.%i game 0 %s", challenge->challenge, from.ip[0], from.ip[1], from.ip[2], from.ip[3], sv_strictAuth->string);
 
 			return;
 		}
@@ -298,8 +288,8 @@ void SV_DirectConnect(netadr_t from) {
 	int challenge;
 	char* password;
 	int startIndex;
-	intptr_t denied;
 	int count;
+	intptr_t denied;
 	char* ip;
 #ifdef LEGACY_PROTOCOL
 	bool compat = false;
@@ -542,17 +532,6 @@ gotnewcl:
 	// gamestate message was not just sent, forcing a retransmit
 	newcl->gamestateMessageNum = -1;
 
-	// if this was the first client on the server, or the last client
-	// the server can hold, send a heartbeat to the master.
-	count = 0;
-	for(i = 0, cl = svs.clients; i < sv_maxclients->integer; i++, cl++) {
-		if(svs.clients[i].state >= CS_CONNECTED) {
-			count++;
-		}
-	}
-	if(count == 1 || count == sv_maxclients->integer) {
-		SV_Heartbeat_f();
-	}
 }
 
 /*
@@ -645,18 +624,6 @@ void SV_DropClient(client_t* drop, const char* reason) {
 	// nuke user info
 	SV_SetUserinfo(drop - svs.clients, "");
 
-	// if this was the last client on the server, send a heartbeat
-	// to the master so it is known the server is empty
-	// send a heartbeat now so the master will get up to date info
-	// if there is already a slot for this ip, reuse it
-	for(i = 0; i < sv_maxclients->integer; i++) {
-		if(svs.clients[i].state >= CS_CONNECTED) {
-			break;
-		}
-	}
-	if(i == sv_maxclients->integer) {
-		SV_Heartbeat_f();
-	}
 }
 
 /*
@@ -679,8 +646,6 @@ static void SV_SendClientGameState(client_t* client) {
 	Com_DPrintf("SV_SendClientGameState() for %s\n", client->name);
 	Com_DPrintf("Going from CS_CONNECTED to CS_PRIMED for %s\n", client->name);
 	client->state = CS_PRIMED;
-	client->pureAuthentic = 0;
-	client->gotCP = false;
 
 	// when we receive the first packet from the client, we will
 	// notice that it is from a different serverid and that the
@@ -727,8 +692,6 @@ static void SV_SendClientGameState(client_t* client) {
 
 	MSG_WriteLong(&msg, client - svs.clients);
 
-	// write the checksum feed
-	MSG_WriteLong(&msg, sv.checksumFeed);
 
 	// deliver this to the client
 	SV_SendMessageToClient(&msg, client);
@@ -894,9 +857,6 @@ int SV_WriteDownloadToClient(client_t* cl, msg_t* msg) {
 
 	if(!cl->download) {
 		bool idPack = false;
-#ifndef STANDALONE
-		bool missionPack = false;
-#endif
 
 		// Chop off filename extension.
 		Com_sprintf(pakbuf, sizeof(pakbuf), "%s", cl->downloadName);
@@ -905,8 +865,8 @@ int SV_WriteDownloadToClient(client_t* cl, msg_t* msg) {
 		if(pakptr) {
 			*pakptr = '\0';
 
-			// Check for pk3 filename extension
-			if(!Q_stricmp(pakptr + 1, "pk3")) {
+			// Check for ZIP filename extension
+			if(!Q_stricmp(pakptr + 1, "zip")) {
 				const char* referencedPaks = FS_ReferencedPakNames();
 
 				// Check whether the file appears in the list of referenced
@@ -920,11 +880,7 @@ int SV_WriteDownloadToClient(client_t* cl, msg_t* msg) {
 
 						// now that we know the file is referenced,
 						// check whether it's legal to download it.
-#ifndef STANDALONE
-						missionPack = FS_idPak(pakbuf, BASETA, NUM_TA_PAKS);
-						idPack = missionPack;
-#endif
-						idPack = idPack || FS_idPak(pakbuf, BASEGAME, NUM_ID_PAKS);
+						idPack = FS_idPak(pakbuf, "game", NUM_ID_PAKS);
 
 						break;
 					}
@@ -941,40 +897,16 @@ int SV_WriteDownloadToClient(client_t* cl, msg_t* msg) {
 				Com_Printf("clientDownload: %d : \"%s\" is not referenced and cannot be downloaded.\n", (int)(cl - svs.clients), cl->downloadName);
 				Com_sprintf(errorMessage, sizeof(errorMessage), "File \"%s\" is not referenced and cannot be downloaded.", cl->downloadName);
 			} else if(idPack) {
-				Com_Printf("clientDownload: %d : \"%s\" cannot download id pk3 files\n", (int)(cl - svs.clients), cl->downloadName);
-#ifndef STANDALONE
-				if(missionPack) {
-					Com_sprintf(errorMessage,
-					            sizeof(errorMessage),
-					            "Cannot autodownload Team Arena file \"%s\"\n"
-					            "The Team Arena mission pack can be found in your local game store.",
-					            cl->downloadName);
-				} else
-#endif
+				Com_Printf("clientDownload: %d : \"%s\" cannot download protected game ZIP files\n", (int)(cl - svs.clients), cl->downloadName);
 				{
-					Com_sprintf(errorMessage, sizeof(errorMessage), "Cannot autodownload id pk3 file \"%s\"", cl->downloadName);
+					Com_sprintf(errorMessage, sizeof(errorMessage), "Cannot autodownload protected game ZIP file \"%s\"", cl->downloadName);
 				}
 			} else if(!(sv_allowDownload->integer & DLF_ENABLE) || (sv_allowDownload->integer & DLF_NO_UDP)) {
 				Com_Printf("clientDownload: %d : \"%s\" download disabled\n", (int)(cl - svs.clients), cl->downloadName);
-				if(sv_pure->integer) {
-					Com_sprintf(errorMessage,
-					            sizeof(errorMessage),
-					            "Could not download \"%s\" because autodownloading is disabled on the server.\n\n"
-					            "You will need to get this file elsewhere before you "
-					            "can connect to this pure server.\n",
-					            cl->downloadName);
-				} else {
-					Com_sprintf(errorMessage,
-					            sizeof(errorMessage),
-					            "Could not download \"%s\" because autodownloading is disabled on the server.\n\n"
-					            "The server you are connecting to is not a pure server, "
-					            "set autodownload to No in your settings and you might be "
-					            "able to join the game anyway.\n",
-					            cl->downloadName);
-				}
+				Com_sprintf(errorMessage, sizeof(errorMessage), "Could not download \"%s\" because autodownloading is disabled on the server.", cl->downloadName);
 			} else {
 				// NOTE TTimo this is NOT supposed to happen unless bug in our filesystem scheme?
-				//   if the pk3 is referenced, it must have been found somewhere in the filesystem
+				//   if the ZIP is referenced, it must have been found somewhere in the filesystem
 				Com_Printf("clientDownload: %d : \"%s\" file not found on server\n", (int)(cl - svs.clients), cl->downloadName);
 				Com_sprintf(errorMessage, sizeof(errorMessage), "File \"%s\" not found on server for autodownloading.\n", cl->downloadName);
 			}
@@ -1135,37 +1067,6 @@ static void SV_Disconnect_f(client_t* cl) { SV_DropClient(cl, "disconnected"); }
 
 /*
 =================
-SV_VerifyPaks_f
-
-If we are pure, disconnect the client if they do no meet the following conditions:
-
-1. the first two checksums match our view of cgame and ui
-2. there are no any additional checksums that we do not have
-
-This routine would be a bit simpler with a goto but i abstained
-
-=================
-*/
-static void SV_VerifyPaks_f(client_t* cl) {
-	int nChkSum1, nChkSum2, nClientPaks, nServerPaks, i, j, nCurArg;
-	int nClientChkSum[1024];
-	int nServerChkSum[1024];
-	const char *pPaks, *pArg;
-	bool bGood = true;
-}
-
-/*
-=================
-SV_ResetPureClient_f
-=================
-*/
-static void SV_ResetPureClient_f(client_t* cl) {
-	cl->pureAuthentic = 0;
-	cl->gotCP = false;
-}
-
-/*
-=================
 SV_UserinfoChanged
 
 Pull specific info from a newly changed userinfo string
@@ -1322,8 +1223,6 @@ typedef struct {
 
 static ucmd_t ucmds[] = {{"userinfo", SV_UpdateUserinfo_f},
                          {"disconnect", SV_Disconnect_f},
-                         {"cp", SV_VerifyPaks_f},
-                         {"vdr", SV_ResetPureClient_f},
                          {"download", SV_BeginDownload_f},
                          {"nextdl", SV_NextDownload_f},
                          {"stopdl", SV_StopDownload_f},
@@ -1474,10 +1373,8 @@ static void SV_UserMove(client_t* cl, msg_t* msg, bool delta) {
 		return;
 	}
 
-	// use the checksum feed in the key
-	key = sv.checksumFeed;
-	// also use the message acknowledge
-	key ^= cl->messageAcknowledge;
+	// Use the message acknowledge and last acknowledged server command as the key.
+	key = cl->messageAcknowledge;
 	// also use the last acknowledged server command in the key
 	key ^= MSG_HashKey(cl->reliableCommands[cl->reliableAcknowledge & (MAX_RELIABLE_COMMANDS - 1)], 32);
 
@@ -1492,31 +1389,13 @@ static void SV_UserMove(client_t* cl, msg_t* msg, bool delta) {
 	// save time for ping calculation
 	cl->frames[cl->messageAcknowledge & PACKET_MASK].messageAcked = svs.time;
 
-	// TTimo
-	// catch the no-cp-yet situation before SV_ClientEnterWorld
-	// if CS_ACTIVE, then it's time to trigger a new gamestate emission
-	// if not, then we are getting remaining parasite usermove commands, which we should ignore
-	if(sv_pure->integer != 0 && cl->pureAuthentic == 0 && !cl->gotCP) {
-		if(cl->state == CS_ACTIVE) {
-			// we didn't get a cp yet, don't assume anything and just send the gamestate all over again
-			Com_DPrintf("%s: didn't get cp command, resending gamestate\n", cl->name);
-			SV_SendClientGameState(cl);
-		}
-		return;
-	}
-
-	// if this is the first usercmd we have received
+	// If this is the first usercmd we have received
 	// this gamestate, put the client into the world
 	if(cl->state == CS_PRIMED) {
 		SV_ClientEnterWorld(cl, &cmds[0]);
 		// the moves can be processed normaly
 	}
 
-	// a bad cp command was sent, drop the client
-	if(sv_pure->integer != 0 && cl->pureAuthentic == 0) {
-		SV_DropClient(cl, "Cannot validate pure client!");
-		return;
-	}
 
 	if(cl->state != CS_ACTIVE) {
 		cl->deltaMessage = -1;

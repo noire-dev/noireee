@@ -240,7 +240,7 @@ PROTOCOL
 ==============================================================
 */
 
-#define PROTOCOL_VERSION 71
+#define PROTOCOL_VERSION 72
 #define PROTOCOL_LEGACY_VERSION 68
 // 1.31 - 67
 
@@ -252,9 +252,6 @@ extern int demo_protocols[];
 #define UPDATE_SERVER_NAME "update.quake3arena.com"
 #endif
 // override on command line, config files etc.
-#ifndef MASTER_SERVER_NAME
-#define MASTER_SERVER_NAME "master.quake3arena.com"
-#endif
 
 #ifndef STANDALONE
 #ifndef AUTHORIZE_SERVER_NAME
@@ -265,7 +262,6 @@ extern int demo_protocols[];
 #endif
 #endif
 
-#define PORT_MASTER 27950
 #define PORT_UPDATE 27951
 #define PORT_SERVER 27960
 #define NUM_SERVER_PORTS \
@@ -478,6 +474,7 @@ void Cvar_Update(vmCvar_t* vmCvar);
 // updates an interpreted modules' version of a cvar
 
 void Cvar_Set(const char* var_name, const char* value);
+cvar_t* Cvar_Unset(cvar_t* cv);
 // will create the variable with no flags if it doesn't exist
 
 cvar_t* Cvar_Set2(const char* var_name, const char* value, bool force);
@@ -560,9 +557,8 @@ issues.
 #define FS_GENERAL_REF 0x01
 #define FS_UI_REF 0x02
 #define FS_CGAME_REF 0x04
-// number of id paks that will never be autodownloaded from baseq3/missionpack
+// number of protected base-game ZIP archives that will never be autodownloaded
 #define NUM_ID_PAKS 9
-#define NUM_TA_PAKS 4
 
 #define MAX_FILE_HANDLES 64
 
@@ -575,11 +571,11 @@ issues.
 bool FS_Initialized(void);
 
 void FS_InitFilesystem(void);
+void FS_LoadAddons(void);
 void FS_Shutdown(bool closemfp);
 
-bool FS_ConditionalRestart(int checksumFeed, bool disconnect);
-void FS_Restart(int checksumFeed);
-// shutdown and restart the filesystem so changes to fs_gamedir can take effect
+void FS_Restart(void);
+// restart the filesystem to rebuild the local game and addon search paths
 
 char** FS_ListFiles(const char* directory, const char* extension, int* numfiles);
 void FS_SortFileList(char** filelist, int numfiles);
@@ -602,9 +598,6 @@ bool FS_CompareZipChecksum(const char* zipfile);
 int FS_LoadStack(void);
 
 int FS_GetFileList(const char* path, const char* extension, char* listbuf, int bufsize);
-int FS_GetModList(char* listbuf, int bufsize);
-
-void FS_GetModDescription(const char* modDir, char* description, int descriptionLen);
 
 fileHandle_t FS_FOpenFileWrite_HomeConfig(const char* filename);
 fileHandle_t FS_FOpenFileWrite_HomeData(const char* filename);
@@ -636,7 +629,7 @@ int FS_Read(void* buffer, int len, fileHandle_t f);
 void FS_FCloseFile(fileHandle_t f);
 // note: you can't just fclose from another DLL, due to MS libc issues
 
-long FS_ReadFileDir(const char* qpath, void* searchPath, bool unpure, void** buffer);
+long FS_ReadFileDir(const char* qpath, void* searchPath, void** buffer);
 long FS_ReadFile(const char* qpath, void** buffer);
 // returns the length of the file
 // a null buffer will just return the file length without loading
@@ -673,38 +666,21 @@ int FS_Seek(fileHandle_t f, long offset, int origin);
 
 bool FS_FilenameCompare(const char* s1, const char* s2);
 
-const char* FS_LoadedPakNames(void);
-const char* FS_LoadedPakChecksums(void);
-const char* FS_LoadedPakPureChecksums(void);
-// Returns a space separated string containing the checksums of all loaded pk3 files.
-// Servers with sv_pure set will get this string and pass it to clients.
-
 const char* FS_ReferencedPakNames(void);
+void FS_SetServerReferencedPaks(const char* pakSums, const char* pakNames);
 const char* FS_ReferencedPakChecksums(void);
-const char* FS_ReferencedPakPureChecksums(void);
-// Returns a space separated string containing the checksums of all loaded
-// AND referenced pk3 files. Servers with sv_pure set will get this string
-// back from clients for pure validation
 
 void FS_ClearPakReferences(int flags);
-// clears referenced booleans on loaded pk3s
-
-void FS_PureServerSetReferencedPaks(const char* pakSums, const char* pakNames);
-void FS_PureServerSetLoadedPaks(const char* pakSums, const char* pakNames);
-// If the string is empty, all data sources will be allowed.
-// If not empty, only pk3 files that match one of the space
-// separated checksums will be checked for files, with the
-// sole exception of .cfg files.
+// Clears ZIP reference tracking before the next level or connection.
 
 bool FS_CheckDirTraversal(const char* checkdir);
-bool FS_InvalidGameDir(const char* gamedir);
 bool FS_idPak(char* pak, char* base, int numPaks);
 bool FS_ComparePaks(char* neededpaks, int len, bool dlstring);
 
 void FS_Remove(const char* osPath);
 void FS_Remove_HomeData(const char* homePath);
 
-void FS_FilenameCompletion(const char* dir, const char* ext, char* filter, bool stripExt, void (*callback)(const char* s), bool allowNonPureFilesOnDisk);
+void FS_FilenameCompletion(const char* dir, const char* ext, char* filter, bool stripExt, void (*callback)(const char* s));
 
 const char* FS_GetCurrentGameDir(void);
 bool FS_Which(const char* filename, void* searchPath);
@@ -728,7 +704,7 @@ typedef struct {
 void Field_Clear(field_t* edit);
 void Field_AutoComplete(field_t* edit);
 void Field_CompleteKeyname(void);
-void Field_CompleteFilename(const char* dir, const char* ext, char* filter, bool stripExt, bool allowNonPureFilesOnDisk);
+void Field_CompleteFilename(const char* dir, const char* ext, char* filter, bool stripExt);
 void Field_CompleteCommand(char* cmd, bool doCommands, bool doCvars);
 void Field_CompletePlayerName(const char** names, int count);
 
@@ -781,7 +757,6 @@ void QDECL Com_Printf(const char* fmt, ...) Q_PRINTF_FUNC(1, 2);
 void QDECL Com_DPrintf(const char* fmt, ...) Q_PRINTF_FUNC(1, 2);
 void QDECL Com_Error(int code, const char* fmt, ...) Q_NO_RETURN Q_PRINTF_FUNC(2, 3);
 void Com_Quit_f(void) Q_NO_RETURN;
-void Com_GameRestart(int checksumFeed, bool disconnect);
 
 int Com_Milliseconds(void);  // will be journaled properly
 unsigned Com_BlockChecksum(const void* buffer, int length);
@@ -820,8 +795,6 @@ extern cvar_t* com_maxfpsUnfocused;
 extern cvar_t* com_minimized;
 extern cvar_t* com_maxfpsMinimized;
 extern cvar_t* com_standalone;
-extern cvar_t* com_basegame;
-extern cvar_t* com_homepath;
 
 // both client and server must agree to pause
 extern cvar_t* cl_paused;
@@ -1069,19 +1042,9 @@ FILE* Sys_FOpen(const char* ospath, const char* mode);
 bool Sys_Mkdir(const char* path);
 FILE* Sys_Mkfifo(const char* ospath);
 char* Sys_Cwd(void);
+const char* Sys_GetExecutablePath(const char* argv0);
 void Sys_SetDefaultInstallPath(const char* path);
 char* Sys_DefaultInstallPath(void);
-char* Sys_SteamPath(void);
-char* Sys_GogPath(void);
-char* Sys_MicrosoftStorePath(void);
-
-#ifdef __APPLE__
-char* Sys_DefaultAppPath(void);
-#endif
-
-char* Sys_DefaultHomeConfigPath(void);
-char* Sys_DefaultHomeDataPath(void);
-char* Sys_DefaultHomeStatePath(void);
 const char* Sys_Dirname(char* path);
 const char* Sys_Basename(char* path);
 char* Sys_ConsoleInput(void);

@@ -403,6 +403,8 @@ void SV_SpawnServer(char* server, bool killBots) {
 
 	// clear pak references
 	FS_ClearPakReferences(0);
+	// Rebuild only addon search paths before loading the new map's content.
+	FS_LoadAddons();
 
 	// allocate the snapshot entities on the hunk
 	svs.snapshotEntities = Hunk_Alloc(sizeof(entityState_t) * svs.numSnapshotEntities, h_high);
@@ -435,10 +437,6 @@ void SV_SpawnServer(char* server, bool killBots) {
 	// make sure we are not paused
 	Cvar_Set("cl_paused", "0");
 
-	// get a new checksum feed and restart the file system
-	sv.checksumFeed = (((unsigned int)rand() << 16) ^ (unsigned int)rand()) ^ Com_Milliseconds();
-	FS_Restart(sv.checksumFeed);
-
 	CM_LoadMap(va("maps/%s.bsp", server), false, &checksum);
 
 	// set serverinfo visible name
@@ -449,7 +447,6 @@ void SV_SpawnServer(char* server, bool killBots) {
 	// serverid should be different each time
 	sv.serverId = com_frameTime;
 	sv.restartedServerId = sv.serverId;  // I suppose the init here is just to be safe
-	sv.checksumFeedServerId = sv.serverId;
 	Cvar_Set("sv_serverid", va("%i", sv.serverId));
 
 	// clear physics interaction links
@@ -526,22 +523,7 @@ void SV_SpawnServer(char* server, bool killBots) {
 	sv.time += 100;
 	svs.time += 100;
 
-	if(sv_pure->integer) {
-		// the server sends these to the clients so they will only
-		// load pk3s also loaded at the server
-		p = FS_LoadedPakChecksums();
-		Cvar_Set("sv_paks", p);
-		if(strlen(p) == 0) {
-			Com_Printf("WARNING: sv_pure set but no PK3 files loaded\n");
-		}
-		p = FS_LoadedPakNames();
-		Cvar_Set("sv_pakNames", p);
-	} else {
-		Cvar_Set("sv_paks", "");
-		Cvar_Set("sv_pakNames", "");
-	}
-	// the server sends these to the clients so they can figure
-	// out which pk3s should be auto-downloaded
+	// Publish references for optional ZIP autodownload.
 	p = FS_ReferencedPakChecksums();
 	Cvar_Set("sv_referencedPaks", p);
 	p = FS_ReferencedPakNames();
@@ -560,10 +542,7 @@ void SV_SpawnServer(char* server, bool killBots) {
 	// to all clients
 	sv.state = SS_GAME;
 
-	// send a heartbeat now so the master will get up to date info
-	SV_Heartbeat_f();
-
-	Hunk_SetMark();
+		Hunk_SetMark();
 
 #ifndef DEDICATED
 	if(com_dedicated->integer) {
@@ -613,14 +592,11 @@ void SV_Init(void) {
 	// systeminfo
 	Cvar_Get("sv_cheats", "1", CVAR_SYSTEMINFO | CVAR_ROM);
 	sv_serverid = Cvar_Get("sv_serverid", "0", CVAR_SYSTEMINFO | CVAR_ROM);
-	sv_pure = Cvar_Get("sv_pure", "0", CVAR_SYSTEMINFO);
 #ifdef USE_VOIP
 	sv_voip = Cvar_Get("sv_voip", "1", CVAR_LATCH);
 	Cvar_CheckRange(sv_voip, 0, 1, true);
 	sv_voipProtocol = Cvar_Get("sv_voipProtocol", sv_voip->integer ? "opus" : "", CVAR_SYSTEMINFO | CVAR_ROM);
 #endif
-	Cvar_Get("sv_paks", "", CVAR_SYSTEMINFO | CVAR_ROM);
-	Cvar_Get("sv_pakNames", "", CVAR_SYSTEMINFO | CVAR_ROM);
 	Cvar_Get("sv_referencedPaks", "", CVAR_SYSTEMINFO | CVAR_ROM);
 	Cvar_Get("sv_referencedPakNames", "", CVAR_SYSTEMINFO | CVAR_ROM);
 
@@ -635,9 +611,6 @@ void SV_Init(void) {
 	sv_allowDownload = Cvar_Get("sv_allowDownload", "0", CVAR_SERVERINFO);
 	Cvar_Get("sv_dlURL", "", CVAR_SERVERINFO | CVAR_ARCHIVE);
 
-	sv_master[0] = Cvar_Get("sv_master1", MASTER_SERVER_NAME, 0);
-	sv_master[1] = Cvar_Get("sv_master2", "directory.ioquake3.org", 0);
-	for(index = 2; index < MAX_MASTER_SERVERS; index++) sv_master[index] = Cvar_Get(va("sv_master%d", index + 1), "", CVAR_ARCHIVE);
 
 	sv_reconnectlimit = Cvar_Get("sv_reconnectlimit", "3", 0);
 	sv_showloss = Cvar_Get("sv_showloss", "0", 0);
@@ -712,8 +685,6 @@ void SV_Shutdown(char* finalmsg) {
 		SV_FinalMessage(finalmsg);
 	}
 
-	SV_RemoveOperatorCommands();
-	SV_MasterShutdown();
 	SV_ShutdownGameProgs();
 	SV_PhysicsShutdown();
 

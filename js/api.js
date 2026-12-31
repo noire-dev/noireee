@@ -237,6 +237,7 @@ apiFields.window = {
     "listEntryIsHidden": [apiField += 1, true], // [listID, itemIndex], boolean
     "listEntrySelected": [apiField += 1, true], // [listID, itemIndex], boolean
     "listSelectedItem": apiField += 1, // [listID], -1 if no selection
+    "listEntryColorText": apiField += 1, // [listID, itemIndex], -1 uses the list color
 };
 
 apiField = -1;
@@ -260,6 +261,7 @@ apiFields.element = {
     "selectColor": apiField += 1, // -1 disables selection color; 0 is color.empty.
     "hoverTextColor": apiField += 1, // -1 keeps colorText; 0 is color.empty.
     "selectTextColor": apiField += 1, // -1 keeps colorText; 0 is color.empty.
+    "selectedAccentColor": apiField += 1,
     "baseScale": apiField += 1,
     "scale": apiField += 1,
     "colorText": apiField += 1,

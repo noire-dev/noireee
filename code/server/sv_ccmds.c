@@ -604,7 +604,7 @@ static void SV_RehashBans_f(void) {
 
 	if(!sv_banFile->string || !*sv_banFile->string) return;
 
-	Com_sprintf(filepath, sizeof(filepath), "%s/%s", FS_GetCurrentGameDir(), sv_banFile->string);
+	Q_strncpyz(filepath, sv_banFile->string, sizeof(filepath));
 
 	if((filelen = FS_BaseDir_FOpenFileRead(filepath, &readfrom)) >= 0) {
 		if(filelen < 2) {
@@ -670,7 +670,7 @@ static void SV_WriteBans(void) {
 
 	if(!sv_banFile->string || !*sv_banFile->string) return;
 
-	Com_sprintf(filepath, sizeof(filepath), "%s/%s", FS_GetCurrentGameDir(), sv_banFile->string);
+	Q_strncpyz(filepath, sv_banFile->string, sizeof(filepath));
 
 	if((writeto = FS_BaseDir_FOpenFileWrite_HomeState(filepath))) {
 		char writebuf[128];
@@ -1218,15 +1218,6 @@ static void SV_ConSayto_f(void) {
 }
 
 /*
-==================
-SV_Heartbeat_f
-
-Also called by SV_DropClient, SV_DirectConnect, and SV_SpawnServer
-==================
-*/
-void SV_Heartbeat_f(void) { svs.nextHeartbeatTime = -9999999; }
-
-/*
 ===========
 SV_Serverinfo_f
 
@@ -1309,7 +1300,7 @@ SV_CompleteMapName
 */
 static void SV_CompleteMapName(char* args, int argNum) {
 	if(argNum == 2) {
-		Field_CompleteFilename("maps", "bsp", NULL, true, false);
+		Field_CompleteFilename("maps", "bsp", NULL, true);
 	}
 }
 
@@ -1363,7 +1354,6 @@ void SV_AddOperatorCommands(void) {
 	}
 	initialized = true;
 
-	Cmd_AddCommand("heartbeat", SV_Heartbeat_f);
 	Cmd_AddCommand("kick", SV_Kick_f);
 #ifndef STANDALONE
 	if(!com_standalone->integer) {
@@ -1408,28 +1398,3 @@ void SV_AddOperatorCommands(void) {
 	Cmd_AddCommand("flushbans", SV_FlushBans_f);
 }
 
-/*
-==================
-SV_RemoveOperatorCommands
-==================
-*/
-void SV_RemoveOperatorCommands(void) {
-#if 0
-	// removing these won't let the server start again
-	Cmd_RemoveCommand ("heartbeat");
-	Cmd_RemoveCommand ("kick");
-	Cmd_RemoveCommand ("kicknum");
-	Cmd_RemoveCommand ("clientkick");
-	Cmd_RemoveCommand ("kickall");
-	Cmd_RemoveCommand ("kickbots");
-	Cmd_RemoveCommand ("banUser");
-	Cmd_RemoveCommand ("banClient");
-	Cmd_RemoveCommand ("status");
-	Cmd_RemoveCommand ("serverinfo");
-	Cmd_RemoveCommand ("systeminfo");
-	Cmd_RemoveCommand ("dumpuser");
-	Cmd_RemoveCommand ("map_restart");
-	Cmd_RemoveCommand ("sectorlist");
-	Cmd_RemoveCommand ("say");
-#endif
-}

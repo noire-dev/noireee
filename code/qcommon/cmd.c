@@ -783,7 +783,7 @@ Cmd_CompleteCfgName
 */
 void Cmd_CompleteCfgName(char* args, int argNum) {
 	if(argNum == 2) {
-		Field_CompleteFilename("", "cfg", NULL, false, true);
+		Field_CompleteFilename("", "cfg", NULL, false);
 	}
 }
 

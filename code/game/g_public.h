@@ -132,7 +132,7 @@ typedef enum {
 	G_SET_USERINFO,  // ( int num, const char *buffer );
 
 	G_GET_SERVERINFO,  // ( char *buffer, int bufferSize );
-	// the serverinfo info string has all the cvars visible to server browsers
+	// the serverinfo info string contains public server settings for direct queries
 
 	G_SET_BRUSH_MODEL,  // ( gentity_t *ent, const char *name );
 	// sets mins and maxs based on the brushmodel name

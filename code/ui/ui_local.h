@@ -36,8 +36,9 @@
 #define LSTYLE_LIST 2
 #define LSTYLE_LIST_ICON 3
 
-// selectedStyle flag: render the selected list entry with an accent outline.
+// selectedStyle flags for native UI lists.
 #define UI_SELECTED_ACCENT_OUTLINE 1048576
+#define UI_SELECTED_ACCENT_TAB 2097152
 
 #define LIST_ENTRY_DIRECTORY 0
 #define LIST_ENTRY_FILE 1
@@ -79,6 +80,7 @@ typedef struct {
 	int selectColor;      // cgui color index while selected; -1 disables selection color, 0 is color.empty.
 	int hoverTextColor;   // cgui text color while hovered; -1 keeps colorText, 0 is color.empty.
 	int selectTextColor;  // cgui text color while selected; -1 keeps colorText, 0 is color.empty.
+	int selectedAccentColor; // cgui color index for the selected-tab marker; -1 disables it.
 	int selectedStyle;
 	float baseScale, scale;
 	int colorText, colorBackground;
@@ -126,6 +128,7 @@ typedef struct {
 	bool previewPrepared;  // preview registration has already been attempted
 	bool isHidden;
 	bool selected;
+	int colorText; // Optional per-entry text color; -1 uses the list element color.
 } listEntry_s;
 
 typedef struct {
@@ -238,17 +241,11 @@ void trap_Key_SetCatcher(int catcher);
 void trap_GetClipboardData(char* buf, int bufsize);
 void trap_GetClientState(uiClientState_t* state);
 int trap_GetConfigString(int index, char* buff, int buffsize);
-int trap_LAN_GetServerCount(int source);
-void trap_LAN_GetServerAddressString(int source, int n, char* buf, int buflen);
-void trap_LAN_GetServerInfo(int source, int n, char* buf, int buflen);
-int trap_LAN_GetPingQueueCount(void);
-int trap_LAN_ServerStatus(const char* serverAddress, char* serverStatus, int maxLen);
-void trap_LAN_ClearPing(int n);
-void trap_LAN_GetPing(int n, char* buf, int buflen, int* pingtime);
-void trap_LAN_GetPingInfo(int n, char* buf, int buflen);
 int trap_MemoryRemaining(void);
 void trap_GetCDKey(char* buf, int buflen);
 void trap_SetCDKey(char* buf);
 bool trap_VerifyCDKey(const char* key, const char* chksum);
 void trap_SetPbClStatus(int status);
 #endif
+
+

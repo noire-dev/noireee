@@ -968,12 +968,9 @@ int BotInitLibrary(void) {
 	trap_Cvar_VariableStringBuffer("bot_reloadcharacters", buf, sizeof(buf));
 	if(!strlen(buf)) strcpy(buf, "0");
 	trap_BotLibVarSet("bot_reloadcharacters", buf);
-	// base directory
-	trap_Cvar_VariableStringBuffer("fs_basepath", buf, sizeof(buf));
-	if(strlen(buf)) trap_BotLibVarSet("basedir", buf);
-	// game directory
-	trap_Cvar_VariableStringBuffer("fs_game", buf, sizeof(buf));
-	if(strlen(buf)) trap_BotLibVarSet("gamedir", buf);
+	// Noire has one fixed install root and one game directory.
+	trap_BotLibVarSet("basedir", ".");
+	trap_BotLibVarSet("gamedir", "game");
 	// setup the bot library
 	return trap_BotLibSetup();
 }

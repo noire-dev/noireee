@@ -31,20 +31,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define BASEGAME "game"
 #define CLIENT_WINDOW_TITLE "Noire's Mod"
 #define CLIENT_WINDOW_MIN_TITLE "nmod"
-#define HOMEPATH_NAME_UNIX_LEGACY ".noiremod"
-#define HOMEPATH_NAME "noiremod"
-#define GAMENAME_FOR_MASTER "noiremod"  // must NOT contain whitespace
 #define CINEMATICS_LOGO "noiremodlogo.roq"
 #define CINEMATICS_INTRO "intro.roq"
-#define CONFIG_PREFIX "noiremod"
+#define CONFIG_PREFIX "q3config"
 #else
 #define PRODUCT_NAME "ioq3"
-#define BASEGAME "baseq3"
+#define BASEGAME "game"
 #define CLIENT_WINDOW_TITLE "ioquake3"
 #define CLIENT_WINDOW_MIN_TITLE "ioq3"
-#define HOMEPATH_NAME_UNIX_LEGACY ".q3a"
-#define HOMEPATH_NAME "Quake3"
-#define GAMENAME_FOR_MASTER "Quake3Arena"
 #define CINEMATICS_LOGO "idlogo.RoQ"
 #define CINEMATICS_INTRO "intro.RoQ"
 #define LEGACY_PROTOCOL
@@ -52,15 +46,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define CONFIG_PREFIX "q3config"
 #endif
 
-// Heartbeat for dpmaster protocol. You shouldn't change this unless you know what you're doing
-#define HEARTBEAT_FOR_MASTER "DarkPlaces"
-
-// When com_gamename is LEGACY_MASTER_GAMENAME, use quake3 master protocol.
-// You shouldn't change this unless you know what you're doing
-#define LEGACY_MASTER_GAMENAME "Quake3Arena"
-#define LEGACY_HEARTBEAT_FOR_MASTER "QuakeArena-1"
-
-#define BASETA "missionpack"
 
 #ifndef PRODUCT_VERSION
 #define PRODUCT_VERSION "0.1b"
@@ -73,7 +58,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define Q3_VERSION PRODUCT_NAME " " PRODUCT_VERSION
 
 #define MAX_TEAMNAME 32
-#define MAX_MASTER_SERVERS 5  // number of supported master servers
 
 #define DEMOEXT "dm_"  // standard demo extension
 
@@ -1363,13 +1347,6 @@ typedef struct qtime_s {
 	int tm_isdst; /* daylight savings time flag */
 } qtime_t;
 
-// server browser sources
-// TTimo: AS_MPLAYER is no longer used
-#define AS_LOCAL 0
-#define AS_MPLAYER 1
-#define AS_GLOBAL 2
-#define AS_FAVORITES 3
-
 // cinematic states
 typedef enum {
 	FMV_IDLE,
@@ -1389,8 +1366,6 @@ typedef enum _flag_status {
 	FLAG_DROPPED
 } flagStatus_t;
 
-#define MAX_GLOBAL_SERVERS 4096
-#define MAX_OTHER_SERVERS 128
 #define MAX_PINGREQUESTS 32
 #define MAX_SERVERSTATUSREQUESTS 16
 

@@ -38,24 +38,6 @@ void trap_Key_SetCatcher(int catcher) { syscall(UI_KEY_SETCATCHER, catcher); }
 void trap_GetClipboardData(char* buf, int bufsize) { syscall(UI_GETCLIPBOARDDATA, buf, bufsize); }
 void trap_GetClientState(uiClientState_t* state) { syscall(UI_GETCLIENTSTATE, state); }
 int trap_GetConfigString(int index, char* buff, int buffsize) { return syscall(UI_GETCONFIGSTRING, index, buff, buffsize); }
-int trap_LAN_GetServerCount(int source) { return syscall(UI_LAN_GETSERVERCOUNT, source); }
-void trap_LAN_GetServerAddressString(int source, int n, char* buf, int buflen) { syscall(UI_LAN_GETSERVERADDRESSSTRING, source, n, buf, buflen); }
-void trap_LAN_GetServerInfo(int source, int n, char* buf, int buflen) { syscall(UI_LAN_GETSERVERINFO, source, n, buf, buflen); }
-int trap_LAN_GetServerPing(int source, int n) { return syscall(UI_LAN_GETSERVERPING, source, n); }
-int trap_LAN_GetPingQueueCount(void) { return syscall(UI_LAN_GETPINGQUEUECOUNT); }
-int trap_LAN_ServerStatus(const char* serverAddress, char* serverStatus, int maxLen) { return syscall(UI_LAN_SERVERSTATUS, serverAddress, serverStatus, maxLen); }
-void trap_LAN_SaveCachedServers(void) { syscall(UI_LAN_SAVECACHEDSERVERS); }
-void trap_LAN_LoadCachedServers(void) { syscall(UI_LAN_LOADCACHEDSERVERS); }
-void trap_LAN_ResetPings(int n) { syscall(UI_LAN_RESETPINGS, n); }
-void trap_LAN_ClearPing(int n) { syscall(UI_LAN_CLEARPING, n); }
-void trap_LAN_GetPing(int n, char* buf, int buflen, int* pingtime) { syscall(UI_LAN_GETPING, n, buf, buflen, pingtime); }
-void trap_LAN_GetPingInfo(int n, char* buf, int buflen) { syscall(UI_LAN_GETPINGINFO, n, buf, buflen); }
-void trap_LAN_MarkServerVisible(int source, int n, bool visible) { syscall(UI_LAN_MARKSERVERVISIBLE, source, n, visible); }
-int trap_LAN_ServerIsVisible(int source, int n) { return syscall(UI_LAN_SERVERISVISIBLE, source, n); }
-bool trap_LAN_UpdateVisiblePings(int source) { return syscall(UI_LAN_UPDATEVISIBLEPINGS, source); }
-int trap_LAN_AddServer(int source, const char* name, const char* addr) { return syscall(UI_LAN_ADDSERVER, source, name, addr); }
-void trap_LAN_RemoveServer(int source, const char* addr) { syscall(UI_LAN_REMOVESERVER, source, addr); }
-int trap_LAN_CompareServers(int source, int sortKey, int sortDir, int s1, int s2) { return syscall(UI_LAN_COMPARESERVERS, source, sortKey, sortDir, s1, s2); }
 int trap_MemoryRemaining(void) { return syscall(UI_MEMORY_REMAINING); }
 void trap_GetCDKey(char* buf, int buflen) { syscall(UI_GET_CDKEY, buf, buflen); }
 void trap_SetCDKey(char* buf) { syscall(UI_SET_CDKEY, buf); }
@@ -71,3 +53,5 @@ void trap_SetPbClStatus(int status) { syscall(UI_SET_PBCLSTATUS, status); }
 
 #include "../qcommon/vm_sharedsyscalls.inc"
 #include "../qcommon/vm_sharedsyscalls_client.inc"
+
+

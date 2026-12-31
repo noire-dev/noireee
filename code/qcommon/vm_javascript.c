@@ -687,6 +687,7 @@ static void API_Window(int windowID, int fieldID, int i1, int i2, int i3, int i4
 		API_ListSetSelection(windowID, i1, selectedIndex);
 	} vmresult.t = JS_TYPE_INT;
 	          vmresult.v.i = list->selectedItem;)
+	API_FIELD(bounds(i1, WINDOW_MAX_LISTS, "API_Window -> list entry listID"); bounds(i2, LIST_MAX_ENTRIES, "API_Window -> list entry index"); JSE_Int(&shell.window[windowID].lists[i1].entry[i2].colorText))
 }
 
 static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2, int i3, int i4) {
@@ -716,6 +717,7 @@ static void API_Element(int windowID, int elementID, int fieldID, int i1, int i2
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].selectColor))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].hoverTextColor))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].selectTextColor))
+	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].selectedAccentColor))
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].baseScale))
 	API_FIELD(JSE_Float(&shell.window[windowID].element[elementID].scale))
 	API_FIELD(JSE_Int(&shell.window[windowID].element[elementID].colorText))

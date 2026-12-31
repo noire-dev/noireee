@@ -1,5 +1,38 @@
 cvar.register("noire.settings.playerModelSelect", "0", 0);
 
+function NoireSettings_StyleTab(id, index, selected) {
+    var tab = ctx[id].tabs[index];
+    api.element(id, tab.button, "colorText", selected ? color.light1 : color.light3);
+    api.element(id, tab.button, "colorBackground", selected ? color.windowItem : color.empty);
+    api.element(id, tab.button, "hoverStyle", 0);
+    api.element(id, tab.button, "hoverColor", -1);
+    api.element(id, tab.button, "hoverTextColor", color.accent4);
+    if (tab.accent !== undefined && tab.accent !== null) {
+        api.element(id, tab.accent, "colorBackground", selected ? color.accent3 : color.empty);
+    }
+}
+
+function NoireSettings_SelectTab(id, index) {
+    var state = ctx[id];
+    if (!state || index < 0 || index >= state.tabs.length) return;
+
+    for (var i = 0; i < state.tabs.length; i++) {
+        NoireSettings_StyleTab(id, i, i === index);
+    }
+
+    state.currentTab = index;
+    api.window(id, "name", translation.get("Settings") + " - " + translation.get(state.tabs[index].name));
+
+    if (state.applyBtn !== undefined && state.applyBtn !== null && state.applyBtn >= 0) {
+        ui.clearWindow(id, state.applyBtn, state.applyBtn);
+        state.applyBtn = null;
+    }
+    ui.clearWindow(id, state.tabStartID, state.tabEndID);
+    state.needsToApply = false;
+    NoireSettings_UpdateTab(id);
+    NoireSettings_UpdateBtn(id);
+}
+
 function NoireSettings_Init(appID) {
     var id = ui.window(-1, app.list[appID].nameid, app.list[appID].name, app.list[appID].icon, 0, 800, 600, color.white, color.windowHeader, color.window);
     if (!ctx[id]) ctx[id] = {};
@@ -16,32 +49,45 @@ function NoireSettings_Init(appID) {
     ctx[id].keyboard = ui.windowButton(id, -1, 4, "⌨", UI.BOLD, color.windowButton, 1.00);
     ui.func(id, ctx[id].keyboard, NoireSettings_Keyboard);
 
-    ctx[id].sidePanel = ui.button(id, -1, 0, 0, 224, 600, "", UI.NO_TOP_LEFT | UI.NO_TOP_RIGHT | UI.NO_BOTTOM_RIGHT, color.windowSide, 1.00);
+    ctx[id].sidePanel = ui.button(id, -1, 0, 0, 224, 600, "", UI.NO_TOP_LEFT | UI.NO_TOP_RIGHT | UI.NO_BOTTOM_RIGHT | UI.NO_BOTTOM_LEFT, color.windowSide, 1.00);
     api.element(id, ctx[id].sidePanel, "baseCorner", cvar.int("shell.window.corner"));
 
     ctx[id].tabs = [
-        { name: "General", button: null },
-        { name: "Profile", button: null },
-        { name: "Controls-1", button: null },
-        { name: "Controls-2", button: null },
-        { name: "Graphics", button: null },
-        { name: "Sound", button: null },
-        { name: "Game", button: null },
-        { name: "Appearance", button: null },
+        { name: "General", button: null, accent: null },
+        { name: "Profile", button: null, accent: null },
+        { name: "Controls-1", button: null, accent: null },
+        { name: "Controls-2", button: null, accent: null },
+        { name: "Graphics", button: null, accent: null },
+        { name: "Sound", button: null, accent: null },
+        { name: "Game", button: null, accent: null },
+        { name: "Appearance", button: null, accent: null },
     ];
 
+    // Match Graphics Studio navigation: quiet surface + narrow accent marker.
     for (var i = 0; i < ctx[id].tabs.length; i++) {
-        ctx[id].tabs[i].button = ui.button(id, -1, 10, 10 + i * 29, 204, 24, ctx[id].tabs[i].name, UI.BOLD, color.windowItem, 0.80);
+        var tabY = 10 + i * 30;
+        ctx[id].tabs[i].button = ui.button(id, -1, 10, tabY, 204, 26,
+            ctx[id].tabs[i].name, UI.BOLD, color.empty, 0.78);
         api.element(id, ctx[id].tabs[i].button, "baseCorner", 4);
+        api.element(id, ctx[id].tabs[i].button, "baseMargin", 14);
+        api.element(id, ctx[id].tabs[i].button, "colorText", color.light3);
         api.element(id, ctx[id].tabs[i].button, "hoverStyle", 0);
         api.element(id, ctx[id].tabs[i].button, "hoverColor", -1);
         api.element(id, ctx[id].tabs[i].button, "hoverTextColor", color.accent4);
+
+        ctx[id].tabs[i].accent = ui.button(id, -1, 14, tabY + 6, 3, 14, "", 0, color.empty, 1.00);
+        api.element(id, ctx[id].tabs[i].accent, "baseCorner", 1);
+        api.element(id, ctx[id].tabs[i].accent, "baseMargin", 0);
+        api.element(id, ctx[id].tabs[i].accent, "hoverStyle", 0);
+        api.element(id, ctx[id].tabs[i].accent, "hoverColor", -1);
+        api.element(id, ctx[id].tabs[i].accent, "hoverTextColor", -1);
     }
 
     ctx[id].tabStartID = 50;
     ctx[id].tabEndID = 50;
     ctx[id].currentTab = 0;
-    NoireSettings_Call(id, ctx[id].tabs[0].button, KEY.MOUSE1);
+    ctx[id].applyBtn = null;
+    NoireSettings_SelectTab(id, 0);
 }
 
 function NoireSettings_UpdateTab(id) {
@@ -248,21 +294,9 @@ function NoireSettings_Key(key, id) {
 function NoireSettings_Call(id, eid, key) {
     if (key != KEY.MOUSE1 && key != KEY.MOUSE2) return;
     for (var i = 0; i < ctx[id].tabs.length; i++) {
-        if (eid == ctx[id].tabs[i].button) {
-            for (var j = 0; j < ctx[id].tabs.length; j++) {
-                api.element(id, ctx[id].tabs[j].button, "colorText", color.white);
-                api.element(id, ctx[id].tabs[j].button, "colorBackground", color.windowItem);
-            }
-            api.element(id, ctx[id].tabs[i].button, "colorText", color.white);
-            api.element(id, ctx[id].tabs[i].button, "colorBackground", color.accent3);
-            api.window(id, "name", translation.get("Settings") + " - " + translation.get(ctx[id].tabs[i].name));
-
-            ctx[id].currentTab = i;
-
-            ui.clearWindow(id, ctx[id].tabStartID, ctx[id].tabEndID);
-            ctx[id].needsToApply = false;
-            NoireSettings_UpdateTab(id);
-            NoireSettings_UpdateBtn(id);
+        if (eid == ctx[id].tabs[i].button || eid == ctx[id].tabs[i].accent) {
+            NoireSettings_SelectTab(id, i);
+            return;
         }
     }
 
